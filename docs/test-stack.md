@@ -55,4 +55,4 @@ In the output, `COLLECT_ENABLED` and `MODEL_CALLS_ENABLED` are `"false"` for eve
 
 ## Test runs
 
-`test` and `test-web` run in a `node:24-trixie-slim` container on the host network. They install dependencies into the named volume `aihot-test-node_modules`, so the repository stays clean. The backend tests create their own `aihot_test…` databases on this stack's PostgreSQL and leave them in place.
+`test` and `test-web` run in a `node:24-trixie-slim` container on the host network. They install dependencies into the named volume `aihot-test-node_modules`, so the repository stays clean. The backend tests use the database `aihot_test` on this stack's PostgreSQL, which `test` creates if it is missing. It is left in place afterwards; `down` does not remove it.
