@@ -1,0 +1,26 @@
+# Local test stack: the same services, Dockerfile and migrations as docker-compose.yml, kept apart from any installed AIHOT.
+# Run it through scripts/test-stack.sh (see docs/test-stack.md). That script passes --env-file docker-compose.test.env
+# and the project name aihot-test, so nothing is read from .env or .env.example.
+#
+# Compose merges this file over docker-compose.yml. !override replaces the base value instead of adding to it, so the
+# base env_file (.env) is dropped for every service that uses it.
+name: aihot-test
+
+x-test-app: &test-app
+  image: aihot-test-app
+  env_file: !override [docker-compose.test.env]
+
+services:
+  db:
+    # Loopback only, so the backend tests (npm test, DATABASE_URL ending in _test) can use this stack's PostgreSQL.
+    ports: !override ["127.0.0.1:${AIHOT_TEST_DB_PORT:-5433}:5432"]
+  setup:
+    <<: *test-app
+  api:
+    <<: *test-app
+  worker:
+    <<: *test-app
+  web:
+    <<: *test-app
+    # Loopback only: the test site is reachable from this machine, never from the network.
+    ports: !override ["127.0.0.1:${AIHOT_TEST_PORT:-3100}:3000"]
