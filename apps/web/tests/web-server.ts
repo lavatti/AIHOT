@@ -112,3 +112,13 @@ export async function visit(page: Page, url: string): Promise<void> {
   await page.goto(url);
   await page.waitForFunction(() => (globalThis as { __reactRouterDataRouter?: DataRouter }).__reactRouterDataRouter?.state.initialized);
 }
+
+/**
+ * Waits until the page has finished its first client-side navigation after hydration. React Router's
+ * ScrollRestoration commits a window.scrollTo(0, 0) for that navigation a few hundred milliseconds after the page is
+ * ready; a test that scrolls before then sees its position undone. Use it before a test scrolls the window.
+ */
+export async function settle(page: Page): Promise<void> {
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+}

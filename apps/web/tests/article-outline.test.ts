@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium, webkit, expect } from "@playwright/test";
-import { fakeApi, itemDetail, startWebServer, visit, type WebServer } from "./web-server.ts";
+import { fakeApi, itemDetail, settle, startWebServer, visit, type WebServer } from "./web-server.ts";
 
 // Failure mode (#182 left half-fixed): between lg and 2xl the outline sits under the right rail's other
 // blocks; on a 1366x657 laptop window only one entry was visible, and a little shorter the rail grew
@@ -48,6 +48,7 @@ test("outline keyboard scrolling stays inside its boundary in WebKit", async () 
   try {
     const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" });
     await visit(page, web.origin + "/items/outline-keys");
+    await settle(page);
     const nav = page.getByRole("navigation", { name: "本文目录" });
     await expect(nav).toBeVisible();
     for (const [boundary, keys] of [["end", ["End", "PageDown", "ArrowDown", "Space"]], ["start", ["Home", "PageUp", "ArrowUp", "Shift+Space"]]] as const) {
@@ -93,6 +94,7 @@ test("back to top resets scrolled article rails and outline", async () => {
       try {
         const page = await browser.newPage({ viewport: c.viewport });
         await visit(page, web.origin + "/items/back-to-top-rails");
+        await settle(page);
         const nav = page.getByRole("navigation", { name: "本文目录" });
         // The server already renders the outline. Wait for its client-side keyboard support so
         // the router's initial scroll restoration cannot undo the test's scroll.
