@@ -5,7 +5,7 @@ import { OutlineSheet, type OutlineEntry } from "../../components/ui/OutlineShee
 import { IconList } from "../../components/icons";
 import { KindSwitch, ReportArchive, ReportPhoneNav } from "./ReportNav";
 import type { ArchiveGroup } from "./format";
-import { useT } from "../../lib/i18n";
+import { useContentT } from "../../lib/i18n";
 
 /**
  * Report pages sit beside their own archive column (desktop from `side`), flush against the site sidebar.
@@ -26,7 +26,7 @@ export function ReportLayout({ kind, groups, current, today, outline = [], back,
   title?: string;
   children: ReactNode;
 }) {
-  const t = useT();
+  const t = useContentT();
   const [outlineOpen, setOutlineOpen] = useState(false);
   return (
     <div className="report-shell lg:-mx-5 lg:-mb-[72px] lg:-mt-6 lg:flex lg:min-h-dvh wide:-mx-7">

@@ -11,7 +11,7 @@ import type { Screen } from "../components/shell/screens";
 import { Timeline } from "../features/feed/Timeline";
 import { HotTopics } from "../features/feed/HotTopics";
 import { ActiveFilters, CategoryTabs, FeedBar, SearchField, TagClear } from "../features/feed/Filters";
-import { apiIn, L, localeOf, localizePath, translator, useLocale, useT } from "../lib/i18n";
+import { apiIn, L, localeOf, localizePath, translator, useContentT, useLocale } from "../lib/i18n";
 
 export const handle: Screen = { tab: "featured", name: L("精选", "Top Picks") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -51,7 +51,7 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 
 export default function Home() {
   const { data, filters } = useLoaderData<typeof loader>();
-  const t = useT();
+  const tc = useContentT();
   const locale = useLocale();
   const shownTag = filters.tag ? displayTagIn(filters.tag, locale) : null;
   return (
@@ -61,7 +61,7 @@ export default function Home() {
       <ActiveFilters base="/" category={filters.category} channel={filters.channel} tag={filters.tag} />
       <div className="lg:flex lg:items-center lg:gap-1.5">
         <h1 className="sr-only lg:not-sr-only lg:text-ui-heading-lg lg:font-semibold lg:leading-[1.3] lg:text-ink">
-          {shownTag ? `#${shownTag}` : t("精选", "Top Picks")}
+          {shownTag ? `#${shownTag}` : tc("精选", "Top Picks")}
         </h1>
         {filters.tag && <TagClear base="/" tag={filters.tag} />}
       </div>
