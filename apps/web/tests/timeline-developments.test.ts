@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { chromium, expect, type Browser } from "@playwright/test";
-import { FIXTURE_AT as at, fakeApi, feedItem, itemDetail, startWebServer, visit, type WebServer } from "./web-server.ts";
+import { FIXTURE_AT as at, fakeApi, feedItem, itemDetail, startWebServer, visit, type WebServer, chineseInterface } from "./web-server.ts";
 
 const report = (id: string, title: string, source: string, timelineAt = at) => ({ id, title, source: { name: source }, timelineAt, originalUrl: `https://example.org/${id}` });
 const developments = [
@@ -107,7 +107,7 @@ after(async () => {
 });
 
 test("desktop: the developments stay folded behind one toggle beside the other reports, and both open under the card", async () => {
-  const page = await chrome.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await chrome.newPage({ viewport: { width: 1280, height: 900 } }); await chineseInterface(page);
   try {
     await visit(page, `${origin}/`);
     const row = page.locator("article", { has: page.getByRole("heading", { name: "官方发布新模型" }) });
@@ -158,7 +158,7 @@ test("desktop: the developments stay folded behind one toggle beside the other r
 });
 
 test("phone: one button opens a sheet with the developments first and the other reports without repeating them", async () => {
-  const page = await chrome.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await chrome.newPage({ viewport: { width: 390, height: 844 } }); await chineseInterface(page);
   try {
     await visit(page, `${origin}/`);
     const row = page.locator("article", { has: page.getByRole("heading", { name: "官方发布新模型" }) });
@@ -186,7 +186,7 @@ test("phone: one button opens a sheet with the developments first and the other 
 // matching home), leaving the day's developments out, or listing them a second time under 事件后续.
 test("the page of a row's lead offers the row's developments and other reports, and 事件后续 does not repeat them", async () => {
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
-    const page = await chrome.newPage({ viewport });
+    const page = await chrome.newPage({ viewport }); await chineseInterface(page);
     try {
       await visit(page, `${origin}/items/lead-1`);
       const phone = viewport.width < 768;
@@ -216,7 +216,7 @@ test("the page of a row's lead offers the row's developments and other reports, 
 // Failure cases: a topic page listing an event's day without its developments or other reports, or splitting
 // the row onto the next day because its lead arrived after midnight.
 test("a topic page shows an event's day as home does: one row, under the day it began", async () => {
-  const page = await chrome.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await chrome.newPage({ viewport: { width: 1280, height: 900 } }); await chineseInterface(page);
   try {
     await visit(page, `${origin}/topics/zhipu`);
     const day = page.locator("section[aria-label='2026-10-04']");
@@ -235,7 +235,7 @@ test("a topic page shows an event's day as home does: one row, under the day it 
 
 // Failure case: an address of a page that once existed answering 404 after the topic's pages shrank.
 test("a topic page past the end leads to the topic's last page, for now", async () => {
-  const page = await chrome.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await chrome.newPage({ viewport: { width: 1280, height: 900 } }); await chineseInterface(page);
   try {
     const res = await page.goto(`${origin}/topics/zhipu/page/3`);
     assert.equal(new URL(page.url()).pathname, "/topics/zhipu");

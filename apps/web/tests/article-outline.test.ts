@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium, webkit, expect } from "@playwright/test";
-import { fakeApi, itemDetail, settle, startWebServer, visit, type WebServer } from "./web-server.ts";
+import { fakeApi, itemDetail, settle, startWebServer, visit, type WebServer, chineseInterface } from "./web-server.ts";
 
 // Failure mode (#182 left half-fixed): between lg and 2xl the outline sits under the right rail's other
 // blocks; on a 1366x657 laptop window only one entry was visible, and a little shorter the rail grew
@@ -18,7 +18,7 @@ test("a short laptop window keeps several outline entries and can reach the last
   try {
     web = await startWebServer(api);
     for (const height of [657, 560]) {
-      const page = await browser.newPage({ viewport: { width: 1366, height }, reducedMotion: "reduce" });
+      const page = await browser.newPage({ viewport: { width: 1366, height }, reducedMotion: "reduce" }); await chineseInterface(page);
       await page.goto(web.origin + "/items/outline-short");
       const nav = page.getByRole("navigation", { name: "本文目录" });
       await expect(nav).toBeVisible();
@@ -46,7 +46,7 @@ test("outline keyboard scrolling stays inside its boundary in WebKit", async () 
   const web = await startWebServer(fakeApi(url => url.pathname === "/api/site/items/outline-keys" ? item : undefined));
   const browser = await webkit.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" });
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" }); await chineseInterface(page);
     await visit(page, web.origin + "/items/outline-keys");
     await settle(page);
     const nav = page.getByRole("navigation", { name: "本文目录" });
@@ -92,7 +92,7 @@ test("back to top resets scrolled article rails and outline", async () => {
     for (const c of cases) {
       const browser = await c.engine.launch(c.launch);
       try {
-        const page = await browser.newPage({ viewport: c.viewport });
+        const page = await browser.newPage({ viewport: c.viewport }); await chineseInterface(page);
         await visit(page, web.origin + "/items/back-to-top-rails");
         await settle(page);
         const nav = page.getByRole("navigation", { name: "本文目录" });
