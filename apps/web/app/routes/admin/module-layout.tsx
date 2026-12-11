@@ -6,6 +6,7 @@ import { SITE } from "@aihot/site";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { MODULES } from "@aihot/site/modules";
 import { NavigationProgress } from "../../components/shell/Chrome";
+import { AdminArea } from "../../features/admin/area";
 import { adminPageAccess, GRAY_HEADERS } from "../../lib/admin.server";
 import { Link, NavLink } from "../../lib/link";
 
@@ -21,7 +22,11 @@ export const headers = () => ({ ...GRAY_HEADERS, "X-Robots-Tag": "noindex, nofol
 
 export const meta = () => [{ title: `${SITE.name} 后台` }, { name: "robots", content: "noindex, nofollow" }];
 
-export default function ModuleAdminLayout({ loaderData }: { loaderData: { name: string } }) {
+export default function ModuleAdminLayout(props: { loaderData: { name: string } }) {
+  return <AdminArea><ModuleAdminLayoutPage {...props} /></AdminArea>;
+}
+
+function ModuleAdminLayoutPage({ loaderData }: { loaderData: { name: string } }) {
   const navigation = useNavigation();
   const brand = (
     <span className="flex items-center gap-2">

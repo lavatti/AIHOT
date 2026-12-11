@@ -3,6 +3,8 @@ import { SITE } from "@aihot/site";
 import { ENGLISH } from "@aihot/contracts/english";
 import { counterpart, useLocale, useT, zh, type Locale } from "../../lib/i18n";
 import { dismissEnglishHint } from "./EnglishHint";
+import type { UiLocale } from "@aihot/contracts/ui-locale";
+import { setUiLocale, useUiLocale } from "../../lib/ui-locale.ts";
 
 /** Each language named in itself. */
 const OPTIONS: Array<{ key: Locale; label: string; lang: string }> = [
@@ -53,5 +55,43 @@ export function LanguageSwitch({ className = "", compact = false, page }: { clas
         </a>
       ))}
     </nav>
+  );
+}
+
+/** Each interface language named in itself. The interface language is a choice of words only: no link, no reload. */
+const UI_OPTIONS: Array<{ key: UiLocale; label: string; lang: string }> = [
+  { key: "en", label: "English", lang: "en" },
+  { key: "ru", label: "Русский", lang: "ru" },
+  { key: "zh", label: zh("中文"), lang: SITE.locale },
+];
+
+/**
+ * The reader's interface language (更多 menu, always shown). It changes the words of the interface only: the address,
+ * the articles, the feeds and every request stay as they are. Its choice is saved in this browser (aihot-ui-locale).
+ */
+export function UiLanguageSwitch({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+  const t = useT();
+  const ui = useUiLocale();
+  const index = Math.max(0, UI_OPTIONS.findIndex((o) => o.key === ui));
+  return (
+    <div role="group" aria-label={t("语言", "Language")} className={`relative grid ${compact ? "h-7" : "h-[34px]"} grid-cols-3 rounded-full border border-line bg-bg-sunk p-[3px] ${className}`}>
+      <span
+        aria-hidden="true"
+        className="absolute inset-y-[3px] left-[3px] w-[calc((100%-6px)/3)] rounded-full border border-line bg-surface shadow-[var(--shadow-card)]"
+        style={{ transform: `translateX(${index * 100}%)` }}
+      />
+      {UI_OPTIONS.map((o) => (
+        <button
+          key={o.key}
+          type="button"
+          lang={o.lang}
+          aria-pressed={o.key === ui}
+          onClick={() => setUiLocale(o.key)}
+          className={`relative z-10 flex items-center justify-center rounded-full ${compact ? "text-ui-caption" : "text-ui-label"} transition-colors ${o.key === ui ? "text-ink" : "text-ink-3 hover:text-ink-2"}`}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
   );
 }

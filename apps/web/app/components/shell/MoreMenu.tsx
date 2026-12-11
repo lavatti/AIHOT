@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Presence } from "../ui/Presence";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { FontSelect } from "./FontSelect";
-import { LanguageSwitch } from "./LanguageSwitch";
+import { LanguageSwitch, UiLanguageSwitch } from "./LanguageSwitch";
 import { ENGLISH } from "@aihot/contracts/english";
 import { webModules } from "../../site-modules";
 import { useT } from "../../lib/i18n";
@@ -106,8 +106,13 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
             <Row label={t("字体", "Font")}>
               <FontSelect />
             </Row>
+            {/* The interface language: always shown, in the same row as before. */}
+            <Row label={t("语言", "Language")}>
+              <UiLanguageSwitch compact className="w-[168px]" />
+            </Row>
+            {/* The English edition's address switch exists only on a site with an English edition (not this fork). */}
             {ENGLISH && (
-              <Row label={t("语言", "Language")}>
+              <Row label={t("版本", "Edition")}>
                 <LanguageSwitch compact className="w-[124px]" />
               </Row>
             )}

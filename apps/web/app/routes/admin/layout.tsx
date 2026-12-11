@@ -4,6 +4,7 @@ import { Await, data, Outlet, useLocation, useNavigation, type ShouldRevalidateF
 import type { Route } from "./+types/layout";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { NavigationProgress } from "../../components/shell/Chrome";
+import { AdminArea } from "../../features/admin/area";
 import type { AdminMe, AdminNavCounts } from "@aihot/contracts/admin";
 import { Toaster } from "../../features/admin/toast";
 import { adminGet } from "../../lib/admin.server";
@@ -81,7 +82,11 @@ function NavItem({ to, label, count, counts, countsKey, tone }: AdminNavEntry & 
   );
 }
 
-export default function AdminLayout({ loaderData }: Route.ComponentProps) {
+export default function AdminLayout(props: Route.ComponentProps) {
+  return <AdminArea><AdminLayoutPage {...props} /></AdminArea>;
+}
+
+function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
   const { me, counts, countsKey } = loaderData;
   const navigation = useNavigation();
   const location = useLocation();
