@@ -114,7 +114,7 @@ export default function MorePage() {
               <span className="text-ink-3">
                 <IconGlobe size={20} />
               </span>
-              <span className="flex-1">{t("语言", "Language")}</span>
+              <span className="flex-1">{t("版本", "Edition")}</span>
               <LanguageSwitch page="/more" className="w-[148px]" />
             </li>
           )}
