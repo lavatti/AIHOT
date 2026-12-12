@@ -8,6 +8,8 @@ export { hasEnglish, localizePath } from "@aihot/contracts/reader-pages";
 export { readingApi as apiIn } from "@aihot/contracts/english";
 import { ENGLISH } from "@aihot/contracts/english";
 import { inLanguage, localeOf, pagePath, translator, type Locale, type Translate } from "@aihot/contracts/i18n";
+import { uiTranslator } from "@aihot/contracts/ui-locale";
+import { useUiLocale } from "./ui-locale.ts";
 
 export { isPhrase, L, localeOf, pagePath, shownIn, translator, zh } from "@aihot/contracts/i18n";
 export type { Locale, Phrase, Text, Translate } from "@aihot/contracts/i18n";
@@ -16,8 +18,16 @@ export function useLocale(): Locale {
   return localeOf(useLocation().pathname);
 }
 
-/** t(…) for the page being rendered; the same function for every render in one language. */
+/** t(…) for the interface: the reader's UI Locale (en by default, ru, or zh). Use for buttons, menus, labels and status. */
 export function useT(): Translate {
+  return uiTranslator(useUiLocale());
+}
+
+/**
+ * t(…) for text that describes the page's content (its edition, language or publication): the address decides,
+ * never the UI Locale. Use it for labels such as "正文 · 原文" that name what the reader is looking at.
+ */
+export function useContentT(): Translate {
   return translator(useLocale());
 }
 

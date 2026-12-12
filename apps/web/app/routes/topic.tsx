@@ -19,7 +19,7 @@ import { navUp } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
 import type { TopicPagePart } from "../modules";
 import { loadParts } from "../site-modules";
-import { apiIn, localeOf, localizePath, pagePath, translator, useLocale, useT, type Locale } from "../lib/i18n";
+import { apiIn, localeOf, localizePath, pagePath, translator, useContentT, useLocale, useT, type Locale } from "../lib/i18n";
 
 // Topics are reached from the topics page, as long as the site shows it.
 const UP = navUp("/topics");
@@ -127,6 +127,8 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 
 export default function TopicRoute() {
   const t = useT();
+  // The number format follows the content's language (the topic's own reports), not the interface's.
+  const tc = useContentT();
   const locale = useLocale();
   const { data } = useLoaderData<typeof loader>();
   const { topic, items, page, pageCount, pageSize } = data;
@@ -162,7 +164,7 @@ export default function TopicRoute() {
           <p className="mt-1.5 text-pretty text-ui-label-lg leading-relaxed text-ink-3">{topicDefinition(topic.slug, topic.definition, locale)}</p>
           <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-ui-caption-lg text-ink-4">
             <span>
-              <span className="num font-semibold text-ink-2">{topic.total.toLocaleString(t("zh-CN", "en-US"))}</span>{t(` ${REPORTS.metricUnits.selectedCount}`, ` ${selectedEn ? (topic.total === 1 ? selectedEn.one : selectedEn.many) : REPORTS.metricUnits.selectedCount}`)}
+              <span className="num font-semibold text-ink-2">{topic.total.toLocaleString(tc("zh-CN", "en-US"))}</span>{t(` ${REPORTS.metricUnits.selectedCount}`, ` ${selectedEn ? (topic.total === 1 ? selectedEn.one : selectedEn.many) : REPORTS.metricUnits.selectedCount}`)}
             </span>
             <span>
               {t(

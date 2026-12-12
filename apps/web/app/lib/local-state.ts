@@ -3,6 +3,7 @@ import type { StarredItem } from "@aihot/contracts/sync";
 import { ARTICLE_ID_PATTERN } from "@aihot/contracts/taxonomy";
 import { useEffect, useSyncExternalStore } from "react";
 import { beijingDate } from "@aihot/contracts/time";
+import { UI_LOCALE_KEY } from "@aihot/contracts/ui-locale";
 import { isLocalStorageEvent, readJson, readRaw, writeRaw } from "./browser-storage.ts";
 import { L, pagePath, type Phrase } from "./i18n.ts";
 
@@ -334,7 +335,7 @@ export function watchAppearance(onChange: (change: "theme" | "font") => void): (
 }
 
 /** Inline script run before paint so the first frame already has the reader's appearance. */
-export const APPEARANCE_BOOT_SCRIPT = `(function(){var f='system';try{f=localStorage.getItem('${KEYS.font}')==='browser'?'browser':'system'}catch(e){}document.documentElement.setAttribute('data-font',f);try{var t=localStorage.getItem('${KEYS.theme}');if(t==='light'||t==='dark'){var c=t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})}else{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
+export const APPEARANCE_BOOT_SCRIPT = `(function(){var f='system';try{f=localStorage.getItem('${KEYS.font}')==='browser'?'browser':'system'}catch(e){}document.documentElement.setAttribute('data-font',f);var u='en';try{var v=localStorage.getItem('${UI_LOCALE_KEY}');if(v==='ru'||v==='zh')u=v}catch(e){}document.documentElement.setAttribute('data-ui-locale',u);try{var t=localStorage.getItem('${KEYS.theme}');if(t==='light'||t==='dark'){var c=t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})}else{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
 
 // changelog red dot
 function getChangelogSeen(): string | null {

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { chromium, expect, webkit, type Browser } from "@playwright/test";
-import { fakeApi, itemDetail, startWebServer, visit, type WebServer } from "./web-server.ts";
+import { fakeApi, itemDetail, startWebServer, visit, type WebServer, chineseInterface } from "./web-server.ts";
 
 const markdown = "# 复制检查\n\n固定正文";
 
@@ -24,7 +24,7 @@ before(async () => {
 after(async () => { await chrome?.close(); await web?.stop(); });
 
 test("article actions support keyboard navigation and return focus on Escape", async (t) => {
-  const page = await chrome.newPage({ viewport: { width: 1366, height: 900 } });
+  const page = await chrome.newPage({ viewport: { width: 1366, height: 900 } }); await chineseInterface(page);
   t.after(() => page.close());
   await visit(page, web.origin + path);
   const trigger = page.getByRole("button", { name: "更多操作", exact: true }).filter({ visible: true });
@@ -83,7 +83,7 @@ test("article actions support keyboard navigation and return focus on Escape", a
 test("in Safari, pressing the trigger of an open menu closes it", async (t) => {
   const browser = await webkit.launch();
   t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 1366, height: 900 } }); await chineseInterface(page);
   await visit(page, web.origin + path);
   const trigger = page.getByRole("button", { name: "更多操作", exact: true }).filter({ visible: true });
   await trigger.click();
@@ -96,7 +96,7 @@ test("in WeChat, 复制 Markdown copies the article without the async clipboard"
   const context = await chrome.newContext({
     viewport: { width: 1366, height: 900 },
     userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.50",
-  });
+  }); await chineseInterface(context);
   t.after(() => context.close());
   // As in WeChat: no async clipboard; a selection copy works, and what it copied is kept for the test.
   await context.addInitScript(() => {
@@ -107,7 +107,7 @@ test("in WeChat, 复制 Markdown copies the article without the async clipboard"
       return true;
     };
   });
-  const page = await context.newPage();
+  const page = await context.newPage(); await chineseInterface(page);
   await visit(page, web.origin + path);
   await page.getByRole("button", { name: "更多操作" }).filter({ visible: true }).click();
   await page.getByRole("menuitem", { name: "复制 Markdown" }).click();

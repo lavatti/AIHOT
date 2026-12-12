@@ -39,7 +39,7 @@ import { BackLink } from "../components/shell/BackLink";
 import { BarButton, PhoneBar } from "../components/shell/PhoneBar";
 import { isPhone, type Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
-import { L, localeOf, localizePath, translator, useLocale, useT, type Locale } from "../lib/i18n";
+import { L, localeOf, localizePath, translator, useContentT, useLocale, useT, type Locale } from "../lib/i18n";
 
 export const handle: Screen = { home: "featured", toolbar: true };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -208,6 +208,8 @@ interface ItemActionSpec {
 /** `arrived`: shown in place of the phone's preview, its text fading in over the placeholder lines. */
 function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boolean }) {
   const t = useT();
+  // The article's own versions (its Chinese text and its original) are named in the content's language.
+  const tc = useContentT();
   const locale = useLocale();
   const hasTranslation = item.hasTranslation;
   const lang = item.bodyLanguage;
@@ -246,7 +248,7 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
   };
 
   const bodyHtml = resolveArticleBody(item);
-  const bodyLabel = !item.body ? null : lang === "zh" && item.body.zhKind === "translation" ? t("正文 · AI 翻译", "Full text · AI translation") : lang === "original" ? t("正文 · 原文", "Full text · Original") : t("正文", "Full text");
+  const bodyLabel = !item.body ? null : lang === "zh" && item.body.zhKind === "translation" ? tc("正文 · AI 翻译", "Full text · AI translation") : lang === "original" ? tc("正文 · 原文", "Full text · Original") : t("正文", "Full text");
   const isX = item.channel === "x" && !!item.x;
   // A post reads under its author; one that publishes a long X Article reads like an article, under its headline.
   const isPost = isX && !item.x!.article;
@@ -348,7 +350,7 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
   // Rails: the piece's facts on the left (wide screens), the editor's notes on the right, the outline
   // under the facts (or under the notes when only the right rail shows).
   const facts = (
-    <RailSection title={t("来源", "Source")}>
+    <RailSection title={tc("来源", "Source")}>
       <div className="text-ui-body-sm font-semibold leading-snug text-ink">{isX ? item.x!.authorName : item.source.name}</div>
       <div className="mt-1 text-ui-caption-lg leading-relaxed text-ink-3">
         {isX ? `@${item.x!.handle} · X` : byline ?? hostOf(item.links.original)}
@@ -374,7 +376,7 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
         verdict && <RailSection title={shownScore(item.score) !== null ? t("AI 评分", "AI score") : undefined}>{verdict}</RailSection>
       )}
       {daily && (
-        <RailSection title={t("收录于", "Featured in")}>
+        <RailSection title={tc("收录于", "Featured in")}>
           <div className="flex flex-wrap gap-1.5">
             <Link viewTransition to={daily.to} className="chip">
               {daily.name}
@@ -383,14 +385,14 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
         </RailSection>
       )}
       {item.topics.length > 0 && (
-        <RailSection title={t("主题", "Topics")}>
+        <RailSection title={tc("主题", "Topics")}>
           <div className="flex flex-wrap gap-1.5 touch:gap-y-4.5">
             <TopicLinks topics={item.topics} />
           </div>
         </RailSection>
       )}
       {tags.length > 0 && (
-        <RailSection title={t("标签", "Tags")}>
+        <RailSection title={tc("标签", "Tags")}>
           <div className="flex flex-wrap gap-1.5 touch:gap-y-4.5">
             {tagLinks}
           </div>
@@ -512,8 +514,8 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
                     label={t("正文语言", "Full text language")}
                     active={lang}
                     items={[
-                      { key: "zh", label: t("中文", "Chinese"), prefetchOnPress: true, replace: true, to: `/items/${item.id}` },
-                      { key: "original", label: t("原文", "Original"), prefetchOnPress: true, replace: true, to: `/items/${item.id}/original`, rel: "nofollow" },
+                      { key: "zh", label: tc("中文", "Chinese"), prefetchOnPress: true, replace: true, to: `/items/${item.id}` },
+                      { key: "original", label: tc("原文", "Original"), prefetchOnPress: true, replace: true, to: `/items/${item.id}/original`, rel: "nofollow" },
                     ]}
                   />
                 )}
@@ -522,7 +524,8 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
                 <p className="mb-5 rounded-control bg-bg-sunk px-3 py-2 text-ui-label text-ink-3">{t("译文尚不完整，完整内容请切换到原文。", "The translation isn't complete yet. Switch to the original for the full text.")}</p>
               )}
               <div key={lang} className={switched || arrived ? "anim-fade-in" : undefined}>
-                <ArticleBody bodyKey={`${item.id}:${lang}`} html={bodyHtml} />
+                {/* The text's own language: a Chinese body (its translation included) is zh-CN; the original's is not known here. */}
+                <ArticleBody bodyKey={`${item.id}:${lang}`} html={bodyHtml} lang={lang === "zh" ? "zh-CN" : undefined} />
               </div>
             </section>
           )}
@@ -542,7 +545,7 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
             <div className="mt-4 flex flex-wrap gap-1.5 side:hidden touch:gap-y-4.5">
               {daily && (
                 <Link viewTransition to={daily.to} className="chip">
-                  {t(<>收录于 {daily.name}</>, <>Featured in {daily.name}</>)}
+                  {tc(<>收录于 {daily.name}</>, <>Featured in {daily.name}</>)}
                 </Link>
               )}
               <TopicLinks topics={item.topics} />

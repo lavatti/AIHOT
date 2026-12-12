@@ -16,7 +16,7 @@ import assert from "node:assert/strict";
 import { before, after, test } from "node:test";
 import { chromium, webkit, expect, type Browser } from "@playwright/test";
 import type { ReportDetail } from "@aihot/contracts/reports";
-import { FIXTURE_AT as at, fakeApi, feedItem, itemDetail, startWebServer, visit, type WebServer } from "./web-server.ts";
+import { FIXTURE_AT as at, fakeApi, feedItem, itemDetail, startWebServer, visit, type WebServer, chineseInterface } from "./web-server.ts";
 
 const item = feedItem({id:'navigation-fixture',title:'性能检查文章'});
 const detail = itemDetail({id:item.id,title:item.title,originalTitle:'Fixture article'});
@@ -88,8 +88,8 @@ after(async()=>{
 // One engine per behaviour: WebKit for what phone readers do (iPhone Safari), Chromium for desktop-only
 // pointer behaviour such as hover and mouse presses. The router and caches are the same code in both.
 test('SSR list and visited query variants return offline without another read',async()=>{
-  const context=await safari.newContext({viewport:{width:390,height:844}});
-  const page=await context.newPage();
+  const context=await safari.newContext({viewport:{width:390,height:844}}); await chineseInterface(context);
+  const page=await context.newPage(); await chineseInterface(page);
   try{
     await visit(page,origin+'/');
     await expect(page.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible();
@@ -113,7 +113,7 @@ test('SSR list and visited query variants return offline without another read',a
 });
 
 test('hover downloads nothing, a press fetches article data once for its click, touches that move do not, and failed prefetch does not replace the current page',async()=>{
-  const context=await chrome.newContext();const page=await context.newPage();
+  const context=await chrome.newContext(); await chineseInterface(context);const page=await context.newPage(); await chineseInterface(page);
   const press={button:0,pointerType:'mouse',isPrimary:true};
   try{
     await visit(page,origin+'/');
@@ -127,7 +127,7 @@ test('hover downloads nothing, a press fetches article data once for its click, 
     assert.equal(hits.slice(start).filter(x=>x.startsWith('/api/site/items/')).length,0);
     await link.click();await expect(page.getByText('固定正文',{exact:true})).toBeVisible();
     assert.equal(hits.slice(start).filter(x=>x.startsWith('/api/site/items/')).length,1,'the click reuses the prefetch its press started');
-    const fresh=await chrome.newContext();const freshPage=await fresh.newPage();
+    const fresh=await chrome.newContext(); await chineseInterface(fresh);const freshPage=await fresh.newPage(); await chineseInterface(freshPage);
     try{
       await visit(freshPage,origin+'/');failing='/api/site/items/navigation-fixture';
       const failed=freshPage.waitForResponse(r=>r.url().includes('/items/navigation-fixture.data')&&r.status()===503);
@@ -138,7 +138,7 @@ test('hover downloads nothing, a press fetches article data once for its click, 
 });
 
 test('SSR all-pages and report kinds return offline with their own content',async()=>{
-  const context=await chrome.newContext();const page=await context.newPage();
+  const context=await chrome.newContext(); await chineseInterface(context);const page=await context.newPage(); await chineseInterface(page);
   try{
     await visit(page,origin+'/all');
     await page.locator('a[href="/all?page=2"]').first().click();
@@ -158,7 +158,7 @@ test('SSR all-pages and report kinds return offline with their own content',asyn
 // exists only from side (1176px), and the switch must come after the titles are on screen: an earlier one
 // aborts the fetch and writes nothing.
 test('a past month opened on the daily archive does not travel to the weekly page',async()=>{
-  const context=await chrome.newContext({viewport:{width:1280,height:800}});const page=await context.newPage();
+  const context=await chrome.newContext({viewport:{width:1280,height:800}}); await chineseInterface(context);const page=await context.newPage(); await chineseInterface(page);
   try{
     await visit(page,origin+'/daily');
     await page.locator('summary').filter({hasText:'2026 年 9 月'}).click();
@@ -175,7 +175,7 @@ test('a past month opened on the daily archive does not travel to the weekly pag
 // A prefetch of the newly selected link must not be mistaken for an explicit refresh of that page.
 // Disable HTTP reuse here: otherwise the browser cache can hide a lost document-level result.
 test('a press on a selected link preserves visited data and the next revisit starts no data request',async()=>{
-  const context=await chrome.newContext();const page=await context.newPage();
+  const context=await chrome.newContext(); await chineseInterface(context);const page=await context.newPage(); await chineseInterface(page);
   await page.clock.install();
   const requests:string[]=[];
   await context.route('**/*.data*',route=>route.continue());
@@ -198,7 +198,7 @@ test('a press on a selected link preserves visited data and the next revisit sta
 });
 
 test('a revisit never renews the original deadline; an expired read shows an error and a reload asks again',async()=>{
-  const context=await chrome.newContext();const page=await context.newPage();
+  const context=await chrome.newContext(); await chineseInterface(context);const page=await context.newPage(); await chineseInterface(page);
   try{
     await page.clock.install();ttl=1;
     await visit(page,origin+'/');
@@ -212,7 +212,7 @@ test('a revisit never renews the original deadline; an expired read shows an err
 });
 
 test('SSR freshness spent in an upstream cache is not renewed by HTML hydration',async()=>{
-  const context=await chrome.newContext();const page=await context.newPage();
+  const context=await chrome.newContext(); await chineseInterface(context);const page=await context.newPage(); await chineseInterface(page);
   try{
     ttl=0;await visit(page,origin+'/');
     await page.getByRole('link',{name:'性能检查文章',exact:true}).click();await expect(page.getByText('固定正文',{exact:true})).toBeVisible();
@@ -223,7 +223,7 @@ test('SSR freshness spent in an upstream cache is not renewed by HTML hydration'
 });
 
 test('Agent tabs finish offline with matching canonical; invalid direct tabs and anchored links keep a panel',async()=>{
-  const context=await chrome.newContext();const page=await context.newPage();
+  const context=await chrome.newContext(); await chineseInterface(context);const page=await context.newPage(); await chineseInterface(page);
   try{
     await visit(page,origin+'/agent');
     await context.setOffline(true);
@@ -250,7 +250,7 @@ test('Agent tabs finish offline with matching canonical; invalid direct tabs and
 });
 
 test('phone suggestions load only on opening, use one small read, retry failures and update on reopening',async()=>{
-  const context=await safari.newContext({viewport:{width:390,height:844}});const page=await context.newPage();
+  const context=await safari.newContext({viewport:{width:390,height:844}}); await chineseInterface(context);const page=await context.newPage(); await chineseInterface(page);
   try{
     suggestionsVersion=1;await visit(page,origin+'/');
     assert.equal(hits.filter(x=>x==='/api/site/search/suggestions').length,0);
@@ -273,8 +273,8 @@ test('phone suggestions load only on opening, use one small read, retry failures
 });
 
 test('reader enhancements wait for visible code and update only the picture that loaded',async()=>{
-  const context=await safari.newContext({viewport:{width:390,height:844}});
-  const page=await context.newPage();
+  const context=await safari.newContext({viewport:{width:390,height:844}}); await chineseInterface(context);
+  const page=await context.newPage(); await chineseInterface(page);
   const scripts:string[]=[];page.on('request',r=>{if(r.url().includes('/assets/')&&r.url().includes('highlight-'))scripts.push(r.url());});
   await page.route('**/reader-image/*.svg',route=>route.fulfill({contentType:'image/svg+xml',body:`<svg xmlns="http://www.w3.org/2000/svg" width="${route.request().url().endsWith('/tiny.svg')?16:640}" height="360"><rect width="640" height="360" fill="red"/></svg>`}));
   try{
@@ -310,8 +310,8 @@ test('reader enhancements wait for visible code and update only the picture that
 });
 
 test('a cold player keeps its preview when the original is too large and can be played again', async () => {
-  const context = await chrome.newContext();
-  const page = await context.newPage();
+  const context = await chrome.newContext(); await chineseInterface(context);
+  const page = await context.newPage(); await chineseInterface(page);
   let attempts = 0;
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"></svg>';
   await page.route('**/reader-image/cold.mp4', route => route.fulfill({ status: 202, body: '' }));
@@ -337,8 +337,8 @@ test('a cold player keeps its preview when the original is too large and can be 
 });
 
 test('deep reading returns to its anchor, including folded dates',async()=>{
-  const context=await safari.newContext({viewport:{width:390,height:844}});
-  const page=await context.newPage();
+  const context=await safari.newContext({viewport:{width:390,height:844}}); await chineseInterface(context);
+  const page=await context.newPage(); await chineseInterface(page);
   try{
     await visit(page,origin+'/?tag=long-reading');
     await expect(page.locator('[data-card-key]')).toHaveCount(180);

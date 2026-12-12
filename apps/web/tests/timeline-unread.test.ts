@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { chromium, expect, type Browser } from "@playwright/test";
-import { FIXTURE_AT as at, fakeApi, feedItem, itemDetail, startWebServer, visit, type WebServer } from "./web-server.ts";
+import { FIXTURE_AT as at, fakeApi, feedItem, itemDetail, startWebServer, visit, type WebServer, chineseInterface } from "./web-server.ts";
 
 const earlier = "2026-10-03T08:00:00.000Z";
 
@@ -72,7 +72,7 @@ after(async () => {
 
 /** A reader who has already opened these reports, in this browser only. */
 async function readerWith(read: string[]) {
-  const context = await chrome.newContext();
+  const context = await chrome.newContext(); await chineseInterface(context);
   await context.addInitScript((ids) => {
     try { window.localStorage.setItem("aihot-read-items", JSON.stringify(ids)); } catch { /* storage unavailable */ }
   }, read);
@@ -81,7 +81,7 @@ async function readerWith(read: string[]) {
 
 test("an all-read page keeps paging, then hides the read cards and shows the unread one", async () => {
   const context = await readerWith(["c1", "c2"]);
-  const page = await context.newPage();
+  const page = await context.newPage(); await chineseInterface(page);
   try {
     await visit(page, `${origin}/`);
     await expect(page.getByRole("link", { name: "第一页文章甲", exact: true })).toBeVisible();
@@ -97,7 +97,7 @@ test("an all-read page keeps paging, then hides the read cards and shows the unr
 
 test("a page that fails to load offers a retry that keeps the filter", async () => {
   const context = await readerWith(["c1", "c2"]);
-  const page = await context.newPage();
+  const page = await context.newPage(); await chineseInterface(page);
   failNextPage = true;
   try {
     await visit(page, `${origin}/`);
@@ -117,7 +117,7 @@ test("a page that fails to load offers a retry that keeps the filter", async () 
 
 test("returning to the list keeps the filter and finds the unread report again", async () => {
   const context = await readerWith(["c1", "c2"]);
-  const page = await context.newPage();
+  const page = await context.newPage(); await chineseInterface(page);
   try {
     await visit(page, `${origin}/`);
     await expect(page.getByRole("link", { name: "第一页文章甲", exact: true })).toBeVisible();
@@ -138,7 +138,7 @@ test("returning to the list keeps the filter and finds the unread report again",
 
 test("a group stays while any selected report in it is unread, and goes once all are read", async () => {
   const context = await readerWith(["rep-1", "rep-3", "member-4"]);
-  const page = await context.newPage();
+  const page = await context.newPage(); await chineseInterface(page);
   try {
     await visit(page, `${origin}/?tag=group`);
     await expect(page.getByRole("link", { name: "代表文章", exact: true })).toBeVisible();
@@ -154,7 +154,7 @@ test("a group stays while any selected report in it is unread, and goes once all
 // still unread (read ones in the same grey as read cards).
 for (const phone of [false, true]) test(`a kept group is not greyed and its ${phone ? "sheet" : "expansion"} marks the unread reports`, async () => {
   const context = await readerWith(["rep-1", "other-5"]);
-  const page = await context.newPage();
+  const page = await context.newPage(); await chineseInterface(page);
   await page.setViewportSize(phone ? { width: 390, height: 844 } : { width: 1280, height: 900 });
   // Match the title's final colour after the link's colour transition.
   const hasTone = (name: string, tone: string) => page.evaluate(({ text, tone }) => {
@@ -183,7 +183,7 @@ for (const phone of [false, true]) test(`a kept group is not greyed and its ${ph
 
 test("with everything read and no more pages, the filter says so instead of looking empty", async () => {
   const context = await readerWith(["c1"]);
-  const page = await context.newPage();
+  const page = await context.newPage(); await chineseInterface(page);
   try {
     await visit(page, `${origin}/?tag=read`);
     await expect(page.getByRole("link", { name: "第一页文章甲", exact: true })).toBeVisible();
@@ -196,7 +196,7 @@ test("with everything read and no more pages, the filter says so instead of look
 
 test("all-read pages stop at the automatic bound and can continue manually without changing local records", async () => {
   const context = await readerWith(["boundary-1", "boundary-2", "boundary-3", "boundary-4"]);
-  const page = await context.newPage();
+  const page = await context.newPage(); await chineseInterface(page);
   try {
     await visit(page, `${origin}/?tag=boundary`);
     const raw = await page.evaluate(() => localStorage.getItem("aihot-read-items"));

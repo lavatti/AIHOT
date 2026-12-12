@@ -22,7 +22,8 @@ import { useHydrated, useHydratedFlag } from "./lib/hydration";
 import { titled } from "./lib/seo";
 import { webModules } from "./site-modules";
 import { Link } from "./lib/link";
-import { feedPath, localeOf, translator, useLocale, useT } from "./lib/i18n";
+import { feedPath, localeOf, translator, useContentT, useLocale, useT } from "./lib/i18n";
+import { useUiLocale } from "./lib/ui-locale.ts";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", sizes: "any" },
@@ -46,7 +47,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const site = useRouteLoaderData<typeof loader>("root");
   const [documentRelease] = useState(site?.release ?? null);
   const locale = useLocale();
-  const t = useT();
+  const uiLocale = useUiLocale();
+  // The feed's title names the site's content, so it follows the address, not the interface language.
+  const t = useContentT();
+  // The interface language is a separate attribute from the content's: fonts read it (app.css), <html lang> does not.
+  useEffect(() => { document.documentElement.setAttribute("data-ui-locale", uiLocale); }, [uiLocale]);
   return (
     <html lang={locale === "en" ? "en" : SITE.locale} suppressHydrationWarning>
       <head>
@@ -90,12 +95,13 @@ function SiteShell({ changelogVersion, children }: { changelogVersion: string | 
   const revalidator = useRevalidator();
   const asked = revalidator.state === "loading" && refreshAsked.current;
   const t = useT();
+  const uiLocale = useUiLocale();
   // The phone search and pull-to-refresh are client-side, mounted once the page is interactive.
   const interactive = useHydrated();
   return (
     // The desktop shell also opens on large phones held sideways, where the notch takes a side: the whole
     // shell keeps clear of it (the phone shell does so through its gutters).
-    <div className="flex min-h-dvh lg:pl-[env(safe-area-inset-left)] lg:pr-[env(safe-area-inset-right)]">
+    <div lang={uiLocale} className="flex min-h-dvh lg:pl-[env(safe-area-inset-left)] lg:pr-[env(safe-area-inset-right)]">
       <NavigationProgress active={navigation.state === "loading" || asked} immediate={asked} />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-control focus:bg-surface focus:px-3 focus:py-2">
         {t("跳到正文", "Skip to content")}

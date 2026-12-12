@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Lightbox, type LightboxImage } from "../../components/ui/Lightbox";
 import { copyText } from "../../lib/clipboard";
-import { translator, useLocale, type Locale } from "../../lib/i18n";
+import { parseUiLocale, uiTranslator, type UiLocale } from "@aihot/contracts/ui-locale";
+import { useUiLocale } from "../../lib/ui-locale.ts";
 
 function fullImageUrl(preview: string, signature?: string): string {
   if (!signature) return preview;
@@ -23,8 +24,8 @@ function zoomable(root: HTMLElement): HTMLImageElement[] {
   return [...root.querySelectorAll<HTMLImageElement>("img")].filter(canZoom);
 }
 
-function enhanceCode(root: HTMLElement, locale: Locale): () => void {
-  const t = translator(locale);
+function enhanceCode(root: HTMLElement, locale: UiLocale): () => void {
+  const t = uiTranslator(locale);
   const blocks = [...root.querySelectorAll<HTMLPreElement>("pre")].filter((pre) => pre.textContent?.trim());
   if (!blocks.length) return () => {};
   let disposed = false;
@@ -52,8 +53,18 @@ function enhanceCode(root: HTMLElement, locale: Locale): () => void {
     const source = code.textContent ?? "";
     const wrapped = pre.parentElement?.classList.contains("code-block");
     if (wrapped) {
-      // Enhanced by an earlier run of this effect: only the colours may still be missing.
-      const label = pre.parentElement!.querySelector<HTMLElement>(".code-block-head span");
+      // Enhanced by an earlier run of this effect (the interface language may have changed since): relabel the
+      // head and button in the current language, then colour the code if it still needs it.
+      const head = pre.parentElement!.querySelector<HTMLElement>(".code-block-head");
+      const label = head?.querySelector<HTMLElement>("span");
+      const button = head?.querySelector<HTMLButtonElement>(".code-block-copy");
+      if (label) label.textContent = t("代码", "Code");
+      if (button) {
+        button.setAttribute("aria-label", t("复制代码", "Copy code"));
+        button.dataset.uiLocale = locale;
+        button.dataset.status = "";
+        button.textContent = t("复制", "Copy");
+      }
       if (!code.classList.contains("hljs") && label) observe(pre, code, source, label);
       continue;
     }
@@ -69,7 +80,10 @@ function enhanceCode(root: HTMLElement, locale: Locale): () => void {
     button.textContent = t("复制", "Copy");
     button.setAttribute("aria-label", t("复制代码", "Copy code"));
     let reset: ReturnType<typeof setTimeout> | undefined;
+    // The language is read at click time: this listener outlives re-runs of the effect, which relabel the button.
+    button.dataset.uiLocale = locale;
     button.addEventListener("click", async () => {
+      const t = uiTranslator(parseUiLocale(button.dataset.uiLocale));
       // A second copy starts its own wait, so the label does not turn back early.
       if (reset !== undefined) {
         clearTimeout(reset);
@@ -118,8 +132,9 @@ function enhanceCode(root: HTMLElement, locale: Locale): () => void {
   };
 }
 
-export function ArticleBody({ html, bodyKey }: { html: string; bodyKey?: string }) {
-  const locale = useLocale();
+export function ArticleBody({ html, bodyKey, lang }: { html: string; bodyKey?: string; lang?: string }) {
+  // Buttons and labels around the text follow the interface language; the text itself carries its own language (lang).
+  const locale = useUiLocale();
   const ref = useRef<HTMLDivElement>(null);
   const [images, setImages] = useState<LightboxImage[]>([]);
   const [open, setOpen] = useState<number | null>(null);
@@ -127,7 +142,7 @@ export function ArticleBody({ html, bodyKey }: { html: string; bodyKey?: string 
     const root = ref.current;
     if (!root) return;
     const cleanCode = enhanceCode(root, locale);
-    const t = translator(locale);
+    const t = uiTranslator(locale);
     const mark = (img: HTMLImageElement) => {
       if (canZoom(img)) {
         img.classList.add("zoomable");
@@ -183,7 +198,7 @@ export function ArticleBody({ html, bodyKey }: { html: string; bodyKey?: string 
   }, [html, locale]);
   return (
     <>
-      <div ref={ref} data-article-body={bodyKey} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+      <div ref={ref} data-article-body={bodyKey} lang={lang} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
       <Lightbox images={images} index={open} onIndex={setOpen} onClose={() => setOpen(null)} origin={(i) => (ref.current ? zoomable(ref.current)[i] : null)} />
     </>
   );

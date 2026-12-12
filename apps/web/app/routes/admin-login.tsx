@@ -8,6 +8,7 @@ import { apiGet } from "../lib/api.server";
 import { adminSignedIn } from "../lib/admin.server";
 import { Wordmark } from "@aihot/site/brand/Logo.tsx";
 import { buttonClass } from "../components/ui/Controls";
+import { AdminArea } from "../features/admin/area";
 
 const ERRORS: Record<string, string> = {
   wrong: "密码不对，再试一次。",
@@ -30,6 +31,10 @@ export const meta: Route.MetaFunction = () => [{ title: `登录 · ${SITE.name} 
 export const headers: Route.HeadersFunction = () => ({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" });
 
 export default function AdminLogin() {
+  return <AdminArea><AdminLoginPage /></AdminArea>;
+}
+
+function AdminLoginPage() {
   const { returnTo, error, password } = useLoaderData<typeof loader>();
   const message = error ? (ERRORS[error] ?? ERRORS.wrong) : !password ? ERRORS.unset : null;
   return (
