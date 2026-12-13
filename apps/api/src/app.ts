@@ -122,7 +122,13 @@ export async function buildApp(options: { originCache?: boolean | OriginCacheOpt
   app.get("/api/health", async (_req, reply) => {
     const started = performance.now();
     await sql`SELECT 1`;
-    return reply.header("Cache-Control", "no-store").send({ ok: true, db: "ok", ms: Math.round(performance.now() - started), release: process.env.AIHOT_RELEASE ?? "dev" });
+    return reply.header("Cache-Control", "no-store").send({
+      ok: true,
+      db: "ok",
+      ms: Math.round(performance.now() - started),
+      release: process.env.AIHOT_RELEASE ?? "dev",
+      commit: process.env.AIHOT_COMMIT_SHA ?? "unknown",
+    });
   });
 
   app.post<{ Body: { items?: unknown } }>(BOT_READS_PATH, {

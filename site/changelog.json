@@ -5,9 +5,9 @@
       "date": "2026-10-01",
       "time": "08:00",
       "kind": "公告",
-      "title": "网站上线",
+      "title": "LabourLens Launch",
       "body": [
-        "用 AIHOT 开源框架搭起了这个站：自动盯住信源、精选、把同一件事归到一起，每天出一份日报。"
+        "LabourLens is live: automated source monitoring, curation, story clustering, and daily labour-market briefings."
       ]
     }
   ]

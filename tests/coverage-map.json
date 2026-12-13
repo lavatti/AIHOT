@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "areas": [
+    {
+      "id": "i18n",
+      "description": "UI & content localization (EN/RU/ZH), call-site isolation, translation resources",
+      "patterns": [
+        "packages/contracts/src/ui-locale.ts",
+        "packages/contracts/src/ui-ru.ts",
+        "packages/contracts/src/i18n.ts",
+        "apps/web/app/lib/i18n.ts",
+        "apps/web/app/lib/ui-locale",
+        "apps/web/app/features/admin/area.tsx",
+        "apps/web/app/components/shell/LanguageSwitch"
+      ],
+      "commands": [
+        "npm run test:i18n"
+      ],
+      "e2e": [
+        "apps/web/tests/e2e/responsive-i18n-branding.spec.ts"
+      ]
+    },
+    {
+      "id": "branding-site-config",
+      "description": "Site identity, branding, LabourLens config, changelog, assets",
+      "patterns": [
+        "site/",
+        "packages/contracts/src/site-config.ts",
+        "apps/web/app/routes/more.tsx",
+        "apps/web/app/components/shell/Sidebar.tsx"
+      ],
+      "commands": [
+        "node --import ./tests/standalone.ts --test tests/branding-config.standalone.test.ts tests/seo-first-principles.standalone.test.ts"
+      ],
+      "e2e": [
+        "apps/web/tests/e2e/responsive-i18n-branding.spec.ts"
+      ]
+    },
+    {
+      "id": "web-ui-responsive",
+      "description": "Public & Admin UI routes, MoreMenu, responsive layout (375-1440px)",
+      "patterns": [
+        "apps/web/app/",
+        "apps/web/tests/e2e/",
+        "playwright.config.ts"
+      ],
+      "commands": [
+        "npm run build -w @aihot/web",
+        "npm run test:e2e"
+      ]
+    },
+    {
+      "id": "api-health-version",
+      "description": "API server, health endpoint, AIHOT_RELEASE & commit SHA",
+      "patterns": [
+        "apps/api/",
+        "packages/backend/"
+      ],
+      "commands": [
+        "npm run test:standalone"
+      ]
+    },
+    {
+      "id": "contracts-core",
+      "description": "Shared contracts & time/config primitives (broad impact)",
+      "patterns": [
+        "packages/contracts/",
+        "package.json"
+      ],
+      "commands": [
+        "npm run test:fast"
+      ]
+    }
+  ],
+  "fallbackCommand": "npm run test:fast"
+}
