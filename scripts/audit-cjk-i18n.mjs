@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const ROOTS = ["apps/web/app", "site", "industry", "packages/contracts/src"];
@@ -70,6 +70,7 @@ const report = {
   findings,
 };
 
+mkdirSync("_bmad-output", { recursive: true });
 writeFileSync("_bmad-output/i18n-cjk-full-audit.json", JSON.stringify(report, null, 2));
 console.log(JSON.stringify({
   totalFilesScanned: report.totalFilesScanned,

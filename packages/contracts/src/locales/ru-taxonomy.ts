@@ -21,4 +21,7 @@ export const RU_TAXONOMY: Readonly<Record<string, string>> = {
   "Products": "Продукты",
   "Papers": "Публикации",
   "Guides": "Гайды",
+  "Industry": "Индустрия",
+  "Opinion": "Мнения",
+  "Tutorials": "Туториалы",
 };

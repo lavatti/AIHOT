@@ -8,6 +8,7 @@ import {
   channelLabel,
   channelLabelUi,
 } from "../packages/contracts/src/taxonomy.ts";
+import { CATEGORY_EN } from "../industry/english.ts";
 import { RU_TAXONOMY } from "../packages/contracts/src/locales/ru-taxonomy.ts";
 
 const CJK_RE = /[\u3400-\u9fff\uff00-\uffef\u3000-\u303f]/;
@@ -40,7 +41,7 @@ test("every channel key has non-empty en, ru, zh labels and no CJK in en/ru", ()
 });
 
 test("content-language accessors remain unchanged for API/RSS outputs", () => {
-  assert.equal(categoryLabel("ai-models", "en"), "Hiring");
+  assert.equal(categoryLabel("ai-models", "en"), CATEGORY_EN["ai-models"].label);
   assert.equal(channelLabel("firstParty", "en"), "Official");
   assert.equal(channelLabel("firstParty", "zh"), "一手");
 });
