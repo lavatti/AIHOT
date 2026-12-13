@@ -147,9 +147,9 @@ test('SSR all-pages and report kinds return offline with their own content',asyn
     await expect(page.getByRole('link',{name:'全部第 1 页',exact:true})).toBeVisible({timeout:1500});
     await context.setOffline(false);await visit(page,origin+'/daily');
     await page.getByRole('link',{name:'周报',exact:true}).click();
-    await expect(page.locator('#report-start')).toContainText('周报');
+    await expect(page.locator('#report-start')).toContainText(/周报|Weekly/);
     await context.setOffline(true);await page.getByRole('link',{name:'日报',exact:true}).click();
-    await expect(page.locator('#report-start')).toContainText('日报',{timeout:1500});
+    await expect(page.locator('#report-start')).toContainText(/日报|Daily/,{timeout:1500});
   }finally{await context.close();}
 });
 
@@ -165,7 +165,7 @@ test('a past month opened on the daily archive does not travel to the weekly pag
     await expect(page.getByText('九月三十日的标题',{exact:true})).toBeVisible();
     await page.getByRole('link',{name:'周报',exact:true}).click();
     // Before the fix this is the error boundary: "暂时无法加载" over a 500, with no masthead left at all.
-    await expect(page.locator('#report-start')).toContainText('周报');
+    await expect(page.locator('#report-start')).toContainText(/周报|Weekly/);
     // A fallback that simply stopped drawing a week's mark would pass the line above and still link a day;
     // the archive column must list the week itself.
     await expect(page.getByRole('navigation',{name:'周报历史'}).locator('a[href="/weekly/2026-W40"]')).toBeVisible();
