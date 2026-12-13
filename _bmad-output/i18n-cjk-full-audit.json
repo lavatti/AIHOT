@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-13T08:20:14.594Z",
+  "generatedAt": "2026-12-13T08:23:02.884Z",
   "totalFilesScanned": 189,
   "filesWithCjkCount": 103,
-  "totalCjkLines": 1713,
+  "totalCjkLines": 1689,
   "byCategory": {
     "t-call": 724,
-    "site-config": 36,
+    "site-config": 12,
     "industry-pack": 301,
     "admin-hardcoded": 554,
     "public-hardcoded": 80,
@@ -8180,66 +8180,6 @@
     },
     {
       "file": "site/site.ts",
-      "line": 19,
-      "category": "site-config",
-      "snippet": "daily: `每天 ${EDITION_TIMES.daily}`,"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 20,
-      "category": "site-config",
-      "snippet": "weekly: `每周一 ${EDITION_TIMES.weekly}`,"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 21,
-      "category": "site-config",
-      "snippet": "monthly: `每月 1 日 ${EDITION_TIMES.monthly}`,"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 121,
-      "category": "site-config",
-      "snippet": "description: \"本站如何处理浏览器本地数据、反馈资料与访问日志。\","
-    },
-    {
-      "file": "site/site.ts",
-      "line": 144,
-      "category": "site-config",
-      "snippet": "reasonLabel: \"推荐理由\","
-    },
-    {
-      "file": "site/site.ts",
-      "line": 188,
-      "category": "site-config",
-      "snippet": "copyright: [`${SITE.name} 是聚合摘要和阅读索引，原文版权归各来源所有。如果你是来源方，希望更正、下架或调整展示方式，可以通过`, \"联系我们。\"] as [string, string],"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 206,
-      "category": "site-config",
-      "snippet": "search: { scope: \"按公司、产品、人物或话题搜最近 7 天\", ask: \"这家公司最近发了什么？\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 217,
-      "category": "site-config",
-      "snippet": "daily: `${SITE.name} ${subjectAfter(`${EDITION_WHEN.daily}（北京时间）发布的`, \"行业精编日报\")}`,"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 218,
-      "category": "site-config",
-      "snippet": "weekly: subjectAfter(\"每周\", \"行业综合回顾\"),"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 219,
-      "category": "site-config",
-      "snippet": "monthly: subjectAfter(\"每月\", \"行业盘点\"),"
-    },
-    {
-      "file": "site/site.ts",
       "line": 225,
       "category": "site-config",
       "snippet": "entry: { measure: \"件\", noun: \"大事\" },"
@@ -8264,115 +8204,31 @@
     },
     {
       "file": "site/site.ts",
-      "line": 243,
-      "category": "site-config",
-      "snippet": "workerLogs: \"看 worker 的日志（docker compose logs worker）\","
-    },
-    {
-      "file": "site/site.ts",
-      "line": 263,
-      "category": "site-config",
-      "snippet": "site: { kicker: subjectAfter(\"每日\", \"精选\"), title: SITE.tagline, subtitle: SITE.description },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 264,
-      "category": "site-config",
-      "snippet": "all: { kicker: subjectAfter(\"全部\", \"动态\"), title: \"所有信源的最新动态，一站看完\", subtitle: \"按时间汇总各信源的最新动态，可按类别与标签筛选。\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 265,
-      "category": "site-config",
-      "snippet": "hot: { kicker: \"热点榜\", title: \"过去 48 小时，大家在讨论什么\", subtitle: \"热度指数、趋势与组成热度的公开来源。\", accent: \"hot\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 266,
-      "category": "site-config",
-      "snippet": "daily: { kicker: withSubject(\"日报\"), title: subjectAfter(`每天 ${spokenTime(EDITION_TIMES.daily)}，一份读得完的`, \"日报\"), subtitle: `${subjectAfter(\"前一"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 267,
-      "category": "site-config",
-      "snippet": "weekly: { kicker: withSubject(\"周报\"), title: `一周${REPORTS.entry.noun}，一次看清`, subtitle: \"本周的主线、重要发布与值得回看的讨论。\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 268,
-      "category": "site-config",
-      "snippet": "monthly: { kicker: withSubject(\"月报\"), title: \"一个月的变化\", subtitle: \"月度主线与关键事件回顾。\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 269,
-      "category": "site-config",
-      "snippet": "about: { kicker: \"关于\", title: `关于 ${SITE.name}`, subtitle: SITE.description },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 270,
-      "category": "site-config",
-      "snippet": "terms: { kicker: \"使用规则\", title: `${SITE.name} 使用规则`, subtitle: \"网页、API、RSS 与 MCP 的使用范围。\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 271,
-      "category": "site-config",
-      "snippet": "privacy: { kicker: \"隐私说明\", title: `${SITE.name} 隐私说明`, subtitle: \"访问日志、浏览器本地数据与反馈资料的处理方式。\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 272,
-      "category": "site-config",
-      "snippet": "changelog: { kicker: \"更新日志\", title: `${SITE.name} 更新日志`, subtitle: \"功能更新、优化、公告与下线记录。\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 273,
-      "category": "site-config",
-      "snippet": "feedback: { kicker: \"反馈\", title: \"告诉我们哪里可以更好\", subtitle: \"内容、功能、接入，或来源方的更正与下架请求。\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 274,
-      "category": "site-config",
-      "snippet": "agent: { kicker: \"Agent 接入\", title: `把 ${SITE.name} 接进你的 Agent`, subtitle: \"MCP、RSS、API 三种方式，匿名只读，无需 API Key。\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 344,
-      "category": "site-config",
-      "snippet": "return `${hour} 点${minute ? ` ${minute} 分` : \"\"}`;"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 353,
+      "line": 349,
       "category": "site-config",
       "snippet": "hot: `${withSubject(\"热点榜\")}：今日热门事件排行`,"
     },
     {
       "file": "site/site.ts",
-      "line": 357,
+      "line": 353,
       "category": "site-config",
       "snippet": "agent: `${withSubject(\"资讯\")} API、MCP 与 RSS：接进你的 Agent`,"
     },
     {
       "file": "site/site.ts",
-      "line": 359,
+      "line": 355,
       "category": "site-config",
       "snippet": "about: `关于 ${SITE.name}：${SITE.tagline}`,"
     },
     {
       "file": "site/site.ts",
-      "line": 362,
+      "line": 358,
       "category": "site-config",
       "snippet": "({ daily: `${withSubject(\"日报\")}：${subjectAfter(\"每日\", \"新闻\")}（${date}）`, weekly: `${withSubject(\"周报\")}：一周大事回顾（${date}）`, monthly: `${withSubje"
     },
     {
       "file": "site/site.ts",
-      "line": 365,
+      "line": 361,
       "category": "site-config",
       "snippet": "`${name} ${group === \"company\" ? \"最新消息与动态\" : \"最新动态与进展\"}${updated ? `（${updated}更新）` : \"\"}`,"
     },

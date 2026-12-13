@@ -16,9 +16,9 @@ export const EDITION_TIMES = { daily: "08:00", weekly: "10:00", monthly: "10:30"
 
 /** “每天 08:00”“每周一 10:00”“每月 1 日 10:30”：写进句子里的出刊时间。 */
 export const EDITION_WHEN = {
-  daily: `每天 ${EDITION_TIMES.daily}`,
-  weekly: `每周一 ${EDITION_TIMES.weekly}`,
-  monthly: `每月 1 日 ${EDITION_TIMES.monthly}`,
+  daily: `Daily at ${EDITION_TIMES.daily}`,
+  weekly: `Mondays at ${EDITION_TIMES.weekly}`,
+  monthly: `1st of each month at ${EDITION_TIMES.monthly}`,
 };
 
 export const SITE = {
@@ -118,7 +118,7 @@ export const POLICY = {
     headers: null as null | Record<string, string>,
   },
   privacy: {
-    description: "本站如何处理浏览器本地数据、反馈资料与访问日志。",
+    description: "How this site handles local browser storage, feedback submissions, and access logs.",
     /** llms.txt 里对这一页的一句说明（选填）。 */
     covers: null as string | null,
   },
@@ -141,7 +141,7 @@ export const NAV = {
 /** 条目卡片和详情页上的几处说法和显示。 */
 export const ITEM_COPY = {
   /** 模型写的那句理由叫什么：卡片、详情页、Markdown 导出、给 Agent 的回答和群推送都用它。 */
-  reasonLabel: "推荐理由",
+  reasonLabel: "Why it matters",
   /** 读者在网页和分享图上看不看得到 AI 评分。只管显示：公开 API 和 MCP 的数据照样带 score，后台照常显示。 */
   showScore: true,
 };
@@ -185,7 +185,7 @@ export const ABOUT = {
     feishu?: ContactCard;
   },
   /** 页面底部的版权与下架说明，中间接“反馈页”的链接。 */
-  copyright: [`${SITE.name} 是聚合摘要和阅读索引，原文版权归各来源所有。如果你是来源方，希望更正、下架或调整展示方式，可以通过`, "联系我们。"] as [string, string],
+  copyright: [`${SITE.name} is an aggregation and reading index; original copyright belongs to each source. If you are a publisher seeking corrections, removal, or display changes, please`, "contact us."] as [string, string],
   /** 页面底部“使用规则”链接的锚点 id（选填）：外部文档写死过这个锚点就填上，以后不要改。 */
   termsAnchor: null as string | null,
 } as const;
@@ -203,7 +203,7 @@ export const ADMIN = {
 /** Agent 接入页的示例。 */
 export const AGENT = {
   /** MCP 工具表里“搜索”一行：能搜什么、可以怎么问。 */
-  search: { scope: "按公司、产品、人物或话题搜最近 7 天", ask: "这家公司最近发了什么？" },
+  search: { scope: "Search last 7 days by company, product, person, or topic", ask: "What has this company announced recently?" },
 };
 
 /** 日报、周报、月报版面上的说法。 */
@@ -214,9 +214,9 @@ export const REPORTS = {
   motto: SITE.subject as string,
   /** 每种报告页面的描述（搜索结果、分享卡片），不带句号；llms.txt 介绍周报、月报时也用它。 */
   descriptions: {
-    daily: `${SITE.name} ${subjectAfter(`${EDITION_WHEN.daily}（北京时间）发布的`, "行业精编日报")}`,
-    weekly: subjectAfter("每周", "行业综合回顾"),
-    monthly: subjectAfter("每月", "行业盘点"),
+    daily: `${SITE.name} Daily Briefing (${EDITION_WHEN.daily})`,
+    weekly: `${SITE.subject} Weekly Roundup`,
+    monthly: `${SITE.subject} Monthly Digest`,
   },
   /**
    * 一期里的一条怎么称呼（“4 件大事”）：没有头条时的标题（“这一天的 4 件 AI 大事”）、报头和往期目录的条数、
@@ -240,7 +240,7 @@ export const ALERTS = {
   /** 同一条告警里，“没有”后面补一句平时的收录量；null 就不写。 */
   usualFlow: null as string | null,
   /** worker 停了的告警里，怎么看它的日志。 */
-  workerLogs: "看 worker 的日志（docker compose logs worker）",
+  workerLogs: "Check worker logs (docker compose logs worker)",
 };
 
 /** 后台新建信源时的默认设置。 */
@@ -260,18 +260,18 @@ export const COMMUNITY_FEEDS: { dev: string[]; hn: string[] } = {
 
 /** 各页分享图（/og/pages/*.png）上的文字。主题目录页的那张按主题数自动生成。 */
 export const CARDS: Record<string, { kicker: string; title: string; subtitle: string; accent?: "hot" | "amber" }> = {
-  site: { kicker: subjectAfter("每日", "精选"), title: SITE.tagline, subtitle: SITE.description },
-  all: { kicker: subjectAfter("全部", "动态"), title: "所有信源的最新动态，一站看完", subtitle: "按时间汇总各信源的最新动态，可按类别与标签筛选。" },
-  hot: { kicker: "热点榜", title: "过去 48 小时，大家在讨论什么", subtitle: "热度指数、趋势与组成热度的公开来源。", accent: "hot" },
-  daily: { kicker: withSubject("日报"), title: subjectAfter(`每天 ${spokenTime(EDITION_TIMES.daily)}，一份读得完的`, "日报"), subtitle: `${subjectAfter("前一天值得关注的", "动态")}。` },
-  weekly: { kicker: withSubject("周报"), title: `一周${REPORTS.entry.noun}，一次看清`, subtitle: "本周的主线、重要发布与值得回看的讨论。" },
-  monthly: { kicker: withSubject("月报"), title: "一个月的变化", subtitle: "月度主线与关键事件回顾。" },
-  about: { kicker: "关于", title: `关于 ${SITE.name}`, subtitle: SITE.description },
-  terms: { kicker: "使用规则", title: `${SITE.name} 使用规则`, subtitle: "网页、API、RSS 与 MCP 的使用范围。" },
-  privacy: { kicker: "隐私说明", title: `${SITE.name} 隐私说明`, subtitle: "访问日志、浏览器本地数据与反馈资料的处理方式。" },
-  changelog: { kicker: "更新日志", title: `${SITE.name} 更新日志`, subtitle: "功能更新、优化、公告与下线记录。" },
-  feedback: { kicker: "反馈", title: "告诉我们哪里可以更好", subtitle: "内容、功能、接入，或来源方的更正与下架请求。" },
-  agent: { kicker: "Agent 接入", title: `把 ${SITE.name} 接进你的 Agent`, subtitle: "MCP、RSS、API 三种方式，匿名只读，无需 API Key。" },
+  site: { kicker: `${SITE.subject} Daily`, title: SITE.tagline, subtitle: SITE.description },
+  all: { kicker: `All ${SITE.subject} News`, title: "Latest updates from every source in one place", subtitle: "Chronological feed across all sources, filterable by category and tag." },
+  hot: { kicker: "Trending", title: "What the industry is discussing over the last 48 hours", subtitle: "Heat index, momentum, and contributing public sources.", accent: "hot" },
+  daily: { kicker: `${SITE.subject} Daily`, title: `Daily at ${EDITION_TIMES.daily}, a concise briefing`, subtitle: `Key ${SITE.subject} developments from the past day.` },
+  weekly: { kicker: `${SITE.subject} Weekly`, title: "A week of key stories at a glance", subtitle: "Main themes, notable releases, and discussions worth revisiting." },
+  monthly: { kicker: `${SITE.subject} Monthly`, title: "A month in review", subtitle: "Monthly themes and key milestones." },
+  about: { kicker: "About", title: `About ${SITE.name}`, subtitle: SITE.description },
+  terms: { kicker: "Terms", title: `${SITE.name} Terms`, subtitle: "Usage scope for web, API, RSS, and MCP." },
+  privacy: { kicker: "Privacy", title: `${SITE.name} Privacy`, subtitle: "How access logs, local browser storage, and feedback are handled." },
+  changelog: { kicker: "Changelog", title: `${SITE.name} Changelog`, subtitle: "Features, improvements, announcements, and retirements." },
+  feedback: { kicker: "Feedback", title: "Tell us how we can improve", subtitle: "Content, features, integrations, or publisher correction requests." },
+  agent: { kicker: "For Agents", title: `Connect ${SITE.name} to your Agent`, subtitle: "MCP, RSS, and API — anonymous read-only access, no API key required." },
 };
 
 /** 公开接口的访问约定里随部署而变的几处：给 Agent 的使用说明、llms.txt 会写。 */
@@ -338,11 +338,7 @@ export function subjectAfter(text: string, noun?: string): string {
   return `${text}${gap}${noun ? withSubject(noun) : SITE.subject}`;
 }
 
-/** “8 点”“10 点 30 分”：口语里的 HH:mm。 */
-function spokenTime(time: string): string {
-  const [hour, minute] = time.split(":").map(Number) as [number, number];
-  return `${hour} 点${minute ? ` ${minute} 分` : ""}`;
-}
+
 
 /**
  * 入口页在搜索结果里的标题：读者会搜的词放前面，页面自动在最后接上“ · 站名”（首页用 SITE.homeTitle）。

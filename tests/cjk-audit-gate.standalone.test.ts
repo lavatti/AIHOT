@@ -9,5 +9,5 @@ test("CJK hardcoded line counts do not regress above baseline", () => {
   };
 
   assert.ok(stats.byCategory["public-hardcoded"] <= 80, `public-hardcoded regressed: ${stats.byCategory["public-hardcoded"]}`);
-  assert.ok(stats.byCategory["site-config"] <= 36, `site-config regressed: ${stats.byCategory["site-config"]}`);
+  assert.ok(stats.byCategory["site-config"] <= 13, `site-config regressed: ${stats.byCategory["site-config"]}`);
 });
