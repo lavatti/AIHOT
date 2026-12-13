@@ -12,4 +12,11 @@ export const RU_ADMIN_A: Readonly<Record<string, string>> = {
   "Reason (logged to audit)": "Причина (записывается в журнал аудита)",
   "Why are you making this change?": "Зачем вносится это изменение?",
   "Confirm": "Подтвердить",
+  "Never": "Никогда",
+  "{n}s": "{n} с",
+  "{n}m": "{n} мин",
+  "{n}h": "{n} ч",
+  "{n}d": "{n} д",
+  "in {text}": "через {text}",
+  "{text} ago": "{text} назад",
 };
