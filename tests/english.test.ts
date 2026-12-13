@@ -212,7 +212,7 @@ const englishAnswers = () => [
   `/api/site/en/items/${site.a}`, `/api/site/en/items/${site.b}`, `/api/site/en/items/${site.zhBody}`, `/api/site/en/items/availability?ids=${site.a},${site.b}`,
   `/api/site/en/stories/${site.story}`, `/api/site/en/stories/${site.single}`, `/api/site/en/stories/${site.story}/followups`,
   `/api/site/en/groups/${site.fact}/reports`, "/api/site/en/stats",
-  "/api/site/en/hot", "/api/site/en/topics", "/api/site/en/topics/model-releases", "/api/site/en/search/suggestions",
+  "/api/site/en/hot", "/api/site/en/topics", "/api/site/en/topics/hiring-trends", "/api/site/en/search/suggestions",
   "/api/site/en/reports/daily", "/api/site/en/reports/daily/latest-page", "/api/site/en/reports/daily/2099-01-02",
   "/api/site/en/reports/daily/navigation/2099-01-02", "/api/site/en/reports/daily/months/2099-01",
   "/api/site/en/reports/weekly/latest-page", "/api/site/en/reports/weekly/2099-W01",
@@ -593,7 +593,7 @@ test("the English pages' share images: articles, posters, issues, events, topics
   const zhCard = await loadItemOgCard(site.a);
   assert.ok(HAN.test(zhCard!.title) && !("lang" in zhCard!), "its Chinese card is as it was");
   const pages = ["/site.png", "/pages/topics.png", ...Object.keys(ENGLISH!.cards).map((name) => `/pages/${name}.png`)];
-  for (const path of [`/items/${site.a}.png`, `/posters/${site.a}.png`, "/reports/daily/2099-01-02.png", "/reports/weekly/2099-W01.png", "/reports/monthly/2099-01.png", `/stories/${site.story}.png`, "/topics/model-releases.png", ...pages]) {
+  for (const path of [`/items/${site.a}.png`, `/posters/${site.a}.png`, "/reports/daily/2099-01-02.png", "/reports/weekly/2099-W01.png", "/reports/monthly/2099-01.png", `/stories/${site.story}.png`, "/topics/hiring-trends.png", ...pages]) {
     const [en, zh] = [await get(`/og/en${path}`), await get(`/og${path}`)];
     assert.equal(en.statusCode, 200, path);
     assert.equal(en.headers["content-type"], "image/png", path);
@@ -662,28 +662,28 @@ test("a historical daily with a renamed section still resolves English labels vi
   }
 
   const webDaily = await get("/api/site/en/reports/daily/2099-01-04");
-  assert.equal(webDaily.sections[0].label, "Model releases & updates");
-  assert.equal(webDaily.sections[1].label, "Product launches & updates");
+  assert.equal(webDaily.sections[0].label, "Hiring & Layoffs");
+  assert.equal(webDaily.sections[1].label, "Compensation & Benefits");
 
   const v1 = await get("/api/v1/dailies/2099-01-04?lang=en");
-  assert.equal(v1.report.sections[0].label, "Model releases & updates");
-  assert.equal(v1.report.sections[1].label, "Product launches & updates");
+  assert.equal(v1.report.sections[0].label, "Hiring & Layoffs");
+  assert.equal(v1.report.sections[1].label, "Compensation & Benefits");
   assert.equal("key" in v1.report.sections[0], false, "internal section key must not leak onto v1 JSON");
 
   const agentMd = await text("/api/v1/agent/daily/2099-01-04?lang=en");
-  assert.ok(agentMd.includes("Model releases & updates"), agentMd);
-  assert.ok(agentMd.includes("Product launches & updates"), agentMd);
+  assert.ok(agentMd.includes("Hiring & Layoffs"), agentMd);
+  assert.ok(agentMd.includes("Compensation & Benefits"), agentMd);
   assert.ok(!agentMd.includes("历史旧模型栏目"));
 
   const mcp = await tool(MCP_TOOL_NAMES.daily, { date: "2099-01-04", lang: "en" });
-  assert.ok(mcp.content[0]!.text.includes("Model releases & updates"));
-  assert.equal(mcp.structuredContent.report.sections[0].label, "Model releases & updates");
+  assert.ok(mcp.content[0]!.text.includes("Hiring & Layoffs"));
+  assert.equal(mcp.structuredContent.report.sections[0].label, "Hiring & Layoffs");
   assert.equal("key" in mcp.structuredContent.report.sections[0], false);
 
   const feed = await text("/en/feed/daily.xml");
   const issueXml = feed.split("<item>").find((x) => x.includes("/en/daily/2099-01-04<")) ?? "";
-  assert.ok(issueXml.includes("Model releases &amp; updates"), issueXml);
-  assert.ok(issueXml.includes("Product launches &amp; updates"), issueXml);
+  assert.ok(issueXml.includes("Hiring &amp; Layoffs"), issueXml);
+  assert.ok(issueXml.includes("Compensation &amp; Benefits"), issueXml);
   assert.ok(!issueXml.includes("历史旧模型栏目"));
 });
 
