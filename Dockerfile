@@ -19,7 +19,10 @@ COPY industry/package.json industry/
 COPY site/package.json site/
 RUN npm ci --no-audit --no-fund ${NPM_REGISTRY:+--registry=$NPM_REGISTRY}
 COPY . .
-RUN npm run build -w @aihot/web && npm prune --omit=dev --no-audit --no-fund
+ARG AIHOT_COMMIT_SHA=unknown
+RUN node -e 'const fs=require("fs");let sha=process.env.AIHOT_COMMIT_SHA;if(!sha||sha==="unknown"){try{const h=fs.readFileSync(".git/HEAD","utf8").trim();if(h.startsWith("ref: ")){const r=h.slice(5).trim();if(fs.existsSync(".git/"+r))sha=fs.readFileSync(".git/"+r,"utf8").trim();else if(fs.existsSync(".git/packed-refs")){const l=fs.readFileSync(".git/packed-refs","utf8").split("\n").find(x=>x.endsWith(" "+r));if(l)sha=l.split(" ")[0];}}else sha=h;}catch{}}if(sha&&sha!=="unknown")fs.writeFileSync(".aihot-commit",sha+"\n");' \
+ && rm -rf .git \
+ && npm run build -w @aihot/web && npm prune --omit=dev --no-audit --no-fund
 
 FROM base
 ARG AIHOT_RELEASE=

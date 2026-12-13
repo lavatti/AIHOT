@@ -2,6 +2,7 @@ import Fastify, { LogController, type FastifyInstance, type FastifyReply, type F
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage } from "node:http";
 import { OAUTH_PROBE_PATHS, resolveRedirect } from "@aihot/contracts/http-policy";
+import { resolveCommitSha } from "@aihot/contracts/release";
 import { ADMIN } from "@aihot/site";
 import { sql } from "@aihot/backend/db";
 import { errorSignature, logError } from "@aihot/backend/lib/log-error";
@@ -127,7 +128,7 @@ export async function buildApp(options: { originCache?: boolean | OriginCacheOpt
       db: "ok",
       ms: Math.round(performance.now() - started),
       release: process.env.AIHOT_RELEASE || "dev",
-      commit: process.env.AIHOT_COMMIT_SHA || "unknown",
+      commit: resolveCommitSha(),
     });
   });
 

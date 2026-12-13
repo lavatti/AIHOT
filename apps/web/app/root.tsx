@@ -3,6 +3,7 @@ import {
 } from "react-router";
 import { latestVersion } from "./lib/changelog-version.server";
 import { SITE } from "@aihot/site";
+import { resolveCommitSha } from "./lib/release.server";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Route } from "./+types/root";
@@ -38,8 +39,8 @@ export function loader({ request, context }: Route.LoaderArgs) {
     const headers = m.root?.documentHeaders?.(request);
     if (headers) context.set(documentRead, { ...context.get(documentRead), ...headers });
   }
-  const sha = process.env.AIHOT_COMMIT_SHA?.trim();
-  return { changelogVersion: latestVersion, release: process.env.AIHOT_RELEASE ?? null, commit: sha && sha !== "unknown" ? sha.slice(0, 7) : null };
+  const sha = resolveCommitSha();
+  return { changelogVersion: latestVersion, release: process.env.AIHOT_RELEASE ?? null, commit: sha !== "unknown" ? sha.slice(0, 7) : null };
 }
 
 export const shouldRevalidate: ShouldRevalidateFunction = () => false;
