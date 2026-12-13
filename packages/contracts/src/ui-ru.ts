@@ -36,4 +36,13 @@ export const RU_UI: Readonly<Record<string, string>> = {
   "Admin": "Админка",
   "Dev": "Разработка",
   "Sign out": "Выйти",
+  "Content": "Контент",
+  "Content Diagnostics": "Диагностика контента",
+  "Sources": "Источники",
+  "Feedback": "Обратная связь",
+  "System": "Система",
+  "Runs": "Запуски",
+  "Models & Eval": "Модели и оценка",
+  "Settings": "Настройки",
+  "Audit Log": "Журнал аудита",
 };

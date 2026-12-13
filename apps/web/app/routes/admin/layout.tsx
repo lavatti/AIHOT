@@ -36,23 +36,23 @@ export const meta: Route.MetaFunction = () => [{ title: `${SITE.name} 后台` },
 
 export const headers: Route.HeadersFunction = () => ({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "X-Accel-Buffering": "no" });
 
-const nav = (): Array<{ group: string; items: AdminNavEntry[] }> => [
+const nav = (t: ReturnType<typeof useT>): Array<{ group: string; items: AdminNavEntry[] }> => [
   {
-    group: "内容",
+    group: t("内容", "Content"),
     items: [
-      { to: "/admin/content", label: "内容诊断" },
-      { to: "/admin/sources", label: "信源", count: "sources", tone: "bad" },
-      { to: "/admin/feedback", label: "反馈", count: "feedback", tone: "accent" },
+      { to: "/admin/content", label: t("内容诊断", "Content Diagnostics") },
+      { to: "/admin/sources", label: t("信源", "Sources"), count: "sources", tone: "bad" },
+      { to: "/admin/feedback", label: t("反馈", "Feedback"), count: "feedback", tone: "accent" },
     ],
   },
   {
-    group: "系统",
+    group: t("系统", "System"),
     items: [
-      { to: "/admin/runs", label: "运行", count: "runs", tone: "bad" },
-      { to: "/admin/models", label: "模型与评测" },
+      { to: "/admin/runs", label: t("运行", "Runs"), count: "runs", tone: "bad" },
+      { to: "/admin/models", label: t("模型与评测", "Models & Eval") },
       { to: "/admin/selectbench", label: "SelectBench" },
-      { to: "/admin/settings", label: "设置" },
-      { to: "/admin/audit", label: "审计记录" },
+      { to: "/admin/settings", label: t("设置", "Settings") },
+      { to: "/admin/audit", label: t("审计记录", "Audit Log") },
     ],
   },
 ];
@@ -93,7 +93,7 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
   const navigation = useNavigation();
   const location = useLocation();
   const t = useT();
-  const groups = nav();
+  const groups = nav(t);
   const flat = groups.flatMap((g) => g.items);
   return (
     <div className="flex min-h-dvh bg-bg">
