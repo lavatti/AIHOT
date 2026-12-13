@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { fakeApi, feedItem, startWebServer, type WebServer } from "../web-server.ts";
+import { fakeApi, startWebServer, type WebServer } from "../web-server.ts";
 
 let web: WebServer;
 
