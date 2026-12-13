@@ -64,7 +64,7 @@ test("English UI has no leaked Chinese characters and shows Powered by Artanovsk
   await page.goto(web.origin, { waitUntil: "networkidle" });
   await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "en"));
 
-  for (const path of ["/more", "/feedback"]) {
+  for (const path of ["/more", "/feedback", "/about"]) {
     await page.goto(`${web.origin}${path}`, { waitUntil: "networkidle" });
     const text = await page.evaluate(() => document.body.innerText.replace(/中文/g, ""));
     const cjk = text.match(/[\u4e00-\u9fff]+/g) ?? [];

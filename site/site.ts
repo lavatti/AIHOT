@@ -157,20 +157,20 @@ interface ContactCard {
 
 /** 关于页的文案。数字（信源数、收录数、精选数、日报期数）来自站内实时统计，不用写在这里。 */
 export const ABOUT = {
-  kicker: `关于 ${SITE.name}`,
+  kicker: `About ${SITE.name}`,
   /** 页面描述（搜索结果、分享卡片）。 */
-  description: `关于 ${SITE.name}：${SITE.description}`,
+  description: `About ${SITE.name}: ${SITE.description}`,
   /** 大标题：第一行正常颜色，第二行强调色。 */
   headline: ["Daily market signals,", "only what matters."] as [string, string],
   /** 标题下面的一段话。{sources} 会换成实时的信源数（两边自动加空格，所以 {sources} 两边不写空格）；统计没取到时换成 sourcesFallback。 */
-  lead: `${SITE.name} 替你盯着{sources}个信源：抓取、归并、打分、精选，${EDITION_WHEN.daily} 出一份日报。免费，不用注册。`,
-  sourcesFallback: "十几",
+  lead: `${SITE.name} monitors {sources} sources for you: fetching, clustering, scoring, and curating a daily briefing at ${EDITION_TIMES.daily}. Free, no sign-up required.`,
+  sourcesFallback: "dozens of",
   /** 信源河动画下面的四个环节。 */
   steps: {
-    collect: "官方博客、媒体和个人的订阅源都在看；更新越勤的源看得越勤，最快 15 分钟看一次。",
-    store: "抓到的都存下来，同一件事的报道归到一起，热点榜就是从这里算出来的。",
-    select: `模型先看是不是这个行业的事、有没有实际信息，再写中文标题、摘要和${ITEM_COPY.reasonLabel}；营销稿和重复转发进不来。`,
-    publish: `${EDITION_WHEN.daily} 出日报，${EDITION_WHEN.weekly} 出周报，${EDITION_WHEN.monthly} 出月报。`,
+    collect: "Official blogs, media, and individual feeds are monitored; faster-updating sources are checked as often as every 15 minutes.",
+    store: "Everything fetched is stored, related coverage is clustered into stories, and trending rankings are computed from there.",
+    select: "Models check relevance and signal value, then generate titles, summaries, and reasons; marketing fluff and duplicates are filtered out.",
+    publish: `Daily briefings at ${EDITION_TIMES.daily}, weekly digests on Mondays, and monthly roundups on the 1st.`,
   },
   /**
    * 作者块（选填），null 就不显示。
