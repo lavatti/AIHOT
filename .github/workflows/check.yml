@@ -5,9 +5,9 @@ name: Check
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, test-server]
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, test-server]
   workflow_dispatch:
 
 permissions:
@@ -112,6 +112,10 @@ jobs:
         run: npm run build -w @aihot/web
       - name: Browser test engines
         run: npx playwright install --with-deps chromium webkit
+      - name: Standalone & i18n tests
+        run: |
+          npm run test:standalone
+          npm run test:i18n
       - name: Web tests
         run: npm run test:web
 

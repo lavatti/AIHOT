@@ -85,7 +85,7 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
             role="dialog"
             aria-label={t("更多", "More")}
             style={at ? { left: at.left, bottom: at.bottom } : undefined}
-            className="fixed z-50 w-[236px] origin-bottom-left overflow-hidden rounded-tile border border-line bg-raised py-1 shadow-[var(--shadow-pop)]"
+            className="fixed z-50 w-[min(304px,calc(100vw-24px))] origin-bottom-left overflow-hidden rounded-tile border border-line bg-raised py-1 shadow-[var(--shadow-pop)]"
           >
             {Account && (
               <>
@@ -108,7 +108,7 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
             </Row>
             {/* The interface language: always shown, in the same row as before. */}
             <Row label={t("语言", "Language")}>
-              <UiLanguageSwitch compact className="w-[168px]" />
+              <UiLanguageSwitch compact className="min-w-[186px] w-auto" />
             </Row>
             {/* The English edition's address switch exists only on a site with an English edition (not this fork). */}
             {ENGLISH && (

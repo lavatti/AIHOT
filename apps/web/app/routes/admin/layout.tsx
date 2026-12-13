@@ -4,11 +4,13 @@ import { Await, data, Outlet, useLocation, useNavigation, type ShouldRevalidateF
 import type { Route } from "./+types/layout";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { NavigationProgress } from "../../components/shell/Chrome";
+import { UiLanguageSwitch } from "../../components/shell/LanguageSwitch";
 import { AdminArea } from "../../features/admin/area";
 import type { AdminMe, AdminNavCounts } from "@aihot/contracts/admin";
 import { Toaster } from "../../features/admin/toast";
 import { adminGet } from "../../lib/admin.server";
 import { NavLink } from "../../lib/link";
+import { useT } from "../../lib/i18n";
 
 interface AdminNavEntry {
   to: string;
@@ -90,6 +92,7 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
   const { me, counts, countsKey } = loaderData;
   const navigation = useNavigation();
   const location = useLocation();
+  const t = useT();
   const groups = nav();
   const flat = groups.flatMap((g) => g.items);
   return (
@@ -98,7 +101,7 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
       <aside className="sticky top-0 hidden h-dvh w-[216px] shrink-0 flex-col border-r border-line bg-bg-sunk/50 px-3 py-4 lg:flex">
         <a href="/" className="mb-5 flex items-center gap-2 px-2">
           <RingMark className="size-6 text-accent" />
-          <span className="text-ui-body font-semibold tracking-tight text-ink">{`${SITE.name} 后台`}</span>
+          <span className="text-ui-body font-semibold tracking-tight text-ink">{`${SITE.name} ${t("后台", "Admin")}`}</span>
         </a>
         <nav className="scrollbar-thin flex-1 space-y-4 overflow-y-auto">
           {groups.map((g) => (
@@ -112,13 +115,14 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
             </div>
           ))}
         </nav>
-        <div className="mt-3 border-t border-line px-2 pt-3 text-ui-caption-lg text-ink-3">
+        <div className="mt-3 space-y-2 border-t border-line px-2 pt-3 text-ui-caption-lg text-ink-3">
+          <UiLanguageSwitch compact className="w-full" />
           <div className="flex items-center justify-between gap-2">
             <span className="truncate">{me.name}</span>
-            {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">开发</span>}
+            {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">{t("开发", "Dev")}</span>}
           </div>
-          <form method="post" action="/api/auth/logout" className="mt-1.5">
-            <button type="submit" className="text-ink-4 hover:text-ink-2">退出登录</button>
+          <form method="post" action="/api/auth/logout">
+            <button type="submit" className="text-ink-4 hover:text-ink-2">{t("退出登录", "Sign out")}</button>
           </form>
         </div>
       </aside>

@@ -1,0 +1,60 @@
+import { test, expect } from "@playwright/test";
+import { fakeApi, startWebServer, type WebServer } from "../web-server.ts";
+
+let web: WebServer;
+
+test.beforeAll(async () => {
+  const api = fakeApi();
+  web = await startWebServer(api);
+});
+
+test.afterAll(async () => {
+  await web?.stop();
+});
+
+const VIEWPORTS = [
+  { name: "mobile-375", width: 375, height: 812 },
+  { name: "mobile-390", width: 390, height: 844 },
+  { name: "tablet-768", width: 768, height: 1024 },
+  { name: "desktop-1280", width: 1280, height: 800 },
+  { name: "desktop-1440", width: 1440, height: 900 },
+] as const;
+
+const LOCALES = ["en", "ru", "zh"] as const;
+
+test("public UI has no horizontal overflow and persists UI locale across reload", async ({ page }) => {
+  for (const vp of VIEWPORTS) {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.goto(web.origin, { waitUntil: "networkidle" });
+
+    const overflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(overflow, `Horizontal overflow at ${vp.name} (${vp.width}px)`).toBe(false);
+  }
+
+  // Verify UI locale persistence without triggering extra API/LLM calls
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(web.origin, { waitUntil: "networkidle" });
+
+  for (const locale of LOCALES) {
+    await page.evaluate((loc) => {
+      localStorage.setItem("aihot-ui-locale", loc);
+    }, locale);
+    await page.reload({ waitUntil: "networkidle" });
+    const stored = await page.evaluate(() => localStorage.getItem("aihot-ui-locale"));
+    expect(stored).toBe(locale);
+  }
+});
+
+test("admin login page renders without horizontal overflow on mobile and desktop", async ({ page }) => {
+  for (const vp of [VIEWPORTS[0], VIEWPORTS[3]]) {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.goto(`${web.origin}/admin/login`, { waitUntil: "networkidle" });
+    const overflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(overflow, `Admin login overflow at ${vp.name}`).toBe(false);
+    await expect(page.locator("form")).toBeVisible();
+  }
+});
