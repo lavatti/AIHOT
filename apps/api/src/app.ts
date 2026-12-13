@@ -127,7 +127,7 @@ export async function buildApp(options: { originCache?: boolean | OriginCacheOpt
       db: "ok",
       ms: Math.round(performance.now() - started),
       release: process.env.AIHOT_RELEASE ?? "dev",
-      commit: process.env.AIHOT_COMMIT_SHA ?? process.env.GIT_COMMIT_SHA ?? "unknown",
+      commit: process.env.AIHOT_COMMIT_SHA ?? "unknown",
     });
   });
 

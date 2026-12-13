@@ -4,7 +4,7 @@
     {
       "date": "2026-10-01",
       "time": "08:00",
-      "kind": "Release",
+      "kind": "公告",
       "title": "LabourLens Launch",
       "body": [
         "LabourLens is live: automated source monitoring, curation, story clustering, and daily labour-market briefings."
