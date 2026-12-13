@@ -110,11 +110,11 @@ export function FilterButton({ base, category, channel }: { base: string; catego
 function FilterSheet({ open, onClose, base, active }: { open: boolean; onClose: () => void; base: string; active: string }) {
   const [params] = useSearchParams();
   const t = useT();
-  const locale = useLocale();
+  const uiLocale = useUiLocale();
   return (
     <Sheet open={open} onClose={onClose} title={t("筛选", "Filter")}>
       <ul className="mx-4 divide-y divide-line-soft">
-        {filterOptions(base, params, t("不限", "Any"), locale).map((o) => {
+        {filterOptions(base, params, t("不限", "Any"), uiLocale).map((o) => {
           const on = o.key === active;
           return (
             <li key={o.key}>

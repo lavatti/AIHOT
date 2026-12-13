@@ -5,6 +5,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { RU_ALL, RU_SOURCES } from "../packages/contracts/src/locales/ru-all.ts";
+
 function collect(): any {
   execFileSync("node", ["scripts/i18n-collect.mjs", "--check"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   return JSON.parse(readFileSync("_bmad-output/i18n-collect.json", "utf8"));
@@ -20,4 +22,22 @@ test("the collector really sees what it claims: it finds known multi-line, fragm
   assert.ok(report.summary.uniquePairs > 400, "pair count looks too low: the parser is missing calls");
   assert.ok(report.fragmentCalls.length > 0, "JSX-fragment t() calls must be detected");
   assert.equal(report.hardcoded.filter((h: any) => h.surface === "admin").length, 0, "admin surface must have 0 hardcoded CJK");
+});
+
+test("RU_SOURCES has zero conflicting duplicate keys and RU_ALL covers every catalog key", () => {
+  const seen = new Map<string, { src: string; val: string }>();
+  const conflicts: string[] = [];
+  for (const [src, dict] of Object.entries(RU_SOURCES)) {
+    for (const [k, v] of Object.entries(dict)) {
+      const prev = seen.get(k);
+      if (prev && prev.val !== v) conflicts.push(`${k}: ${prev.src}="${prev.val}" vs ${src}="${v}"`);
+      else if (!prev) seen.set(k, { src, val: v });
+    }
+  }
+  assert.deepEqual(conflicts, [], "Conflicting RU dictionary keys:\n" + conflicts.join("\n"));
+  const report = collect();
+  const missingFromRuntime = report.pairs
+    .filter((p: any) => /\p{L}/u.test(p.en) && !/[[\]@]|^\/|^[a-z]{2}-[A-Z]{2}$/.test(p.en) && !Object.hasOwn(RU_ALL, p.en))
+    .map((p: any) => p.en);
+  assert.deepEqual(missingFromRuntime, [], "Catalog keys missing from RU_ALL");
 });

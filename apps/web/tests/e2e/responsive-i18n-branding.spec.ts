@@ -1,10 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { fakeApi, startWebServer, type WebServer } from "../web-server.ts";
+import { fakeApi, feedItem, startWebServer, type WebServer } from "../web-server.ts";
 
 let web: WebServer;
 
 test.beforeAll(async () => {
-  const api = fakeApi();
+  const api = fakeApi((url) => {
+    if (url.pathname === "/api/site/timeline" || url.pathname === "/api/site/en/timeline") {
+      return { cards: [], nextCursor: null, dayCounts: {}, hot: [], filters: { category: null, channel: null, tag: null } };
+    }
+  });
   web = await startWebServer(api);
 });
 
@@ -73,4 +77,25 @@ test("English UI has no leaked Chinese characters and shows Powered by Artanovsk
 
   await page.goto(`${web.origin}/more`, { waitUntil: "networkidle" });
   await expect(page.getByRole("link", { name: /Powered by Artanovskaya/i }).first()).toBeVisible();
+});
+
+test("Russian UI locale applies uniformly to desktop categories, mobile FilterSheet, and admin", async ({ page }) => {
+  await page.goto(web.origin, { waitUntil: "networkidle" });
+  await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "ru"));
+
+  // Desktop: category tabs show Russian labels
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByRole("link", { name: "Найм" }).first()).toBeVisible();
+
+  // Mobile: FilterSheet shows Russian labels
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /Фильтр/i }).click();
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Найм" })).toBeVisible();
+
+  // Admin: /admin/login uses the same Russian UI locale
+  await page.goto(`${web.origin}/admin/login`, { waitUntil: "networkidle" });
+  await expect(page.getByLabel("Пароль администратора")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Войти" })).toBeVisible();
 });

@@ -1,10 +1,8 @@
 // The interface's language. The reader chooses it in 更多; it is separate from the page's language (the address,
 // Locale in ./i18n.ts) and from the language of generated text. Only interface words follow it: article text,
 // feeds, sitemaps and every other content output keep their own language.
-import type { Phrase, Translate } from "./i18n.ts";
-import { RU_UI } from "./ui-ru.ts";
-import { RU_UI_EXTENDED } from "./ui-ru-extended.ts";
-import { RU_UI_BULK } from "./ui-ru-bulk.ts";
+import { fillParams, type MessageParams, type Phrase, type Translate } from "./i18n.ts";
+import { RU_ALL } from "./locales/ru-all.ts";
 
 export const UI_LOCALES = ["en", "ru", "zh"] as const;
 export type UiLocale = (typeof UI_LOCALES)[number];
@@ -22,9 +20,7 @@ export function parseUiLocale(value: unknown): UiLocale {
 
 const russian = (english: unknown): unknown => {
   if (typeof english !== "string") return english;
-  if (Object.hasOwn(RU_UI, english)) return RU_UI[english];
-  if (Object.hasOwn(RU_UI_EXTENDED, english)) return RU_UI_EXTENDED[english];
-  if (Object.hasOwn(RU_UI_BULK, english)) return RU_UI_BULK[english];
+  if (Object.hasOwn(RU_ALL, english)) return RU_ALL[english];
   return english;
 };
 
@@ -34,13 +30,16 @@ const russian = (english: unknown): unknown => {
  * A Phrase or a plain Chinese string keeps the meaning it has in ./i18n.ts.
  */
 export function uiTranslator(ui: UiLocale): Translate {
-  return ((a: unknown, b?: unknown) => {
-    if (b === undefined) {
+  return ((a: unknown, b?: unknown, params?: MessageParams) => {
+    if (b !== undefined) {
+      const v = ui === "zh" ? a : ui === "ru" ? russian(b) : b;
+      return typeof v === "string" ? fillParams(v, params) : v;
+    }
+    {
       if (typeof a === "string") return a;
       const phrase = a as Phrase;
       return ui === "zh" ? phrase.zh : ui === "ru" ? russian(phrase.en) : phrase.en;
     }
-    return ui === "zh" ? a : ui === "ru" ? russian(b) : b;
   }) as Translate;
 }
 
