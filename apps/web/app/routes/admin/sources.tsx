@@ -5,7 +5,7 @@ import type { AdminSources } from "@aihot/contracts/admin";
 import { SELECTION } from "@aihot/industry/selection";
 import { adminGet } from "../../lib/admin.server";
 import { num } from "../../features/admin/format";
-import { HEALTH_LABEL, KIND_LABEL, MODE_LABEL } from "../../features/admin/labels";
+import { adminLabels } from "../../features/admin/labels";
 import { AdminPage, Badge, ButtonLink, Card, DataTable, Dot, FilterChips, healthTone, Input, Pager, Select, Stat, Time } from "../../features/admin/ui";
 import { Link, useNavigate } from "../../lib/link";
 import { useT } from "../../lib/i18n";
@@ -24,6 +24,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
   const [sp] = useSearchParams();
   const navigate = useNavigate();
   const t = useT();
+  const { HEALTH_LABEL, KIND_LABEL, MODE_LABEL } = adminLabels(t);
   const pick = (param: string, value: string) => {
     const next = new URLSearchParams(sp);
     if (value) next.set(param, value);

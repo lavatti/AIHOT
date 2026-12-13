@@ -6,13 +6,11 @@
 import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { parse } from "@babel/parser";
-import { RU_UI } from "../packages/contracts/src/ui-ru.ts";
-import { RU_UI_EXTENDED } from "../packages/contracts/src/ui-ru-extended.ts";
-import { RU_UI_BULK } from "../packages/contracts/src/ui-ru-bulk.ts";
+import { RU_ALL } from "../packages/contracts/src/locales/ru-all.ts";
 
 const ROOTS = ["apps/web/app", "site", "industry", "packages/contracts/src"];
 const CJK = /[\u3400-\u9fff\uff00-\uffef\u3000-\u303f]/;
-const CALLEES = new Set(["t", "tc", "L"]);
+const CALLEES = new Set(["t", "tc", "L", "tr"]);
 const BASELINE_FILE = "tests/i18n-collect-baseline.json";
 
 function walk(dir, out = []) {
@@ -26,7 +24,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-const RU = { ...RU_UI, ...RU_UI_EXTENDED, ...RU_UI_BULK };
+const RU = RU_ALL;
 // Keys with no words (separators, numbers) or that are CSS classes / locale ids are not translatable text.
 const translatable = (en) => /\p{L}/u.test(en) && !/[\[\]@]|^\/|^[a-z]{2}-[A-Z]{2}$/.test(en);
 const pairs = new Map(); // en -> {zh, ru, files:[file:line]}
@@ -54,7 +52,7 @@ for (const root of ROOTS) {
     const slice = (n, len = 80) => src.slice(n.start, n.end).slice(0, len);
     const visit = (n, ancestors) => {
       if (!n || typeof n.type !== "string") return;
-      if (n.type === "CallExpression" && n.callee.type === "Identifier" && CALLEES.has(n.callee.name) && n.arguments.length === 2) {
+      if (n.type === "CallExpression" && n.callee.type === "Identifier" && CALLEES.has(n.callee.name) && (n.arguments.length === 2 || n.arguments.length === 3)) {
         const [a, b] = n.arguments;
         const zh = strOf(a), en = strOf(b);
         covered.add(a);

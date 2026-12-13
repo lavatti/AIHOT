@@ -4,7 +4,7 @@ import type { Route } from "./+types/source-new";
 import type { AdminSourceCreated, AdminSourcePreview } from "@aihot/contracts/admin";
 import { useAdminAction } from "../../features/admin/action";
 import { bj } from "../../features/admin/format";
-import { KIND_LABEL, MODE_LABEL, SELECTION_CLASS_LABEL, TIER_LABEL } from "../../features/admin/labels";
+import { adminLabels } from "../../features/admin/labels";
 import { AdminPage, Button, Card, Empty, Field, Input, Select, Textarea } from "../../features/admin/ui";
 import { Link, useNavigate } from "../../lib/link";
 import { useT } from "../../lib/i18n";
@@ -23,6 +23,7 @@ const TEMPLATES: Record<string, Record<string, unknown>> = {
 
 export default function NewSource() {
   const t = useT();
+  const { KIND_LABEL, MODE_LABEL, SELECTION_CLASS_LABEL, TIER_LABEL } = adminLabels(t);
   const navigate = useNavigate();
   const { run, pending } = useAdminAction();
   const [form, setForm] = useState({ id: "", name: "", kind: "rss", tier: "T2", selection_class: "", participation_mode: "editorial", interval_minutes: 30, site_fulltext: SOURCE_DEFAULTS.siteFulltext, syndicate_fulltext: false, tags: "" });

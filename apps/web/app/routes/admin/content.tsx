@@ -3,7 +3,7 @@ import { Form, useSearchParams } from "react-router";
 import type { Route } from "./+types/content";
 import type { AdminContentRow, AdminContentSearch } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
-import { VISIBILITY_LABEL } from "../../features/admin/labels";
+import { adminLabels } from "../../features/admin/labels";
 import { AdminPage, Badge, Button, Card, DataTable, Empty, Input, Time } from "../../features/admin/ui";
 import { Link, useNavigate } from "../../lib/link";
 import { useT } from "../../lib/i18n";
@@ -23,6 +23,7 @@ export default function Content({ loaderData }: Route.ComponentProps) {
   const [sp] = useSearchParams();
   const navigate = useNavigate();
   const t = useT();
+  const { VISIBILITY_LABEL } = adminLabels(t);
   return (
     <AdminPage title={t("内容诊断", "Content Diagnostics")} subtitle={t("按 ID、原文链接或标题找到任何一条内容，看它从信源到公开出口的完整链路；下架、仅摘要、人工修正和重处理都在详情页。", "Find any item by ID, URL, or title to inspect its full pipeline; takedowns, summary-only, edits, and reprocessing live on the detail page.")}>
       <Form method="get" className="mb-5 flex max-w-2xl gap-2">

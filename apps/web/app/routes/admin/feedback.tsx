@@ -7,7 +7,7 @@ import type { AdminFeedback, AdminFeedbackRow } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
 import { bj } from "../../features/admin/format";
-import { FEEDBACK_KIND, FEEDBACK_STATUS } from "../../features/admin/labels";
+import { adminLabels } from "../../features/admin/labels";
 import { AdminPage, Badge, Button, Card, Empty, FilterChips, Input, Pager, ReasonDialog, Select, Textarea, Time } from "../../features/admin/ui";
 
 
@@ -25,6 +25,7 @@ const IDEAS_LIST = "feedback-ideas";
 function FeedbackCard({ f }: { f: AdminFeedbackRow }) {
   const { run, pending } = useAdminAction();
   const t = useT();
+  const { FEEDBACK_KIND, FEEDBACK_STATUS } = adminLabels(t);
   const [note, setNote] = useState(f.note ?? "");
   const [idea, setIdea] = useState(f.idea ?? "");
   const [dialog, setDialog] = useState<null | "ban" | "email-ban" | "erase">(null);
@@ -124,6 +125,7 @@ function FeedbackCard({ f }: { f: AdminFeedbackRow }) {
 
 export default function FeedbackAdmin({ loaderData }: Route.ComponentProps) {
   const t = useT();
+  const { FEEDBACK_KIND, FEEDBACK_STATUS } = adminLabels(t);
   const { rows, counts, kinds, ideas, bans, page } = loaderData;
   const [sp] = useSearchParams();
   const { run } = useAdminAction();

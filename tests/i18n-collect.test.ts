@@ -19,5 +19,5 @@ test("the collector really sees what it claims: it finds known multi-line, fragm
   const report = collect();
   assert.ok(report.summary.uniquePairs > 400, "pair count looks too low: the parser is missing calls");
   assert.ok(report.fragmentCalls.length > 0, "JSX-fragment t() calls must be detected");
-  assert.ok(report.hardcoded.some((h: any) => h.surface === "admin"), "hardcoded admin Chinese must be detected, not silently ignored");
+  assert.equal(report.hardcoded.filter((h: any) => h.surface === "admin").length, 0, "admin surface must have 0 hardcoded CJK");
 });

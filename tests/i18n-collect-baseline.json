@@ -1,6 +1,6 @@
 {
   "note": "Ratchet: these numbers may only go DOWN. Lower them in the same commit that removes hardcoded Chinese / dynamic t() calls. ruMissing must stay 0.",
-  "hardcodedCjk": 983,
+  "hardcodedCjk": 347,
   "dynamicCalls": 275,
   "ruMissing": 0
 }

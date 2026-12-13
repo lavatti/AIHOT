@@ -9,7 +9,7 @@ import type { AdminContentChain, AdminPresentationRefresh } from "@aihot/contrac
 import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
 import { bj, money } from "../../features/admin/format";
-import { KIND_LABEL, MODE_LABEL, VISIBILITY_LABEL } from "../../features/admin/labels";
+import { adminLabels } from "../../features/admin/labels";
 import { AdminPage, Badge, Button, Card, Empty, Field, Input, Json, KV, ReasonDialog, Select, Textarea } from "../../features/admin/ui";
 import { Link } from "../../lib/link";
 
@@ -39,6 +39,7 @@ type Dialog = null | "visibility" | "seo" | "override" | "analyze" | "extract" |
 
 export default function ContentItem({ loaderData }: Route.ComponentProps) {
   const t = useT();
+  const { KIND_LABEL, MODE_LABEL, VISIBILITY_LABEL } = adminLabels(t);
   const uiLocale = useUiLocale();
   const c = loaderData;
   const a = c.article;
