@@ -6,6 +6,7 @@ import { parse } from "@babel/parser";
 
 /** The interface files translated in phase 1 (the public shell and its shared controls). */
 export const UI_SCOPE = [
+  "apps/web/app/routes/admin/layout.tsx",
   "apps/web/app/components/shell/MoreMenu.tsx",
   "apps/web/app/components/shell/FontSelect.tsx",
   "apps/web/app/components/shell/ThemeSwitch.tsx",

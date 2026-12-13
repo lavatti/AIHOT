@@ -33,4 +33,7 @@ export const RU_UI: Readonly<Record<string, string>> = {
   "Image": "Изображение",
   "Now reading": "Сейчас читаете",
   "Contents": "Содержание",
+  "Admin": "Админка",
+  "Dev": "Разработка",
+  "Sign out": "Выйти",
 };
