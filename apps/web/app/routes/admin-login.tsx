@@ -43,9 +43,9 @@ function AdminLoginPage() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-bg px-4">
       <div className="w-full max-w-[360px]">
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex flex-col items-center gap-2 text-center">
           <Wordmark size={28} className="text-ink" />
-          <span className="text-ui-body font-semibold text-ink-3">{t("后台", "Admin")}</span>
+          <span className="text-ui-label font-semibold uppercase tracking-wider text-ink-3">{t("后台", "Admin")}</span>
         </div>
         <form method="post" action="/api/auth/password" className="card mt-8 p-6">
           <input type="hidden" name="return" value={returnTo} />

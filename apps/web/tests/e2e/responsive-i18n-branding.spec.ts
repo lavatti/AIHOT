@@ -13,7 +13,7 @@ test.beforeAll(async () => {
         res.statusCode = 401;
         return { error: "unauthorized" };
       }
-      return { name: "e2e-admin", csrf: "csrf-token", dev: false };
+      return { name: "管理员", csrf: "csrf-token", dev: false };
     }
     if (url.pathname === "/api/admin/nav-counts") {
       return {};
@@ -22,7 +22,28 @@ test.beforeAll(async () => {
       return { rows: [], totals: { total: 0, enabled: 0, failing: 0, degraded: 0 }, page: 1, useLabels: {} };
     }
     if (url.pathname === "/api/admin/settings") {
-      return { contact: { wechatQr: null, feishuQr: null }, targets: [], budgets: [] };
+      return {
+        contact: { wechatQr: null, feishuQr: null },
+        targets: [
+          { key: "dingtalk-content-main", kind: "dingtalk_webhook", enabled: false, enabled_at: null, config_ref: "DINGTALK_PUSH_WEBHOOK_URL", note: "钉钉内容群", deliveries_7d: 0 },
+          { key: "feishu-content-main", kind: "feishu_webhook", enabled: false, enabled_at: null, config_ref: "FEISHU_PUSH_WEBHOOK_URL", note: "飞书内容主群", deliveries_7d: 0 },
+          { key: "feishu-content-mirror", kind: "feishu_webhook", enabled: false, enabled_at: null, config_ref: "FEISHU_PUSH_MIRROR_WEBHOOK_URL", note: "飞书内容镜像群", deliveries_7d: 0 },
+          { key: "feishu-reports", kind: "feishu_webhook", enabled: false, enabled_at: null, config_ref: "FEISHU_REPORT_WEBHOOK_URL", note: "飞书日报、周报、月报", deliveries_7d: 0 },
+        ],
+        budgets: [],
+      };
+    }
+    if (url.pathname === "/api/admin/models") {
+      return {
+        days: 7,
+        models: [{ id: "default", service: "llm", model: "default" }],
+        capabilities: [
+          { key: "prefilter", label: "精选预筛（是否属于这个行业，宽召回）", env: "PREFILTER_MODEL", current: { model: "default", source: "default", invalid: null }, fallback: null, vision: false, idle: false, usage: [] },
+          { key: "score", label: "精选评分（首票落入临界带时补第二票，按信源分级与类别的门槛）", env: "SCORE_MODEL", current: { model: "default", source: "default", invalid: null }, fallback: null, vision: false, idle: false, usage: [] },
+        ],
+        history: [],
+        benches: [],
+      };
     }
   });
   web = await startWebServer(api);
@@ -115,10 +136,31 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await expect(page.getByLabel("Пароль администратора")).toBeVisible();
   await expect(page.getByRole("button", { name: "Войти" })).toBeVisible();
 
-  // Authenticated admin routes (/admin/sources & /admin/settings) use the same Russian UI locale
+  // Authenticated admin routes (/admin/sources, /admin/settings, /admin/models) use Russian UI locale,
+  // expose the same MoreMenu (Appearance/Font/Language) as public pages, and leak zero Chinese characters.
   await page.context().addCookies([{ name: "aihot_admin", value: "1", url: web.origin }]);
   await page.goto(`${web.origin}/admin/sources`, { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { name: "Источники" })).toBeVisible();
-  await page.goto(`${web.origin}/admin/settings`, { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { name: "Настройки" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ещё" })).toBeVisible();
+  await page.getByRole("button", { name: "Ещё" }).click();
+  await expect(page.getByRole("dialog", { name: "Ещё" })).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  for (const adminPath of ["/admin/sources", "/admin/settings", "/admin/models"]) {
+    await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
+    const check = await page.evaluate(() => ({
+      text: document.body.innerText,
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+    }));
+    expect(check.overflow, `Horizontal overflow on ${adminPath}`).toBe(false);
+    expect(check.text, `Leaked Chinese on ${adminPath} (RU)`).not.toMatch(/[\u4e00-\u9fff]/);
+  }
+
+  // Also check English on /admin/models and /admin/settings
+  await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "en"));
+  for (const adminPath of ["/admin/settings", "/admin/models"]) {
+    await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
+    const text = await page.evaluate(() => document.body.innerText);
+    expect(text, `Leaked Chinese on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+  }
 });

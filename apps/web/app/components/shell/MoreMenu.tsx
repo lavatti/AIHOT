@@ -24,7 +24,15 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
  * window (where the sidebar scrolls) does not cut it off; any scroll or resize closes it rather than leave it
  * behind the row it came from.
  */
-export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
+export function MoreMenu({
+  anchor,
+  showEdition = true,
+  className = "flex-1",
+}: {
+  anchor: () => HTMLElement | null;
+  showEdition?: boolean;
+  className?: string;
+}) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState<{ left: number; bottom: number } | null>(null);
@@ -72,7 +80,7 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={toggle}
-        className={`flex h-[34px] min-w-0 flex-1 items-center justify-center rounded-full border border-line text-ui-caption-lg transition-colors touch:h-11 ${
+        className={`flex h-[34px] min-w-0 items-center justify-center rounded-full border border-line text-ui-caption-lg transition-colors touch:h-11 ${className} ${
           open ? "bg-bg-sunk text-ink" : "text-ink-3 hover:bg-bg-sunk hover:text-ink"
         }`}
       >
@@ -111,7 +119,7 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
               <UiLanguageSwitch compact className="min-w-[186px] w-auto" />
             </Row>
             {/* The English edition's address switch exists only on a site with an English edition (not this fork). */}
-            {ENGLISH && (
+            {showEdition && ENGLISH && (
               <Row label={t("版本", "Edition")}>
                 <LanguageSwitch compact className="w-[124px]" />
               </Row>

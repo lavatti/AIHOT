@@ -2,7 +2,6 @@ import { SITE } from "@aihot/site";
 import { Form, useSearchParams } from "react-router";
 import type { Route } from "./+types/sources";
 import type { AdminSources } from "@aihot/contracts/admin";
-import { SELECTION } from "@aihot/industry/selection";
 import { adminGet } from "../../lib/admin.server";
 import { num } from "../../features/admin/format";
 import { adminLabels } from "../../features/admin/labels";
@@ -24,7 +23,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
   const [sp] = useSearchParams();
   const navigate = useNavigate();
   const t = useT();
-  const { HEALTH_LABEL, KIND_LABEL, MODE_LABEL } = adminLabels(t);
+  const { HEALTH_LABEL, KIND_LABEL, MODE_LABEL, SELECTION_CLASS_NAME } = adminLabels(t);
   const pick = (param: string, value: string) => {
     const next = new URLSearchParams(sp);
     if (value) next.set(param, value);
@@ -95,7 +94,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
                   <Badge tone={r.participation_mode === "editorial" ? "accent" : "muted"}>{MODE_LABEL[r.participation_mode] ?? r.participation_mode}</Badge>
                   {r.uses.map((u) => <Badge key={u} tone="info">{useLabels[u] ?? u}</Badge>)}
                   <Badge tone="info">{r.tier.replace("_", ".")}</Badge>
-                  {r.selection_class && <Badge tone="muted">{SELECTION.classes[r.selection_class]?.label ?? r.selection_class}</Badge>}
+                  {r.selection_class && <Badge tone="muted">{SELECTION_CLASS_NAME[r.selection_class] ?? r.selection_class}</Badge>}
                   {r.first_party && <Badge tone="ok">{t("一手", "Official")}</Badge>}
                 </div>
               ),

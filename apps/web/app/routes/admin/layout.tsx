@@ -1,16 +1,17 @@
-import { Suspense } from "react";
+import { useRef, Suspense } from "react";
 import { ADMIN, SITE } from "@aihot/site";
 import { Await, data, Outlet, useLocation, useNavigation, type ShouldRevalidateFunction } from "react-router";
 import type { Route } from "./+types/layout";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { NavigationProgress } from "../../components/shell/Chrome";
-import { UiLanguageSwitch } from "../../components/shell/LanguageSwitch";
+import { MoreMenu } from "../../components/shell/MoreMenu";
 import { AdminArea } from "../../features/admin/area";
 import type { AdminMe, AdminNavCounts } from "@aihot/contracts/admin";
 import { Toaster } from "../../features/admin/toast";
 import { adminGet } from "../../lib/admin.server";
 import { NavLink } from "../../lib/link";
 import { useT } from "../../lib/i18n";
+import { adminLabels } from "../../features/admin/labels";
 
 interface AdminNavEntry {
   to: string;
@@ -93,6 +94,10 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
   const navigation = useNavigation();
   const location = useLocation();
   const t = useT();
+  const { formatActorName } = adminLabels(t);
+  const footerRef = useRef<HTMLDivElement>(null);
+  const mobileAnchorRef = useRef<HTMLDivElement>(null);
+  const actorName = formatActorName(me.name);
   const groups = nav(t);
   const flat = groups.flatMap((g) => g.items);
   return (
@@ -115,10 +120,10 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
             </div>
           ))}
         </nav>
-        <div className="mt-3 space-y-2 border-t border-line px-2 pt-3 text-ui-caption-lg text-ink-3">
-          <UiLanguageSwitch compact className="w-full" />
+        <div ref={footerRef} className="mt-3 space-y-2 border-t border-line px-2 pt-3 text-ui-caption-lg text-ink-3">
+          <MoreMenu anchor={() => footerRef.current} showEdition={false} className="w-full" />
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate">{me.name}</span>
+            <span className="truncate">{actorName}</span>
             {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">{t("开发", "Dev")}</span>}
           </div>
           <form method="post" action="/api/auth/logout">
@@ -128,10 +133,13 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur lg:hidden">
-          <div className="flex items-center gap-2 px-4 pt-3">
+          <div ref={mobileAnchorRef} className="flex items-center gap-2 px-4 pt-3">
             <RingMark className="size-5 text-accent" />
-            <span className="text-ui-body-sm font-semibold text-ink">{`${SITE.name} Admin`}</span>
+            <span className="text-ui-body-sm font-semibold text-ink">{`${SITE.name} ${t("后台", "Admin")}`}</span>
             {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">{t("开发", "Dev")}</span>}
+            <div className="ml-auto">
+              <MoreMenu anchor={() => mobileAnchorRef.current} showEdition={false} className="px-3" />
+            </div>
           </div>
           <nav className="scrollbar-none flex gap-1 overflow-x-auto px-3 py-2">
             {flat.map((i) => {

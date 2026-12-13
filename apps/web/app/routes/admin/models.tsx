@@ -5,6 +5,7 @@ import { SITE } from "@aihot/site";
 import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
 import { bj, money, num } from "../../features/admin/format";
+import { adminLabels } from "../../features/admin/labels";
 import { AdminPage, Badge, Button, Card, DataTable, Empty, Field, FilterChips, ReasonDialog, Select } from "../../features/admin/ui";
 import { Link } from "../../lib/link";
 import { L, useT } from "../../lib/i18n";
@@ -32,10 +33,14 @@ const secs = (ms: number | null) => (ms == null ? "—" : ms >= 10_000 ? `${Math
 
 export default function ModelsAdmin({ loaderData: m }: Route.ComponentProps) {
   const t = useT();
+  const { CAPABILITY_LABEL } = adminLabels(t);
   const { run, pending } = useAdminAction();
   const [target, setTarget] = useState<AdminModels["capabilities"][number] | null>(null);
   const [choice, setChoice] = useState<string>("");
-  const labelOf = (key: string) => m.capabilities.find((c) => `capability:${c.key}` === key)?.label ?? key;
+  const labelOf = (subjectOrKey: string) => {
+    const key = subjectOrKey.startsWith("capability:") ? subjectOrKey.slice("capability:".length) : subjectOrKey;
+    return CAPABILITY_LABEL[key] ?? m.capabilities.find((c) => c.key === key)?.label ?? subjectOrKey;
+  };
 
   return (
     <AdminPage
@@ -51,7 +56,7 @@ export default function ModelsAdmin({ loaderData: m }: Route.ComponentProps) {
               key={c.key}
               title={
                 <span className="inline-flex flex-wrap items-center gap-2">
-                  {c.label}
+                  {labelOf(c.key)}
                   <span className="font-mono text-ui-caption font-normal text-ink-3 [overflow-wrap:anywhere]">{c.current.model}</span>
                   <Badge tone={c.current.source === "admin" ? "accent" : "muted"}>{t(SOURCE_LABEL[c.current.source])}</Badge>
                   {c.current.invalid && <Badge tone="bad">{t("配置的 {model} 不存在，未生效", "Configured {model} not found; inactive", { model: c.current.invalid })}</Badge>}
@@ -160,7 +165,7 @@ export default function ModelsAdmin({ loaderData: m }: Route.ComponentProps) {
 
       <ReasonDialog
         open={!!target}
-        title={t("切换模型：{label}", "Switch model: {label}", { label: target?.label ?? "" })}
+        title={t("切换模型：{label}", "Switch model: {label}", { label: target ? labelOf(target.key) : "" })}
         description={t("只影响之后的新任务。选“恢复默认”会回到环境变量或代码默认。", "Affects only new jobs. \"Restore default\" reverts to the env var or code default.")}
         confirmLabel={t("切换", "Switch")}
         busy={pending === "switch"}
