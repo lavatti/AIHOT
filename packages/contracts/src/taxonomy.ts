@@ -72,6 +72,18 @@ export function channelLabel(key: ChannelKey, lang: Lang): string {
   return lang === "en" ? CHANNEL_LABELS_EN[key] : CHANNEL_LABELS[key];
 }
 
+export function categoryLabelUi(key: CategoryKey, ui: "en" | "ru" | "zh", ruMap: Readonly<Record<string, string>> = {}): string {
+  if (ui === "zh") return CATEGORY_LABELS[key];
+  const en = CATEGORY_EN[key].label;
+  return ui === "ru" ? (ruMap[en] ?? en) : en;
+}
+
+export function channelLabelUi(key: ChannelKey, ui: "en" | "ru" | "zh", ruMap: Readonly<Record<string, string>> = {}): string {
+  if (ui === "zh") return CHANNEL_LABELS[key];
+  const en = CHANNEL_LABELS_EN[key];
+  return ui === "ru" ? (ruMap[en] ?? en) : en;
+}
+
 /** displayTag in the reader's language. */
 export function displayTagIn(tag: string, lang: Lang): string | null {
   const shown = displayTag(tag);

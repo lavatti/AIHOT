@@ -2,7 +2,9 @@
 // button on phones), the phone bar of 精选 and 全部, and search.
 import { useEffect, useRef, useState } from "react";
 import { Form, useNavigation, useSearchParams } from "react-router";
-import { CATEGORY_KEYS, categoryLabel, channelLabel, displayTagIn, type CategoryKey, type ChannelKey } from "@aihot/contracts/taxonomy";
+import { CATEGORY_KEYS, categoryLabelUi, channelLabelUi, displayTagIn, type CategoryKey, type ChannelKey } from "@aihot/contracts/taxonomy";
+import { RU_TAXONOMY } from "@aihot/contracts/locales/ru-taxonomy";
+import type { UiLocale } from "@aihot/contracts/ui-locale";
 import { SITE } from "@aihot/site";
 import { IconClose, IconFilter, IconSearch } from "../../components/icons";
 import { Presence } from "../../components/ui/Presence";
@@ -13,14 +15,15 @@ import { BarButton, PhoneBar } from "../../components/shell/PhoneBar";
 import { openSearch } from "../search/SearchOverlay";
 import { feedListPath } from "../../lib/seo";
 import { Link, useNavigate } from "../../lib/link";
-import { localizePath, pagePath, useLocale, useT, type Locale } from "../../lib/i18n";
+import { localizePath, pagePath, useLocale, useT } from "../../lib/i18n";
+import { useUiLocale } from "../../lib/ui-locale";
 
 /**
  * The feed's one filter (精选 and 全部动态 alike): none, 一手, or a category. One choice at a time: picking
  * 一手 clears the category and picking a category clears 一手. Older 资讯 / X links still filter; the
  * choice then shows as none.
  */
-function filterOptions(base: string, params: URLSearchParams, noneLabel: string, locale: Locale) {
+function filterOptions(base: string, params: URLSearchParams, noneLabel: string, uiLocale: UiLocale) {
   const option = (key: string, label: string, patch: Partial<Record<"category" | "channel", string | null>>) => {
     const to = feedListPath(base, params, patch);
     // Filtered feed views are noindex; keep crawler focus on the unfiltered list.
@@ -28,8 +31,8 @@ function filterOptions(base: string, params: URLSearchParams, noneLabel: string,
   };
   return [
     option("all", noneLabel, { category: null, channel: null }),
-    option("firstParty", channelLabel("firstParty", locale), { category: null, channel: "firstParty" }),
-    ...CATEGORY_KEYS.map((k) => option(k, categoryLabel(k, locale), { category: k, channel: null })),
+    option("firstParty", channelLabelUi("firstParty", uiLocale, RU_TAXONOMY), { category: null, channel: "firstParty" }),
+    ...CATEGORY_KEYS.map((k) => option(k, categoryLabelUi(k, uiLocale, RU_TAXONOMY), { category: k, channel: null })),
   ];
 }
 
@@ -41,7 +44,7 @@ function filterKey(category: CategoryKey | null, channel: ChannelKey): string {
 export function CategoryTabs({ base, category, channel = "all", layoutId, className = "" }: { base: string; category: CategoryKey | null; channel?: ChannelKey; layoutId: string; className?: string }) {
   const [params] = useSearchParams();
   const t = useT();
-  const items = filterOptions(base, params, t("全部", "All"), useLocale()).map((o) => ({ ...o, prefetchOnPress: true }));
+  const items = filterOptions(base, params, t("全部", "All"), useUiLocale()).map((o) => ({ ...o, prefetchOnPress: true }));
   return <PillTabs items={items} active={filterKey(category, channel)} layoutId={layoutId} label={t("筛选", "Filter")} className={className} />;
 }
 
@@ -142,7 +145,8 @@ export function ActiveFilters({ base, category, channel, tag }: { base: string; 
   const [params] = useSearchParams();
   const t = useT();
   const locale = useLocale();
-  const label = channel === "firstParty" ? channelLabel("firstParty", locale) : category ? categoryLabel(category, locale) : null;
+  const uiLocale = useUiLocale();
+  const label = channel === "firstParty" ? channelLabelUi("firstParty", uiLocale, RU_TAXONOMY) : category ? categoryLabelUi(category, uiLocale, RU_TAXONOMY) : null;
   const shownTag = tag ? displayTagIn(tag, locale) : null;
   if (!label && !tag) return null;
   const chip = "inline-flex min-h-11 max-w-full items-center gap-1 rounded-full bg-accent-soft pl-3 pr-2 text-ui-label font-medium text-accent transition-opacity active:opacity-60";
