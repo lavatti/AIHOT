@@ -85,35 +85,35 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
                 </div>
               ),
             },
-            { key: "kind", label: "类型", render: (r) => <Badge>{KIND_LABEL[r.kind] ?? r.kind}</Badge> },
+            { key: "kind", label: t("类型", "Type"), render: (r) => <Badge>{KIND_LABEL[r.kind] ?? r.kind}</Badge> },
             {
               key: "mode",
-              label: "参与",
+              label: t("参与", "Participation"),
               render: (r) => (
                 <div className="flex gap-1">
                   <Badge tone={r.participation_mode === "editorial" ? "accent" : "muted"}>{MODE_LABEL[r.participation_mode] ?? r.participation_mode}</Badge>
                   {r.uses.map((u) => <Badge key={u} tone="info">{useLabels[u] ?? u}</Badge>)}
                   <Badge tone="info">{r.tier.replace("_", ".")}</Badge>
                   {r.selection_class && <Badge tone="muted">{SELECTION.classes[r.selection_class]?.label ?? r.selection_class}</Badge>}
-                  {r.first_party && <Badge tone="ok">一手</Badge>}
+                  {r.first_party && <Badge tone="ok">{t("一手", "Official")}</Badge>}
                 </div>
               ),
             },
             {
               key: "health",
-              label: "健康",
+              label: t("健康", "Health"),
               render: (r) => (
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <Dot tone={r.enabled ? healthTone(r.health) : "muted"} />
-                  {r.enabled ? HEALTH_LABEL[r.health] ?? r.health : "已暂停"}
+                  {r.enabled ? HEALTH_LABEL[r.health] ?? r.health : t("已暂停", "Paused")}
                   {r.fail_count > 0 && <span className="num text-ui-caption-md text-ink-4">×{r.fail_count}</span>}
                 </span>
               ),
             },
-            { key: "ok", label: "上次成功", render: (r) => <Time at={r.last_ok_at} /> },
-            { key: "interval", label: "频率", align: "right", render: (r) => `${r.interval_minutes} 分` },
-            { key: "items", label: "7 天条目", align: "right", render: (r) => num(r.items_7d) },
-            { key: "sel", label: "30 天精选", align: "right", render: (r) => num(r.selected_30d) },
+            { key: "ok", label: t("上次成功", "Last OK"), render: (r) => <Time at={r.last_ok_at} /> },
+            { key: "interval", label: t("频率", "Interval"), align: "right", render: (r) => `${r.interval_minutes} ${t("分", "m")}` },
+            { key: "items", label: t("7 天条目", "7d Items"), align: "right", render: (r) => num(r.items_7d) },
+            { key: "sel", label: t("30 天精选", "30d Picks"), align: "right", render: (r) => num(r.selected_30d) },
           ]}
         />
       </Card>
