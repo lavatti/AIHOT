@@ -38,7 +38,13 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
   const description = (report && reportDescription(report, locale)) ?? t(`${REPORTS.descriptions[kind]}。`, `${ENGLISH?.reports.descriptions[kind] ?? REPORTS.descriptions[kind]}.`);
   // One address however it was written (/daily/, a different case): the router matches them all.
   const path = KIND_PATH[kind];
-  const title = report ? t(SEO_TITLES.latestReport(kind, reportDateLabel(kind, report.key)), (ENGLISH?.seoTitles ?? SEO_TITLES).latestReport(kind, reportDateLabelEn(kind, report.key))) : name;
+  const title = report
+    ? t(
+        SEO_TITLES.latestReport(kind, reportDateLabel(kind, report.key)),
+        ENGLISH?.seoTitles.latestReport(kind, reportDateLabelEn(kind, report.key))
+          ?? `${withSubject(REPORT_NAMES_EN[kind])} · ${reportDateLabelEn(kind, report.key)}`,
+      )
+    : name;
   return [...pageMeta({
     locale,
     title,
