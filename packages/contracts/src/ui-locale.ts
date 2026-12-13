@@ -3,6 +3,7 @@
 // feeds, sitemaps and every other content output keep their own language.
 import type { Phrase, Translate } from "./i18n.ts";
 import { RU_UI } from "./ui-ru.ts";
+import { RU_UI_EXTENDED } from "./ui-ru-extended.ts";
 
 export const UI_LOCALES = ["en", "ru", "zh"] as const;
 export type UiLocale = (typeof UI_LOCALES)[number];
@@ -18,8 +19,12 @@ export function parseUiLocale(value: unknown): UiLocale {
   return (UI_LOCALES as readonly unknown[]).includes(value) ? (value as UiLocale) : DEFAULT_UI_LOCALE;
 }
 
-const russian = (english: unknown): unknown =>
-  typeof english === "string" && Object.hasOwn(RU_UI, english) ? RU_UI[english] : english;
+const russian = (english: unknown): unknown => {
+  if (typeof english !== "string") return english;
+  if (Object.hasOwn(RU_UI, english)) return RU_UI[english];
+  if (Object.hasOwn(RU_UI_EXTENDED, english)) return RU_UI_EXTENDED[english];
+  return english;
+};
 
 /**
  * t(…) for the interface. Two arguments: t("中文", "English") returns the Chinese, the English, or the Russian,
