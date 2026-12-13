@@ -7,20 +7,22 @@ import { useAdminAction } from "../../features/admin/action";
 import { bj, num } from "../../features/admin/format";
 import { AdminPage, Badge, Button, Card, DataTable, Input, ReasonDialog } from "../../features/admin/ui";
 import { toast } from "../../features/admin/toast";
+import { useT } from "../../lib/i18n";
 
 
 export async function loader({ request }: Route.LoaderArgs) {
   return adminGet<AdminSettings>(request, "/api/admin/settings");
 }
 
-export const meta: Route.MetaFunction = () => [{ title: `设置 · ${SITE.name} Admin` }];
+export const meta: Route.MetaFunction = () => [{ title: `Settings · ${SITE.name} Admin` }];
 
 function QrSlot({ slot, label, src }: { slot: "wechatQr" | "feishuQr"; label: string; src: string | null }) {
   const { run, pending } = useAdminAction();
+  const t = useT();
   const input = useRef<HTMLInputElement>(null);
   return (
     <div className="flex items-center gap-4">
-      {src ? <img src={src} alt={label} className="size-28 rounded-card bg-white object-contain p-1.5 ring-1 ring-line" /> : <div className="flex size-28 shrink-0 items-center justify-center rounded-card bg-surface text-sm text-ink-4 ring-1 ring-line">未设置</div>}
+      {src ? <img src={src} alt={label} className="size-28 rounded-card bg-white object-contain p-1.5 ring-1 ring-line" /> : <div className="flex size-28 shrink-0 items-center justify-center rounded-card bg-surface text-sm text-ink-4 ring-1 ring-line">{t("未设置", "Not set")}</div>}
       <div>
         <div className="text-ui-body-sm font-medium text-ink">{label}</div>
         <div className="mt-0.5 break-all font-mono text-ui-caption-md text-ink-4">{src}</div>

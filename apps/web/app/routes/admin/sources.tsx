@@ -8,6 +8,7 @@ import { num } from "../../features/admin/format";
 import { HEALTH_LABEL, KIND_LABEL, MODE_LABEL } from "../../features/admin/labels";
 import { AdminPage, Badge, ButtonLink, Card, DataTable, Dot, FilterChips, healthTone, Input, Pager, Select, Stat, Time } from "../../features/admin/ui";
 import { Link, useNavigate } from "../../lib/link";
+import { useT } from "../../lib/i18n";
 
 
 
@@ -16,12 +17,13 @@ export async function loader({ request }: Route.LoaderArgs) {
   return adminGet<AdminSources>(request, `/api/admin/sources${url.search}`);
 }
 
-export const meta: Route.MetaFunction = () => [{ title: `信源 · ${SITE.name} Admin` }];
+export const meta: Route.MetaFunction = () => [{ title: `Sources · ${SITE.name} Admin` }];
 
 export default function Sources({ loaderData }: Route.ComponentProps) {
   const { rows, totals, page, useLabels } = loaderData;
   const [sp] = useSearchParams();
   const navigate = useNavigate();
+  const t = useT();
   const pick = (param: string, value: string) => {
     const next = new URLSearchParams(sp);
     if (value) next.set(param, value);
@@ -31,33 +33,33 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
   };
   return (
     <AdminPage
-      title="信源"
-      subtitle="列表按健康度排序：失败的在最前。点进详情可以预览抓取、手动采集、调整频率与参与方式。"
-      actions={<ButtonLink to="/admin/sources/new" tone="primary">新建信源</ButtonLink>}
+      title={t("信源", "Sources")}
+      subtitle={t("列表按健康度排序：失败的在最前。点进详情可以预览抓取、手动采集、调整频率与参与方式。", "Sorted by health (failing first). Open a source to preview fetches, collect manually, or adjust intervals.")}
+      actions={<ButtonLink to="/admin/sources/new" tone="primary">{t("新建信源", "New Source")}</ButtonLink>}
     >
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="全部" value={num(totals.total)} />
-        <Stat label="启用" value={num(totals.enabled)} />
-        <Stat label="失败" value={num(totals.failing)} tone={totals.failing ? "bad" : "ok"} />
-        <Stat label="不稳定" value={num(totals.degraded)} tone={totals.degraded ? "warn" : undefined} />
+        <Stat label={t("全部", "Total")} value={num(totals.total)} />
+        <Stat label={t("启用", "Enabled")} value={num(totals.enabled)} />
+        <Stat label={t("失败", "Failing")} value={num(totals.failing)} tone={totals.failing ? "bad" : "ok"} />
+        <Stat label={t("不稳定", "Degraded")} value={num(totals.degraded)} tone={totals.degraded ? "warn" : undefined} />
       </div>
       <Card pad={false}>
         <div className="flex flex-col gap-3 border-b border-line p-3 lg:flex-row lg:items-center lg:justify-between">
           <Form method="get" className="flex w-full max-w-md gap-2" preventScrollReset>
             {["kind", "health", "mode", "use"].map((k) => sp.get(k) && <input key={k} type="hidden" name={k} value={sp.get(k)!} />)}
-            <Input name="q" defaultValue={sp.get("q") ?? ""} placeholder="名称、ID 或地址" aria-label="搜索信源" />
+            <Input name="q" defaultValue={sp.get("q") ?? ""} placeholder={t("名称、ID 或地址", "Name, ID, or URL")} aria-label={t("搜索信源", "Search sources")} />
           </Form>
           <div className="flex flex-wrap items-center gap-3">
-            <FilterChips param="health" options={[{ value: "", label: "全部" }, { value: "failing", label: "失败" }, { value: "degraded", label: "不稳定" }, { value: "paused", label: "暂停" }]} />
-            <Select aria-label="类型" className="!w-auto" value={sp.get("kind") ?? ""} onChange={(e) => pick("kind", e.target.value)}>
-              <option value="">全部类型</option>
+            <FilterChips param="health" options={[{ value: "", label: t("全部", "All") }, { value: "failing", label: t("失败", "Failing") }, { value: "degraded", label: t("不稳定", "Degraded") }, { value: "paused", label: t("暂停", "Paused") }]} />
+            <Select aria-label={t("类型", "Kind")} className="!w-auto" value={sp.get("kind") ?? ""} onChange={(e) => pick("kind", e.target.value)}>
+              <option value="">{t("全部类型", "All kinds")}</option>
               {Object.entries(KIND_LABEL).map(([k, v]) => (
                 <option key={k} value={k}>{v}</option>
               ))}
             </Select>
             {Object.keys(useLabels).length > 0 && (
-              <Select aria-label="用途" className="!w-auto" value={sp.get("use") ?? ""} onChange={(e) => pick("use", e.target.value)}>
-                <option value="">全部用途</option>
+              <Select aria-label={t("用途", "Use")} className="!w-auto" value={sp.get("use") ?? ""} onChange={(e) => pick("use", e.target.value)}>
+                <option value="">{t("全部用途", "All uses")}</option>
                 {Object.entries(useLabels).map(([k, v]) => (
                   <option key={k} value={k}>{v}</option>
                 ))}
@@ -72,7 +74,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
           columns={[
             {
               key: "name",
-              label: "信源",
+              label: t("信源", "Source"),
               render: (r) => (
                 <div className="min-w-[220px]">
                   <Link to={`/admin/sources/${encodeURIComponent(r.id)}`} className="font-medium text-ink hover:text-accent" onClick={(e) => e.stopPropagation()}>
