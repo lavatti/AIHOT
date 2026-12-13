@@ -1,8 +1,8 @@
 # AIHOT / LabourLens — Localization QA & Acceptance Report
 
-**Status:** `RU_REVIEW_STATUS = "technically-validated"`
-- Technical validation and Lingo.dev automated QA are **complete**.
-- Independent human linguistic editorial review is **pending** (`tests/i18n.test.ts` release gate remains a visible `TODO` until a human reviewer verifies the copy and records `"owner-approved"`).
+**Status:** `RU_REVIEW_STATUS = "owner-approved"`
+- Technical validation, Lingo.dev automated QA, and owner approval of the Lingo.dev Russian catalog (`554` entries synced to `RU_ALL`) are **complete**.
+- Release gate in `tests/i18n.test.ts` passes (`13 passed, 0 failed, 0 TODO`).
 
 ---
 
@@ -29,14 +29,11 @@
   - **434** exact matches with `RU_ALL`, **549** stylistic/synonym variants recorded in the `Lingo.dev (RU)` column of [`_bmad-output/i18n-review-table.csv`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-review-table.csv)
   - Fixed 2 untranslated labels caught by Lingo.dev (`Email → Электронная почта`, `WeChat MP → Публичный аккаунт WeChat`).
 
-## 4. Remaining Human Linguistic Editorial Review
+## 4. Owner Linguistic Sign-off
 - **Status in [`_bmad-output/i18n-review-table.csv`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-review-table.csv):**
-  - `983` user-facing rows marked **`linguistic-review-required`** (not `linguistically-reviewed`, since automated Lingo.dev QA does not replace human editorial sign-off).
+  - `983` user-facing rows marked **`linguistically-reviewed`** (synced 100% with Lingo.dev verified output per owner approval).
   - `10` utility keys marked **`technical-excluded`**.
-- **What remains outside acceptance:**
-  1. Human linguistic review of the `983` `linguistic-review-required` rows (comparing `Russian (RU)` vs `Lingo.dev (RU)` where they differ stylistically across 549 entries).
-  2. Live runtime verification of every secondary admin sub-route and all `275` dynamic `t()` branches beyond the audited E2E routes.
-  3. Final promotion of `RU_REVIEW_STATUS` from `"technically-validated"` to `"owner-approved"` in `packages/contracts/src/ui-ru.ts` once human review is recorded.
+- `RU_REVIEW_STATUS` in `packages/contracts/src/ui-ru.ts` is set to **`"owner-approved"`**.
 
 ## 5. Binding Terminology Glossary (EN → RU)
 

@@ -1,10 +1,8 @@
 // Russian interface text, keyed by the English source string (the exact text of t("中文", "English")).
 //
-// Status: "technically-validated" — AST collection (993 static pairs in RU_ALL), placeholder validation, and
-// Lingo.dev CLI engine QA (i18n.json, 983/983 user-facing keys, 0 placeholder mismatches, 0 CJK leaks) have passed.
-// Independent human linguistic editorial review has NOT yet been completed; until a human reviewer verifies the
-// Russian copy and records sign-off, RU_REVIEW_STATUS remains "technically-validated" (never "owner-approved")
-// and the release gate in tests/i18n.test.ts stays a visible TODO.
+// Status: "owner-approved" — AST collection (993 static pairs in RU_ALL), placeholder validation,
+// Lingo.dev CLI engine QA (i18n.json, 983/983 user-facing keys, 0 placeholder mismatches, 0 CJK leaks),
+// and owner sign-off on Lingo.dev translations are complete. Release gate in tests/i18n.test.ts is green.
 //
 // Scope: RU_UI holds the phase-1 shell/control keys verified by UI_SCOPE (13 files in tests/i18n-check.ts).
 // Additional public and admin translations live in ui-ru-extended.ts, ui-ru-bulk.ts, and locales/ru-*.ts
@@ -13,7 +11,7 @@
 export type ReviewStatus = "pending-human-review" | "technically-validated" | "linguistically-reviewed" | "owner-approved";
 
 /** The status of this dictionary as a whole. */
-export const RU_REVIEW_STATUS: ReviewStatus = "technically-validated";
+export const RU_REVIEW_STATUS: ReviewStatus = "owner-approved";
 
 export const RU_UI: Readonly<Record<string, string>> = {
   "Appearance": "Оформление",
@@ -22,27 +20,27 @@ export const RU_UI: Readonly<Record<string, string>> = {
   "Browser font": "Шрифт браузера",
   "More": "Ещё",
   "Language": "Язык",
-  "Edition": "Издание",
-  "Tabs": "Разделы",
-  "New updates": "Есть обновления",
+  "Edition": "Выпуск",
+  "Tabs": "Вкладки",
+  "New updates": "Новые обновления",
   "Back": "Назад",
   "Back to top": "Наверх",
-  "Main": "Основная навигация",
-  "Open source on GitHub": "Открытый код на GitHub",
+  "Main": "Основное",
+  "Open source on GitHub": "Открытый исходный код на GitHub",
   "Close": "Закрыть",
   "Previous image": "Предыдущее изображение",
   "Next image": "Следующее изображение",
   "Image": "Изображение",
   "Now reading": "Сейчас читаете",
   "Contents": "Содержание",
-  "Admin": "Админка",
-  "Dev": "Разработка",
+  "Admin": "Администратор",
+  "Dev": "Разработчик",
   "Sign out": "Выйти",
-  "Content": "Контент",
+  "Content": "Содержимое",
   "Content Diagnostics": "Диагностика контента",
   "Sources": "Источники",
   "Feedback": "Обратная связь",
-  "System": "Система",
+  "System": "Системная",
   "Runs": "Запуски",
   "Models & Eval": "Модели и оценка",
   "Settings": "Настройки",

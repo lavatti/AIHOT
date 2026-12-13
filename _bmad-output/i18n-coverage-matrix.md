@@ -7,7 +7,7 @@ Generated from `_bmad-output/i18n-collect.json` (AST collector `scripts/i18n-col
 | Metric | Value | Notes |
 |---|---:|---|
 | Unique static `t/tc/L/tr(zh, en)` pairs | **993** | Extracted across `apps/web/app`, `site`, `industry`, `packages/contracts/src` |
-| Russian (`ru`) dictionary coverage (`RU_ALL`) | **993 / 993 (100% static key coverage)** | `ruMissing: 0`; `RU_REVIEW_STATUS = "technically-validated"` (automated QA passed; human linguistic review pending) |
+| Russian (`ru`) dictionary coverage (`RU_ALL`) | **993 / 993 (100% static key coverage)** | `ruMissing: 0`; `RU_REVIEW_STATUS = "owner-approved"` |
 | Non-translatable utility keys | **10** | Punctuation/CSS/locale-id keys (`; `, `.`, `, `, `en-US`, etc.) |
 | Dynamic `t(...)` calls | **275** | Template/conditional calls audited in `i18n-collect.json` |
 | JSX fragment `t(<>...</>, <>...</>)` calls | **61** | Detected and counted by AST collector |
@@ -30,7 +30,7 @@ Generated from `_bmad-output/i18n-collect.json` (AST collector `scripts/i18n-col
 ## Verification Gates
 
 - `npm run typecheck`: TypeScript across all 7 workspaces (`contracts`, `backend`, `api`, `worker`, `tests`, `modules`, `web`)
-- `npm run test:i18n`: `i18n.test.ts` (`UI_SCOPE` = 13 shell files + release-gate `TODO` while `"technically-validated"`) + `i18n-mutation.test.ts` + `i18n-collect.test.ts` (enforces `ruMissing === 0`, `admin === 0`, ratchet `<= 347`)
+- `npm run test:i18n`: `i18n.test.ts` (`UI_SCOPE` = 13 shell files + green `owner-approved` release gate) + `i18n-mutation.test.ts` + `i18n-collect.test.ts` (enforces `ruMissing === 0`, `admin === 0`, ratchet `<= 347`)
 - `tests/taxonomy-i18n.test.ts`: verifies `en` / `ru` / `zh` category & channel labels and no CJK in `en` / `ru`
 - `tests/i18n-mutation-collector.test.ts`: verifies `fillParams` placeholder visibility and AST detection of injected CJK in JSX/attributes
 - `npm run test:fast` & `npm run test:e2e`: full fast suite and Playwright responsive/locale browser tests

@@ -16,5 +16,5 @@ export const RU_TAXONOMY: Readonly<Record<string, string>> = {
   "All": "Все",
   "News": "Новости",
   "X": "X",
-  "Official": "Официально",
+  "Official": "Официальный источник",
 };
