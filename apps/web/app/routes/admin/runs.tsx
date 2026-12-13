@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SITE } from "@aihot/site";
+import { useT } from "../../lib/i18n";
 import { useFetcher } from "react-router";
 import { useEffect } from "react";
 import type { Route } from "./+types/runs";
@@ -23,6 +24,7 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
   const refresh = useFetcher<typeof loader>();
   const r = refresh.data ?? loaderData;
   const { run, pending } = useAdminAction();
+  const t = useT();
   const [receipt, setReceipt] = useState<AdminReceiptIssue | null>(null);
   const [billed, setBilled] = useState("false");
   const [delivery, setDelivery] = useState<AdminDeliveryIssue | null>(null);
@@ -43,17 +45,17 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
   const failing = r.jobs.filter((j) => j.status === "failed");
 
   return (
-    <AdminPage title="运行" subtitle={<>任务、队列、信源延迟与需要人工核对的回执和投递。每 20 秒自动刷新 · 最近检查 {bj(r.checkedAt)}</>}>
+    <AdminPage title={t("运行", "Runs")} subtitle={<>{t("任务、队列、信源延迟与需要人工核对的回执和投递。每 20 秒自动刷新 · 最近检查", "Jobs, queues, source delays, and receipts/deliveries needing review. Auto-refreshes every 20s · Last checked")} {bj(r.checkedAt)}</>}>
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Stat
           label="worker"
-          value={<span className="inline-flex items-center gap-2 text-ui-heading-sm"><Dot tone={worker?.alive ? "ok" : "bad"} />{worker ? (worker.alive ? "运行中" : "心跳中断") : "无心跳"}</span>}
-          hint={worker ? `${worker.host} · 心跳 ${ago(worker.at)}` : "worker 未上报心跳"}
+          value={<span className="inline-flex items-center gap-2 text-ui-heading-sm"><Dot tone={worker?.alive ? "ok" : "bad"} />{worker ? (worker.alive ? t("运行中", "Running") : t("心跳中断", "Heartbeat lost")) : t("无心跳", "No heartbeat")}</span>}
+          hint={worker ? `${worker.host} · ${t("心跳", "Heartbeat")} ${ago(worker.at)}` : t("worker 未上报心跳", "Worker has not reported")}
         />
-        <Stat label="队列积压" value={num(queued)} tone={queued > 500 ? "warn" : undefined} hint="排队与等待重试" />
-        <Stat label="失败的定时任务" value={num(failing.length)} tone={failing.length ? "bad" : "ok"} hint="最近一次运行失败" />
-        <Stat label="回执结果未知" value={num(r.receipts.issues.filter((x) => x.status === "unknown").length)} tone={r.receipts.issues.some((x) => x.status === "unknown") ? "bad" : "ok"} hint={`7 天 ${num(Object.values(r.receipts.counts).reduce((a, b) => a + b, 0))} 次付费请求`} />
-        <Stat label="投递待核实" value={num(r.deliveries.filter((d) => d.status === "unknown").length)} tone={r.deliveries.some((d) => d.status === "unknown") ? "bad" : "ok"} />
+        <Stat label={t("队列积压", "Queue backlog")} value={num(queued)} tone={queued > 500 ? "warn" : undefined} hint={t("排队与等待重试", "Queued and retrying")} />
+        <Stat label={t("失败的定时任务", "Failed jobs")} value={num(failing.length)} tone={failing.length ? "bad" : "ok"} hint={t("最近一次运行失败", "Failed on last run")} />
+        <Stat label={t("回执结果未知", "Unknown receipts")} value={num(r.receipts.issues.filter((x) => x.status === "unknown").length)} tone={r.receipts.issues.some((x) => x.status === "unknown") ? "bad" : "ok"} hint={t(`7 天 ${num(Object.values(r.receipts.counts).reduce((a, b) => a + b, 0))} 次付费请求`, `${num(Object.values(r.receipts.counts).reduce((a, b) => a + b, 0))} paid requests in 7d`)} />
+        <Stat label={t("投递待核实", "Pending deliveries")} value={num(r.deliveries.filter((d) => d.status === "unknown").length)} tone={r.deliveries.some((d) => d.status === "unknown") ? "bad" : "ok"} />
       </div>
 
       {r.grouping.waiting > 0 && (

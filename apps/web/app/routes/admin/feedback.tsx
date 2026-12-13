@@ -1,4 +1,5 @@
 import { ADMIN, SITE } from "@aihot/site";
+import { useT } from "../../lib/i18n";
 import { useState } from "react";
 import { Form, useSearchParams } from "react-router";
 import type { Route } from "./+types/feedback";
@@ -23,6 +24,7 @@ const IDEAS_LIST = "feedback-ideas";
 
 function FeedbackCard({ f }: { f: AdminFeedbackRow }) {
   const { run, pending } = useAdminAction();
+  const t = useT();
   const [note, setNote] = useState(f.note ?? "");
   const [idea, setIdea] = useState(f.idea ?? "");
   const [dialog, setDialog] = useState<null | "ban" | "email-ban" | "erase">(null);
@@ -40,8 +42,8 @@ function FeedbackCard({ f }: { f: AdminFeedbackRow }) {
         {f.email && <a className="text-accent" href={`mailto:${f.email}`}>{f.email}</a>}
         {f.page_url && <a className="max-w-[320px] truncate hover:text-accent" href={f.page_url} target="_blank" rel="noreferrer">{f.page_url}</a>}
         {f.from_source > 1 && <Badge tone="info" title="同一来源（IP 与浏览器家族的不可逆标识）">同来源 {f.from_source} 条</Badge>}
-        {f.banned && <Badge tone="bad">来源已封禁</Badge>}
-        {f.email_banned && <Badge tone="bad">邮箱已临时封禁</Badge>}
+        {f.banned && <Badge tone="bad">{t("来源已封禁", "Source banned")}</Badge>}
+        {f.email_banned && <Badge tone="bad">{t("邮箱已临时封禁", "Email temporarily banned")}</Badge>}
         {!f.forwarded_at && f.status === "new" && (
           <Badge tone="warn" title={f.forward_error && f.forward_error !== "pending" ? `还没有转发到内部飞书群：${f.forward_error}` : "还没有转发到内部飞书群"}>未转发</Badge>
         )}
