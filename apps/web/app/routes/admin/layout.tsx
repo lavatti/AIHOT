@@ -32,7 +32,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 // Verify identity and update badges on every navigation/command; badges do not hold up the page.
 export const shouldRevalidate: ShouldRevalidateFunction = () => true;
 
-export const meta: Route.MetaFunction = () => [{ title: `${SITE.name} 后台` }, { name: "robots", content: "noindex, nofollow" }];
+export const meta: Route.MetaFunction = () => [{ title: `${SITE.name} Admin` }, { name: "robots", content: "noindex, nofollow" }];
 
 export const headers: Route.HeadersFunction = () => ({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "X-Accel-Buffering": "no" });
 
@@ -130,7 +130,7 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
         <div className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur lg:hidden">
           <div className="flex items-center gap-2 px-4 pt-3">
             <RingMark className="size-5 text-accent" />
-            <span className="text-ui-body-sm font-semibold text-ink">{`${SITE.name} 后台`}</span>
+            <span className="text-ui-body-sm font-semibold text-ink">{`${SITE.name} Admin`}</span>
             {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">开发</span>}
           </div>
           <nav className="scrollbar-none flex gap-1 overflow-x-auto px-3 py-2">
