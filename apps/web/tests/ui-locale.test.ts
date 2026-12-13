@@ -249,8 +249,7 @@ test("browser font mode stays the browser's, whatever the interface language", a
   }
 });
 
-test("the back office keeps its own language and typography whatever the interface language", async () => {
-  // The sign-in page is the back office's real route (routes.ts: admin/login); its own area carries its typography.
+test("the back office follows the shared interface language (en, ru, zh) uniformly with the public site", async () => {
   const areaFont = async (uiLocale: string | undefined) => {
     const context = await freshContext(uiLocale);
     const page = await context.newPage();
@@ -268,10 +267,11 @@ test("the back office keeps its own language and typography whatever the interfa
   };
   const english = await areaFont(undefined);
   const russian = await areaFont("ru");
-  assert.equal(russian.font, english.font, "the back office keeps its own font under a Russian interface");
-  assert.match(russian.title, /登录/, "the back office stays Chinese");
-  assert.equal(russian.text, english.text, "public interface words do not reach the back office");
-  assert.ok(!russian.text.includes("Ещё") && !russian.text.includes("Русский"), "no Russian public words in the back office");
+  const chinese = await areaFont("zh");
+  assert.ok(english.text.includes("Admin password") && english.text.includes("Sign in"), "default English back office");
+  assert.ok(russian.text.includes("Пароль администратора") && russian.text.includes("Войти"), "Russian UI locale applies to back office");
+  assert.ok(chinese.text.includes("管理员密码") && chinese.text.includes("登录"), "Chinese UI locale applies to back office");
+  assert.notEqual(russian.text, english.text);
 });
 
 // Three layers of typography verification, kept separate (see _bmad-output/ui-locale-architecture.md, section "Typography verification").

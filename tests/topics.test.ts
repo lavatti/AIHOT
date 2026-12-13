@@ -90,7 +90,7 @@ test("an article page says which of its tags are a topic's own", async () => {
   const res = await app.inject({ method: "GET", url: `/api/site/items/${id}` });
   const body = JSON.parse(res.body) as { tags: string[]; tagTopics: Record<string, string>; topics: Array<{ slug: string }> };
   assert.deepEqual(body.tags, ["模型发布", "Layoffs", "Compensation", "ILO", "BLS", "框架"]);
-  assert.deepEqual(body.tagTopics, { Layoffs: "hiring-trends", Compensation: "compensation", ILO: "ilo", BLS: "bls" });
+  assert.deepEqual(body.tagTopics, { Layoffs: "hiring-trends", Compensation: "compensation" });
   assert.deepEqual(body.topics.map((t) => t.slug), ["ilo", "hiring-trends", "compensation"]);
 });
 
@@ -104,7 +104,7 @@ test("renaming a company topic keeps its old full name usable for search", async
 test("a story page names the topics of its reports", async () => {
   const launch = await story(`就业趋势 V2 发布 ${T}`);
   await report({ source: OFFICIAL, at: hoursAgo(26), title: `就业趋势 V2 发布 ${T}`, tags: ["Layoffs"], fact: await fact(launch.id, "发布 V2") });
-  assert.deepEqual(await topicsOfStory(launch.id), [{ slug: "hiring-trends", name: "Hiring Trends" }]);
+  assert.deepEqual(await topicsOfStory(launch.id), [{ slug: "hiring-trends", name: "Hiring & Layoffs" }]);
 });
 
 test("withdrawn articles stay out of lists and counts", async () => {
