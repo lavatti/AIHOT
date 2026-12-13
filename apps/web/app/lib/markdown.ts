@@ -99,7 +99,7 @@ export interface CopyDocument {
  * the page-top statement (页首说明) and the verbatim body starting at the first "## " section.
  */
 /** Meta-table keys of a page copy file, in either language, mapped to the canonical keys the pages read. */
-const COPY_KEYS: Record<string, string> = { "Version": "版本", "Effective date": "生效日期", "Operator": "运营主体", "Contact": "联系方式", "Filing number": "备案号" };
+const COPY_KEYS: Record<string, string> = { "Version": zh("版本"), "Effective date": zh("生效日期"), "Operator": zh("运营主体"), "Contact": zh("联系方式"), "Filing number": zh("备案号") };
 export const COPY_KEY_LABELS_EN: Record<string, string> = Object.fromEntries(Object.entries(COPY_KEYS).map(([en, zhKey]) => [zhKey, en]));
 
 export function parseCopyFile(md: string, firstSection = /^## /m): CopyDocument {
