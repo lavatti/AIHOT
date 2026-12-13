@@ -11,7 +11,7 @@ import type { Screen } from "../components/shell/screens";
 import { Timeline } from "../features/feed/Timeline";
 import { HotTopics } from "../features/feed/HotTopics";
 import { ActiveFilters, CategoryTabs, FeedBar, SearchField, TagClear } from "../features/feed/Filters";
-import { apiIn, L, localeOf, localizePath, translator, useLocale, useT } from "../lib/i18n";
+import {apiIn, L, localeOf, localizePath, useLocale, useT, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "featured", name: L("精选", "Top Picks") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -32,7 +32,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   const path = listPath("/", loaderData ? filterParams(loaderData.filters) : {});
   const titles = loaderData?.data.cards.map((c) => c.item.title) ?? [];
   const jsonLd = path === "/" ? [...siteLd(locale), itemListLd("/", t("精选", "Top Picks"), titles, locale)] : undefined;

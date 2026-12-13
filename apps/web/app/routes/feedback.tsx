@@ -18,7 +18,7 @@ import { useHydrated } from "../lib/hydration";
 import type { WebModule } from "../modules";
 import { webModules } from "../site-modules";
 import { Link, useNavigate } from "../lib/link";
-import { L, localeOf, translator, useLocale, useT, type Phrase } from "../lib/i18n";
+import {L, localeOf, useLocale, useT, type Phrase, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "me", name: L("反馈", "Feedback") };
 
@@ -28,7 +28,7 @@ export function headers() {
 
 export function meta({ location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   return pageMeta({
     locale,
     title: t("反馈", "Feedback"),
@@ -406,8 +406,8 @@ export default function FeedbackPage() {
                 feedback, optional email, page details and screenshot are handled as described in the{" "}
                 <a href="/privacy" className="text-accent hover:underline">
                   privacy notice
-                </a>{" "}
-                (in Chinese).
+                </a>
+                .
               </>,
             )}
           </p>

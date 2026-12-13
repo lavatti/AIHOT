@@ -19,7 +19,7 @@ import { LanguageSwitch } from "../components/shell/LanguageSwitch";
 import { Filings } from "../components/shell/Filings";
 import { IconBookmark, IconChevronRight, IconGlobe, IconGrid, IconHeart, IconMessage, IconMoon, IconPlug, IconSparkles } from "../components/icons";
 import { Link } from "../lib/link";
-import { feedPath, hasEnglish, L, localeOf, translator, useLocale, useT, type Locale, type Text } from "../lib/i18n";
+import {feedPath, hasEnglish, L, localeOf, useLocale, useT, type Locale, type Text, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "me", name: L("我的", "Me") };
 
@@ -29,7 +29,7 @@ export function headers() {
 
 export function meta({ location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   return pageMeta({ locale, title: t("我的", "Me"), path: "/more", noindex: true });
 }
 

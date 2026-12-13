@@ -15,13 +15,14 @@ export function CopyPage({ doc, rendered, eyebrow, footer }: { doc: CopyDocument
   const t = useT();
   // Keys of the document's own meta table, shown as the document writes them: its pages have no English edition.
   const facts = [zh("版本"), zh("生效日期"), zh("运营主体"), zh("联系方式"), zh("备案号")].filter((k) => doc.meta[k]);
-  const info = facts.length > 0 && (
+  const factItems = facts.map((k) => ({ key: k, label: t(k, COPY_KEY_LABELS_EN[k] ?? k), value: doc.meta[k] }));
+  const info = factItems.length > 0 && (
     <RailSection title={t("文档信息", "Document info")}>
       <dl className="space-y-2 text-ui-caption-lg">
-        {facts.map((k) => (
-          <div key={k}>
-            <dt className="text-ink-4">{t(k, COPY_KEY_LABELS_EN[k] ?? k)}</dt>
-            <dd className="mt-0.5 text-ink-2">{doc.meta[k]}</dd>
+        {factItems.map((f) => (
+          <div key={f.key}>
+            <dt className="text-ink-4">{f.label}</dt>
+            <dd className="mt-0.5 text-ink-2">{f.value}</dd>
           </div>
         ))}
       </dl>
@@ -58,12 +59,12 @@ export function CopyPage({ doc, rendered, eyebrow, footer }: { doc: CopyDocument
         {eyebrow && <div className="mb-2.5 text-ui-caption font-semibold text-accent">{eyebrow}</div>}
         <h1 data-page-title="" className="text-ui-title-2 font-bold leading-[1.35] text-ink lg:text-ui-title-6 xl:text-ui-display-2 xl:leading-[1.3]">{doc.title}</h1>
         {doc.intro && <p className="mt-4 text-ui-body leading-[1.8] text-ink-3 xl:text-ui-body-lg">{doc.intro}</p>}
-        {facts.length > 0 && (
+        {factItems.length > 0 && (
           <dl className="mt-5 grid grid-cols-1 border-y border-line text-ui-caption-lg sm:grid-cols-2 side:hidden">
-            {facts.map((k) => (
-              <div key={k} className="flex gap-4 border-b border-line-soft py-2.5 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0">
-                <dt className="w-16 shrink-0 text-ink-4">{k}</dt>
-                <dd className="min-w-0 text-ink-2">{doc.meta[k]}</dd>
+            {factItems.map((f) => (
+              <div key={f.key} className="flex gap-4 border-b border-line-soft py-2.5 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0">
+                <dt className="w-24 shrink-0 text-ink-4">{f.label}</dt>
+                <dd className="min-w-0 text-ink-2">{f.value}</dd>
               </div>
             ))}
           </dl>

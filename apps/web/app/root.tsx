@@ -23,7 +23,7 @@ import { useHydrated, useHydratedFlag } from "./lib/hydration";
 import { titled } from "./lib/seo";
 import { webModules } from "./site-modules";
 import { Link } from "./lib/link";
-import { feedPath, localeOf, translator, useContentT, useLocale, useT } from "./lib/i18n";
+import { feedPath, localeOf, metaT, useContentT, useLocale, useT } from "./lib/i18n";
 import { useUiLocale } from "./lib/ui-locale.ts";
 
 export const links: Route.LinksFunction = () => [
@@ -81,7 +81,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 /** Only a page nobody matched falls back to this; every page names itself. */
 export function meta({ error, location }: Route.MetaArgs) {
   if (!error) return [];
-  const t = translator(localeOf(location.pathname));
+  const t = metaT(localeOf(location.pathname));
   const status = isRouteErrorResponse(error) ? error.status : 500;
   const label = status === 410
     ? t("页面已下架", "Page removed")

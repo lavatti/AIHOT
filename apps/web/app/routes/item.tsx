@@ -39,7 +39,7 @@ import { BackLink } from "../components/shell/BackLink";
 import { BarButton, PhoneBar } from "../components/shell/PhoneBar";
 import { isPhone, type Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
-import { L, localeOf, localizePath, translator, useContentT, useLocale, useT, type Locale } from "../lib/i18n";
+import {L, localeOf, localizePath, translator, useContentT, useLocale, useT, type Locale, metaT } from "../lib/i18n";
 
 export const handle: Screen = { home: "featured", toolbar: true };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -79,7 +79,7 @@ clientLoader.hydrate = true as const;
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   if (!loaderData) return [{ title: titled(t("内容不存在", "Article not found")) }, { name: "robots", content: "noindex" }];
   const { item } = loaderData;
   if (!item) return [{ title: titled(loaderData.preview.title) }];

@@ -13,7 +13,7 @@ import { Rows, SectionPage } from "../features/report/ReportPaper";
 import { Nameplate } from "../features/report/Nameplate";
 import type { Screen } from "../components/shell/screens";
 import { formatCount } from "../lib/format";
-import { apiIn, L, localeOf, translator, useLocale, useContentT } from "../lib/i18n";
+import {apiIn, L, localeOf, useLocale, useContentT, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "daily", name: L("合订本", "Archive") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -26,7 +26,7 @@ export async function loader({ request }: { request: Request }) {
 
 export function meta({ loaderData, location }: { loaderData?: { index: ReportIndexEntry[] }; location: { pathname: string } }) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   const daily = REPORT_NAMES_EN.daily;
   const entries = (loaderData?.index ?? []).map((e: ReportIndexEntry) => ({ path: `/daily/${e.key}`, name: e.title ? `${e.key} · ${e.title}` : t(`${SITE.name} 日报 · ${e.key}`, `${SITE.name} ${daily} · ${e.key}`) }));
   return pageMeta({

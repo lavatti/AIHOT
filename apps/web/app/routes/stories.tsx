@@ -16,7 +16,7 @@ import { BackLink } from "../components/shell/BackLink";
 import { PhoneBar } from "../components/shell/PhoneBar";
 import { navUp } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
-import { apiIn, L, localeOf, localizePath, pagePath, translator, useLocale, useT } from "../lib/i18n";
+import {apiIn, L, localeOf, localizePath, pagePath, useLocale, useT, metaT } from "../lib/i18n";
 
 const UP = navUp("/hot");
 export const handle: Screen = { home: UP.tab, name: L("事件档案", "Stories") };
@@ -42,7 +42,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   if (!loaderData) return [{ title: titled(t("事件档案", "Stories archive")) }, { name: "robots", content: "noindex" }];
   const archive = loaderData.data;
   const { page, total, entries, latestAt } = archive;

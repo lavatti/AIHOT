@@ -35,6 +35,11 @@ function subscribe(listener: () => void) {
   };
 }
 
+/** Reads the current interface language synchronously (for route meta() outside React hooks). */
+export function currentUiLocale(): UiLocale {
+  return typeof window === "undefined" ? DEFAULT_UI_LOCALE : current();
+}
+
 /** Saves the reader's interface language and tells every component using it. Never navigates or requests anything. */
 export function setUiLocale(locale: UiLocale): void {
   unsaved = writeRaw(UI_LOCALE_KEY, locale) ? undefined : locale;

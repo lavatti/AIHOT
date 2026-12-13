@@ -17,7 +17,7 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import type { Screen } from "../components/shell/screens";
 import { webModules } from "../site-modules";
 import { Link } from "../lib/link";
-import { apiIn, L, localeOf, translator, useLocale, useT, type Text, type Translate } from "../lib/i18n";
+import {apiIn, L, localeOf, useLocale, useT, type Text, type Translate, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "me", name: L("收藏", "Saved") };
 
@@ -27,7 +27,7 @@ export function headers() {
 
 export function meta({ location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   return pageMeta({ locale, title: t("我的收藏", "Saved"), description: t(`收藏的 ${SITE.name} 内容，适合稍后阅读和回看。`, `What you've saved on ${SITE.name}, to read later or come back to.`), path: "/starred", noindex: true });
 }
 

@@ -2,7 +2,7 @@ import { longDateEn } from "@aihot/contracts/time";
 import { useEffect, useState, type ComponentType } from "react";
 import type { ChangelogRelease, ChangelogResponse } from "@aihot/contracts/site";
 import { SITE } from "@aihot/site";
-import { apiIn, L, localeOf, translator, useLocale, useT } from "../lib/i18n";
+import {apiIn, L, localeOf, useLocale, useT, metaT } from "../lib/i18n";
 import { useLoaderData, type MetaFunction } from "react-router";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
@@ -27,7 +27,7 @@ export async function loader({ request }: { request: Request }) {
 
 export const meta: MetaFunction = ({ location }) => {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   return pageMeta({
     locale,
     title: t("更新日志", "Changelog"),

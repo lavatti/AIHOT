@@ -19,7 +19,7 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import type { Screen } from "../components/shell/screens";
 import { useNavigate } from "../lib/link";
 import { scrollBehavior, useSwapped } from "../lib/motion";
-import { L, localeOf, localizePath, shownIn, translator, useLocale, useT, type Locale, type Text } from "../lib/i18n";
+import {L, localeOf, localizePath, shownIn, translator, useLocale, useT, type Locale, type Text, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "me", name: L("Agent 接入", "For Agents") };
 
@@ -124,7 +124,7 @@ function tabMeta(tab: string, track: AgentTrack | undefined, locale: Locale): { 
 
 export function meta({ location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   const tab = tabKey(new URLSearchParams(location.search).get('tab'));
   const track = TRACKS.find((w) => w.key === tab);
   const path = listPath("/agent", { tab: tab !== FIRST ? tab : null });

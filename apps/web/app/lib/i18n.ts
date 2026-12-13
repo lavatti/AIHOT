@@ -9,7 +9,7 @@ export { readingApi as apiIn } from "@aihot/contracts/english";
 import { ENGLISH } from "@aihot/contracts/english";
 import { inLanguage, localeOf, pagePath, translator, type Locale, type Translate } from "@aihot/contracts/i18n";
 import { uiTranslator } from "@aihot/contracts/ui-locale";
-import { useUiLocale } from "./ui-locale.ts";
+import { currentUiLocale, useUiLocale } from "./ui-locale.ts";
 
 export { isPhrase, L, localeOf, pagePath, shownIn, translator, zh } from "@aihot/contracts/i18n";
 export type { Locale, Phrase, Text, Translate } from "@aihot/contracts/i18n";
@@ -21,6 +21,11 @@ export function useLocale(): Locale {
 /** t(…) for the interface: the reader's UI Locale (en by default, ru, or zh). Use for buttons, menus, labels and status. */
 export function useT(): Translate {
   return uiTranslator(useUiLocale());
+}
+
+/** t(…) for route meta() titles and descriptions: follows the UI Locale (en by default, ru, or zh; /en/* stays en). */
+export function metaT(locale: Locale): Translate {
+  return uiTranslator(locale === "en" ? "en" : currentUiLocale());
 }
 
 /**

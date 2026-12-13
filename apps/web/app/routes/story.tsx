@@ -27,7 +27,7 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import { hotInNav, navUp } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
-import { apiIn, L, localeOf, localizePath, translator, useContentT, useLocale, useT } from "../lib/i18n";
+import {apiIn, L, localeOf, localizePath, useContentT, useLocale, useT, metaT } from "../lib/i18n";
 
 // Stories are reached from the hot board, as long as the site shows it.
 const UP = navUp("/hot");
@@ -53,7 +53,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   if (!loaderData) return [{ title: titled(t("事件不存在", "Story not found")) }, { name: "robots", content: "noindex" }];
   const s = loaderData.story;
   const article = storyArticleLd(s, locale);

@@ -5,12 +5,12 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import type { Screen } from "../components/shell/screens";
 import { titled } from "../lib/seo";
 import { Link } from "../lib/link";
-import { localeOf, pagePath, translator, useT } from "../lib/i18n";
+import {localeOf, pagePath, useT, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "featured" };
 
 export function meta({ location }: { location: { pathname: string } }) {
-  const t = translator(localeOf(location.pathname));
+  const t = metaT(localeOf(location.pathname));
   return [{ title: titled(t("搜索繁忙", "Search is busy")) }, { name: "robots", content: "noindex, follow" }];
 }
 export function headers() {

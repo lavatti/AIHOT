@@ -19,7 +19,7 @@ import { navUp } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
 import type { TopicPagePart } from "../modules";
 import { loadParts } from "../site-modules";
-import { apiIn, localeOf, localizePath, pagePath, translator, useContentT, useLocale, useT, type Locale } from "../lib/i18n";
+import {apiIn, localeOf, localizePath, pagePath, translator, useContentT, useLocale, useT, type Locale, metaT } from "../lib/i18n";
 
 // Topics are reached from the topics page, as long as the site shows it.
 const UP = navUp("/topics");
@@ -88,7 +88,7 @@ function description(data: TopicPage, parts: Part[], locale: Locale): string {
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   if (!loaderData) return [{ title: titled(t("主题不存在", "Topic not found")) }, { name: "robots", content: "noindex" }];
   const data = loaderData.data;
   const { topic, page } = data;

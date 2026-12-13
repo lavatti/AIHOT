@@ -36,10 +36,10 @@ test.beforeAll(async () => {
     if (url.pathname === "/api/admin/models") {
       return {
         days: 7,
-        models: [{ id: "default", service: "llm", model: "default" }],
+        choices: [{ key: "default", service: "llm", vision: false }],
         capabilities: [
-          { key: "prefilter", label: "精选预筛（是否属于这个行业，宽召回）", env: "PREFILTER_MODEL", current: { model: "default", source: "default", invalid: null }, fallback: null, vision: false, idle: false, usage: [] },
-          { key: "score", label: "精选评分（首票落入临界带时补第二票，按信源分级与类别的门槛）", env: "SCORE_MODEL", current: { model: "default", source: "default", invalid: null }, fallback: null, vision: false, idle: false, usage: [] },
+          { key: "prefilter", label: "精选预筛（是否属于这个行业，宽召回）", env: "PREFILTER_MODEL", defaultModel: "default", vision: false, current: { model: "default", source: "default" }, fallback: null, usage: [] },
+          { key: "score", label: "精选评分（首票落入临界带时补第二票，按信源分级与类别的门槛）", env: "SCORE_MODEL", defaultModel: "default", vision: false, current: { model: "default", source: "default" }, fallback: null, usage: [] },
         ],
         history: [],
         benches: [],
@@ -160,7 +160,22 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "en"));
   for (const adminPath of ["/admin/settings", "/admin/models"]) {
     await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
-    const text = await page.evaluate(() => document.body.innerText);
-    expect(text, `Leaked Chinese on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+    const check = await page.evaluate(() => ({ text: document.body.innerText, title: document.title }));
+    expect(check.text, `Leaked Chinese on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+    expect(check.title, `Chinese browser <title> on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+  }
+
+  // Public pages (/, /more, /feedback, /privacy, /terms) have no Chinese leaks, "(in Chinese)" leftovers, or Chinese <title>
+  for (const publicPath of ["/", "/more", "/feedback", "/privacy", "/terms"]) {
+    await page.goto(`${web.origin}${publicPath}`, { waitUntil: "networkidle" });
+    const check = await page.evaluate(() => ({
+      text: document.body.innerText.replace(/中文/g, ""),
+      title: document.title,
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+    }));
+    expect(check.overflow, `Horizontal overflow on ${publicPath}`).toBe(false);
+    expect(check.text, `Leaked Chinese on ${publicPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+    expect(check.title, `Chinese browser <title> on ${publicPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+    expect(check.text, `Leftover '(in Chinese)' on ${publicPath}`).not.toMatch(/in Chinese/i);
   }
 });
