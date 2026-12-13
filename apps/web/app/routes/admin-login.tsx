@@ -8,13 +8,14 @@ import { apiGet } from "../lib/api.server";
 import { adminSignedIn } from "../lib/admin.server";
 import { Wordmark } from "@aihot/site/brand/Logo.tsx";
 import { buttonClass } from "../components/ui/Controls";
-import { useT } from "../lib/i18n";
+import { L, useT } from "../lib/i18n";
+import type { Phrase } from "@aihot/contracts/i18n";
 import { AdminArea } from "../features/admin/area";
 
-const ERRORS: Record<string, string> = {
-  wrong: "密码不对，再试一次。",
-  unset: "还没有设置管理员密码：在 .env 里设置 ADMIN_PASSWORD（至少 12 位），重启后再登录。",
-  "too-many": "尝试次数太多，请 15 分钟后再试。",
+const ERRORS: Record<string, Phrase> = {
+  wrong: L("密码不对，再试一次。", "Incorrect password. Please try again."),
+  unset: L("还没有设置管理员密码：在 .env 里设置 ADMIN_PASSWORD（至少 12 位），重启后再登录。", "Admin password is not set: configure ADMIN_PASSWORD (at least 12 characters) in .env and restart."),
+  "too-many": L("尝试次数太多，请 15 分钟后再试。", "Too many attempts. Please try again in 15 minutes."),
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -27,7 +28,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   return { returnTo: target, error: url.searchParams.get("error"), ...options };
 }
 
-export const meta: Route.MetaFunction = () => [{ title: `登录 · ${SITE.name} 后台` }, { name: "robots", content: "noindex, nofollow" }];
+export const meta: Route.MetaFunction = () => [{ title: `Sign in · ${SITE.name} Admin` }, { name: "robots", content: "noindex, nofollow" }];
 
 export const headers: Route.HeadersFunction = () => ({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" });
 
@@ -62,7 +63,7 @@ function AdminLoginPage() {
           />
           {message && (
             <p role="alert" className="mt-3 text-ui-caption-lg leading-relaxed text-hot">
-              {message}
+              {t(message)}
             </p>
           )}
           <button type="submit" className={`${buttonClass("primary", "lg")} mt-5 w-full`}>
