@@ -155,6 +155,9 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
                 {t(<>由 {SITE.poweredBy.name} 驱动</>, <>Powered by {SITE.poweredBy.name}</>)}
               </a>
             )}
+            <span className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4">
+              {`v${SITE.interfaceVersion}`}
+            </span>
             <Filings className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4 hover:text-ink-3" badgeSize={10} />
           </div>
         </div>

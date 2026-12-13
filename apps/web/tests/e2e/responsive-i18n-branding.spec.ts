@@ -58,3 +58,19 @@ test("admin login page renders without horizontal overflow on mobile and desktop
     await expect(page.locator("form")).toBeVisible();
   }
 });
+
+test("English UI has no leaked Chinese characters and shows Powered by Artanovskaya", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(web.origin, { waitUntil: "networkidle" });
+  await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "en"));
+
+  for (const path of ["/", "/more", "/feedback"]) {
+    await page.goto(`${web.origin}${path}`, { waitUntil: "networkidle" });
+    const text = await page.evaluate(() => document.body.innerText.replace(/中文/g, ""));
+    const cjk = text.match(/[\u4e00-\u9fff]+/g) ?? [];
+    expect(cjk, `Leaked Chinese characters on ${path}: ${cjk.join(", ")}`).toEqual([]);
+  }
+
+  await page.goto(`${web.origin}/more`, { waitUntil: "networkidle" });
+  await expect(page.getByRole("link", { name: /Powered by Artanovskaya/i }).first()).toBeVisible();
+});

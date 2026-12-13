@@ -23,30 +23,30 @@ export const EDITION_WHEN = {
 
 export const SITE = {
   /** 站名：导航、页面标题、分享图、RSS、MCP、后台都用它。 */
-  name: "LabourLens",
+  name: process.env.SITE_NAME || "LabourLens",
   /**
    * 行业词：拼进默认说法里，比如“AI 日报”“AI 动态”。
    * 改成“法律”“HR”“黄金”之类，页面上就会变成“法律日报”“法律动态”。
    */
-  subject: "Labour Market",
+  subject: process.env.SITE_SUBJECT || "Labour Market",
   /** 首页的完整标题（浏览器标签、搜索结果）。 */
   homeTitle: "LabourLens — Labour Market Intelligence",
   /** 主题目录页（/topics）的标题。 */
   topicsTitle: "LabourLens Topics: Workforce, Hiring & Policy",
   /** 反馈表单输入框里的示例。 */
-  feedbackExample: "例如：我在搜索某个关键词时遇到……我原本想……",
+  feedbackExample: "e.g. When searching for a keyword I expected...",
   /** 反馈页标题下面的一句话。 */
-  feedbackLead: "发现 bug、想要的功能、看不顺眼的地方，都可以告诉我们。",
+  feedbackLead: "Found a bug, want a feature, or spotted something off? Let us know.",
   /** 反馈表单邮箱框里的提示。 */
-  feedbackEmailHint: "留下邮箱，我们可以回信联系你",
+  feedbackEmailHint: "Leave your email if you'd like a reply",
   /** 一句话介绍：搜索引擎、分享卡片、RSS、llms.txt 会用。 */
-  description: `从一批 AI 信源里挑出值得看的动态，把同一件事的多篇报道归到一起，${EDITION_WHEN.daily} 出一份日报。`,
+  description: `Curated labour market updates, clustered into stories with a daily briefing at ${EDITION_TIMES.daily}.`,
   /** llms.txt 里一句话介绍下面的一段详细介绍（选填）。 */
   llmsIntro: null as string | null,
   /** 一行小字：分享图、海报下方。 */
-  tagline: "值得关注的 AI 动态",
+  tagline: "Labour Market Intelligence",
   /** 搜索引擎读到的关键词（首页结构化数据）。 */
-  keywords: ["AI 资讯", "AI 新闻", "AI 日报", "AI 行业动态"] as string[],
+  keywords: ["Labour Market", "Workforce", "Hiring", "Policy"] as string[],
   /**
    * 搜索引擎站长平台的网站验证（选填）：meta 名 → 平台给的验证码，放在首页的 head 里。
    * 比如 "baidu-site-verification": "codeva-…"、"msvalidate.01": "…"。验证通过后也要留着，平台会定期复查。
@@ -57,7 +57,7 @@ export const SITE = {
   /** 界面语言（HTML lang、og:locale）。 */
   locale: "zh-CN",
   /** 站点默认时区（排程、日报时间窗口）。 */
-  timezone: "UTC",
+  timezone: process.env.SITE_TIMEZONE || "UTC",
   /** 默认域名，只在没设置 SITE_URL 时使用。 */
   defaultUrl: "https://labourlens.artanovskaya.com",
   /** 标准图标（favicon.ico、icon.png、icon-192.png、apple-icon.png、logo.svg）以外也放在网站根目录的图标，site/brand/ 里的文件名（选填）；manifest.webmanifest 或外站引用了它们时用。 */
@@ -82,8 +82,10 @@ export const SITE = {
   psb: null as string | null,
   /** 源码的 GitHub 仓库地址（选填），填了就在侧栏底部和“我的”页底部显示“GitHub 开源”。 */
   github: null as string | null,
-  /** 页脚的“由 X 驱动”（选填）：填了就在侧栏底部和“我的”页底部显示，链到它的网址。默认链回上游 AIHOT，不想要就写 null。 */
-  poweredBy: null as { name: string; url: string } | null,
+  /** 页脚的“由 X 驱动”（选填）：填了就在侧栏底部和“我的”页底部显示，链到它的网址。 */
+  poweredBy: (process.env.SITE_POWERED_BY_NAME
+    ? { name: process.env.SITE_POWERED_BY_NAME, url: process.env.SITE_POWERED_BY_URL || "https://artanovskaya.com" }
+    : { name: "Artanovskaya", url: "https://artanovskaya.com" }) as { name: string; url: string } | null,
   /** 结构化数据里的网站运营者（搜索引擎用）。 */
   organization: {
     name: "LabourLens",
@@ -98,8 +100,8 @@ export const SITE = {
 export const POLICY = {
   terms: {
     /** 页面名：导航、页脚、页面标题都用它。 */
-    name: "使用规则",
-    description: "本站网页、RSS、公开 API 与 MCP 的使用规则。",
+    name: "Terms",
+    description: "Terms of use for this site, RSS, public API, and MCP.",
     /** llms.txt 里对这一页的一句说明（选填）。 */
     covers: null as string | null,
     /** Agent 接入页的 RSS、API 两栏各自提醒的使用规则（选填）。 */
@@ -159,7 +161,7 @@ export const ABOUT = {
   /** 页面描述（搜索结果、分享卡片）。 */
   description: `关于 ${SITE.name}：${SITE.description}`,
   /** 大标题：第一行正常颜色，第二行强调色。 */
-  headline: ["AI 圈每天都有新动静，", "值得看的，只有几条。"] as [string, string],
+  headline: ["Daily market signals,", "only what matters."] as [string, string],
   /** 标题下面的一段话。{sources} 会换成实时的信源数（两边自动加空格，所以 {sources} 两边不写空格）；统计没取到时换成 sourcesFallback。 */
   lead: `${SITE.name} 替你盯着{sources}个信源：抓取、归并、打分、精选，${EDITION_WHEN.daily} 出一份日报。免费，不用注册。`,
   sourcesFallback: "十几",

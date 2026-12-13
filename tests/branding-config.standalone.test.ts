@@ -7,7 +7,7 @@ test("LabourLens site configuration has no MyHOT or AIHOT brand leaks", () => {
   assert.equal(SITE.name, "LabourLens");
   assert.equal(SITE.defaultUrl, "https://labourlens.artanovskaya.com");
   assert.equal(SITE.timezone, "UTC");
-  assert.equal(SITE.poweredBy, null);
+  assert.equal(SITE.poweredBy?.name, "Artanovskaya");
   assert.equal(SITE.mcpPrefix, "labourlens");
   assert.equal(SITE.crawlerName, "LabourLensBot/1.0");
   assert.equal(SITE.organization.name, "LabourLens");
