@@ -1,0 +1,3049 @@
+{
+  "generatedAt": "2026-12-13T09:38:05.793Z",
+  "totalUniqueStaticKeys": 455,
+  "ruCovered": 31,
+  "ruMissing": 424,
+  "coveragePercent": 7,
+  "missingKeys": [
+    {
+      "en": "Top Pick",
+      "zh": "精选",
+      "files": [
+        "apps/web/app/components/ui/Badge.tsx"
+      ]
+    },
+    {
+      "en": "Another report on this story is already in Top Picks",
+      "zh": "这件事已有另一篇入选精选",
+      "files": [
+        "apps/web/app/components/ui/Badge.tsx"
+      ]
+    },
+    {
+      "en": "Same story",
+      "zh": "同事件",
+      "files": [
+        "apps/web/app/components/ui/Badge.tsx"
+      ]
+    },
+    {
+      "en": "Clear",
+      "zh": "清空",
+      "files": [
+        "apps/web/app/components/ui/FilterSearch.tsx",
+        "apps/web/app/features/feed/Filters.tsx",
+        "apps/web/app/features/search/SearchOverlay.tsx"
+      ]
+    },
+    {
+      "en": "uppercase tracking-[0.08em]",
+      "zh": "tracking-[0.3em]",
+      "files": [
+        "apps/web/app/components/ui/Kicker.tsx",
+        "apps/web/app/features/report/IssueDots.tsx",
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "AI score",
+      "zh": "AI 评分",
+      "files": [
+        "apps/web/app/components/ui/Score.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Article removed",
+      "zh": "文章已下架",
+      "files": [
+        "apps/web/app/entry.server.tsx"
+      ]
+    },
+    {
+      "en": "Article not found",
+      "zh": "文章不存在",
+      "files": [
+        "apps/web/app/entry.server.tsx",
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "This article has been removed. Browse the latest articles instead.",
+      "zh": "这条内容已下架或撤回，可以去看看最新动态。",
+      "files": [
+        "apps/web/app/entry.server.tsx"
+      ]
+    },
+    {
+      "en": "Check the link or browse the latest articles.",
+      "zh": "可以检查链接，或去看看最新动态。",
+      "files": [
+        "apps/web/app/entry.server.tsx"
+      ]
+    },
+    {
+      "en": "Home",
+      "zh": "首页",
+      "files": [
+        "apps/web/app/entry.server.tsx"
+      ]
+    },
+    {
+      "en": "All news",
+      "zh": "全部动态",
+      "files": [
+        "apps/web/app/entry.server.tsx"
+      ]
+    },
+    {
+      "en": "X account",
+      "zh": "X 账号",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "Web page",
+      "zh": "网页",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "WeChat account",
+      "zh": "公众号",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "API",
+      "zh": "接口",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "Source",
+      "zh": "信源",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx",
+        "apps/web/app/routes/admin/content.tsx",
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "A source",
+      "zh": "一个信源",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "One story",
+      "zh": "同一件事",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "Made Top Picks",
+      "zh": "进了精选",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "Substantive and scores high enough",
+      "zh": "有信息量，分数也够",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "Didn't make Top Picks",
+      "zh": "没进精选",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "Too thin, a repeat or just marketing",
+      "zh": "信息不够、重复或只是营销",
+      "files": [
+        "apps/web/app/features/about/SignalRiver.tsx"
+      ]
+    },
+    {
+      "en": "Copy",
+      "zh": "复制",
+      "files": [
+        "apps/web/app/features/agent/CodeBlock.tsx",
+        "apps/web/app/features/item/ArticleBody.tsx"
+      ]
+    },
+    {
+      "en": "Copied",
+      "zh": "已复制",
+      "files": [
+        "apps/web/app/features/agent/CodeBlock.tsx",
+        "apps/web/app/features/item/ArticleBody.tsx"
+      ]
+    },
+    {
+      "en": "Copy manually",
+      "zh": "请手动复制",
+      "files": [
+        "apps/web/app/features/agent/CodeBlock.tsx",
+        "apps/web/app/features/item/ArticleBody.tsx"
+      ]
+    },
+    {
+      "en": "Copy the server URL",
+      "zh": "复制服务地址",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Add it to your client",
+      "zh": "加到你的客户端",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Client",
+      "zh": "客户端",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Cursor, Cherry Studio and other clients set up with JSON",
+      "zh": "Cursor、Cherry Studio 等用 JSON 配置的客户端",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Test it with your agent",
+      "zh": "让 Agent 调一次",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Tool",
+      "zh": "工具",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "What it does",
+      "zh": "能做什么",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Try asking",
+      "zh": "可以这样问",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Top picks or all news from the past 24 hours or the last 7 days",
+      "zh": "过去 24 小时或最近 7 天的精选、全部资讯",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "The top 10 trending stories right now",
+      "zh": "当前热点榜 Top 10",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "What's trending right now?",
+      "zh": "现在最热的是什么？",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "A trending story's timeline and continuously updated AI summary",
+      "zh": "一个热点事件的时间线和持续更新的综述",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "How did this story unfold?",
+      "zh": "这件事的来龙去脉？",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Limits and safety",
+      "zh": "限制与安全",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "A regular query returns up to 30 items, trending up to 10 stories, and a story timeline up to 50 entries. Asking for more gets a clear error; the limits are never quietly loosened.",
+      "zh": "普通查询最多 30 条，热点最多 10 个，事件时间线最多 50 条；超出范围会明确报错，不会自动放宽。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Headlines and summaries come from outside sources, so treat them only as reference material; the tools mark this safety boundary. Check important numbers, policies and quotes against the original.",
+      "zh": "标题和摘要来自外部信源，只能当资料；工具会标出这条安全边界。重要的数字、政策和原话，请回原文核对。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Can't connect?",
+      "zh": "连不上怎么办",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx",
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "First check that the URL is complete and that your client supports remote Streamable HTTP. If new tools are missing, refresh the tool list or reconnect.",
+      "zh": "先确认地址完整、客户端支持远程 Streamable HTTP；缺少新工具时，刷新工具列表或重新连接。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "If you get a 429 (too many requests), wait the time shown before trying again—don't retry in parallel.",
+      "zh": "收到 429 就按提示等一会儿，不要并发重试。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Works with any mainstream RSS 2.0 reader, and with automation tools like n8n and Zapier. The feed URLs won't change",
+      "zh": "兼容主流 RSS 2.0 阅读器，也能接 n8n、Zapier 这类自动化工具。地址长期不变",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "; ",
+      "zh": "；",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx",
+        "apps/web/app/routes/topic.tsx"
+      ]
+    },
+    {
+      "en": ".",
+      "zh": "。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Copy a feed URL into your reader",
+      "zh": "复制地址，用阅读器订阅",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Copy feed URL",
+      "zh": "复制地址",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Subscribe by category",
+      "zh": "按分类订阅",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Category",
+      "zh": "分类",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Summary",
+      "zh": "摘要",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Full text",
+      "zh": "全文",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "How often to refresh",
+      "zh": "刷新多快合适",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Your reader sends the ETag from its last check; if nothing has changed, it gets a tiny 304 response and skips downloading again. Refreshing every 30 minutes is plenty—faster checks won't bring newer items.",
+      "zh": "阅读器会带着上次的 ETag 来问，内容没变时只回一个很小的 304，不重复下载。30 分钟刷新一次就够，更快也拿不到新的内容。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": " For top picks, save the snapshot cursor and read changes on the next sync. For news, check the first page for updates and use the list cursor only to page back. Reuse responses for their cache lifetime. Initialize MCP once per connection when making multiple queries.",
+      "zh": " 同步精选时保存快照游标，下次从 changes 取变化。普通新闻从第一页检查更新，列表游标只用来向后翻页。同一份结果按响应缓存时间复用。用 MCP 连续查多条时，只在建立连接时初始化一次。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Anonymous GET, ready to use",
+      "zh": "匿名 GET，拿来就能用",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Your first request",
+      "zh": "第一个请求",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Filter by category",
+      "zh": "按分类筛选",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Parameter",
+      "zh": "请求参数",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Lighter and faster",
+      "zh": "用得省，也更快",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Turn on compression",
+      "zh": "开压缩",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Send the ETag",
+      "zh": "带上 ETag",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Fetch at the right pace",
+      "zh": "按节奏取",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "All endpoints",
+      "zh": "接口一览",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Path",
+      "zh": "路径",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "What it's for",
+      "zh": "用来做什么",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "How often to fetch",
+      "zh": "多久取一次",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "News",
+      "zh": "资讯",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Top picks, or all news from the last 7 days; filter by category, time window or keyword",
+      "zh": "精选或最近 7 天全部动态，可按分类、时间窗、关键词筛",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "At most once a minute",
+      "zh": "最快 1 分钟一次",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Trending and stories",
+      "zh": "热点与事件",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "A story's coverage timeline, AI summary and related stories",
+      "zh": "一个事件的报道时间线、AI 综述和相关事件",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "When needed",
+      "zh": "需要时",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Daily",
+      "zh": "日报",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "The latest Daily",
+      "zh": "最新一期日报",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "The Daily for a given date; retracted stories are removed from it",
+      "zh": "指定日期日报；撤稿会移除引用",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Once the cache expires, check for updates with the ETag",
+      "zh": "缓存过期后须带 ETag 验证更新",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Index of Daily dates",
+      "zh": "日报日期索引",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Once a day",
+      "zh": "每天一次",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Weekly and Monthly",
+      "zh": "周报与月报",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "The latest Weekly: the lead story, an overview and the week's key stories, grouped by section",
+      "zh": "最新一期周报：头条、总述和一周重点，按栏目分好",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "A given week, as an ISO week like 2026-W39; retracted stories are removed from it",
+      "zh": "指定一周，ISO 周如 2026-W39；撤稿会移除引用",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Index of Weekly issues",
+      "zh": "周报索引",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Once a week",
+      "zh": "每周一次",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "The latest Monthly",
+      "zh": "最新一期月报",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "A given month, like 2026-09",
+      "zh": "指定月份，如 2026-09",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Index of Monthly issues",
+      "zh": "月报索引",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Once a month",
+      "zh": "每月一次",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "For AI assistants",
+      "zh": "给 AI 助手",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Full top picks sync",
+      "zh": "完整精选同步",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "All current top picks, paginated so you can fetch the full set",
+      "zh": "当前全部精选，分页一次拿全",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Only the first time",
+      "zh": "只在第一次",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "What's been added, changed or dropped from top picks since",
+      "zh": "之后的新增、修改和撤选",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Every few minutes",
+      "zh": "几分钟一次",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Common recipes",
+      "zh": "常见用法",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Recipe",
+      "zh": "用法",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "When something goes wrong",
+      "zh": "出错了怎么办",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Bad parameters: fix them using the OpenAPI definition and the returned code, and don't automatically switch to a broader query. An invalid or expired cursor (outside the time window) returns invalid_cursor—start again from the first page.",
+      "zh": "参数不对：按 OpenAPI 和返回的 code 修正，不要自动换成更宽的查询。cursor 无效或滑出时间窗返回 invalid_cursor，从第一页重来。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "snapshot_required: incremental sync can't safely continue from here. Fetch a full snapshot again.",
+      "zh": "snapshot_required：增量没法安全续上，重新取一次完整快照。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Too many requests: wait as Retry-After says, and don't retry in parallel.",
+      "zh": "请求太密：按 Retry-After 等待，不要并发重试。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Back off exponentially and use your last good result in the meantime; the public service comes with no SLA.",
+      "zh": "指数退避，先用上次成功的结果；公开服务不承诺 SLA。",
+      "files": [
+        "apps/web/app/features/agent/panels.tsx"
+      ]
+    },
+    {
+      "en": "Document info",
+      "zh": "文档信息",
+      "files": [
+        "apps/web/app/features/copy/CopyPage.tsx"
+      ]
+    },
+    {
+      "en": "Me",
+      "zh": "我的",
+      "files": [
+        "apps/web/app/features/copy/CopyPage.tsx",
+        "apps/web/app/routes/changelog.tsx",
+        "apps/web/app/routes/more.tsx"
+      ]
+    },
+    {
+      "en": "Pages",
+      "zh": "分页",
+      "files": [
+        "apps/web/app/features/feed/DayList.tsx"
+      ]
+    },
+    {
+      "en": "Previous",
+      "zh": "上一页",
+      "files": [
+        "apps/web/app/features/feed/DayList.tsx",
+        "apps/web/app/features/report/format.ts"
+      ]
+    },
+    {
+      "en": "Next",
+      "zh": "下一页",
+      "files": [
+        "apps/web/app/features/feed/DayList.tsx",
+        "apps/web/app/features/report/format.ts"
+      ]
+    },
+    {
+      "en": "Same story in Top Picks: ",
+      "zh": "同一件事，精选收录的是",
+      "files": [
+        "apps/web/app/features/feed/FeedItem.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "All",
+      "zh": "全部",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx",
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/routes/admin/sources.tsx",
+        "apps/web/app/routes/changelog.tsx",
+        "apps/web/app/routes/item.tsx",
+        "apps/web/app/routes/search-busy.tsx"
+      ]
+    },
+    {
+      "en": "Filter",
+      "zh": "筛选",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx"
+      ]
+    },
+    {
+      "en": "Top Picks or All",
+      "zh": "看精选或全部",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx"
+      ]
+    },
+    {
+      "en": "Top Picks",
+      "zh": "精选",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx",
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/routes/home.tsx",
+        "apps/web/app/routes/item.tsx",
+        "apps/web/app/routes/search-busy.tsx"
+      ]
+    },
+    {
+      "en": "Filter (on)",
+      "zh": "筛选（已选）",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx"
+      ]
+    },
+    {
+      "en": "Any",
+      "zh": "不限",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx"
+      ]
+    },
+    {
+      "en": "Clear tag filter",
+      "zh": "取消标签筛选",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx"
+      ]
+    },
+    {
+      "en": "Tag filter",
+      "zh": "标签筛选",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx",
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Clear tag",
+      "zh": "取消标签",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx"
+      ]
+    },
+    {
+      "en": "Search",
+      "zh": "搜索",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx",
+        "apps/web/app/features/search/SearchOverlay.tsx"
+      ]
+    },
+    {
+      "en": "Search titles and summaries",
+      "zh": "搜索标题和摘要",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx",
+        "apps/web/app/features/search/SearchOverlay.tsx"
+      ]
+    },
+    {
+      "en": "Search titles, summaries…",
+      "zh": "搜索标题、摘要…",
+      "files": [
+        "apps/web/app/features/feed/Filters.tsx",
+        "apps/web/app/features/search/SearchOverlay.tsx"
+      ]
+    },
+    {
+      "en": "Rising",
+      "zh": "热度上升",
+      "files": [
+        "apps/web/app/features/feed/HotTopics.tsx"
+      ]
+    },
+    {
+      "en": "Cooling",
+      "zh": "热度回落",
+      "files": [
+        "apps/web/app/features/feed/HotTopics.tsx"
+      ]
+    },
+    {
+      "en": "New",
+      "zh": "新",
+      "files": [
+        "apps/web/app/features/feed/HotTopics.tsx",
+        "apps/web/app/features/hot/Delta.tsx"
+      ]
+    },
+    {
+      "en": "Steady",
+      "zh": "热度持平",
+      "files": [
+        "apps/web/app/features/feed/HotTopics.tsx",
+        "apps/web/app/features/hot/Delta.tsx"
+      ]
+    },
+    {
+      "en": "Trending now",
+      "zh": "当前热点",
+      "files": [
+        "apps/web/app/features/feed/HotTopics.tsx",
+        "apps/web/app/features/search/SearchOverlay.tsx"
+      ]
+    },
+    {
+      "en": "Full list",
+      "zh": "完整榜单",
+      "files": [
+        "apps/web/app/features/feed/HotTopics.tsx"
+      ]
+    },
+    {
+      "en": "Heat index",
+      "zh": "热度指数",
+      "files": [
+        "apps/web/app/features/feed/HotTopics.tsx",
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "heat",
+      "zh": "热度",
+      "files": [
+        "apps/web/app/features/feed/HotTopics.tsx"
+      ]
+    },
+    {
+      "en": "Couldn't load. Retry",
+      "zh": "加载失败，重试",
+      "files": [
+        "apps/web/app/features/feed/ReadingGroup.tsx",
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "Open original",
+      "zh": "打开原文",
+      "files": [
+        "apps/web/app/features/feed/ReadingGroup.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Other reports on this story",
+      "zh": "这件事的其他报道",
+      "files": [
+        "apps/web/app/features/feed/ReadingGroup.tsx"
+      ]
+    },
+    {
+      "en": "Updates and other reports on this story",
+      "zh": "这件事的进展和其他报道",
+      "files": [
+        "apps/web/app/features/feed/ReadingGroup.tsx"
+      ]
+    },
+    {
+      "en": "Updates on this story",
+      "zh": "这件事的进展",
+      "files": [
+        "apps/web/app/features/feed/ReadingGroup.tsx"
+      ]
+    },
+    {
+      "en": "Today",
+      "zh": "今天",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx",
+        "apps/web/app/features/report/format.ts"
+      ]
+    },
+    {
+      "en": "Unread only",
+      "zh": "只看未读",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "You've read all of these",
+      "zh": "这批精选都读过了",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "Couldn't load older picks. Try again below.",
+      "zh": "加载更早内容失败，点下方重试按钮继续查看。",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "Use “Load more” below for older unread picks.",
+      "zh": "点下方“加载更多”，继续看更早的未读精选。",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "No unread top picks",
+      "zh": "没有未读的精选内容",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "Turn off “Unread only” to see everything.",
+      "zh": "关掉「只看未读」可以看到全部内容。",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "No top picks match this filter yet",
+      "zh": "这个筛选下还没有精选内容",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "Loading…",
+      "zh": "加载中…",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "Load more",
+      "zh": "加载更多",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "That's everything",
+      "zh": "已经到底了",
+      "files": [
+        "apps/web/app/features/feed/Timeline.tsx"
+      ]
+    },
+    {
+      "en": "Remove from Saved",
+      "zh": "取消收藏",
+      "files": [
+        "apps/web/app/features/feed/parts.tsx",
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "Save",
+      "zh": "收藏",
+      "files": [
+        "apps/web/app/features/feed/parts.tsx",
+        "apps/web/app/features/item/ReaderTools.tsx",
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "Some sources are delayed, so the 6-hour change isn't shown right now",
+      "zh": "部分来源更新稍慢，暂不与 6 小时前对比",
+      "files": [
+        "apps/web/app/features/hot/Delta.tsx"
+      ]
+    },
+    {
+      "en": "Not comparable",
+      "zh": "暂不比较",
+      "files": [
+        "apps/web/app/features/hot/Delta.tsx"
+      ]
+    },
+    {
+      "en": "Compared with 6 hours ago",
+      "zh": "较 6 小时前",
+      "files": [
+        "apps/web/app/features/hot/Delta.tsx"
+      ]
+    },
+    {
+      "en": ", ",
+      "zh": "、",
+      "files": [
+        "apps/web/app/features/hot/Faces.tsx",
+        "apps/web/app/routes/starred.tsx",
+        "apps/web/app/routes/topics.tsx"
+      ]
+    },
+    {
+      "en": "Sources in the discussion",
+      "zh": "参与讨论的来源",
+      "files": [
+        "apps/web/app/features/hot/Faces.tsx"
+      ]
+    },
+    {
+      "en": "Code",
+      "zh": "代码",
+      "files": [
+        "apps/web/app/features/item/ArticleBody.tsx",
+        "apps/web/app/features/item/highlight.ts"
+      ]
+    },
+    {
+      "en": "Copy code",
+      "zh": "复制代码",
+      "files": [
+        "apps/web/app/features/item/ArticleBody.tsx"
+      ]
+    },
+    {
+      "en": "View full size",
+      "zh": "查看大图",
+      "files": [
+        "apps/web/app/features/item/ArticleBody.tsx",
+        "apps/web/app/features/item/MediaGallery.tsx"
+      ]
+    },
+    {
+      "en": "Link copied",
+      "zh": "链接已复制",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Couldn't copy",
+      "zh": "复制失败",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "More actions",
+      "zh": "更多操作",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/features/item/ReaderTools.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Original",
+      "zh": "原文",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/features/item/QuotedPost.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "AI brief",
+      "zh": "AI 导读",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "View on X",
+      "zh": "原推",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Can't load this page",
+      "zh": "暂时无法加载",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx",
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "The link may be wrong, or this article has been taken down.",
+      "zh": "链接可能有误，或者这篇内容已经下架。",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx"
+      ]
+    },
+    {
+      "en": "The service is busy right now. Please try again later.",
+      "zh": "服务暂时繁忙，请稍后再试。",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx"
+      ]
+    },
+    {
+      "en": "Try again",
+      "zh": "重试",
+      "files": [
+        "apps/web/app/features/item/ItemChrome.tsx"
+      ]
+    },
+    {
+      "en": "Play the video on X",
+      "zh": "打开原推播放视频",
+      "files": [
+        "apps/web/app/features/item/MediaGallery.tsx"
+      ]
+    },
+    {
+      "en": "Share as image",
+      "zh": "分享海报",
+      "files": [
+        "apps/web/app/features/item/PosterSheet.tsx",
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Couldn't create the image. Please try again later.",
+      "zh": "海报生成失败，请稍后再试。",
+      "files": [
+        "apps/web/app/features/item/PosterSheet.tsx"
+      ]
+    },
+    {
+      "en": "Long-press the image to save or share it.",
+      "zh": "长按图片保存或分享",
+      "files": [
+        "apps/web/app/features/item/PosterSheet.tsx"
+      ]
+    },
+    {
+      "en": "Long-press or right-click the image to copy it.",
+      "zh": "长按或右键图片可复制",
+      "files": [
+        "apps/web/app/features/item/PosterSheet.tsx"
+      ]
+    },
+    {
+      "en": " Save image",
+      "zh": " 保存图片",
+      "files": [
+        "apps/web/app/features/item/PosterSheet.tsx"
+      ]
+    },
+    {
+      "en": " Share",
+      "zh": " 分享",
+      "files": [
+        "apps/web/app/features/item/PosterSheet.tsx"
+      ]
+    },
+    {
+      "en": "Quoting",
+      "zh": "引用",
+      "files": [
+        "apps/web/app/features/item/QuotedPost.tsx"
+      ]
+    },
+    {
+      "en": "View the quoted post on X ",
+      "zh": "在 X 查看被引用的帖子 ",
+      "files": [
+        "apps/web/app/features/item/QuotedPost.tsx"
+      ]
+    },
+    {
+      "en": "Reading tools",
+      "zh": "阅读工具",
+      "files": [
+        "apps/web/app/features/item/ReaderTools.tsx"
+      ]
+    },
+    {
+      "en": "Saved",
+      "zh": "已收藏",
+      "files": [
+        "apps/web/app/features/item/ReaderTools.tsx",
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "Share",
+      "zh": "分享",
+      "files": [
+        "apps/web/app/features/item/ReaderTools.tsx"
+      ]
+    },
+    {
+      "en": "Part of the story",
+      "zh": "所属事件",
+      "files": [
+        "apps/web/app/features/item/StoryFollowups.tsx"
+      ]
+    },
+    {
+      "en": "See the full story",
+      "zh": "查看完整事件",
+      "files": [
+        "apps/web/app/features/item/StoryFollowups.tsx"
+      ]
+    },
+    {
+      "en": "Updates on this story ",
+      "zh": "事件后续 ",
+      "files": [
+        "apps/web/app/features/item/StoryFollowups.tsx"
+      ]
+    },
+    {
+      "en": "In this issue",
+      "zh": "本期目录",
+      "files": [
+        "apps/web/app/features/report/ReportLayout.tsx"
+      ]
+    },
+    {
+      "en": " In this issue",
+      "zh": " 本期目录",
+      "files": [
+        "apps/web/app/features/report/ReportLayout.tsx"
+      ]
+    },
+    {
+      "en": "Switch between daily, weekly and monthly",
+      "zh": "切换日报、周报、月报",
+      "files": [
+        "apps/web/app/features/report/ReportNav.tsx"
+      ]
+    },
+    {
+      "en": "Past issues",
+      "zh": "往期",
+      "files": [
+        "apps/web/app/features/report/ReportNav.tsx"
+      ]
+    },
+    {
+      "en": "Daily archive ",
+      "zh": "日报合订本 ",
+      "files": [
+        "apps/web/app/features/report/ReportNav.tsx"
+      ]
+    },
+    {
+      "en": "See the full daily archive",
+      "zh": "查看完整日报归档",
+      "files": [
+        "apps/web/app/features/report/ReportNav.tsx"
+      ]
+    },
+    {
+      "en": "Earlier",
+      "zh": "更早",
+      "files": [
+        "apps/web/app/features/report/ReportNav.tsx"
+      ]
+    },
+    {
+      "en": "Official",
+      "zh": "一手",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx",
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Original ",
+      "zh": "原文 ",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "Update",
+      "zh": "跟进",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "Overview",
+      "zh": "本期导读",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx",
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Today's",
+      "zh": "今日",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "This week's",
+      "zh": "本周",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "This month's",
+      "zh": "本月",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "Briefs",
+      "zh": "快讯",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "Front page",
+      "zh": "头版",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "Lead story",
+      "zh": "头条",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "mt-6 @[880px]:mt-7",
+      "zh": "mt-6 @[560px]:text-justify @[880px]:mt-7",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "Sections",
+      "zh": "本期版面",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "Previous and next issues",
+      "zh": "前后日报",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "In this section",
+      "zh": "本版导读",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "— End of issue —",
+      "zh": "（本期完）",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx"
+      ]
+    },
+    {
+      "en": "Daily archive",
+      "zh": "日报合订本",
+      "files": [
+        "apps/web/app/features/report/ReportPaper.tsx",
+        "apps/web/app/routes/daily-archive.tsx"
+      ]
+    },
+    {
+      "en": "Cancel",
+      "zh": "取消",
+      "files": [
+        "apps/web/app/features/search/SearchOverlay.tsx"
+      ]
+    },
+    {
+      "en": "Recent searches",
+      "zh": "最近搜索",
+      "files": [
+        "apps/web/app/features/search/SearchOverlay.tsx"
+      ]
+    },
+    {
+      "en": "Browse by topic",
+      "zh": "按主题找",
+      "files": [
+        "apps/web/app/features/search/SearchOverlay.tsx"
+      ]
+    },
+    {
+      "en": "Not enough data yet to draw a trend.",
+      "zh": "数据还在积累中，暂时画不出趋势。",
+      "files": [
+        "apps/web/app/features/story/HeatChart.tsx"
+      ]
+    },
+    {
+      "en": "Now",
+      "zh": "当前热度",
+      "files": [
+        "apps/web/app/features/story/HeatChart.tsx",
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Peak",
+      "zh": "最高热度",
+      "files": [
+        "apps/web/app/features/story/HeatChart.tsx"
+      ]
+    },
+    {
+      "en": "24-hour change",
+      "zh": "近 24 小时变化",
+      "files": [
+        "apps/web/app/features/story/HeatChart.tsx"
+      ]
+    },
+    {
+      "en": "Time range",
+      "zh": "时间范围",
+      "files": [
+        "apps/web/app/features/story/HeatChart.tsx"
+      ]
+    },
+    {
+      "en": "Heat ",
+      "zh": "热度 ",
+      "files": [
+        "apps/web/app/features/story/HeatChart.tsx"
+      ]
+    },
+    {
+      "en": "just now",
+      "zh": "刚刚",
+      "files": [
+        "apps/web/app/lib/format.ts"
+      ]
+    },
+    {
+      "en": "Top Picks RSS",
+      "zh": "精选 RSS",
+      "files": [
+        "apps/web/app/lib/seo.ts"
+      ]
+    },
+    {
+      "en": "Public API v1",
+      "zh": "公开 API v1",
+      "files": [
+        "apps/web/app/lib/seo.ts"
+      ]
+    },
+    {
+      "en": "Coverage timeline",
+      "zh": "报道时间线",
+      "files": [
+        "apps/web/app/lib/seo.ts",
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Page removed",
+      "zh": "页面已下架",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "Page not found",
+      "zh": "页面不存在",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "Skip to content",
+      "zh": "跳到正文",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "This page has been removed",
+      "zh": "这条内容已下架",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "This page has been removed or withdrawn. Browse the latest news instead.",
+      "zh": "这条内容已经下架或撤回，可以去看看最新动态。",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "The link may be wrong, or this page has been taken down.",
+      "zh": "链接可能有误，或者这条内容已经下架。",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "Something went wrong while loading this page. Reload and try again.",
+      "zh": "页面暂时无法显示，请重新加载后再试。",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "Reload",
+      "zh": "重新加载",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "Back to Top Picks",
+      "zh": "回到精选",
+      "files": [
+        "apps/web/app/root.tsx",
+        "apps/web/app/routes/feedback.tsx",
+        "apps/web/app/routes/search-busy.tsx"
+      ]
+    },
+    {
+      "en": "Browse all news",
+      "zh": "浏览全部动态",
+      "files": [
+        "apps/web/app/root.tsx"
+      ]
+    },
+    {
+      "en": "Collect",
+      "zh": "采集",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "Store",
+      "zh": "收录",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "Pick",
+      "zh": "精选",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "Publish",
+      "zh": "成刊",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "Also available via RSS, API and MCP",
+      "zh": "也可以用 RSS、API、MCP 订阅",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "Who's behind this",
+      "zh": "做这个站的人",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "If you find it useful, come join us",
+      "zh": "如果觉得有点用，欢迎加入",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "Latest top pick",
+      "zh": "最近精选",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "Terms and privacy",
+      "zh": "规则与隐私",
+      "files": [
+        "apps/web/app/routes/about.tsx"
+      ]
+    },
+    {
+      "en": "All manual actions: who, when, what changed, and why.",
+      "zh": "所有人工操作：谁、何时、改了什么、为什么。",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Action prefix, e.g. content. or source.",
+      "zh": "操作前缀，例如 content. 或 source.",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Filter by action",
+      "zh": "按操作筛选",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Subject, e.g. source:ilo",
+      "zh": "对象，例如 source:openai-blog",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Filter by subject",
+      "zh": "按对象筛选",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "No records",
+      "zh": "没有记录",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Time",
+      "zh": "时间",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Action",
+      "zh": "操作",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Subject",
+      "zh": "对象",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Actor",
+      "zh": "操作人",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Reason",
+      "zh": "原因",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Diff",
+      "zh": "变化",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Before/After",
+      "zh": "前后",
+      "files": [
+        "apps/web/app/routes/admin/audit.tsx"
+      ]
+    },
+    {
+      "en": "Find any item by ID, URL, or title to inspect its full pipeline; takedowns, summary-only, edits, and reprocessing live on the detail page.",
+      "zh": "按 ID、原文链接或标题找到任何一条内容，看它从信源到公开出口的完整链路；下架、仅摘要、人工修正和重处理都在详情页。",
+      "files": [
+        "apps/web/app/routes/admin/content.tsx"
+      ]
+    },
+    {
+      "en": "Item ID, URL, or title keyword",
+      "zh": "内容 ID、URL 或标题关键词",
+      "files": [
+        "apps/web/app/routes/admin/content.tsx"
+      ]
+    },
+    {
+      "en": "Search content",
+      "zh": "搜索内容",
+      "files": [
+        "apps/web/app/routes/admin/content.tsx"
+      ]
+    },
+    {
+      "en": "Find",
+      "zh": "查找",
+      "files": [
+        "apps/web/app/routes/admin/content.tsx"
+      ]
+    },
+    {
+      "en": "Showing latest 50",
+      "zh": "仅显示最近 50 条",
+      "files": [
+        "apps/web/app/routes/admin/content.tsx"
+      ]
+    },
+    {
+      "en": "No matches found.",
+      "zh": "没有找到。URL 会先规范化再比对；标题支持中英文片段。",
+      "files": [
+        "apps/web/app/routes/admin/content.tsx"
+      ]
+    },
+    {
+      "en": "Title",
+      "zh": "标题",
+      "files": [
+        "apps/web/app/routes/admin/content.tsx"
+      ]
+    },
+    {
+      "en": "Source banned",
+      "zh": "来源已封禁",
+      "files": [
+        "apps/web/app/routes/admin/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Email temporarily banned",
+      "zh": "邮箱已临时封禁",
+      "files": [
+        "apps/web/app/routes/admin/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Jobs, queues, source delays, and receipts/deliveries needing review. Auto-refreshes every 20s · Last checked",
+      "zh": "任务、队列、信源延迟与需要人工核对的回执和投递。每 20 秒自动刷新 · 最近检查",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Running",
+      "zh": "运行中",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Heartbeat lost",
+      "zh": "心跳中断",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "No heartbeat",
+      "zh": "无心跳",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Heartbeat",
+      "zh": "心跳",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Worker has not reported",
+      "zh": "worker 未上报心跳",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Queue backlog",
+      "zh": "队列积压",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Queued and retrying",
+      "zh": "排队与等待重试",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Failed jobs",
+      "zh": "失败的定时任务",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Failed on last run",
+      "zh": "最近一次运行失败",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Unknown receipts",
+      "zh": "回执结果未知",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Pending deliveries",
+      "zh": "投递待核实",
+      "files": [
+        "apps/web/app/routes/admin/runs.tsx"
+      ]
+    },
+    {
+      "en": "Not set",
+      "zh": "未设置",
+      "files": [
+        "apps/web/app/routes/admin/settings.tsx"
+      ]
+    },
+    {
+      "en": "Sorted by health (failing first). Open a source to preview fetches, collect manually, or adjust intervals.",
+      "zh": "列表按健康度排序：失败的在最前。点进详情可以预览抓取、手动采集、调整频率与参与方式。",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "New Source",
+      "zh": "新建信源",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Total",
+      "zh": "全部",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Enabled",
+      "zh": "启用",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Failing",
+      "zh": "失败",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Degraded",
+      "zh": "不稳定",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Name, ID, or URL",
+      "zh": "名称、ID 或地址",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Search sources",
+      "zh": "搜索信源",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Paused",
+      "zh": "暂停",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Kind",
+      "zh": "类型",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "All kinds",
+      "zh": "全部类型",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Use",
+      "zh": "用途",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "All uses",
+      "zh": "全部用途",
+      "files": [
+        "apps/web/app/routes/admin/sources.tsx"
+      ]
+    },
+    {
+      "en": "Admin password",
+      "zh": "管理员密码",
+      "files": [
+        "apps/web/app/routes/admin-login.tsx"
+      ]
+    },
+    {
+      "en": "Sign in",
+      "zh": "登录",
+      "files": [
+        "apps/web/app/routes/admin-login.tsx"
+      ]
+    },
+    {
+      "en": "For Agents",
+      "zh": "Agent 接入",
+      "files": [
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "Ways to connect",
+      "zh": "接入方式",
+      "files": [
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "Resources",
+      "zh": "接入资源",
+      "files": [
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "Tell us your platform, version and the error on the feedback page. Don't send tokens or local files.",
+      "zh": "把平台、版本和报错写在反馈页，别发 token 或本地文件。",
+      "files": [
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "Send feedback",
+      "zh": "去反馈",
+      "files": [
+        "apps/web/app/routes/agent.tsx",
+        "apps/web/app/routes/changelog.tsx",
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Service OK",
+      "zh": "服务正常",
+      "files": [
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "Service issues",
+      "zh": "服务异常",
+      "files": [
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "Version ",
+      "zh": "版本 ",
+      "files": [
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "Anonymous, read-only · No API key needed",
+      "zh": "匿名只读 · 无需 Key",
+      "files": [
+        "apps/web/app/routes/agent.tsx"
+      ]
+    },
+    {
+      "en": "2,000+",
+      "zh": "2000+",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Sort results",
+      "zh": "搜索排序",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Newest (titles and summaries)",
+      "zh": "按时间（搜标题和摘要）",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Most relevant (with full text)",
+      "zh": "按相关度（含正文）",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Nothing found",
+      "zh": "没有找到相关内容",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Try “Most relevant” to search the full text too",
+      "zh": "试试“按相关度”，连正文一起搜",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Clear filters",
+      "zh": "去掉筛选",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Try different keywords, or clear the filters.",
+      "zh": "换个说法，或者去掉筛选再试。",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Nothing here with these filters yet.",
+      "zh": "这个筛选下暂时没有内容。",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Only the first 50 pages are shown. For older news, use Search or Topics.",
+      "zh": "最多提供 50 页，更早的内容请使用搜索或主题页。",
+      "files": [
+        "apps/web/app/routes/all.tsx"
+      ]
+    },
+    {
+      "en": "Changelog",
+      "zh": "更新日志",
+      "files": [
+        "apps/web/app/routes/changelog.tsx"
+      ]
+    },
+    {
+      "en": "Important",
+      "zh": "重要",
+      "files": [
+        "apps/web/app/routes/changelog.tsx"
+      ]
+    },
+    {
+      "en": "Filter by type",
+      "zh": "按类型看",
+      "files": [
+        "apps/web/app/routes/changelog.tsx"
+      ]
+    },
+    {
+      "en": "By month",
+      "zh": "按月份",
+      "files": [
+        "apps/web/app/routes/changelog.tsx"
+      ]
+    },
+    {
+      "en": "Ideas or problems?",
+      "zh": "有想法或遇到问题",
+      "files": [
+        "apps/web/app/routes/changelog.tsx"
+      ]
+    },
+    {
+      "en": "Tell us what you’d like to see or what isn’t working for you.",
+      "zh": "想要的功能、用着不顺的地方，都可以在反馈页告诉我们。",
+      "files": [
+        "apps/web/app/routes/changelog.tsx"
+      ]
+    },
+    {
+      "en": "New features, improvements and retirements.",
+      "zh": "新功能、调整、下线，都写在这里。",
+      "files": [
+        "apps/web/app/routes/changelog.tsx"
+      ]
+    },
+    {
+      "en": "Archive",
+      "zh": "历史存档",
+      "files": [
+        "apps/web/app/routes/daily-archive.tsx"
+      ]
+    },
+    {
+      "en": "These help us sort it out faster",
+      "zh": "写清楚这几点，处理更快",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "For sources",
+      "zh": "来源方",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "If you represent one of our sources and want something corrected, taken down or shown differently, include a link to the article and let us know.",
+      "zh": "如果你是来源方，希望更正、下架或调整展示方式，写明对应的文章链接和你的诉求即可。",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "The screenshot needs to be a PNG, JPEG or WebP.",
+      "zh": "截图需要是 PNG、JPEG 或 WebP。",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Screenshots must be 5 MB or smaller.",
+      "zh": "截图原图不超过 5 MB。",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Please enter your feedback.",
+      "zh": "请写下反馈内容。",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Connection failed. Your draft is saved on this device—try sending again later.",
+      "zh": "网络不太顺，草稿已保存在本机，稍后再提交。",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Got it. Thank you",
+      "zh": "收到了，谢谢你",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Back to where you were",
+      "zh": "回到刚才的页面",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Tell us what you think",
+      "zh": "说说你的想法",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "What's on your mind?",
+      "zh": "想说点什么？",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Screenshot preview",
+      "zh": "截图预览",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Remove screenshot",
+      "zh": "移除截图",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Add a screenshot of the problem",
+      "zh": "添加一张问题截图",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "You can also paste or drop it here · ",
+      "zh": "粘贴或拖到这里也可以 · ",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Cover anything sensitive first. PNG, JPEG or WebP, up to 5 MB",
+      "zh": "请先遮盖敏感信息；PNG、JPEG 或 WebP，原图不超过 5 MB",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "Sending…",
+      "zh": "发送中…",
+      "files": [
+        "apps/web/app/routes/feedback.tsx"
+      ]
+    },
+    {
+      "en": "24-hour heat",
+      "zh": "24 小时热度",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Peak ",
+      "zh": "峰值 ",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "now",
+      "zh": "当前",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "24h ago",
+      "zh": "24 小时前",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Latest update",
+      "zh": "最新进展",
+      "files": [
+        "apps/web/app/routes/hot.tsx",
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Trending",
+      "zh": "热点",
+      "files": [
+        "apps/web/app/routes/hot.tsx",
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": " How it works",
+      "zh": " 怎么算",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Live",
+      "zh": "实时热度",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Nothing trending right now",
+      "zh": "暂时没有热点",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "No story is being discussed by enough sources yet.",
+      "zh": "还没有足够多来源共同讨论的事件。",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Top 3 by heat",
+      "zh": "热度前三",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "More trending stories",
+      "zh": "其余热点",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Also trending ",
+      "zh": "继续看 ",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Participants · 24-hour trend · Heat index",
+      "zh": "参与者 · 24 小时走势 · 热度指数",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "How is heat calculated?",
+      "zh": "热度是怎么算的？",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Learn more",
+      "zh": "了解榜单",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Hide",
+      "zh": "收起",
+      "files": [
+        "apps/web/app/routes/hot.tsx"
+      ]
+    },
+    {
+      "en": "Markdown copied",
+      "zh": "Markdown 已复制",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Couldn't copy. Open this page in a browser to export it.",
+      "zh": "复制失败，请在浏览器中打开后导出",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Published",
+      "zh": "发布时间",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Added",
+      "zh": "收录时间",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Share link",
+      "zh": "分享链接",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Copy link",
+      "zh": "复制链接",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Copy as Markdown",
+      "zh": "复制 Markdown",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Export as Markdown",
+      "zh": "导出 Markdown",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": " Contents",
+      "zh": " 目录",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Only a summary and a link to the original are available here.",
+      "zh": "本站只提供摘要与原文链接。",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Full text language",
+      "zh": "正文语言",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "The translation isn't complete yet. Switch to the original for the full text.",
+      "zh": "译文尚不完整，完整内容请切换到原文。",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Source: ",
+      "zh": "来源：",
+      "files": [
+        "apps/web/app/routes/item.tsx"
+      ]
+    },
+    {
+      "en": "Related stories",
+      "zh": "相关事件",
+      "files": [
+        "apps/web/app/routes/item.tsx",
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Tools",
+      "zh": "工具",
+      "files": [
+        "apps/web/app/routes/more.tsx"
+      ]
+    },
+    {
+      "en": "About",
+      "zh": "关于",
+      "files": [
+        "apps/web/app/routes/more.tsx"
+      ]
+    },
+    {
+      "en": "Report not found",
+      "zh": "报告不存在",
+      "files": [
+        "apps/web/app/routes/report-detail.tsx"
+      ]
+    },
+    {
+      "en": "The first issue will appear here once it's out.",
+      "zh": "第一期发布后会出现在这里。",
+      "files": [
+        "apps/web/app/routes/report-latest.tsx"
+      ]
+    },
+    {
+      "en": "Search is busy",
+      "zh": "搜索繁忙",
+      "files": [
+        "apps/web/app/routes/search-busy.tsx"
+      ]
+    },
+    {
+      "en": "A lot of people are searching right now. Try again in a few seconds—you can still browse the news as usual.",
+      "zh": "现在搜索的人比较多，稍等几秒再试。列表浏览不受影响。",
+      "files": [
+        "apps/web/app/routes/search-busy.tsx"
+      ]
+    },
+    {
+      "en": "You can search again now.",
+      "zh": "现在可以再搜一次了。",
+      "files": [
+        "apps/web/app/routes/search-busy.tsx"
+      ]
+    },
+    {
+      "en": "Search again",
+      "zh": "再搜一次",
+      "files": [
+        "apps/web/app/routes/search-busy.tsx"
+      ]
+    },
+    {
+      "en": "appearance setting applied",
+      "zh": "已沿用导入的深浅色设置",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "font setting applied",
+      "zh": "已沿用导入的字体设置",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "read history couldn't be saved (browser storage is full or unavailable)",
+      "zh": "已读记录没能保存（浏览器存储已满或不可用）",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "Couldn't put it back: Saved is full (500 items), or browser storage isn't available.",
+      "zh": "没能放回收藏：收藏已满 500 条，或浏览器存储不可用。",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "No sign-in needed: saved items are kept in this browser. They don't carry over if you clear browser data or switch devices, so export a backup before you switch.",
+      "zh": "不用登录，收藏直接存在这个浏览器里；清除浏览器数据或换设备都不会同步，换设备前可以先导出备份。",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "Import file",
+      "zh": "导入文件",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "Nothing saved yet. Select the bookmark on any story to save it here.",
+      "zh": "还没有收藏。点卡片或文章里的书签，就能收进来。",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "See Top Picks →",
+      "zh": "去看精选 →",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "This story has been taken down. It stays in Saved until you remove it.",
+      "zh": "这条内容已经下架，收藏会一直保留，直到你手动移除。",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "Only the summary of this story is available now.",
+      "zh": "这条内容现在只提供摘要。",
+      "files": [
+        "apps/web/app/routes/starred.tsx"
+      ]
+    },
+    {
+      "en": "Stories archive",
+      "zh": "事件档案",
+      "files": [
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": "Active",
+      "zh": "进行中",
+      "files": [
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": "Developing",
+      "zh": "持续跟踪",
+      "files": [
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": "Stories",
+      "zh": "事件档案",
+      "files": [
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": "Back to Trending",
+      "zh": "返回热点榜",
+      "files": [
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": "Multi-source event archive",
+      "zh": "多信源事件归档",
+      "files": [
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": "No multi-source stories yet",
+      "zh": "暂时还没有多信源事件",
+      "files": [
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": "Stories covered by multiple independent sources will be archived here.",
+      "zh": "有多个来源共同报道的事件会归档在这里。",
+      "files": [
+        "apps/web/app/routes/stories.tsx"
+      ]
+    },
+    {
+      "en": "Story not found",
+      "zh": "事件不存在",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Hide summary",
+      "zh": "收起摘要",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Show summary",
+      "zh": "展开摘要",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "All reports",
+      "zh": "全部报道",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Top picks",
+      "zh": "精选报道",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "AI summary",
+      "zh": "AI 综述",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Written by AI from the coverage",
+      "zh": "AI 根据报道生成",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Story summary",
+      "zh": "事件摘要",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Report excerpt",
+      "zh": "报道摘要",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Breadcrumb",
+      "zh": "位置",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Story details",
+      "zh": "事件详情",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Trending story",
+      "zh": "热点事件",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Story sections",
+      "zh": "事件内容导航",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Heat",
+      "zh": "热度走势",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "The story so far",
+      "zh": "先了解这件事",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "No summary yet. Start with the coverage timeline below.",
+      "zh": "暂时还没有综述，先看下面的报道时间线。",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Updates",
+      "zh": "事件进展",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Sort updates",
+      "zh": "事件进展排序",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Newest first",
+      "zh": "最新在前",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Oldest first",
+      "zh": "最早在前",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": ": ",
+      "zh": "：",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Follow the coverage to see the story from different sides.",
+      "zh": "沿着报道，了解事件的不同侧面。",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Sort coverage timeline",
+      "zh": "报道时间线排序",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Filter reports",
+      "zh": "报道筛选",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "No reports match this filter.",
+      "zh": "这个筛选下没有报道。",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Heat over time",
+      "zh": "本事件热度走势",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Same storyline",
+      "zh": "同一故事线",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Why it's trending",
+      "zh": "为什么热",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Some sources haven't updated fully recently, so the actual discussion may be larger.",
+      "zh": "部分来源近期更新不完整，实际讨论范围可能更大。",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Straight from those involved",
+      "zh": "直接了解当事方的说法",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Show all official reports in the timeline",
+      "zh": "在时间线筛选全部官方报道",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Topics",
+      "zh": "主题",
+      "files": [
+        "apps/web/app/routes/story.tsx",
+        "apps/web/app/routes/topics.tsx"
+      ]
+    },
+    {
+      "en": "About this story",
+      "zh": "事件记录",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Last updated",
+      "zh": "最近更新",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "All the reports on this story are gathered here, and new updates will be added as they come.",
+      "zh": "同一事件的报道集中在这里，新的进展会继续补充。",
+      "files": [
+        "apps/web/app/routes/story.tsx"
+      ]
+    },
+    {
+      "en": "Topic not found",
+      "zh": "主题不存在",
+      "files": [
+        "apps/web/app/routes/topic.tsx"
+      ]
+    },
+    {
+      "en": "No top picks on this topic yet",
+      "zh": "这个主题暂时还没有精选内容",
+      "files": [
+        "apps/web/app/routes/topic.tsx"
+      ]
+    },
+    {
+      "en": "No new top picks in the last 30 days",
+      "zh": "近 30 天暂无新精选",
+      "files": [
+        "apps/web/app/routes/topics.tsx"
+      ]
+    }
+  ]
+}

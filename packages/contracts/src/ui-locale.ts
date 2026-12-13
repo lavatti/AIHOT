@@ -36,3 +36,13 @@ export function uiTranslator(ui: UiLocale): Translate {
     return ui === "zh" ? a : ui === "ru" ? russian(b) : b;
   }) as Translate;
 }
+
+const ruPluralRules = new Intl.PluralRules("ru");
+
+/** Selects Russian plural form (1 статья / 2 статьи / 5 статей) via standard Intl.PluralRules. */
+export function pluralRu(n: number, one: string, few: string, many: string): string {
+  const cat = ruPluralRules.select(n);
+  if (cat === "one") return one;
+  if (cat === "few") return few;
+  return many;
+}
