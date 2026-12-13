@@ -9,7 +9,7 @@ export function Wordmark({ size = 24, className = "", title = SITE.name }: { siz
       <span aria-hidden="true" className="inline-flex flex-col">
         <span>{SITE.name}</span>
         {SITE.subtitle && (
-          <span className="mt-[0.22em] w-full font-mono text-[0.34em] font-medium tracking-[0.06em] text-ink-3 [text-align-last:justify]">
+          <span className="mt-[0.24em] font-sans text-[0.46em] font-semibold tracking-[0.04em] text-ink-2">
             {SITE.subtitle}
           </span>
         )}
