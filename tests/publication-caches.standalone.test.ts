@@ -166,16 +166,16 @@ test("the listener epoch counts transitions, including a disconnect and reconnec
 });
 
 test("topic matching follows the SQL membership cases and directory order", () => {
-  const topics = ["agent", "meta", "anthropic"].map(slug => findTopic(slug)!);
+  const topics = ["hiring-trends", "ilo", "oecd"].map(slug => findTopic(slug)!);
   const cases: Array<[string, string | null, string[], string[]]> = [
-    ["", null, ["Agent"], ["agent"]],
-    ["Anthropic Agent", null, [], []],
-    ["", null, ["entity:anthropic"], ["anthropic"]],
-    ["Unrelated", null, ["entity:anthropic", "entity:openai"], []],
-    ["Unrelated", "ANTHROPIC launches a model", ["entity:anthropic", "entity:openai"], ["anthropic"]],
-    ["Metadata", null, ["entity:meta", "entity:openai"], []],
-    ["发布Meta的新模型", null, ["entity:meta", "entity:openai"], ["meta"]],
-    ["Future", null, ["Agent", "entity:anthropic"], ["anthropic", "agent"]],
+    ["", null, ["Hiring & Layoffs"], ["hiring-trends"]],
+    ["ILO report", null, [], []],
+    ["", null, ["entity:ilo"], ["ilo"]],
+    ["Unrelated", null, ["entity:ilo", "entity:oecd"], []],
+    ["Unrelated", "ILO publishes annual outlook", ["entity:ilo", "entity:oecd"], ["ilo"]],
+    ["Metadata", null, ["entity:oecd", "entity:ilo"], []],
+    ["OECD labour outlook", null, ["entity:oecd", "entity:ilo"], ["oecd"]],
+    ["Future", null, ["Hiring & Layoffs", "entity:ilo"], ["ilo", "hiring-trends"]],
   ];
   for (const [title, originalTitle, tags, expected] of cases) {
     assert.deepEqual(matchTopicSlugs({ title, originalTitle, tags }, topics), expected);
