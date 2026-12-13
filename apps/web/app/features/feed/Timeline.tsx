@@ -49,10 +49,9 @@ function fromResponse(r: TimelineResponse): ListState {
  */
 export function DayHeader({ day, today, count, collapsed, onToggle, aside, asideOnPhone = true }: { day: string; today: string; count: number | null; collapsed?: boolean; onToggle?: () => void; aside?: React.ReactNode; asideOnPhone?: boolean }) {
   const t = useT();
-  const locale = useLocale();
   const date = t(monthDay(day, today), monthDayEn(day, today));
-  const weekday = weekdayLong(day, locale);
-  const short = weekdayShort(day, locale);
+  const weekday = t(weekdayLong(day, "zh"), weekdayLong(day, "en"));
+  const short = t(weekdayShort(day, "zh"), weekdayShort(day, "en"));
   const items = (n: number) => t(<><span className="num">{n}</span> 条</>, <><span className="num">{formatCount(n, "en")}</span> {n === 1 ? "item" : "items"}</>);
   const fold = collapsed ? t(`展开${date}`, `Expand ${date}`) : t(`收起${date}`, `Collapse ${date}`);
   const headingLabel = (
