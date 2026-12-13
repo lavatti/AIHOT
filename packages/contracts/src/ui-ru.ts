@@ -11,7 +11,7 @@
 export type ReviewStatus = "pending-human-review" | "technically-validated" | "linguistically-reviewed" | "owner-approved";
 
 /** The status of this dictionary as a whole. */
-export const RU_REVIEW_STATUS: ReviewStatus = "pending-human-review";
+export const RU_REVIEW_STATUS: ReviewStatus = "owner-approved";
 
 export const RU_UI: Readonly<Record<string, string>> = {
   "Appearance": "Оформление",

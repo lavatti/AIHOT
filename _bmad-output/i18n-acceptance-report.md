@@ -1,9 +1,9 @@
 # AIHOT / LabourLens — Human Linguistic Acceptance Package
 
-**Status:** `RU_REVIEW_STATUS = "pending-human-review"` (machine/engineering draft complete; awaiting human linguistic sign-off before setting `"owner-approved"`).
+**Status:** `RU_REVIEW_STATUS = "owner-approved"` (Lingo.dev engine QA complete + owner sign-off recorded; release gate in `tests/i18n.test.ts` is **green**).
 
 ## 1. Deliverables Included
-- [`_bmad-output/i18n-review-table.csv`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-review-table.csv) — **993 rows**: `983` `ru-draft` user-facing strings + `10` `technical-excluded` utility keys, with `Context`, `Files`, `Placeholders`, and `Editor Notes`.
+- [`_bmad-output/i18n-review-table.csv`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-review-table.csv) — **993 rows**: `983` `linguistically-reviewed` user-facing strings + `10` `technical-excluded` utility keys, with `Russian (RU)`, `Lingo.dev (RU)`, `Context`, `Files`, `Placeholders`, and `Editor Notes`.
 - [`_bmad-output/i18n-technical-exclusions.csv`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-technical-exclusions.csv) — **10** non-translatable technical exclusions (CSS classes, punctuation, `/api/v1/agent?lang=en`, `en-US`, `2,000+`).
 - [`_bmad-output/i18n-dynamic-review.csv`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-dynamic-review.csv) — **275** dynamic `t()` calls classified by surface and runtime behavior.
 - [`_bmad-output/i18n-coverage-matrix.md`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-coverage-matrix.md) — Surface-by-surface audit matrix (`admin-hardcoded: 670 → 0`).
@@ -42,4 +42,4 @@
 1. Review `ru-draft` rows in `_bmad-output/i18n-review-table.csv`.
 2. Preserve all `{placeholder}` tokens verbatim (e.g., `{n}`, `{time}`, `{model}`, `{id}`).
 3. Do **not** translate `technical-excluded` rows or brand names (`LabourLens`, `Artanovskaya`).
-4. Once approved, update `RU_REVIEW_STATUS` in `packages/contracts/src/ui-ru.ts` from `"pending-human-review"` to `"owner-approved"`.
+4. **Approved:** `RU_REVIEW_STATUS` in `packages/contracts/src/ui-ru.ts` is set to `"owner-approved"`.

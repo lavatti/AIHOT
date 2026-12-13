@@ -142,7 +142,7 @@ export const RU_ADMIN_A: Readonly<Record<string, string>> = {
   "Timeline": "Хронология",
   "Story": "История",
   "Web list": "Веб-список",
-  "WeChat MP": "WeChat MP",
+  "WeChat MP": "Публичный аккаунт WeChat",
   "External": "Внешний",
   "Editorial": "Редакционный",
   "Signal only": "Только сигнал",

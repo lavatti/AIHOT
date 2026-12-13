@@ -72,7 +72,7 @@ export const RU_ADMIN_D: Readonly<Record<string, string>> = {
   "All suggestions": "Все предложения",
   "No matching feedback": "Нет подходящих отзывов",
   "Feedback bans": "Блокировки отзывов",
-  "Email": "Email",
+  "Email": "Электронная почта",
   "{time} auto-expires": "Автоснятие {time}",
   "Auto-expires {time}": "Автоснятие {time}",
   "Unbanned": "Разблокировано",
