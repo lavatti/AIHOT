@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useLocation } from "react-router";
+import { useLocation, useRouteLoaderData } from "react-router";
 import { IntentLink } from "../ui/IntentLink";
 import { useContainedScroll } from "../ui/Page";
 import { SITE } from "@aihot/site";
@@ -95,6 +95,7 @@ function Rail({ dot }: { dot: boolean }) {
 
 export function Sidebar({ changelogVersion }: { changelogVersion: string | null }) {
   const dot = useChangelogDot(changelogVersion);
+  const rootData = useRouteLoaderData("root") as { commit?: string | null } | undefined;
   const pathname = pagePath(useLocation().pathname);
   const locale = useLocale();
   const t = useT();
@@ -156,7 +157,7 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
               </a>
             )}
             <span className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4">
-              {`v${SITE.interfaceVersion}`}
+              {`v${SITE.interfaceVersion}`}{rootData?.commit ? <span data-testid="build-commit"> · {rootData.commit}</span> : null}
             </span>
             <Filings className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4 hover:text-ink-3" badgeSize={10} />
           </div>

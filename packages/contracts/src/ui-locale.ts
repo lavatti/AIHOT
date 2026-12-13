@@ -4,6 +4,7 @@
 import type { Phrase, Translate } from "./i18n.ts";
 import { RU_UI } from "./ui-ru.ts";
 import { RU_UI_EXTENDED } from "./ui-ru-extended.ts";
+import { RU_UI_BULK } from "./ui-ru-bulk.ts";
 
 export const UI_LOCALES = ["en", "ru", "zh"] as const;
 export type UiLocale = (typeof UI_LOCALES)[number];
@@ -23,6 +24,7 @@ const russian = (english: unknown): unknown => {
   if (typeof english !== "string") return english;
   if (Object.hasOwn(RU_UI, english)) return RU_UI[english];
   if (Object.hasOwn(RU_UI_EXTENDED, english)) return RU_UI_EXTENDED[english];
+  if (Object.hasOwn(RU_UI_BULK, english)) return RU_UI_BULK[english];
   return english;
 };
 

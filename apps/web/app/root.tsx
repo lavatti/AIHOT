@@ -38,7 +38,8 @@ export function loader({ request, context }: Route.LoaderArgs) {
     const headers = m.root?.documentHeaders?.(request);
     if (headers) context.set(documentRead, { ...context.get(documentRead), ...headers });
   }
-  return { changelogVersion: latestVersion, release: process.env.AIHOT_RELEASE ?? null };
+  const sha = process.env.AIHOT_COMMIT_SHA?.trim();
+  return { changelogVersion: latestVersion, release: process.env.AIHOT_RELEASE ?? null, commit: sha && sha !== "unknown" ? sha.slice(0, 7) : null };
 }
 
 export const shouldRevalidate: ShouldRevalidateFunction = () => false;

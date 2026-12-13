@@ -4,6 +4,7 @@ import { edgeTtl } from "../lib/api.server";
 import { pageMeta } from "../lib/seo";
 import { prepareCopy } from "../lib/site-copy";
 import { CopyPage, LegalFooterLinks } from "../features/copy/CopyPage";
+import { useT } from "../lib/i18n";
 import type { Screen } from "../components/shell/screens";
 import { webModules } from "../site-modules";
 
@@ -20,6 +21,7 @@ export function meta() {
 }
 
 export default function TermsPage() {
+  const t = useT();
   return (
     <CopyPage
       doc={TERMS.doc}
@@ -28,8 +30,8 @@ export default function TermsPage() {
       footer={
         <LegalFooterLinks
           links={[
-            { to: "/privacy", label: "隐私说明" },
-            { to: "/agent", label: "Agent 接入页" },
+            { to: "/privacy", label: t("隐私说明", "Privacy") },
+            { to: "/agent", label: t("Agent 接入页", "Agent guide") },
             ...webModules().flatMap((m) => m.termsLinks ?? []),
           ]}
           note={`${POLICY.terms.name} ${TERMS.doc.meta["版本"] ?? ""} · ${TERMS.doc.meta["生效日期"] ?? ""}`}

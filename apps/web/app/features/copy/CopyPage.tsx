@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { CopyDocument, RenderedCopy } from "../../lib/markdown";
+import { COPY_KEY_LABELS_EN, type CopyDocument, type RenderedCopy } from "../../lib/markdown";
 import { ArticleLayout, RailSection } from "../../components/ui/Page";
 import { PhoneBar } from "../../components/shell/PhoneBar";
 import { Link } from "../../lib/link";
@@ -20,7 +20,7 @@ export function CopyPage({ doc, rendered, eyebrow, footer }: { doc: CopyDocument
       <dl className="space-y-2 text-ui-caption-lg">
         {facts.map((k) => (
           <div key={k}>
-            <dt className="text-ink-4">{k}</dt>
+            <dt className="text-ink-4">{t(k, COPY_KEY_LABELS_EN[k] ?? k)}</dt>
             <dd className="mt-0.5 text-ink-2">{doc.meta[k]}</dd>
           </div>
         ))}
