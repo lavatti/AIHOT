@@ -39,7 +39,7 @@ for (const root of ROOTS) {
     const lines = readFileSync(file, "utf8").split("\n");
     lines.forEach((line, idx) => {
       const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith("//") || trimmed.startsWith("*")) return;
+      if (!trimmed || trimmed.startsWith("//") || trimmed.startsWith("*") || trimmed.startsWith("/*") || trimmed.startsWith("{/*")) return;
       if (!CJK_RE.test(trimmed)) return;
 
       summary.filesWithCjk.add(file);

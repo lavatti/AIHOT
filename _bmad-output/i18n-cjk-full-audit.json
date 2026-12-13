@@ -1,23 +1,17 @@
 {
-  "generatedAt": "2026-12-13T08:16:54.119Z",
+  "generatedAt": "2026-12-13T08:20:14.594Z",
   "totalFilesScanned": 189,
-  "filesWithCjkCount": 111,
-  "totalCjkLines": 1894,
+  "filesWithCjkCount": 103,
+  "totalCjkLines": 1713,
   "byCategory": {
     "t-call": 724,
-    "site-config": 122,
-    "industry-pack": 314,
+    "site-config": 36,
+    "industry-pack": 301,
     "admin-hardcoded": 554,
-    "public-hardcoded": 150,
-    "contracts": 30
+    "public-hardcoded": 80,
+    "contracts": 18
   },
   "findings": [
-    {
-      "file": "apps/web/app/components/shell/BackLink.tsx",
-      "line": 19,
-      "category": "public-hardcoded",
-      "snippet": "/** When true (default), names the previous screen from history (\"返回模型榜\"); when false, uses plain \"返回\" / \"Back\". */"
-    },
     {
       "file": "apps/web/app/components/shell/BackLink.tsx",
       "line": 31,
@@ -35,12 +29,6 @@
       "line": 82,
       "category": "t-call",
       "snippet": "aria-label={t(\"回到顶部\", \"Back to top\")}"
-    },
-    {
-      "file": "apps/web/app/components/shell/FontSelect.tsx",
-      "line": 5,
-      "category": "public-hardcoded",
-      "snippet": "/** The reader's font: the site's default or the browser's own (我的 page and the desktop 更多 menu). */"
     },
     {
       "file": "apps/web/app/components/shell/FontSelect.tsx",
@@ -98,12 +86,6 @@
     },
     {
       "file": "apps/web/app/components/shell/MoreMenu.tsx",
-      "line": 92,
-      "category": "public-hardcoded",
-      "snippet": "{/* Its row opens the account panel and the menu steps aside. Focus moves to 更多 within the same"
-    },
-    {
-      "file": "apps/web/app/components/shell/MoreMenu.tsx",
       "line": 103,
       "category": "t-call",
       "snippet": "<Row label={t(\"外观\", \"Appearance\")}>"
@@ -125,24 +107,6 @@
       "line": 115,
       "category": "t-call",
       "snippet": "<Row label={t(\"版本\", \"Edition\")}>"
-    },
-    {
-      "file": "apps/web/app/components/shell/PhoneBar.tsx",
-      "line": 15,
-      "category": "public-hardcoded",
-      "snippet": "/** What the button says then; otherwise it names the page behind, or reads \"返回\". */"
-    },
-    {
-      "file": "apps/web/app/components/shell/PhoneBar.tsx",
-      "line": 24,
-      "category": "public-hardcoded",
-      "snippet": "/** Always shown in the middle instead of the title (精选 | 全部). */"
-    },
-    {
-      "file": "apps/web/app/components/shell/PhoneBar.tsx",
-      "line": 61,
-      "category": "public-hardcoded",
-      "snippet": "/** \"‹ 精选\": back through the reader's history, or to the page's parent when it was opened directly. */"
     },
     {
       "file": "apps/web/app/components/shell/PhoneBar.tsx",
@@ -185,12 +149,6 @@
       "line": 114,
       "category": "t-call",
       "snippet": "<nav ref={navRef} className={`scrollbar-thin -mx-1 flex-1 overflow-y-auto px-1 short:flex-none short:overflow-visible ${navOverscroll}`} ari"
-    },
-    {
-      "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 135,
-      "category": "public-hardcoded",
-      "snippet": "{/* GitHub keeps its mark on the left; the account and the settings sit under 更多 beside it. */}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
@@ -242,21 +200,9 @@
     },
     {
       "file": "apps/web/app/components/shell/ThemeSwitch.tsx",
-      "line": 16,
-      "category": "public-hardcoded",
-      "snippet": "/** Three-way appearance switch (dark / follow the system / light) with a sliding thumb; `compact` for the 更多 menu. */"
-    },
-    {
-      "file": "apps/web/app/components/shell/ThemeSwitch.tsx",
       "line": 47,
       "category": "t-call",
       "snippet": "<div role=\"radiogroup\" aria-label={t(\"外观\", \"Appearance\")} className={`relative grid ${compact ? \"h-7\" : \"h-[34px]\"} grid-cols-3 rounded-full"
-    },
-    {
-      "file": "apps/web/app/components/shell/nav.ts",
-      "line": 25,
-      "category": "public-hardcoded",
-      "snippet": "/** A sidebar section; one without a title sits apart by a line (the last one: \"更多\" there would name the 更多 menu below it). */"
     },
     {
       "file": "apps/web/app/components/shell/nav.ts",
@@ -344,12 +290,6 @@
     },
     {
       "file": "apps/web/app/components/shell/nav.ts",
-      "line": 100,
-      "category": "public-hardcoded",
-      "snippet": "/** A sidebar entry is lit on its pages and the ones it covers (日报 also covers weekly and monthly reports). */"
-    },
-    {
-      "file": "apps/web/app/components/shell/nav.ts",
       "line": 142,
       "category": "t-call",
       "snippet": "{ key: \"featured\", to: \"/\", label: L(\"精选\", \"Top Picks\"), icon: IconBolt },"
@@ -374,39 +314,9 @@
     },
     {
       "file": "apps/web/app/components/shell/nav.ts",
-      "line": 148,
-      "category": "public-hardcoded",
-      "snippet": "/** The tab bar: the engine's, the modules' before 我的. */"
-    },
-    {
-      "file": "apps/web/app/components/shell/nav.ts",
       "line": 162,
       "category": "t-call",
       "snippet": "return [...all.slice(0, at), { key: \"all\", to: \"/all\", label: L(\"全部\", \"All\"), icon: IconList }, ...all.slice(at)];"
-    },
-    {
-      "file": "apps/web/app/components/shell/nav.ts",
-      "line": 165,
-      "category": "public-hardcoded",
-      "snippet": "/** A rail entry is lit on its pages; 我的 also on the pages that sit under it on phones. */"
-    },
-    {
-      "file": "apps/web/app/components/shell/screens.ts",
-      "line": 16,
-      "category": "public-hardcoded",
-      "snippet": "/** Short name for back buttons that lead to this page (精选, 热点, 收藏 …), or one that depends on the"
-    },
-    {
-      "file": "apps/web/app/components/ui/Badge.tsx",
-      "line": 15,
-      "category": "public-hardcoded",
-      "snippet": "/** Small label next to a source or title: 精选, statuses and counts. */"
-    },
-    {
-      "file": "apps/web/app/components/ui/Badge.tsx",
-      "line": 25,
-      "category": "public-hardcoded",
-      "snippet": "/** The \"精选\" mark on a report. */"
     },
     {
       "file": "apps/web/app/components/ui/Badge.tsx",
@@ -425,12 +335,6 @@
       "line": 22,
       "category": "t-call",
       "snippet": "<button type=\"button\" aria-label={t(\"清空\", \"Clear\")} onClick={() => { onChange(\"\"); ref.current?.focus(); }}"
-    },
-    {
-      "file": "apps/web/app/components/ui/Kicker.tsx",
-      "line": 4,
-      "category": "public-hardcoded",
-      "snippet": "/** A small spaced label in the accent, led by a short bar: 头条, 今日看点, 关于本站. English spells it in capitals, barely spaced. */"
     },
     {
       "file": "apps/web/app/components/ui/Lightbox.tsx",
@@ -458,12 +362,6 @@
     },
     {
       "file": "apps/web/app/components/ui/OutlineSheet.tsx",
-      "line": 14,
-      "category": "public-hardcoded",
-      "snippet": "/** On the right: how much the section holds (\"5 件\"). */"
-    },
-    {
-      "file": "apps/web/app/components/ui/OutlineSheet.tsx",
       "line": 23,
       "category": "t-call",
       "snippet": "<Sheet open={open} onClose={onClose} title={title ?? t(\"目录\", \"Contents\")}>"
@@ -473,18 +371,6 @@
       "line": 44,
       "category": "t-call",
       "snippet": "{on ? <span className=\"shrink-0 text-ui-caption-md font-semibold\">{t(\"正在读\", \"Now reading\")}</span> : o.note && <span className=\"num shrink-0"
-    },
-    {
-      "file": "apps/web/app/components/ui/Page.tsx",
-      "line": 89,
-      "category": "public-hardcoded",
-      "snippet": "/** \"完整榜单 →\" style link used in card headers and action footers; `className` adds layout or hit-area rules. */"
-    },
-    {
-      "file": "apps/web/app/components/ui/Score.tsx",
-      "line": 19,
-      "category": "public-hardcoded",
-      "snippet": "/** \"AI 评分 · 88\" on desktop cards; `compact` keeps only the number (phones). */"
     },
     {
       "file": "apps/web/app/components/ui/Score.tsx",
@@ -539,12 +425,6 @@
       "line": 71,
       "category": "t-call",
       "snippet": "<a href={en ? \"/en\" : \"/\"}>{t(\"首页\", \"Home\")}</a><a href={en ? \"/en/all\" : \"/all\"}>{t(\"全部动态\", \"All news\")}</a>"
-    },
-    {
-      "file": "apps/web/app/features/about/SignalRiver.tsx",
-      "line": 23,
-      "category": "public-hardcoded",
-      "snippet": "/** Stage boundaries as fractions of the width: 采集 | 归并 | 精选 | 成刊. */"
     },
     {
       "file": "apps/web/app/features/about/SignalRiver.tsx",
@@ -941,12 +821,6 @@
       "line": 115,
       "category": "t-call",
       "snippet": "t(<>还连不上：把客户端名称、版本和报错写到<Link viewTransition to=\"/feedback\" className={link}>反馈页</Link>。</>, <>Still stuck? Send your client's name, version "
-    },
-    {
-      "file": "apps/web/app/features/agent/panels.tsx",
-      "line": 125,
-      "category": "public-hardcoded",
-      "snippet": "/** One report's entries, as the feed descriptions name them: \"大事\" / \"top stories\". */"
     },
     {
       "file": "apps/web/app/features/agent/panels.tsx",
@@ -1388,18 +1262,6 @@
     },
     {
       "file": "apps/web/app/features/feed/FeedItem.tsx",
-      "line": 30,
-      "category": "public-hardcoded",
-      "snippet": "/** Show category and tags under the text (全部动态, topics, search). */"
-    },
-    {
-      "file": "apps/web/app/features/feed/FeedItem.tsx",
-      "line": 70,
-      "category": "public-hardcoded",
-      "snippet": "{/* Every pick wears its badge, also in lists made only of picks (精选, a topic): the card looks the same wherever it appears. */}"
-    },
-    {
-      "file": "apps/web/app/features/feed/FeedItem.tsx",
       "line": 94,
       "category": "t-call",
       "snippet": "</p> : <IntentLink viewTransition to={`/items/${item.id}`} onClick={open} aria-label={t(`查看 ${item.x!.authorName} 的帖子`, `View ${item.x!.auth"
@@ -1490,12 +1352,6 @@
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 169,
-      "category": "public-hardcoded",
-      "snippet": "/** Desktop: beside a tag list's title (#标签), the way back to the list without it (phones have the chip above). */"
-    },
-    {
-      "file": "apps/web/app/features/feed/Filters.tsx",
       "line": 176,
       "category": "t-call",
       "snippet": "<Link to={to} rel={to.includes(\"?\") ? \"nofollow\" : undefined} aria-label={shown ? t(`取消标签：${shown}`, `Clear tag: ${shown}`) : t(\"取消标签筛选\", \"C"
@@ -1523,12 +1379,6 @@
       "line": 254,
       "category": "t-call",
       "snippet": "aria-label={t(\"清空\", \"Clear\")}"
-    },
-    {
-      "file": "apps/web/app/features/feed/HotTopics.tsx",
-      "line": 15,
-      "category": "public-hardcoded",
-      "snippet": "/** Where the heat is heading, as a small arrow (a \"新\" mark for a story new to the ranking). */"
     },
     {
       "file": "apps/web/app/features/feed/HotTopics.tsx",
@@ -1601,18 +1451,6 @@
       "line": 134,
       "category": "t-call",
       "snippet": "if (error) return <button type=\"button\" onClick={onRetry} className=\"min-h-11 py-1 text-ui-caption-lg text-hot lg:min-h-0 touch:min-h-11\">{t"
-    },
-    {
-      "file": "apps/web/app/features/feed/ReadingGroup.tsx",
-      "line": 138,
-      "category": "public-hardcoded",
-      "snippet": "/** \"N 条进展\": the event's other developments of the day, each at the time it was first reported. */"
-    },
-    {
-      "file": "apps/web/app/features/feed/ReadingGroup.tsx",
-      "line": 173,
-      "category": "public-hardcoded",
-      "snippet": "/** \"另外 N 家也报道了\": the other reports of the news the card stands for, behind a toggle. `listed`: reports the card already names. */"
     },
     {
       "file": "apps/web/app/features/feed/ReadingGroup.tsx",
@@ -1694,12 +1532,6 @@
     },
     {
       "file": "apps/web/app/features/feed/Timeline.tsx",
-      "line": 414,
-      "category": "public-hardcoded",
-      "snippet": "/** The foot of a paged list: loading, retry, \"加载更多\" after a few automatic pages, or the end. */"
-    },
-    {
-      "file": "apps/web/app/features/feed/Timeline.tsx",
       "line": 422,
       "category": "t-call",
       "snippet": "<RingMark className=\"size-4 text-accent\" spinning /> {t(\"加载中…\", \"Loading…\")}"
@@ -1727,18 +1559,6 @@
       "line": 44,
       "category": "t-call",
       "snippet": "<Wrapper key={`${m.url}#${i}`} {...(m.kind === \"image\" ? { type: \"button\" as const, \"aria-label\": t(`查看图片${m.alt ? `：${m.alt}` : \"\"}`, `View"
-    },
-    {
-      "file": "apps/web/app/features/feed/parts.tsx",
-      "line": 63,
-      "category": "public-hardcoded",
-      "snippet": "/** Whether an item is in this browser's 收藏, a toggle, and a counter that bumps when it is added. */"
-    },
-    {
-      "file": "apps/web/app/features/feed/parts.tsx",
-      "line": 77,
-      "category": "public-hardcoded",
-      "snippet": "/** Bookmark toggle kept in this browser (收藏): 26px, or sized by `className`. */"
     },
     {
       "file": "apps/web/app/features/feed/parts.tsx",
@@ -1850,12 +1670,6 @@
     },
     {
       "file": "apps/web/app/features/item/ItemChrome.tsx",
-      "line": 51,
-      "category": "public-hardcoded",
-      "snippet": "/** 分享: the system share sheet where there is one; otherwise, or when it fails other than by the reader cancelling, the link is copied. */"
-    },
-    {
-      "file": "apps/web/app/features/item/ItemChrome.tsx",
       "line": 65,
       "category": "t-call",
       "snippet": "notify(t(\"链接已复制\", \"Link copied\"));"
@@ -1865,12 +1679,6 @@
       "line": 67,
       "category": "t-call",
       "snippet": "notify(t(\"复制失败\", \"Couldn't copy\"), true);"
-    },
-    {
-      "file": "apps/web/app/features/item/ItemChrome.tsx",
-      "line": 107,
-      "category": "public-hardcoded",
-      "snippet": "{/* 更多 is there while loading too, so the bar does not change when the article arrives. */}"
     },
     {
       "file": "apps/web/app/features/item/ItemChrome.tsx",
@@ -2108,18 +1916,6 @@
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 35,
-      "category": "public-hardcoded",
-      "snippet": "/** What comes before `noun` at the end of `phrase` (\"往期 AI \" of \"往期 AI 周报\"), so the kind's name is its own text. */"
-    },
-    {
-      "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 63,
-      "category": "public-hardcoded",
-      "snippet": "{/* 报眼: the box beside the nameplate, as a Chinese daily sets it: the issue and the date in the"
-    },
-    {
-      "file": "apps/web/app/features/report/ReportPaper.tsx",
       "line": 67,
       "category": "t-call",
       "snippet": "<span className={`text-ui-caption-sm ${t(\"tracking-[0.2em]\", \"uppercase tracking-[0.08em]\")} text-ink-4`}>{t(<>第 {report.issueNumber} 期</>, "
@@ -2129,12 +1925,6 @@
       "line": 89,
       "category": "t-call",
       "snippet": "<span className=\"ml-auto whitespace-nowrap text-ui-caption text-ink-4\">{t(<>约 {report.readingMinutes} 分钟读完</>, <>{report.readingMinutes} min"
-    },
-    {
-      "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 96,
-      "category": "public-hardcoded",
-      "snippet": "/** Source face and name, and the site's 一手 mark when first-hand. */"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
@@ -2240,12 +2030,6 @@
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 447,
-      "category": "public-hardcoded",
-      "snippet": "/** Two columns with a hairline between them, once the page is wide enough (快讯). */"
-    },
-    {
-      "file": "apps/web/app/features/report/ReportPaper.tsx",
       "line": 458,
       "category": "t-call",
       "snippet": "<nav aria-label={report.kind === \"daily\" ? t(\"前后日报\", \"Previous and next issues\") : t(\"前后各期\", \"Previous and next issues\")} className=\"mt-16 g"
@@ -2255,12 +2039,6 @@
       "line": 492,
       "category": "t-call",
       "snippet": "<Kicker>{t(<>{before(subjectAfter(\"往期\", label), label)}{label}</>, <>Past issues</>)}</Kicker>"
-    },
-    {
-      "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 507,
-      "category": "public-hardcoded",
-      "snippet": "/** The issue's pages for the phone outline: the front page, each page under its number, then 快讯. */"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
@@ -2309,18 +2087,6 @@
       "line": 599,
       "category": "t-call",
       "snippet": "{daily ? t(\"日报合订本\", \"Daily archive\") : t(`往期${REPORT_NAMES[report.kind]}`, \"Past issues\")}"
-    },
-    {
-      "file": "apps/web/app/features/report/format.ts",
-      "line": 22,
-      "category": "public-hardcoded",
-      "snippet": "/** What a kind of report is called: \"日报\" / \"Daily\". */"
-    },
-    {
-      "file": "apps/web/app/features/report/format.ts",
-      "line": 45,
-      "category": "public-hardcoded",
-      "snippet": "/** \"件大事\" / \"top stories\": what an issue counts its entries in, in the site's words (REPORTS.entry, ENGLISH.reports.entry). */"
     },
     {
       "file": "apps/web/app/features/report/format.ts",
@@ -2384,12 +2150,6 @@
     },
     {
       "file": "apps/web/app/features/report/format.ts",
-      "line": 132,
-      "category": "public-hardcoded",
-      "snippet": "/** \"收录 12月7日 08:00 — 12月8日 08:00\" / \"Covers Dec 7, 08:00 – Dec 8, 08:00 (GMT+8)\" for a daily's masthead. */"
-    },
-    {
-      "file": "apps/web/app/features/report/format.ts",
       "line": 144,
       "category": "public-hardcoded",
       "snippet": "`收录 ${engineMonthDay(startDay, endDay)} ${startTime} — ${engineMonthDay(endDay)} ${endTime}`,"
@@ -2438,12 +2198,6 @@
     },
     {
       "file": "apps/web/app/features/report/format.ts",
-      "line": 189,
-      "category": "public-hardcoded",
-      "snippet": "/** Page numbers as a Chinese paper prints them: 1 → 一, 12 → 十二, 20 → 二十. */"
-    },
-    {
-      "file": "apps/web/app/features/report/format.ts",
       "line": 203,
       "category": "t-call",
       "snippet": "if (kind === \"daily\") return t(`${m.top} ${Number(key.slice(8, 10))} 日 · ${m.bottom}`, `${m.bottom}, ${longDateEn(key)}`);"
@@ -2465,12 +2219,6 @@
       "line": 212,
       "category": "t-call",
       "snippet": "monthly: L(`${REPORTS.motto} · 每月盘点`, `${MOTTO_EN} · Monthly review`),"
-    },
-    {
-      "file": "apps/web/app/features/report/format.ts",
-      "line": 217,
-      "category": "public-hardcoded",
-      "snippet": "/** Hover text: \"9月26日 · 第 158 期\" / \"Sep 26 · Issue 158\". */"
     },
     {
       "file": "apps/web/app/features/report/format.ts",
@@ -2642,27 +2390,9 @@
     },
     {
       "file": "apps/web/app/lib/format.ts",
-      "line": 24,
-      "category": "public-hardcoded",
-      "snippet": "/** \"周六\" / \"Sat\" of a calendar date (YYYY-MM-DD). */"
-    },
-    {
-      "file": "apps/web/app/lib/format.ts",
       "line": 26,
       "category": "public-hardcoded",
       "snippet": "return locale === \"en\" ? weekdayEn(date).slice(0, 3) : beijingWeekday(date).replace(zh(\"星期\"), zh(\"周\"));"
-    },
-    {
-      "file": "apps/web/app/lib/format.ts",
-      "line": 29,
-      "category": "public-hardcoded",
-      "snippet": "/** \"星期六\" / \"Saturday\" of a calendar date (YYYY-MM-DD). */"
-    },
-    {
-      "file": "apps/web/app/lib/format.ts",
-      "line": 38,
-      "category": "public-hardcoded",
-      "snippet": "/** \"3 天前\" / \"3d ago\" while that is under a month, else null: beside a full time, the date it would fall back to says nothing new. */"
     },
     {
       "file": "apps/web/app/lib/format.ts",
@@ -2687,24 +2417,6 @@
       "line": 48,
       "category": "t-call",
       "snippet": "return d < 30 ? t(`${d} 天前`, `${d}d ago`) : null;"
-    },
-    {
-      "file": "apps/web/app/lib/format.ts",
-      "line": 55,
-      "category": "public-hardcoded",
-      "snippet": "/** \"9月24日 10:51\" / \"Sep 24, 10:51\" (Beijing, carrying the year on archived dates), for lists that span days. */"
-    },
-    {
-      "file": "apps/web/app/lib/local-state.ts",
-      "line": 194,
-      "category": "public-hardcoded",
-      "snippet": "/** Puts back a star just removed (收藏 page), as it was: its own savedAt, at its place among the newer and older ones. */"
-    },
-    {
-      "file": "apps/web/app/lib/local-state.ts",
-      "line": 377,
-      "category": "public-hardcoded",
-      "snippet": "/** Called on every in-site navigation: remembers the latest real page, never feedback, \"更多\" or the admin, in either language. */"
     },
     {
       "file": "apps/web/app/lib/local-state.ts",
@@ -2753,12 +2465,6 @@
       "line": 107,
       "category": "public-hardcoded",
       "snippet": "const introMatch = /页首说明：\\s*\\n+((?:>.*\\n?)+)/.exec(md);"
-    },
-    {
-      "file": "apps/web/app/lib/seo.ts",
-      "line": 85,
-      "category": "public-hardcoded",
-      "snippet": "/** What a search started from a feed keeps of it: its 一手 / category filter (精选, 全部动态 and the phone search alike). */"
     },
     {
       "file": "apps/web/app/lib/seo.ts",
@@ -2825,66 +2531,6 @@
       "line": 459,
       "category": "t-call",
       "snippet": "name: t(\"报道时间线\", \"Coverage timeline\"),"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 28,
-      "category": "public-hardcoded",
-      "snippet": "/** Where the page and the 我的 page list the ways in a few words. */"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 81,
-      "category": "public-hardcoded",
-      "snippet": "/** The MCP panel's 连不上怎么办: entries after the engine's first. */"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 89,
-      "category": "public-hardcoded",
-      "snippet": "/** The API panel's 出错了怎么办: [status, what to do], after the engine's. */"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 95,
-      "category": "public-hardcoded",
-      "snippet": "/** What it is called: after \"最新动态与\" in the page's title, and in the name of its structured-data list. */"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 107,
-      "category": "public-hardcoded",
-      "snippet": "/** Where the reader's account shows: the 我的 page's first row, the first row of the desktop sidebar's 更多 menu, the 收藏 page's note, the 卡册. *"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 117,
-      "category": "public-hardcoded",
-      "snippet": "/** Desktop sidebar: entries in a section between the engine's 内容 and its last one (关于, 更新日志…); modules sharing sectionKey (or section title"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 119,
-      "category": "public-hardcoded",
-      "snippet": "/** Phone tab bar: tabs before 我的. */"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 121,
-      "category": "public-hardcoded",
-      "snippet": "/** The 我的 page: rows ahead of the engine's tools. */"
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 141,
-      "category": "public-hardcoded",
-      "snippet": "/** The starred page (routes/starred.tsx): buttons ahead of 导入文件 that bring stars in from elsewhere, each resolving to the line it reports. "
-    },
-    {
-      "file": "apps/web/app/modules.ts",
-      "line": 158,
-      "category": "public-hardcoded",
-      "snippet": "/** Its ways into the agent page (AgentPart.tracks) by their short names: the 我的 page's row names the first three (routes/more.tsx). */"
     },
     {
       "file": "apps/web/app/root.tsx",
@@ -2975,12 +2621,6 @@
       "line": 54,
       "category": "t-call",
       "snippet": "const BACK = { to: \"/more\", label: L(\"我的\", \"Me\") };"
-    },
-    {
-      "file": "apps/web/app/routes/about.tsx",
-      "line": 56,
-      "category": "public-hardcoded",
-      "snippet": "/** 3.6 万 from ten thousand up, digits with separators below; English writes 36K and 1.2M. */"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
@@ -3119,12 +2759,6 @@
       "line": 214,
       "category": "t-call",
       "snippet": "<h3 className=\"text-ui-body font-semibold text-ink\">{t(\"如果觉得有点用，欢迎加入\", \"If you find it useful, come join us\")}</h3>"
-    },
-    {
-      "file": "apps/web/app/routes/about.tsx",
-      "line": 222,
-      "category": "public-hardcoded",
-      "snippet": "/** The latest 精选 under the river's paper; it moves on each time an item reaches the paper. */"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
@@ -6398,12 +6032,6 @@
     },
     {
       "file": "apps/web/app/routes/agent.tsx",
-      "line": 40,
-      "category": "public-hardcoded",
-      "snippet": "/** How many ways, as the copy counts them (\"四种方式\", \"four ways\"). */"
-    },
-    {
-      "file": "apps/web/app/routes/agent.tsx",
       "line": 41,
       "category": "t-call",
       "snippet": "const WAYS = L([\"零\", \"一\", \"两\", \"三\", \"四\", \"五\", \"六\"][TRACKS.length], [\"zero\", \"one\", \"two\", \"three\", \"four\", \"five\", \"six\"][TRACKS.length]);"
@@ -6611,18 +6239,6 @@
       "line": 95,
       "category": "t-call",
       "snippet": "const title = f.q ? t(`搜索“${f.q}”`, `Search: “${f.q}”`) : f.tag ? (shownTag ? `#${shownTag}` : t(\"标签筛选\", \"Tag filter\")) : null;"
-    },
-    {
-      "file": "apps/web/app/routes/all.tsx",
-      "line": 109,
-      "category": "public-hardcoded",
-      "snippet": "{/* Phones: the feed bar, or for a search the query (tap to change it) and back to 全部. */}"
-    },
-    {
-      "file": "apps/web/app/routes/all.tsx",
-      "line": 126,
-      "category": "public-hardcoded",
-      "snippet": "{/* Desktop, as on 精选: the title, then one filter row with the search field aligned on the right. */}"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
@@ -7088,12 +6704,6 @@
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 59,
-      "category": "public-hardcoded",
-      "snippet": "{/* Phones: the bar (精选 | 全部, filter, search), the filter in use, today's hot topics, the feed. */}"
-    },
-    {
-      "file": "apps/web/app/routes/home.tsx",
       "line": 64,
       "category": "public-hardcoded",
       "snippet": "{shownTag ? `#${shownTag}` : tc(\"精选\", \"Top Picks\")}"
@@ -7139,12 +6749,6 @@
       "line": 70,
       "category": "t-call",
       "snippet": "rising: { label: L(\"发酵中\", \"Heating up\"), tone: \"amber\", hint: L(\"讨论仍在增加\", \"Discussion is still growing\") },"
-    },
-    {
-      "file": "apps/web/app/routes/hot.tsx",
-      "line": 78,
-      "category": "public-hardcoded",
-      "snippet": "/** \"某媒体、某账号 等 4 个来源 · 7 位参与者\". */"
     },
     {
       "file": "apps/web/app/routes/hot.tsx",
@@ -7223,12 +6827,6 @@
       "line": 265,
       "category": "t-call",
       "snippet": "<span className=\"num\">{e.sourceCount}</span>{t(\" 个来源\", e.sourceCount === 1 ? \" source\" : \" sources\")}"
-    },
-    {
-      "file": "apps/web/app/routes/hot.tsx",
-      "line": 285,
-      "category": "public-hardcoded",
-      "snippet": "/** Opens \"热度是怎么算的\" at the foot of the page and brings it into view. */"
     },
     {
       "file": "apps/web/app/routes/hot.tsx",
@@ -7364,18 +6962,6 @@
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 152,
-      "category": "public-hardcoded",
-      "snippet": "/** The byline, unless the source's name already says it (公众号：卡尔的AI沃茨 by AI沃茨, Claude：YouTube by Claude). */"
-    },
-    {
-      "file": "apps/web/app/routes/item.tsx",
-      "line": 160,
-      "category": "public-hardcoded",
-      "snippet": "/** \"11月7日 AI 日报 · 头条\" / \"AI Daily, Nov 7 · Lead story\": the daily that carries the article, named as the site names its issues. */"
-    },
-    {
-      "file": "apps/web/app/routes/item.tsx",
       "line": 164,
       "category": "public-hardcoded",
       "snippet": "`${reportDateLabel(\"daily\", daily.key)} ${withSubject(REPORT_NAMES.daily)}${daily.lead ? \" · 头条\" : \"\"}`,"
@@ -7505,12 +7091,6 @@
       "line": 413,
       "category": "t-call",
       "snippet": "<BarButton label={t(\"更多操作\", \"More actions\")} onClick={() => setActionsOpen(true)}>"
-    },
-    {
-      "file": "apps/web/app/routes/item.tsx",
-      "line": 436,
-      "category": "public-hardcoded",
-      "snippet": "{/* Between lg and 2xl the left rail is hidden: 返回 stays at the top while reading, as on the original site."
     },
     {
       "file": "apps/web/app/routes/item.tsx",
@@ -8587,12 +8167,6 @@
       "snippet": "\"kind\": \"公告\","
     },
     {
-      "file": "site/models.ts",
-      "line": 8,
-      "category": "site-config",
-      "snippet": "/** 具名的模型示例（每个要配自己的密钥）。用不上可以删掉。 */"
-    },
-    {
       "file": "site/public/openapi-v1.json",
       "line": 3197,
       "category": "site-config",
@@ -8603,18 +8177,6 @@
       "line": 3509,
       "category": "site-config",
       "snippet": "\"description\": \"Reader-facing recommendation reason, the same text shown as 推荐理由 on the website. Always present on /api/v1/items; null when "
-    },
-    {
-      "file": "site/site.ts",
-      "line": 7,
-      "category": "site-config",
-      "snippet": "/** 英文版（/en/…）上本站自己写的文案；不做英文版就保持 null，网站只有中文版。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 17,
-      "category": "site-config",
-      "snippet": "/** “每天 08:00”“每周一 10:00”“每月 1 日 10:30”：写进句子里的出刊时间。 */"
     },
     {
       "file": "site/site.ts",
@@ -8636,201 +8198,9 @@
     },
     {
       "file": "site/site.ts",
-      "line": 25,
-      "category": "site-config",
-      "snippet": "/** 站名：导航、页面标题、分享图、RSS、MCP、后台都用它。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 32,
-      "category": "site-config",
-      "snippet": "/** 首页的完整标题（浏览器标签、搜索结果）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 34,
-      "category": "site-config",
-      "snippet": "/** 主题目录页（/topics）的标题。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 36,
-      "category": "site-config",
-      "snippet": "/** 反馈表单输入框里的示例。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 38,
-      "category": "site-config",
-      "snippet": "/** 反馈页标题下面的一句话。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 40,
-      "category": "site-config",
-      "snippet": "/** 反馈表单邮箱框里的提示。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 42,
-      "category": "site-config",
-      "snippet": "/** 一句话介绍：搜索引擎、分享卡片、RSS、llms.txt 会用。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 44,
-      "category": "site-config",
-      "snippet": "/** llms.txt 里一句话介绍下面的一段详细介绍（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 46,
-      "category": "site-config",
-      "snippet": "/** 一行小字：分享图、海报下方。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 48,
-      "category": "site-config",
-      "snippet": "/** 搜索引擎读到的关键词（首页结构化数据）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 55,
-      "category": "site-config",
-      "snippet": "/** 网站开始收录的年份（结构化数据的时间范围，选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 57,
-      "category": "site-config",
-      "snippet": "/** 界面语言（HTML lang、og:locale）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 59,
-      "category": "site-config",
-      "snippet": "/** 站点默认时区（排程、日报时间窗口）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 61,
-      "category": "site-config",
-      "snippet": "/** 默认域名，只在没设置 SITE_URL 时使用。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 63,
-      "category": "site-config",
-      "snippet": "/** 标准图标（favicon.ico、icon.png、icon-192.png、apple-icon.png、logo.svg）以外也放在网站根目录的图标，site/brand/ 里的文件名（选填）；manifest.webmanifest 或外站引用了它们时用。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 75,
-      "category": "site-config",
-      "snippet": "/** 对外联系邮箱（选填）：llms.txt 和给 Agent 的使用说明里会写。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 77,
-      "category": "site-config",
-      "snippet": "/** 关于页底部的一行小字（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 79,
-      "category": "site-config",
-      "snippet": "/** 中国大陆网站的 ICP 备案号（选填），填了就显示在侧栏底部和“我的”页底部，并链接到工信部备案系统。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 81,
-      "category": "site-config",
-      "snippet": "/** 中国大陆网站的公安备案信息（选填），填了显示在侧栏底部和“我的”页底部。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 83,
-      "category": "site-config",
-      "snippet": "/** 源码的 GitHub 仓库地址（选填），填了就在侧栏底部和“我的”页底部显示“GitHub 开源”。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 85,
-      "category": "site-config",
-      "snippet": "/** 页脚的“由 X 驱动”（选填）：填了就在侧栏底部和“我的”页底部显示，链到它的网址。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 89,
-      "category": "site-config",
-      "snippet": "/** 结构化数据里的网站运营者（搜索引擎用）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 92,
-      "category": "site-config",
-      "snippet": "/** 创始人（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 95,
-      "category": "site-config",
-      "snippet": "/** 抓取信源时报上的名字和版本（User-Agent 里用），不要冒用别的站。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 99,
-      "category": "site-config",
-      "snippet": "/** 使用规则和隐私说明两页（正文在 pages/ 里）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 102,
-      "category": "site-config",
-      "snippet": "/** 页面名：导航、页脚、页面标题都用它。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 105,
-      "category": "site-config",
-      "snippet": "/** llms.txt 里对这一页的一句说明（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 107,
-      "category": "site-config",
-      "snippet": "/** Agent 接入页的 RSS、API 两栏各自提醒的使用规则（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 121,
       "category": "site-config",
       "snippet": "description: \"本站如何处理浏览器本地数据、反馈资料与访问日志。\","
-    },
-    {
-      "file": "site/site.ts",
-      "line": 122,
-      "category": "site-config",
-      "snippet": "/** llms.txt 里对这一页的一句说明（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 132,
-      "category": "site-config",
-      "snippet": "/** 导航（电脑侧栏、手机底栏、“我的”页）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 141,
-      "category": "site-config",
-      "snippet": "/** 条目卡片和详情页上的几处说法和显示。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 143,
-      "category": "site-config",
-      "snippet": "/** 模型写的那句理由叫什么：卡片、详情页、Markdown 导出、给 Agent 的回答和群推送都用它。 */"
     },
     {
       "file": "site/site.ts",
@@ -8840,135 +8210,15 @@
     },
     {
       "file": "site/site.ts",
-      "line": 145,
-      "category": "site-config",
-      "snippet": "/** 读者在网页和分享图上看不看得到 AI 评分。只管显示：公开 API 和 MCP 的数据照样带 score，后台照常显示。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 149,
-      "category": "site-config",
-      "snippet": "/** 关于页的一张二维码卡片。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 154,
-      "category": "site-config",
-      "snippet": "/** 站外链接过的根目录文件名（选填），比如 qr-wechat.jpg：这个地址总是跳到现在的二维码。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 158,
-      "category": "site-config",
-      "snippet": "/** 关于页的文案。数字（信源数、收录数、精选数、日报期数）来自站内实时统计，不用写在这里。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 161,
-      "category": "site-config",
-      "snippet": "/** 页面描述（搜索结果、分享卡片）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 163,
-      "category": "site-config",
-      "snippet": "/** 大标题：第一行正常颜色，第二行强调色。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 165,
-      "category": "site-config",
-      "snippet": "/** 标题下面的一段话。{sources} 会换成实时的信源数（两边自动加空格，所以 {sources} 两边不写空格）；统计没取到时换成 sourcesFallback。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 168,
-      "category": "site-config",
-      "snippet": "/** 信源河动画下面的四个环节。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 187,
-      "category": "site-config",
-      "snippet": "/** 页面底部的版权与下架说明，中间接“反馈页”的链接。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 188,
       "category": "site-config",
       "snippet": "copyright: [`${SITE.name} 是聚合摘要和阅读索引，原文版权归各来源所有。如果你是来源方，希望更正、下架或调整展示方式，可以通过`, \"联系我们。\"] as [string, string],"
     },
     {
       "file": "site/site.ts",
-      "line": 189,
-      "category": "site-config",
-      "snippet": "/** 页面底部“使用规则”链接的锚点 id（选填）：外部文档写死过这个锚点就填上，以后不要改。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 193,
-      "category": "site-config",
-      "snippet": "/** 后台页面上给管理员的提示（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 195,
-      "category": "site-config",
-      "snippet": "/** “反馈”页标题下的一行。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 197,
-      "category": "site-config",
-      "snippet": "/** 确认框里补的一句本站规定：封禁反馈来源时。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 199,
-      "category": "site-config",
-      "snippet": "/** 确认框里补的一句本站规定：调整付费服务的请求上限时。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 203,
-      "category": "site-config",
-      "snippet": "/** Agent 接入页的示例。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 205,
-      "category": "site-config",
-      "snippet": "/** MCP 工具表里“搜索”一行：能搜什么、可以怎么问。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 206,
       "category": "site-config",
       "snippet": "search: { scope: \"按公司、产品、人物或话题搜最近 7 天\", ask: \"这家公司最近发了什么？\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 209,
-      "category": "site-config",
-      "snippet": "/** 日报、周报、月报版面上的说法。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 211,
-      "category": "site-config",
-      "snippet": "/** 报头下面的出版者一行。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 213,
-      "category": "site-config",
-      "snippet": "/** 报头旁边的一个词。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 215,
-      "category": "site-config",
-      "snippet": "/** 每种报告页面的描述（搜索结果、分享卡片），不带句号；llms.txt 介绍周报、月报时也用它。 */"
     },
     {
       "file": "site/site.ts",
@@ -8996,21 +8246,9 @@
     },
     {
       "file": "site/site.ts",
-      "line": 226,
-      "category": "site-config",
-      "snippet": "/** 报头上其余几个数字后面的说法；精选数和日报期数在关于页、主题页也这样写。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 227,
       "category": "site-config",
       "snippet": "metricUnits: { sourcesCount: \"个来源\", firstPartyEvents: \"件一手发布\", selectedCount: \"条精选\", reportsCovered: \"期日报\" },"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 228,
-      "category": "site-config",
-      "snippet": "/** 报告分享图上“共几条”的说法。 */"
     },
     {
       "file": "site/site.ts",
@@ -9020,69 +8258,15 @@
     },
     {
       "file": "site/site.ts",
-      "line": 230,
-      "category": "site-config",
-      "snippet": "/** 日报时段内有资料经过评判、但没有新大事时的标题与导语。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 231,
       "category": "site-config",
       "snippet": "quiet: { title: \"今日安静，无大事发生\", paragraph: `${subjectAfter(\"北京时间 {start} 至 {end}，没有新的\", \"大事\")}。` },"
     },
     {
       "file": "site/site.ts",
-      "line": 234,
-      "category": "site-config",
-      "snippet": "/** 运维告警（只发给站长）里随部署而变的几处说法。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 236,
-      "category": "site-config",
-      "snippet": "/** 多少分钟没有收录新文章就告警“网站停止收录新内容”（最多一天）；环境变量 ALERT_QUIET_MINUTES 优先。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 238,
-      "category": "site-config",
-      "snippet": "/** 编辑信源一直抓取成功、只是没有新文章时，多少分钟才告警（最多一天）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 240,
-      "category": "site-config",
-      "snippet": "/** 同一条告警里，“没有”后面补一句平时的收录量；null 就不写。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 242,
-      "category": "site-config",
-      "snippet": "/** worker 停了的告警里，怎么看它的日志。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 243,
       "category": "site-config",
       "snippet": "workerLogs: \"看 worker 的日志（docker compose logs worker）\","
-    },
-    {
-      "file": "site/site.ts",
-      "line": 246,
-      "category": "site-config",
-      "snippet": "/** 后台新建信源时的默认设置。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 248,
-      "category": "site-config",
-      "snippet": "/** 站内展示全文；false 时只显示摘要和原文链接。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 261,
-      "category": "site-config",
-      "snippet": "/** 各页分享图（/og/pages/*.png）上的文字。主题目录页的那张按主题数自动生成。 */"
     },
     {
       "file": "site/site.ts",
@@ -9158,99 +8342,9 @@
     },
     {
       "file": "site/site.ts",
-      "line": 277,
-      "category": "site-config",
-      "snippet": "/** 公开接口的访问约定里随部署而变的几处：给 Agent 的使用说明、llms.txt 会写。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 279,
-      "category": "site-config",
-      "snippet": "/** 同一 IP 每分钟大约能请求多少次，超过会收到 429 并带 Retry-After（选填，由部署的反向代理限流）；null 表示不限流，说明里不提。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 281,
-      "category": "site-config",
-      "snippet": "/** 请写程序同步数据的人报上的 User-Agent（选填），写在 JSON 接口的说明后面。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 285,
-      "category": "site-config",
-      "snippet": "/** 这个部署自己的几处安排（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 287,
-      "category": "site-config",
-      "snippet": "/** 凭据分组文件（models.env、collectors.env……）默认放在哪个目录，相对仓库根目录；环境变量 AIHOT_CREDENTIALS_DIR 优先，都没有就只读环境变量。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 289,
-      "category": "site-config",
-      "snippet": "/** 凭据分组的文件名（放在凭据目录下，选填）：没写的分组用“分组名.env”，比如 models.env。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 291,
-      "category": "site-config",
-      "snippet": "/** 这个部署额外要求的凭据（[分组, 环境变量名]）；生产 API 启动时检查，默认没有额外要求。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 293,
-      "category": "site-config",
-      "snippet": "/** 线上 api 收到的 Host（CDN 回源用的域名，选填）；本地开发时，网页开发服务器转给 api 的请求也换成它，和线上一致。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 295,
-      "category": "site-config",
-      "snippet": "/** 反向代理把没登录的后台访问转去登录时，用哪个请求头带上原来的地址（选填，登录后回到那里）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 314,
-      "category": "site-config",
-      "snippet": "/** RSS 订阅源的说明里随站点而变的说法。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 316,
-      "category": "site-config",
-      "snippet": "/** “全部动态”源的说明里，除了未审内容、低相关条目、低分条目和已合并重复条目，还写明不含的内容（选填）。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 330,
-      "category": "site-config",
-      "snippet": "/** “AI 日报”这类说法：行业词和名词之间，英文词加空格，中文词不加。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 335,
-      "category": "site-config",
-      "snippet": "/** “按主题看 AI”“往期 AI 日报”这类说法：行业词接在中文后面，英文词前加空格，中文词不加；noun 照 withSubject 接上。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 341,
-      "category": "site-config",
-      "snippet": "/** “8 点”“10 点 30 分”：口语里的 HH:mm。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 344,
       "category": "site-config",
       "snippet": "return `${hour} 点${minute ? ` ${minute} 分` : \"\"}`;"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 352,
-      "category": "site-config",
-      "snippet": "/** 热点榜（/hot）。 */"
     },
     {
       "file": "site/site.ts",
@@ -9260,27 +8354,9 @@
     },
     {
       "file": "site/site.ts",
-      "line": 354,
-      "category": "site-config",
-      "snippet": "/** 全部动态（/all），不含搜索和筛选结果。 */"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 356,
-      "category": "site-config",
-      "snippet": "/** Agent 接入页（/agent）。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 357,
       "category": "site-config",
       "snippet": "agent: `${withSubject(\"资讯\")} API、MCP 与 RSS：接进你的 Agent`,"
-    },
-    {
-      "file": "site/site.ts",
-      "line": 358,
-      "category": "site-config",
-      "snippet": "/** 关于页（/about）的完整标题，已含站名。 */"
     },
     {
       "file": "site/site.ts",
@@ -9290,39 +8366,15 @@
     },
     {
       "file": "site/site.ts",
-      "line": 360,
-      "category": "site-config",
-      "snippet": "/** 日报、周报、月报的最新一期（/daily、/weekly、/monthly）；date 是这一期的日期：“11月7日”“10月26日—11月1日”“2026年10月”。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 362,
       "category": "site-config",
       "snippet": "({ daily: `${withSubject(\"日报\")}：${subjectAfter(\"每日\", \"新闻\")}（${date}）`, weekly: `${withSubject(\"周报\")}：一周大事回顾（${date}）`, monthly: `${withSubje"
     },
     {
       "file": "site/site.ts",
-      "line": 363,
-      "category": "site-config",
-      "snippet": "/** 主题页第一页：公司搜“最新消息”，方向和内容类型搜“最新进展”；updated 是最新一篇精选的日期（“11月7日”），没有时为 null。 */"
-    },
-    {
-      "file": "site/site.ts",
       "line": 365,
       "category": "site-config",
       "snippet": "`${name} ${group === \"company\" ? \"最新消息与动态\" : \"最新动态与进展\"}${updated ? `（${updated}更新）` : \"\"}`,"
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 7,
-      "category": "industry-pack",
-      "snippet": "/** 类别：筛选标签、分类 RSS 标题、日报栏目。 */"
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 17,
-      "category": "industry-pack",
-      "snippet": "/** 标签（含 TAG_DISPLAY 里给读者看的短词）。 */"
     },
     {
       "file": "industry/english.ts",
@@ -9359,24 +8411,6 @@
       "line": 24,
       "category": "industry-pack",
       "snippet": "开源生态: \"Open source\", 具身智能: \"Embodied AI\", \"MCP/工具调用\": \"MCP & tool use\", \"MCP 与工具调用\": \"MCP & tool use\","
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 27,
-      "category": "industry-pack",
-      "snippet": "/** 主题（topics.json 的 slug）：名字和一句话介绍。 */"
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 105,
-      "category": "industry-pack",
-      "snippet": "/** 主题分组（topics.json 的 groups）。 */"
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 112,
-      "category": "industry-pack",
-      "snippet": "/** 日报报头“N 个新模型”。 */"
     },
     {
       "file": "industry/selection.ts",
@@ -9578,18 +8612,6 @@
     },
     {
       "file": "industry/taxonomy.ts",
-      "line": 30,
-      "category": "industry-pack",
-      "snippet": "/** 周报月报的总述可以直接写、不必在报道里找到出处的行业通用词（小写）。站名会自动算进去。 */"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 41,
-      "category": "industry-pack",
-      "snippet": "/** 每篇资料的第一个标签必须是这些“分类标签”之一。 */"
-    },
-    {
-      "file": "industry/taxonomy.ts",
       "line": 43,
       "category": "industry-pack",
       "snippet": "\"产品更新\", \"模型发布\", \"论文/研究\", \"开源/仓库\", \"教程/实践\", \"现象/趋势\", \"大佬观点\", \"评测/基准\", \"安全/对齐\", \"行业动态\", \"政策/监管\","
@@ -9602,27 +8624,9 @@
     },
     {
       "file": "industry/taxonomy.ts",
-      "line": 47,
-      "category": "industry-pack",
-      "snippet": "/** 可选的主题标签。 */"
-    },
-    {
-      "file": "industry/taxonomy.ts",
       "line": 49,
       "category": "industry-pack",
       "snippet": "\"Agent\", \"编码\", \"推理\", \"多模态\", \"语音\", \"视频\", \"图像生成\", \"RAG\", \"端侧\", \"数据/训练\", \"搜索\", \"部署/工程\", \"开源生态\", \"具身智能\", \"MCP/工具调用\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 52,
-      "category": "industry-pack",
-      "snippet": "/** 可选的实体标签（公司、机构、平台）。 */"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 55,
-      "category": "industry-pack",
-      "snippet": "/** 模型常写的近义词，统一成词表里的写法。 */"
     },
     {
       "file": "industry/taxonomy.ts",
@@ -9677,12 +8681,6 @@
       "line": 65,
       "category": "industry-pack",
       "snippet": "安全扫描: \"非AI/通用工具\", devops: \"非AI/通用工具\", 行业: \"行业动态\", 动态: \"行业动态\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 68,
-      "category": "industry-pack",
-      "snippet": "/** 网页前端展示的标签名：把内部斜杠写法换成自然短词，null 表示不对读者展示（存储、接口与后台仍保留原标签）。 */"
     },
     {
       "file": "industry/taxonomy.ts",
@@ -9965,18 +8963,6 @@
       "line": 180,
       "category": "industry-pack",
       "snippet": "{ id: \"baidu\", name: \"百度文心\", patterns: [/百度|baidu|文心|\\bernie\\s?bot\\b/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 183,
-      "category": "industry-pack",
-      "snippet": "/** 这些域名上的文章，发布方就是对应的公司（托管平台如 GitHub、arXiv 不算）。 */"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 198,
-      "category": "industry-pack",
-      "snippet": "/** 原文里的这些写法也算提到了对应公司。 */"
     },
     {
       "file": "industry/taxonomy.ts",
@@ -11197,12 +10183,6 @@
       "snippet": "\"definition\": \"各国关于 AI 的法规立法、算力与模型出口管制，以及全球治理动向。\""
     },
     {
-      "file": "packages/contracts/src/i18n.ts",
-      "line": 16,
-      "category": "contracts",
-      "snippet": "/** A phrase in both languages: L(\"精选\", \"Top Picks\"). */"
-    },
-    {
       "file": "packages/contracts/src/mentions.ts",
       "line": 192,
       "category": "contracts",
@@ -11258,12 +10238,6 @@
     },
     {
       "file": "packages/contracts/src/reports.ts",
-      "line": 23,
-      "category": "contracts",
-      "snippet": "/** An issue's date as Chinese readers write and search it: \"10月17日\", \"10月12日—18日\" (or \"9月28日—10月4日\"), \"2026年10月\". */"
-    },
-    {
-      "file": "packages/contracts/src/reports.ts",
       "line": 26,
       "category": "contracts",
       "snippet": "if (kind === \"monthly\") return `${key.slice(0, 4)}年${Number(key.slice(5, 7))}月`;"
@@ -11275,52 +10249,10 @@
       "snippet": "return `${monthDay(start)}—${start.slice(5, 7) === end.slice(5, 7) ? `${Number(end.slice(8, 10))}日` : monthDay(end)}`;"
     },
     {
-      "file": "packages/contracts/src/reports.ts",
-      "line": 66,
-      "category": "contracts",
-      "snippet": "/** The issue's place among the existing issues of its kind, oldest first (\"第 N 期\"). */"
-    },
-    {
-      "file": "packages/contracts/src/site.ts",
-      "line": 182,
-      "category": "contracts",
-      "snippet": "/** Selected, but its fact's seat is held by this report: marked 同事件, without a reason of its own. */"
-    },
-    {
-      "file": "packages/contracts/src/site.ts",
-      "line": 204,
-      "category": "contracts",
-      "snippet": "/** Inlined story follow-ups (\"事件后续\"), matching `/api/site/stories/:publicId/followups`. */"
-    },
-    {
-      "file": "packages/contracts/src/site.ts",
-      "line": 216,
-      "category": "contracts",
-      "snippet": "/** A fact's public reports under the list's filters: what \"另外 N 家也报道了\" opens. */"
-    },
-    {
       "file": "packages/contracts/src/site.ts",
       "line": 372,
       "category": "contracts",
       "snippet": "kind: \"更新\" | \"优化\" | \"公告\" | \"下线\";"
-    },
-    {
-      "file": "packages/contracts/src/site.ts",
-      "line": 406,
-      "category": "contracts",
-      "snippet": "/** The last 24 hours: items found (heat-only sources included), and items that made 精选 (by their place on the timeline). */"
-    },
-    {
-      "file": "packages/contracts/src/site.ts",
-      "line": 410,
-      "category": "contracts",
-      "snippet": "/** The latest 精选, newest first. */"
-    },
-    {
-      "file": "packages/contracts/src/sync.ts",
-      "line": 82,
-      "category": "contracts",
-      "snippet": "/** How many there are, for the account panel: \"23 条收藏\". */"
     },
     {
       "file": "packages/contracts/src/taxonomy.ts",
@@ -11354,27 +10286,9 @@
     },
     {
       "file": "packages/contracts/src/time.ts",
-      "line": 46,
-      "category": "contracts",
-      "snippet": "/** \"9月29日\" in Beijing time. */"
-    },
-    {
-      "file": "packages/contracts/src/time.ts",
-      "line": 49,
-      "category": "contracts",
-      "snippet": "/** \"9月29日 13:40\" in Beijing time. */"
-    },
-    {
-      "file": "packages/contracts/src/time.ts",
       "line": 70,
       "category": "contracts",
       "snippet": "const WEEKDAYS = [\"星期日\", \"星期一\", \"星期二\", \"星期三\", \"星期四\", \"星期五\", \"星期六\"];"
-    },
-    {
-      "file": "packages/contracts/src/ui-glossary.ts",
-      "line": 9,
-      "category": "contracts",
-      "snippet": "/** The English source string, as it appears in t(\"中文\", \"English\"). */"
     }
   ]
 }
