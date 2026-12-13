@@ -4,9 +4,25 @@ import { fakeApi, startWebServer, type WebServer } from "../web-server.ts";
 let web: WebServer;
 
 test.beforeAll(async () => {
-  const api = fakeApi((url) => {
+  const api = fakeApi((url, res, req) => {
     if (url.pathname === "/api/site/timeline" || url.pathname === "/api/site/en/timeline") {
       return { cards: [], nextCursor: null, dayCounts: {}, hot: [], filters: { category: null, channel: null, tag: null } };
+    }
+    if (url.pathname === "/api/admin/me") {
+      if (!req.headers.cookie?.includes("aihot_admin=1")) {
+        res.statusCode = 401;
+        return { error: "unauthorized" };
+      }
+      return { name: "e2e-admin", csrf: "csrf-token", dev: false };
+    }
+    if (url.pathname === "/api/admin/nav-counts") {
+      return {};
+    }
+    if (url.pathname === "/api/admin/sources") {
+      return { rows: [], totals: { total: 0, enabled: 0, failing: 0, degraded: 0 }, page: 1, useLabels: {} };
+    }
+    if (url.pathname === "/api/admin/settings") {
+      return { contact: { wechatQr: null, feishuQr: null }, targets: [], budgets: [] };
     }
   });
   web = await startWebServer(api);
@@ -98,4 +114,11 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await page.goto(`${web.origin}/admin/login`, { waitUntil: "networkidle" });
   await expect(page.getByLabel("Пароль администратора")).toBeVisible();
   await expect(page.getByRole("button", { name: "Войти" })).toBeVisible();
+
+  // Authenticated admin routes (/admin/sources & /admin/settings) use the same Russian UI locale
+  await page.context().addCookies([{ name: "aihot_admin", value: "1", url: web.origin }]);
+  await page.goto(`${web.origin}/admin/sources`, { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: "Источники" })).toBeVisible();
+  await page.goto(`${web.origin}/admin/settings`, { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: "Настройки" })).toBeVisible();
 });

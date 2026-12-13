@@ -53,8 +53,8 @@ async function members(slug: string): Promise<string[]> {
 
 test("a company topic takes the articles about it, not the ones that only mention it", async () => {
   const about = await report({ at: hoursAgo(30), title: `ILO 发布新报告 ${T}`, subjects: ["ilo"] });
-  const product = await report({ at: hoursAgo(31), title: `OECD 就业展望上线 ${T}`, subjects: ["oecd"] });
-  const english = await report({ at: hoursAgo(32), title: `新报告发布 ${T}`, originalTitle: `ILO launches labour report ${T}`, subjects: ["ilo", "oecd"] });
+  const product = await report({ at: hoursAgo(31), title: `Indeed 就业展望上线 ${T}`, subjects: ["indeed"] });
+  const english = await report({ at: hoursAgo(32), title: `新报告发布 ${T}`, originalTitle: `ILO launches labour report ${T}`, subjects: ["ilo", "indeed"] });
   const subpoena = await report({ at: hoursAgo(33), title: `BLS 发布月度就业数据 ${T}`, subjects: ["bls", "ilo", "eurostat"] });
   const lowerCase = await report({ at: hoursAgo(34), title: `bls 公布新薪资调查 ${T}`, subjects: ["bls", "ilo"] });
   const pact = await report({ at: hoursAgo(35), title: `多家机构签署就业协议 ${T}`, subjects: ["bls", "ilo", "linkedin"] });
@@ -122,15 +122,15 @@ test("withdrawn articles stay out of lists and counts", async () => {
 // A page past the end once had content: as a topic's pages shrink, its address leads to the last page, for
 // now only (307), since the page comes back as the topic grows; a permanent redirect would outlive it.
 test("every topic has a page; unknown topics have none, and a page past the end leads to the last one", async () => {
-  const empty = await page("linkedin");
+  const empty = await page("remote-work");
   assert.equal(empty.topic.indexable, false, "a topic without content is not indexed");
   assert.deepEqual(empty.items, []);
   assert.equal(await loadTopicPage("not-a-topic", 1, new Date()), null);
-  assert.equal(await loadTopicPage("linkedin", 2, new Date()), null);
+  assert.equal(await loadTopicPage("remote-work", 2, new Date()), null);
   for (const base of ["/api/site", ...(ENGLISH ? ["/api/site/en"] : [])]) {
-    const past = await app.inject({ method: "GET", url: `${base}/topics/linkedin?page=2` });
+    const past = await app.inject({ method: "GET", url: `${base}/topics/remote-work?page=2` });
     assert.equal(past.statusCode, 307, "for now, not for good");
-    assert.equal(past.headers.location, `${base}/topics/linkedin?page=1`);
+    assert.equal(past.headers.location, `${base}/topics/remote-work?page=1`);
     assert.deepEqual(JSON.parse(past.body), { mergedInto: "1" });
     assert.equal((await app.inject({ method: "GET", url: `${base}/topics/not-a-topic?page=2` })).statusCode, 404);
   }
