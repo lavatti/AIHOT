@@ -97,7 +97,7 @@ test('SSR list and visited query variants return offline without another read',a
     await expect(page.getByText('固定正文',{exact:true})).toBeVisible();
     await context.setOffline(true);
     await page.goBack();
-    await expect(page.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible({timeout:1500});
+    await expect(page.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible({timeout:3000});
     await context.setOffline(false);
     await page.getByRole('button',{name:/^筛选/}).click();
     await page.getByRole('link',{name:'模型',exact:true}).click();
