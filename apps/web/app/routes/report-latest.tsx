@@ -12,7 +12,7 @@ import { ReportLayout } from "../features/report/ReportLayout";
 import { ReportPaper, reportOutline } from "../features/report/ReportPaper";
 import { KIND_PATH, archiveGroups, feedLink, kindFromPath } from "../features/report/format";
 import type { Screen } from "../components/shell/screens";
-import { apiIn, L, localeOf, translator, useLocale, useT } from "../lib/i18n";
+import {apiIn, L, localeOf, useLocale, useT, metaT } from "../lib/i18n";
 
 // One module serves 日报, 周报 and 月报: a back button names the one it leads to.
 export const handle: Screen = { tab: "daily", name: (path) => L(REPORT_NAMES[kindFromPath(path)], REPORT_NAMES_EN[kindFromPath(path)]) };
@@ -29,7 +29,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   const kind = loaderData?.kind ?? kindFromPath(location.pathname);
   const name = t(withSubject(REPORT_NAMES[kind]), withSubject(REPORT_NAMES_EN[kind]));
   if (!loaderData) return [{ title: titled(name) }];
@@ -38,7 +38,13 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
   const description = (report && reportDescription(report, locale)) ?? t(`${REPORTS.descriptions[kind]}。`, `${ENGLISH?.reports.descriptions[kind] ?? REPORTS.descriptions[kind]}.`);
   // One address however it was written (/daily/, a different case): the router matches them all.
   const path = KIND_PATH[kind];
-  const title = report ? t(SEO_TITLES.latestReport(kind, reportDateLabel(kind, report.key)), (ENGLISH?.seoTitles ?? SEO_TITLES).latestReport(kind, reportDateLabelEn(kind, report.key))) : name;
+  const title = report
+    ? t(
+        SEO_TITLES.latestReport(kind, reportDateLabel(kind, report.key)),
+        ENGLISH?.seoTitles.latestReport(kind, reportDateLabelEn(kind, report.key))
+          ?? `${withSubject(REPORT_NAMES_EN[kind])} · ${reportDateLabelEn(kind, report.key)}`,
+      )
+    : name;
   return [...pageMeta({
     locale,
     title,

@@ -14,6 +14,15 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* The initial family is the reader's standard browser font, unlike system-ui or sans-serif. */
+/* Interface typography follows the reader's UI Locale (data-ui-locale, set before paint by APPEARANCE_BOOT_SCRIPT).
+   The Russian stack puts Cyrillic-capable families first and keeps the CJK fallbacks, because Chinese titles are
+   content rendered inside the interface. English and Chinese keep --font-sans, unchanged. Articles never follow the
+   interface: .prose sets its own family (below). Browser font mode keeps the browser's default everywhere. */
+:root {
+  --font-ui: var(--font-sans);
+  --font-sans-ru: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+:root[data-ui-locale="ru"] { --font-ui: var(--font-sans-ru); }
 :root[data-font="browser"] { font-family: initial; }
 [data-font="browser"] body, [data-font="browser"] .font-sans { font-family: inherit; }
 /* Touch screens (no hover): pressed states for rows and cards, and the desktop shell's 44px targets on
@@ -309,7 +318,7 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-ui);
     font-size: var(--text-ui-body-sm);
     line-height: 1.5;
   }
@@ -646,8 +655,14 @@ details.disclosure[data-closing="1"] > summary .while-closed {
  * at 1.63–1.88 in 680–730px): 17px on phones, 18px from xl in the 760px column, about 42 characters a
  * line, at 1.8 with a little tracking; paragraphs a good breath apart.
  */
+/* Article text keeps its own family whatever the interface language is (its language is the content's). */
+[data-font="browser"] .prose { font-family: inherit; }
+/* The back office keeps the site font in system mode and the browser's font in browser mode, as before. */
+.admin-area { font-family: var(--font-sans); }
+[data-font="browser"] .admin-area { font-family: inherit; }
 .prose {
   color: var(--prose-ink);
+  font-family: var(--font-sans);
   font-size: var(--text-ui-subheading-sm);
   line-height: 1.8;
   letter-spacing: 0.012em;

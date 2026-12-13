@@ -23,12 +23,14 @@ export const EDITION_WHEN = {
 
 export const SITE = {
   /** 站名：导航、页面标题、分享图、RSS、MCP、后台都用它。 */
-  name: "MyHOT",
+  name: process.env.SITE_NAME || "MyHOT",
+  /** Optional subtitle below the wordmark (configured via SITE_SUBTITLE). */
+  subtitle: process.env.SITE_SUBTITLE ?? "",
   /**
    * 行业词：拼进默认说法里，比如“AI 日报”“AI 动态”。
    * 改成“法律”“HR”“黄金”之类，页面上就会变成“法律日报”“法律动态”。
    */
-  subject: "AI",
+  subject: process.env.SITE_SUBJECT || "AI",
   /** 首页的完整标题（浏览器标签、搜索结果）。 */
   homeTitle: "MyHOT — AI 行业动态 · 每日精选与日报",
   /** 主题目录页（/topics）的标题。 */
@@ -56,6 +58,8 @@ export const SITE = {
   since: null as string | null,
   /** 界面语言（HTML lang、og:locale）。 */
   locale: "zh-CN",
+  /** Default timezone for schedules and daily windows (configured via SITE_TIMEZONE). */
+  timezone: process.env.SITE_TIMEZONE || "Asia/Shanghai",
   /** 默认域名，只在没设置 SITE_URL 时使用。 */
   defaultUrl: "http://localhost:3000",
   /** 标准图标（favicon.ico、icon.png、icon-192.png、apple-icon.png、logo.svg）以外也放在网站根目录的图标，site/brand/ 里的文件名（选填）；manifest.webmanifest 或外站引用了它们时用。 */
@@ -81,7 +85,9 @@ export const SITE = {
   /** 源码的 GitHub 仓库地址（选填），填了就在侧栏底部和“我的”页底部显示“GitHub 开源”。 */
   github: null as string | null,
   /** 页脚的“由 X 驱动”（选填）：填了就在侧栏底部和“我的”页底部显示，链到它的网址。默认链回上游 AIHOT，不想要就写 null。 */
-  poweredBy: { name: "AIHOT", url: "https://aihot.news" } as { name: string; url: string } | null,
+  poweredBy: (process.env.SITE_POWERED_BY_NAME
+    ? { name: process.env.SITE_POWERED_BY_NAME, url: process.env.SITE_POWERED_BY_URL || "https://aihot.news" }
+    : { name: "AIHOT", url: "https://aihot.news" }) as { name: string; url: string } | null,
   /** 结构化数据里的网站运营者（搜索引擎用）。 */
   organization: {
     name: "MyHOT",

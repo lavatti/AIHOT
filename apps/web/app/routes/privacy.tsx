@@ -4,6 +4,7 @@ import { edgeTtl } from "../lib/api.server";
 import { pageMeta } from "../lib/seo";
 import { prepareCopy } from "../lib/site-copy";
 import { CopyPage, LegalFooterLinks } from "../features/copy/CopyPage";
+import { useT } from "../lib/i18n";
 import type { Screen } from "../components/shell/screens";
 
 export const handle: Screen = { tab: "me" };
@@ -15,16 +16,17 @@ export function headers() {
 }
 
 export function meta() {
-  return pageMeta({ locale: "zh", title: "隐私说明", description: POLICY.privacy.description, path: "/privacy", image: "/og/pages/privacy.png" });
+  return pageMeta({ locale: "zh", title: PRIVACY.doc.title, description: POLICY.privacy.description, path: "/privacy", image: "/og/pages/privacy.png" });
 }
 
 export default function PrivacyPage() {
+  const t = useT();
   return (
     <CopyPage
       doc={PRIVACY.doc}
       rendered={PRIVACY.rendered}
       eyebrow={SITE.name}
-      footer={<LegalFooterLinks links={[{ to: "/terms", label: POLICY.terms.name }, { to: "/feedback", label: "反馈页" }]} note={`隐私说明 ${PRIVACY.doc.meta["版本"] ?? ""} · ${PRIVACY.doc.meta["生效日期"] ?? ""}`} />}
+      footer={<LegalFooterLinks links={[{ to: "/terms", label: t("使用条款", "Terms") }, { to: "/feedback", label: t("反馈页", "Feedback page") }]} note={`${PRIVACY.doc.title} ${PRIVACY.doc.meta["版本"] ?? ""} · ${PRIVACY.doc.meta["生效日期"] ?? ""}`} />}
     />
   );
 }

@@ -3,6 +3,7 @@ import {
 } from "react-router";
 import { latestVersion } from "./lib/changelog-version.server";
 import { SITE } from "@aihot/site";
+import { resolveCommitSha } from "./lib/release.server";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Route } from "./+types/root";
@@ -22,7 +23,8 @@ import { useHydrated, useHydratedFlag } from "./lib/hydration";
 import { titled } from "./lib/seo";
 import { webModules } from "./site-modules";
 import { Link } from "./lib/link";
-import { feedPath, localeOf, translator, useLocale, useT } from "./lib/i18n";
+import { feedPath, localeOf, metaT, useContentT, useLocale, useT } from "./lib/i18n";
+import { useUiLocale } from "./lib/ui-locale.ts";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", sizes: "any" },
@@ -37,7 +39,8 @@ export function loader({ request, context }: Route.LoaderArgs) {
     const headers = m.root?.documentHeaders?.(request);
     if (headers) context.set(documentRead, { ...context.get(documentRead), ...headers });
   }
-  return { changelogVersion: latestVersion, release: process.env.AIHOT_RELEASE ?? null };
+  const sha = resolveCommitSha();
+  return { changelogVersion: latestVersion, release: process.env.AIHOT_RELEASE ?? null, commit: sha !== "unknown" ? sha.slice(0, 7) : null };
 }
 
 export const shouldRevalidate: ShouldRevalidateFunction = () => false;
@@ -46,7 +49,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const site = useRouteLoaderData<typeof loader>("root");
   const [documentRelease] = useState(site?.release ?? null);
   const locale = useLocale();
-  const t = useT();
+  const uiLocale = useUiLocale();
+  // The feed's title names the site's content, so it follows the address, not the interface language.
+  const t = useContentT();
+  // The interface language is a separate attribute from the content's: fonts read it (app.css), <html lang> does not.
+  useEffect(() => { document.documentElement.setAttribute("data-ui-locale", uiLocale); }, [uiLocale]);
   return (
     <html lang={locale === "en" ? "en" : SITE.locale} suppressHydrationWarning>
       <head>
@@ -74,7 +81,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 /** Only a page nobody matched falls back to this; every page names itself. */
 export function meta({ error, location }: Route.MetaArgs) {
   if (!error) return [];
-  const t = translator(localeOf(location.pathname));
+  const t = metaT(localeOf(location.pathname));
   const status = isRouteErrorResponse(error) ? error.status : 500;
   const label = status === 410
     ? t("页面已下架", "Page removed")
@@ -90,12 +97,13 @@ function SiteShell({ changelogVersion, children }: { changelogVersion: string | 
   const revalidator = useRevalidator();
   const asked = revalidator.state === "loading" && refreshAsked.current;
   const t = useT();
+  const uiLocale = useUiLocale();
   // The phone search and pull-to-refresh are client-side, mounted once the page is interactive.
   const interactive = useHydrated();
   return (
     // The desktop shell also opens on large phones held sideways, where the notch takes a side: the whole
     // shell keeps clear of it (the phone shell does so through its gutters).
-    <div className="flex min-h-dvh lg:pl-[env(safe-area-inset-left)] lg:pr-[env(safe-area-inset-right)]">
+    <div lang={uiLocale} className="flex min-h-dvh lg:pl-[env(safe-area-inset-left)] lg:pr-[env(safe-area-inset-right)]">
       <NavigationProgress active={navigation.state === "loading" || asked} immediate={asked} />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-control focus:bg-surface focus:px-3 focus:py-2">
         {t("跳到正文", "Skip to content")}

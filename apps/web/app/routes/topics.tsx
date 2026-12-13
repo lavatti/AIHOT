@@ -16,7 +16,7 @@ import { BrandMark } from "../components/BrandMark";
 import { PhoneBar } from "../components/shell/PhoneBar";
 import { navUp } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
-import { apiIn, L, localeOf, localizePath, translator, useLocale, useT, type Locale } from "../lib/i18n";
+import {apiIn, L, localeOf, localizePath, useLocale, useT, type Locale, metaT } from "../lib/i18n";
 
 export const handle: Screen = { home: navUp("/topics").tab, name: L("主题", "Topics") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -34,7 +34,7 @@ function groupIn(g: TopicGroup, locale: Locale): TopicGroup {
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   const title = t(SITE.topicsTitle, ENGLISH?.topicsTitle ?? SITE.topicsTitle);
   if (!loaderData) return [{ title: titled(title) }];
   const { groups, topics } = loaderData;

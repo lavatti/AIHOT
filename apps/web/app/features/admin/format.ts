@@ -1,5 +1,6 @@
 // Admin display helpers: Beijing wall-clock times, relative ages, compact numbers.
 import { beijingDate, beijingTime } from "@aihot/contracts/time";
+import type { Translate } from "@aihot/contracts/i18n";
 
 export function bj(iso: string | Date | null | undefined, withYear = false): string {
   if (!iso || Number.isNaN(new Date(iso).getTime())) return "—";
@@ -7,18 +8,23 @@ export function bj(iso: string | Date | null | undefined, withYear = false): str
   return `${withYear ? date : date.slice(5)} ${beijingTime(iso)}`;
 }
 
-export function ago(iso: string | Date | null | undefined, now = Date.now()): string {
-  if (!iso) return "从未";
+export function ago(iso: string | Date | null | undefined, now = Date.now(), t?: Translate): string {
+  const tr = t ?? ((_zh: string, en: string, p?: Record<string, string | number>) => p ? en.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? "")) : en);
+  if (!iso) return tr("从未", "Never");
   const ms = now - new Date(iso).getTime();
   if (!Number.isFinite(ms)) return "—";
   const future = ms < 0;
   const a = Math.abs(ms);
+  const s = Math.max(1, Math.round(a / 1000));
+  const m = Math.round(a / 60_000);
+  const h = Math.round(a / 3600_000);
+  const d = Math.round(a / 86400_000);
   const text =
-    a < 60_000 ? `${Math.max(1, Math.round(a / 1000))} 秒`
-    : a < 3600_000 ? `${Math.round(a / 60_000)} 分钟`
-    : a < 86400_000 ? `${Math.round(a / 3600_000)} 小时`
-    : `${Math.round(a / 86400_000)} 天`;
-  return future ? `${text}后` : `${text}前`;
+    a < 60_000 ? tr("{n} 秒", "{n}s", { n: s })
+    : a < 3600_000 ? tr("{n} 分钟", "{n}m", { n: m })
+    : a < 86400_000 ? tr("{n} 小时", "{n}h", { n: h })
+    : tr("{n} 天", "{n}d", { n: d });
+  return future ? tr("{text}后", "in {text}", { text }) : tr("{text}前", "{text} ago", { text });
 }
 
 export function num(n: number | string | null | undefined, digits = 0): string {

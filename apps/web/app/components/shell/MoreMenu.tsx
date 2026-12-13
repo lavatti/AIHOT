@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Presence } from "../ui/Presence";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { FontSelect } from "./FontSelect";
-import { LanguageSwitch } from "./LanguageSwitch";
+import { LanguageSwitch, UiLanguageSwitch } from "./LanguageSwitch";
 import { ENGLISH } from "@aihot/contracts/english";
 import { webModules } from "../../site-modules";
 import { useT } from "../../lib/i18n";
@@ -24,7 +24,15 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
  * window (where the sidebar scrolls) does not cut it off; any scroll or resize closes it rather than leave it
  * behind the row it came from.
  */
-export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
+export function MoreMenu({
+  anchor,
+  showEdition = true,
+  className = "flex-1",
+}: {
+  anchor: () => HTMLElement | null;
+  showEdition?: boolean;
+  className?: string;
+}) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState<{ left: number; bottom: number } | null>(null);
@@ -72,7 +80,7 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={toggle}
-        className={`flex h-[34px] min-w-0 flex-1 items-center justify-center rounded-full border border-line text-ui-caption-lg transition-colors touch:h-11 ${
+        className={`flex h-[34px] min-w-0 items-center justify-center rounded-full border border-line text-ui-caption-lg transition-colors touch:h-11 ${className} ${
           open ? "bg-bg-sunk text-ink" : "text-ink-3 hover:bg-bg-sunk hover:text-ink"
         }`}
       >
@@ -85,7 +93,7 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
             role="dialog"
             aria-label={t("更多", "More")}
             style={at ? { left: at.left, bottom: at.bottom } : undefined}
-            className="fixed z-50 w-[236px] origin-bottom-left overflow-hidden rounded-tile border border-line bg-raised py-1 shadow-[var(--shadow-pop)]"
+            className="fixed z-50 w-[min(304px,calc(100vw-24px))] origin-bottom-left overflow-hidden rounded-tile border border-line bg-raised py-1 shadow-[var(--shadow-pop)]"
           >
             {Account && (
               <>
@@ -106,8 +114,13 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
             <Row label={t("字体", "Font")}>
               <FontSelect />
             </Row>
-            {ENGLISH && (
-              <Row label={t("语言", "Language")}>
+            {/* The interface language: always shown, in the same row as before. */}
+            <Row label={t("语言", "Language")}>
+              <UiLanguageSwitch compact className="min-w-[186px] w-auto" />
+            </Row>
+            {/* The English edition's address switch exists only on a site with an English edition (not this fork). */}
+            {showEdition && ENGLISH && (
+              <Row label={t("版本", "Edition")}>
                 <LanguageSwitch compact className="w-[124px]" />
               </Row>
             )}

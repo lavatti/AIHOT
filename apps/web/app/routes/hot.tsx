@@ -22,7 +22,7 @@ import { navUp } from "../components/shell/nav";
 import { scrollBehavior } from "../lib/motion";
 import { foldTo } from "../lib/disclosure";
 import type { Screen } from "../components/shell/screens";
-import { apiIn, L, localeOf, translator, useLocale, useT, type Phrase } from "../lib/i18n";
+import {apiIn, L, localeOf, useLocale, useT, type Phrase, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: navUp("/hot").tab, name: L("热点", "Trending") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -35,7 +35,7 @@ export async function loader({ request }: { request: Request }) {
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   const hot = loaderData?.hot;
   const entries = hot?.entries ?? [];
   const title = t(SEO_TITLES.hot, ENGLISH?.seoTitles.hot ?? SEO_TITLES.hot);

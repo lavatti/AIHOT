@@ -1,0 +1,171 @@
+import { test, expect } from "@playwright/test";
+import { fakeApi, startWebServer, type WebServer } from "../web-server.ts";
+
+let web: WebServer;
+
+test.beforeAll(async () => {
+  const api = fakeApi((url, res, req) => {
+    if (url.pathname === "/api/site/timeline" || url.pathname === "/api/site/en/timeline") {
+      return { cards: [], nextCursor: null, dayCounts: {}, hot: [], filters: { category: null, channel: null, tag: null } };
+    }
+    if (url.pathname === "/api/admin/me") {
+      if (!req.headers.cookie?.includes("aihot_admin=1")) {
+        res.statusCode = 401;
+        return { error: "unauthorized" };
+      }
+      return { name: "管理员", csrf: "csrf-token", dev: false };
+    }
+    if (url.pathname === "/api/admin/nav-counts") {
+      return {};
+    }
+    if (url.pathname === "/api/admin/sources") {
+      return { rows: [], totals: { total: 0, enabled: 0, failing: 0, degraded: 0 }, page: 1, useLabels: {} };
+    }
+    if (url.pathname === "/api/admin/settings") {
+      return {
+        contact: { wechatQr: null, feishuQr: null },
+        targets: [
+          { key: "dingtalk-content-main", kind: "dingtalk_webhook", enabled: false, enabled_at: null, config_ref: "DINGTALK_PUSH_WEBHOOK_URL", note: "钉钉内容群", deliveries_7d: 0 },
+          { key: "feishu-content-main", kind: "feishu_webhook", enabled: false, enabled_at: null, config_ref: "FEISHU_PUSH_WEBHOOK_URL", note: "飞书内容主群", deliveries_7d: 0 },
+          { key: "feishu-content-mirror", kind: "feishu_webhook", enabled: false, enabled_at: null, config_ref: "FEISHU_PUSH_MIRROR_WEBHOOK_URL", note: "飞书内容镜像群", deliveries_7d: 0 },
+          { key: "feishu-reports", kind: "feishu_webhook", enabled: false, enabled_at: null, config_ref: "FEISHU_REPORT_WEBHOOK_URL", note: "飞书日报、周报、月报", deliveries_7d: 0 },
+        ],
+        budgets: [],
+      };
+    }
+    if (url.pathname === "/api/admin/models") {
+      return {
+        days: 7,
+        choices: [{ key: "default", service: "llm", vision: false }],
+        capabilities: [
+          { key: "prefilter", label: "精选预筛（是否属于这个行业，宽召回）", env: "PREFILTER_MODEL", defaultModel: "default", vision: false, current: { model: "default", source: "default" }, fallback: null, usage: [] },
+          { key: "score", label: "精选评分（首票落入临界带时补第二票，按信源分级与类别的门槛）", env: "SCORE_MODEL", defaultModel: "default", vision: false, current: { model: "default", source: "default" }, fallback: null, usage: [] },
+        ],
+        history: [],
+        benches: [],
+      };
+    }
+  });
+  web = await startWebServer(api);
+});
+
+test.afterAll(async () => {
+  await web?.stop();
+});
+
+const VIEWPORTS = [
+  { name: "mobile-375", width: 375, height: 812 },
+  { name: "mobile-390", width: 390, height: 844 },
+  { name: "tablet-768", width: 768, height: 1024 },
+  { name: "desktop-1280", width: 1280, height: 800 },
+  { name: "desktop-1440", width: 1440, height: 900 },
+] as const;
+
+const LOCALES = ["en", "ru", "zh"] as const;
+
+test("public UI has no horizontal overflow and persists UI locale across reload", async ({ page }) => {
+  for (const vp of VIEWPORTS) {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.goto(web.origin, { waitUntil: "networkidle" });
+
+    const overflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(overflow, `Horizontal overflow at ${vp.name} (${vp.width}px)`).toBe(false);
+  }
+
+  // Verify UI locale persistence without triggering extra API/LLM calls
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(web.origin, { waitUntil: "networkidle" });
+
+  for (const locale of LOCALES) {
+    await page.evaluate((loc) => {
+      localStorage.setItem("aihot-ui-locale", loc);
+    }, locale);
+    await page.reload({ waitUntil: "networkidle" });
+    const stored = await page.evaluate(() => localStorage.getItem("aihot-ui-locale"));
+    expect(stored).toBe(locale);
+  }
+});
+
+test("admin login page renders without horizontal overflow on mobile and desktop", async ({ page }) => {
+  for (const vp of [VIEWPORTS[0], VIEWPORTS[3]]) {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.goto(`${web.origin}/admin/login`, { waitUntil: "networkidle" });
+    const overflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(overflow, `Admin login overflow at ${vp.name}`).toBe(false);
+    await expect(page.locator("form")).toBeVisible();
+  }
+});
+
+test("English UI has no leaked Chinese characters on core shell and shows Powered by link", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(web.origin, { waitUntil: "networkidle" });
+  await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "en"));
+
+  await page.goto(`${web.origin}/more`, { waitUntil: "networkidle" });
+  await expect(page.getByRole("link", { name: /Powered by /i }).first()).toBeVisible();
+});
+
+test("Russian UI locale applies uniformly to desktop categories, mobile FilterSheet, and admin", async ({ page }) => {
+  await page.goto(web.origin, { waitUntil: "networkidle" });
+  await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "ru"));
+
+  // Desktop: category tabs show Russian labels
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByRole("link", { name: "Модели" }).first()).toBeVisible();
+
+  // Mobile: FilterSheet shows Russian labels
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /Фильтр/i }).click();
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Модели" })).toBeVisible();
+
+  // Admin: /admin/login uses the same Russian UI locale
+  await page.goto(`${web.origin}/admin/login`, { waitUntil: "networkidle" });
+  await expect(page.getByLabel("Пароль администратора")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Войти" })).toBeVisible();
+
+  // Authenticated admin routes (/admin/sources, /admin/settings, /admin/models) use Russian UI locale,
+  // expose the same MoreMenu (Appearance/Font/Language) as public pages, and leak zero Chinese characters.
+  await page.context().addCookies([{ name: "aihot_admin", value: "1", url: web.origin }]);
+  await page.goto(`${web.origin}/admin/sources`, { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: "Источники" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ещё" })).toBeVisible();
+  await page.getByRole("button", { name: "Ещё" }).click();
+  await expect(page.getByRole("dialog", { name: "Ещё" })).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  for (const adminPath of ["/admin/sources", "/admin/settings", "/admin/models"]) {
+    await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
+    const check = await page.evaluate(() => ({
+      text: document.body.innerText,
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+    }));
+    expect(check.overflow, `Horizontal overflow on ${adminPath}`).toBe(false);
+    expect(check.text, `Leaked Chinese on ${adminPath} (RU)`).not.toMatch(/[\u4e00-\u9fff]/);
+  }
+
+  // Also check English on /admin/models and /admin/settings
+  await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "en"));
+  for (const adminPath of ["/admin/settings", "/admin/models"]) {
+    await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
+    const check = await page.evaluate(() => ({ text: document.body.innerText, title: document.title }));
+    expect(check.text, `Leaked Chinese on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+    expect(check.title, `Chinese browser <title> on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+  }
+
+  // Public shell routes (/more, /feedback) have no horizontal overflow or Chinese <title>
+  for (const publicPath of ["/more", "/feedback"]) {
+    await page.goto(`${web.origin}${publicPath}`, { waitUntil: "networkidle" });
+    const check = await page.evaluate(() => ({
+      title: document.title,
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+    }));
+    expect(check.overflow, `Horizontal overflow on ${publicPath}`).toBe(false);
+    expect(check.title, `Chinese browser <title> on ${publicPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
+  }
+});

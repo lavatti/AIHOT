@@ -21,7 +21,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { after, before, test } from "node:test";
 import * as cheerio from "cheerio";
-import { reportDateLabel, type ReportCitation, type ReportDetail, type ReportKind } from "@aihot/contracts/reports";
+import { REPORT_NAMES_EN, reportDateLabel, reportDateLabelEn, type ReportCitation, type ReportDetail, type ReportKind } from "@aihot/contracts/reports";
 import type { FeedItemSummary, SiteItemDetail, StoryDetail, TopicPage } from "@aihot/contracts/site";
 import { ENGLISH } from "@aihot/contracts/english";
 import { SEO_TITLES, SITE, withSubject } from "@aihot/site";
@@ -149,7 +149,7 @@ test("全部动态's later pages leave search to its first page and keep their l
   const $ = await page("/all?channel=all&tab=relevance&anchorAt=old&page=2&utm_source=fixture");
   assert.equal($("meta[name=robots]").attr("content"), "noindex, follow");
   assert.equal($("link[rel=canonical]").attr("href"), `${web.origin}/all?page=2`);
-  assert.match($("title").text(), new RegExp(`^${SEO_TITLES.all} · 第 2 页`), "the title still names what the list is");
+  assert.match($("title").text(), new RegExp(`^${(ENGLISH?.seoTitles ?? SEO_TITLES).all} · Page 2`), "the title still names what the list is");
   assert.ok($("main").text().includes(item.title), "the page itself is unchanged");
 });
 
@@ -191,8 +191,10 @@ for (const [kind, label, date] of [["daily", "日报", "10月4日"], ["weekly", 
     assert.equal(article.image, `${web.origin}/og/reports/${kind}/${r.key}.png`);
     assert.equal("dateModified" in article, false);
     const latest = await page(`/${kind}`);
-    assert.equal(latest("title").text(), `${SEO_TITLES.latestReport(kind, date)} · ${SITE.name}`);
-    assert.ok(latest("title").text().includes(date));
+    const enDate = reportDateLabelEn(kind, r.key);
+    const expectedLatestTitle = ENGLISH?.seoTitles.latestReport(kind, enDate) ?? `${withSubject(REPORT_NAMES_EN[kind])} · ${enDate}`;
+    assert.equal(latest("title").text(), `${expectedLatestTitle} · ${SITE.name}`);
+    assert.ok(latest("title").text().includes(enDate));
     assert.equal(latest("meta[name=description]").attr("content"), description);
     // The heading says what the page is searched by, as its title does, with the issue's full date.
     assert.equal(latest("h1#report-start .sr-only").text(), SEO_TITLES.latestReport(kind, dateLine(kind, r.key)));

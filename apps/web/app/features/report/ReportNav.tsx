@@ -6,7 +6,7 @@ import { REPORT_NAMES, type ReportNavigationEntry, type ReportNavigationResponse
 import { PillTabs } from "../../components/ui/Tabs";
 import { IconChevronRight } from "../../components/icons";
 import { KINDS, KIND_PATH, archiveMark, kindName, recentIssues, reportPath, type ArchiveGroup } from "./format";
-import { apiIn, localizePath, useLocale, useT } from "../../lib/i18n";
+import { apiIn, localizePath, useContentT, useLocale, useT } from "../../lib/i18n";
 import { jumpTo } from "../../lib/motion";
 import { foldTo } from "../../lib/disclosure";
 
@@ -34,13 +34,15 @@ export function KindSwitch({ kind, phone = false, layoutId = phone ? "report-kin
 export function ReportArchive({ kind, groups, current }: { kind: ReportKind; groups: ArchiveGroup[]; current: string | null }) {
   const locale = useLocale();
   const t = useT();
+  // The letter-spacing class follows the content's language, so the archive heading keeps its typography.
+  const tc = useContentT();
   const openId = groups.find((g) => g.entries.some((e) => e.key === current))?.id ?? groups[0]?.id;
   return (
     <aside className="sticky top-0 hidden h-dvh w-[280px] shrink-0 flex-col border-r border-line bg-[color-mix(in_srgb,var(--sidebar)_50%,var(--surface))] pl-5 pr-3 side:flex dark:bg-[color-mix(in_srgb,var(--sidebar)_50%,var(--bg))]">
       <div className="pb-4 pt-8">
         <KindSwitch kind={kind} />
       </div>
-      <div className={`border-b border-line-strong pb-2 pl-1 text-ui-caption-md font-semibold ${t("tracking-[0.3em]", "uppercase tracking-[0.08em]")} text-ink`}>{t("往期", "Past issues")}</div>
+      <div className={`border-b border-line-strong pb-2 pl-1 text-ui-caption-md font-semibold ${tc("tracking-[0.3em]", "uppercase tracking-[0.08em]")} text-ink`}>{t("往期", "Past issues")}</div>
       <nav aria-label={t(`${REPORT_NAMES[kind]}历史`, `Past ${kindName(kind, locale).toLowerCase()} issues`)} className="scrollbar-thin -mr-3 flex-1 overflow-y-auto pb-6 pr-3">
         {groups.map((g) => (
           <ArchiveSection key={g.id} g={g} kind={kind} current={current} initiallyOpen={g.id === openId} />

@@ -16,7 +16,7 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import type { Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
 import { useSwapped } from "../lib/motion";
-import { apiIn, L, localeOf, translator, useLocale, useT, type Text, type Translate } from "../lib/i18n";
+import {apiIn, L, localeOf, useLocale, useT, type Text, type Translate, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "me", name: L("关于", "About") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -32,7 +32,7 @@ export async function loader({ request }: { request: Request }) {
 
 export function meta({ location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
-  const t = translator(locale);
+  const t = metaT(locale);
   return pageMeta({
     locale,
     title: t(SEO_TITLES.about, ENGLISH?.seoTitles.about ?? SEO_TITLES.about),

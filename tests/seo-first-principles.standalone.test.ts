@@ -351,7 +351,7 @@ test("Gate 4: JSON-LD, H1 hygiene and metadata uniqueness hold across home, dail
   assert.ok(structured($story).some((n) => n["@type"] === "NewsArticle"), "indexable story with summary must emit NewsArticle");
 
   // Homepage keeps its original H1 and clean h1 -> h2 -> h3 hierarchy.
-  assert.equal($home("h1").text().trim(), "精选", "homepage h1 keeps original copy");
+  assert.equal($home("h1").text().trim(), "Top Picks", "homepage h1 follows default English UI locale");
   assert.ok($home("main h2").length >= 1, "homepage timeline must render h2 day headings");
   assert.ok($home("main h3").length >= 1, "homepage cards must render h3 headings under h2");
 

@@ -6,6 +6,9 @@ apps/web/.react-router
 .env
 .env.*
 !.env.example
-.git
-.github
+.git/*
+!.git/HEAD
+!.git/refs
+!.git/refs/**
+!.git/packed-refs
 *.log

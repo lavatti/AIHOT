@@ -6,7 +6,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { createInterface } from "node:readline";
 import type { AddressInfo } from "node:net";
 import { fileURLToPath } from "node:url";
-import type { Page } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 import type { DataRouter } from "react-router";
 import type { FeedItemSummary, SiteItemDetail } from "@aihot/contracts/site";
 
@@ -111,4 +111,24 @@ export async function startWebServer(api: Server, env: NodeJS.ProcessEnv = {}): 
 export async function visit(page: Page, url: string): Promise<void> {
   await page.goto(url);
   await page.waitForFunction(() => (globalThis as { __reactRouterDataRouter?: DataRouter }).__reactRouterDataRouter?.state.initialized);
+}
+
+/**
+ * Waits until the page has finished its first client-side navigation after hydration. React Router's
+ * ScrollRestoration commits a window.scrollTo(0, 0) for that navigation a few hundred milliseconds after the page is
+ * ready; a test that scrolls before then sees its position undone. Use it before a test scrolls the window.
+ */
+export async function settle(page: Page): Promise<void> {
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+}
+
+/**
+ * Saves the interface language as Chinese before the application loads, for tests that assert Chinese interface text.
+ * The English default is what a reader sees first; a test that is about the default checks it itself (ui-locale.test.ts).
+ */
+export async function chineseInterface(target: BrowserContext | Page): Promise<void> {
+  await target.addInitScript(() => {
+    try { localStorage.setItem("aihot-ui-locale", "zh"); } catch { /* storage refused: the default applies */ }
+  });
 }

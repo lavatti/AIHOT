@@ -22,6 +22,12 @@ interface SeedSource {
   enabled?: boolean;
 }
 
+if (process.env.SEED_SOURCES === "false") {
+  console.log("sources: skipped (SEED_SOURCES=false)");
+  await closeDb();
+  process.exit(0);
+}
+
 const { sources } = JSON.parse(readFileSync(path.join(REPO_ROOT, "industry/sources.json"), "utf8")) as { sources: SeedSource[] };
 let added = 0;
 for (const s of sources) {

@@ -25,7 +25,7 @@ import { Picture } from "../../components/ui/Picture";
 import { formatCount, monthDay } from "../../lib/format.ts";
 import { EDITION, MOTTO, dailyWindowLabel, dateLine, dateMark, headline, kindName, metricItems, neighbourLabel, reportPath, shortDay } from "./format";
 import { Link } from "../../lib/link";
-import { L, translator, useLocale, useT, type Locale } from "../../lib/i18n";
+import { L, translator, useLocale, useContentT, type Locale } from "../../lib/i18n";
 import { jumpTo } from "../../lib/motion";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -37,7 +37,7 @@ const before = (phrase: string, noun: string) => phrase.slice(0, -noun.length);
 
 function Masthead({ report, index, quiet }: { report: ReportDetail; index: ReportNavigationEntry[]; quiet: boolean }) {
   const locale = useLocale();
-  const t = useT();
+  const t = useContentT();
   const mark = dateMark(report.kind, report.key, locale);
   const windowLabel = report.kind === "daily" ? dailyWindowLabel(report.windowStart, report.windowEnd, locale) : null;
   return (
@@ -95,7 +95,7 @@ function Masthead({ report, index, quiet }: { report: ReportDetail; index: Repor
 
 /** Source face and name, and the site's 一手 mark when first-hand. */
 function Source({ c, size = 16 }: { c: ReportCitation; size?: number }) {
-  const t = useT();
+  const t = useContentT();
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5">
       <SourceAvatar name={c.sourceName} iconUrl={c.sourceIconUrl} iconSrcSet={c.sourceIconSrcSet} size={size} />
@@ -110,7 +110,7 @@ function Source({ c, size = 16 }: { c: ReportCitation; size?: number }) {
  * chose: first-hand first, then the best scored), so there is one place to go.
  */
 function Original({ c, className = "" }: { c: ReportCitation; className?: string }) {
-  const t = useT();
+  const t = useContentT();
   return (
     <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={t(`阅读${c.sourceName}原文：${c.title}（新标签页）`, `Read the original from ${c.sourceName}: ${c.title} (new tab)`)} className={`${LINK} text-ui-caption-lg text-ink-3 ${className}`}>
       {t("原文 ", "Original ")}<IconArrowUpRight size={12} />
@@ -123,7 +123,7 @@ function Original({ c, className = "" }: { c: ReportCitation; className?: string
  * Titles only, each to its page; a withdrawn one stays, struck through.
  */
 function Related({ items, className = "" }: { items: ReportCitation[]; className?: string }) {
-  const t = useT();
+  const t = useContentT();
   return (
     <ul className={`space-y-1.5 ${className}`}>
       {items.map((r) => (
@@ -147,7 +147,7 @@ function Related({ items, className = "" }: { items: ReportCitation[]; className
 
 /** How many more sources reported the entry's event, and whether an earlier daily covered it. */
 function Coverage({ c }: { c: ReportCitation }) {
-  const t = useT();
+  const t = useContentT();
   const others = t(<>另外 {c.otherSources} 家也报道了</>, <>{`Also covered by ${c.otherSources} other ${c.otherSources === 1 ? "source" : "sources"}`}</>);
   return (
     <>
@@ -161,14 +161,14 @@ function Coverage({ c }: { c: ReportCitation }) {
 
 /** The mark of an entry an earlier daily covered: this one carries what is new. */
 function FollowUp({ day, className }: { day: string; className?: string }) {
-  const t = useT();
+  const t = useContentT();
   return <Badge className={className} title={t(`${monthDay(day)}的日报报道过这件事，这里是新进展`, `The ${monthDay(day, undefined, "en")} issue covered this story; here's what's new`)}>{t("跟进", "Update")}</Badge>;
 }
 
 /** One story: source, headline, at most four lines of summary, and the original at the foot. */
 function Story({ c, slot, dated, className = "" }: { c: ReportCitation; slot: string; dated: boolean; className?: string }) {
   const locale = useLocale();
-  const t = useT();
+  const t = useContentT();
   return (
     <article id={anchorOf(c) ?? undefined} className={`flex min-w-0 scroll-mt-[calc(var(--bar-h)+1.5rem)] flex-col py-6 ${className}`}>
       <div className="flex items-center gap-2 text-ui-caption text-ink-3">
@@ -278,7 +278,7 @@ function pagesOf(report: ReportDetail, leadStory: ReportCitation | null, locale:
  * the lead's own (a weekly or monthly's, from its first highlight) is captioned with its story.
  */
 function LeadPicture({ cover, onError, priority = false, className = "" }: { cover: NonNullable<ReportDetail["cover"]>; onError: () => void; priority?: boolean; className?: string }) {
-  const t = useT();
+  const t = useContentT();
   const ratio = cover.width && cover.height ? cover.width / cover.height : 16 / 9;
   const shown = ratio >= 1.25 ? Math.min(2, Math.max(1.6, ratio)) : Math.max(0.8, ratio);
   return (
@@ -299,7 +299,7 @@ function LeadPicture({ cover, onError, priority = false, className = "" }: { cov
  * page as a daily does, so the overview opens the issue above it.
  */
 function Overview({ text }: { text: string }) {
-  const t = useT();
+  const t = useContentT();
   return (
     <section aria-label={t("本期导读", "Overview")} className="border-b border-line py-7 @[880px]:py-9">
       <Kicker>{t("本期导读", "Overview")}</Kicker>
@@ -311,7 +311,7 @@ function Overview({ text }: { text: string }) {
 /** The front page: the lead beside a column of today's highlights and the index of pages. */
 function FrontPage({ report, pages, leadStory, count }: { report: ReportDetail; pages: Page[]; leadStory: ReportCitation | null; count: number }) {
   const locale = useLocale();
-  const t = useT();
+  const t = useContentT();
   const daily = report.kind === "daily";
   // A weekly or monthly leading with an event: the event's own summary; its overview stands above (Overview).
   const byEvent = daily || !!leadStory;
@@ -418,7 +418,7 @@ function FrontPage({ report, pages, leadStory, count }: { report: ReportDetail; 
  * saying so and naming the hours it covers. No highlights, pages or index follow.
  */
 function QuietFront({ lead }: { lead: NonNullable<ReportDetail["lead"]> }) {
-  const t = useT();
+  const t = useContentT();
   return (
     <section aria-label={t("头版", "Front page")} className="pt-10 @[880px]:pt-16">
       <h2 className="text-ui-title-6 font-black leading-[1.28] tracking-[-0.03em] text-ink [text-wrap:balance] @[520px]:text-ui-display-4 @[1040px]:text-ui-display-7 @[1040px]:leading-[1.22]">
@@ -450,7 +450,7 @@ const COLUMNS = "@[760px]:columns-2 @[760px]:gap-x-12 @[760px]:[column-rule:1px_
 /** Issues change through these links, never by a sideways swipe: on iOS that would fight the edge swipe back. */
 function Neighbours({ report, index }: { report: ReportDetail; index: ReportNavigationEntry[] }) {
   const locale = useLocale();
-  const t = useT();
+  const t = useContentT();
   const titleOf = (key: string) => index.find((e) => e.key === key)?.title ?? `${withSubject(kindName(report.kind, locale))} · ${key}`;
   const cell = "group flex min-w-0 flex-col py-6";
   const title = "mt-2.5 line-clamp-2 text-ui-body-lg font-bold leading-[1.5] text-ink transition-colors group-hover:text-accent @[880px]:text-ui-heading-sm";
@@ -482,7 +482,7 @@ function Neighbours({ report, index }: { report: ReportDetail; index: ReportNavi
 
 function History({ report, index }: { report: ReportDetail; index: ReportNavigationEntry[] }) {
   const locale = useLocale();
-  const t = useT();
+  const t = useContentT();
   // Weeklies and monthlies only (the daily has its archive page): their 更早 leads here, so every issue is listed.
   const others = index.filter((e) => e.key !== report.key);
   if (others.length === 0) return null;
@@ -518,7 +518,7 @@ export function reportOutline(report: ReportDetail, locale: Locale): OutlineEntr
 
 export function ReportPaper({ report, index }: { report: ReportDetail; index: ReportNavigationEntry[] }) {
   const locale = useLocale();
-  const t = useT();
+  const t = useContentT();
   const daily = report.kind === "daily";
   const leadStory = leadStoryOf(report);
   const pages = pagesOf(report, leadStory, locale);

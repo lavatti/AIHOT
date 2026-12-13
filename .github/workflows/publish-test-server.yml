@@ -1,0 +1,62 @@
+name: Publish Test Server Image
+
+on:
+  workflow_run:
+    workflows: ["Check"]
+    types: [completed]
+    branches: [test-server]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'test-server')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Resolve commit SHA
+        id: meta
+        run: |
+          SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.meta.outputs.sha }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push GHCR image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/lavatti/aihot:test-server
+            ghcr.io/lavatti/aihot:sha-${{ steps.meta.outputs.sha }}
+          labels: |
+            org.opencontainers.image.revision=${{ steps.meta.outputs.sha }}
+            org.opencontainers.image.source=https://github.com/lavatti/AIHOT
+            org.opencontainers.image.version=test-server
+          build-args: |
+            AIHOT_COMMIT_SHA=${{ steps.meta.outputs.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Verify published image pull
+        run: |
+          docker pull "ghcr.io/lavatti/aihot:sha-${{ steps.meta.outputs.sha }}"
+          docker run --rm --entrypoint node "ghcr.io/lavatti/aihot:sha-${{ steps.meta.outputs.sha }}" -e "console.log('GHCR pull verified:', process.version)"

@@ -48,16 +48,23 @@ export function inLanguage(path: string, lang: Locale): string {
   return lang === "en" ? `/en${path === "/" ? "" : path}` : path;
 }
 
+export type MessageParams = Readonly<Record<string, string | number>>;
+
+/** Fills {name} placeholders. A placeholder with no value is left visible so tests catch it. */
+export function fillParams(text: string, params?: MessageParams): string {
+  return params ? text.replace(/\{(\w+)\}/g, (m, k: string) => (Object.hasOwn(params, k) ? String(params[k]) : m)) : text;
+}
+
 export interface Translate {
-  /** The Chinese or the English, by the page's language. */
-  <T>(zh: T, en: T): T;
+  /** The Chinese or the English, by the page's language. With params, {name} placeholders are filled (same names in every language). */
+  <T>(zh: T, en: T, params?: MessageParams): T;
   /** A phrase (or Chinese-only text) in the page's language. */
   (text: Text): string;
 }
 
 const make = (locale: Locale): Translate =>
-  ((a: unknown, b?: unknown) => {
-    if (b !== undefined) return locale === "en" ? b : a;
+  ((a: unknown, b?: unknown, params?: MessageParams) => {
+    if (b !== undefined) { const v = locale === "en" ? b : a; return typeof v === "string" ? fillParams(v, params) : v; }
     return typeof a === "string" ? a : (a as Phrase)[locale];
   }) as Translate;
 
