@@ -71,7 +71,7 @@ export function McpPanel(props: AgentPanelProps) {
         </Step>
         <Step n={3} title={t("让 Agent 调一次", "Test it with your agent")}>
           <Ask text={t(`请调用 ${T.latest}，告诉我过去 24 小时最重要的${subjectAfter(" 5 条", "资讯")}，并附 ${SITE.name} 链接。`, `Call ${T.latest} with lang "en" and tell me the 5 most important ${SITE.subject} news stories of the past 24 hours, with ${SITE.name} links.`)} />
-          <p className="mt-2 text-ui-label text-ink-3">{t(`客户端显示调用了 ${T.latest}，回答里有时间范围、中文摘要和 ${new URL(props.base).host} 链接，就是连上了。`, `If your client shows a call to ${T.latest} and the answer has a time range, summaries and ${new URL(props.base).host} links, you're connected. Without lang "en" the tool answers in Chinese.`)}</p>
+          <p className="mt-2 text-ui-label text-ink-3">{t(`客户端显示调用了 ${T.latest}，回答里有时间范围、中文摘要和 ${new URL(props.base).host} 链接，就是连上了。`, `If your client shows a call to ${T.latest} and the answer has a time range, summaries and ${new URL(props.base).host} links, you're connected.${ENGLISH ? ` Without lang "en" the tool answers in Chinese.` : ""}`)}</p>
         </Step>
       </Steps>
 
@@ -127,7 +127,7 @@ const ENTRIES_EN = ENGLISH?.reports.entry.many ?? REPORTS.entry.noun;
 
 const FEEDS = [
   { name: L("精选摘要", "Top Picks · Summaries"), badge: L("推荐", "Recommended"), path: "/feed.xml", desc: L("最新 50 条精选，带标题、摘要、站内阅读和原文链接。", "The latest top picks (up to 50), each with its headline, summary, and links to the reading page and the original. A pick appears once it is in English.") },
-  { name: L("精选全文", "Top Picks · Full Text"), path: "/feed/full.xml", desc: L("同样的 50 条；允许转载的来源直接附全文，其余仍是摘要。", "The same picks, with the original full text where the source allows republishing (not for sources written in Chinese) and the summary otherwise.") },
+  { name: L("精选全文", "Top Picks · Full Text"), path: "/feed/full.xml", desc: L("同样的 50 条；允许转载的来源直接附全文，其余仍是摘要。", "The same picks, with the original full text where the source allows republishing and the summary otherwise.") },
   { name: L("全部动态", `All ${SITE.subject} News`), path: "/feed/all.xml", desc: L("最近 7 天的公开动态，按原文发布时间倒序。", "Everything public from the last 7 days, newest first by original publish time, once it is in English.") },
   { name: L(withSubject("日报"), `${SITE.subject} Daily`), path: "/feed/daily.xml", desc: L(`${EDITION_WHEN.daily}（北京时间）一期：头条导语加整期目录，保留最近 30 期。`, `New issue ${WHEN_EN.daily}: the lead story's intro plus the full table of contents. Keeps the last 30 issues.`) },
   { name: L(withSubject("周报"), `${SITE.subject} Weekly`), path: "/feed/weekly.xml", desc: L(`${EDITION_WHEN.weekly}（北京时间）一期：总述加按栏目分好的${REPORTS.entry.noun}，保留最近 12 期。`, `New issue ${WHEN_EN.weekly}: an overview plus the ${ENTRIES_EN} grouped by section. Keeps the last 12 issues.`) },

@@ -52,7 +52,7 @@ export const RU_UI_BULK: Readonly<Record<string, string>> = {
   "Recommended": "Рекомендуем",
   "The latest top picks (up to 50), each with its headline, summary, and links to the reading page and the original. A pick appears once it is in English.": "Последние материалы из раздела «Главное» (до 50): заголовок, краткое содержание и ссылки на страницу для чтения и оригинал. Материал появляется в ленте, когда становится доступен на английском языке.",
   "Top Picks · Full Text": "Главное · Полный текст",
-  "The same picks, with the original full text where the source allows republishing (not for sources written in Chinese) and the summary otherwise.": "Те же материалы с полным текстом оригинала, если источник разрешает перепубликацию (кроме источников на китайском языке). В остальных случаях — краткое содержание.",
+  "The same picks, with the original full text where the source allows republishing and the summary otherwise.": "Те же материалы с полным текстом оригинала, если источник разрешает перепубликацию. В остальных случаях — краткое содержание.",
   "Everything public from the last 7 days, newest first by original publish time, once it is in English.": "Все общедоступные материалы за последние 7 дней, начиная с самых новых по времени публикации оригинала. Материалы появляются, когда становятся доступны на английском языке.",
   "Works with any mainstream RSS 2.0 reader, and with automation tools like n8n and Zapier. The feed URLs won't change": "Работает с любой популярной программой для чтения RSS 2.0 и инструментами автоматизации, такими как n8n и Zapier. URL лент не изменятся",
   "Copy a feed URL into your reader": "Скопируйте URL ленты в свою программу для чтения RSS",

@@ -45,4 +45,5 @@ export const RU_UI: Readonly<Record<string, string>> = {
   "Models & Eval": "Модели и оценка",
   "Settings": "Настройки",
   "Audit Log": "Журнал аудита",
+  "Update available": "Доступно обновление",
 };

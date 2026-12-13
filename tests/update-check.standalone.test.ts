@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import { beforeEach, test } from "node:test";
+import { checkAvailableUpdate, parseGithubRepo, resetUpdateCheckCache } from "../apps/web/app/lib/update-check.server.ts";
+
+beforeEach(() => {
+  resetUpdateCheckCache();
+});
+
+test("parseGithubRepo extracts owner/repo from GitHub URLs and slugs", () => {
+  assert.equal(parseGithubRepo("https://github.com/lavatti/AIHOT"), "lavatti/AIHOT");
+  assert.equal(parseGithubRepo("https://github.com/lavatti/AIHOT.git"), "lavatti/AIHOT");
+  assert.equal(parseGithubRepo("lavatti/AIHOT"), "lavatti/AIHOT");
+  assert.equal(parseGithubRepo(null), null);
+});
+
+test("checkAvailableUpdate returns null for unknown SHA or matching remote SHA", async () => {
+  assert.equal(await checkAvailableUpdate("unknown", { enabled: true, repo: "lavatti/AIHOT" }), null);
+
+  const same = await checkAvailableUpdate("1c5ac40", {
+    enabled: true,
+    repo: "lavatti/AIHOT",
+    branch: "test-server",
+    fetchImpl: async () => new Response("1c5ac40f60f7a108d3f8e7fdef6880a3ff7dfb55", { status: 200 }),
+  });
+  assert.equal(same, null);
+});
+
+test("checkAvailableUpdate returns update metadata when remote SHA differs and caches result", async () => {
+  let calls = 0;
+  const fakeFetch: typeof fetch = async () => {
+    calls++;
+    return new Response("abcdef1234567890abcdef1234567890abcdef12", { status: 200 });
+  };
+
+  const first = await checkAvailableUpdate("1c5ac40", {
+    enabled: true,
+    repo: "lavatti/AIHOT",
+    branch: "test-server",
+    now: 1_000_000,
+    fetchImpl: fakeFetch,
+  });
+  assert.deepEqual(first, {
+    sha: "abcdef1",
+    url: "https://github.com/lavatti/AIHOT/commit/abcdef1234567890abcdef1234567890abcdef12",
+  });
+
+  const second = await checkAvailableUpdate("1c5ac40", {
+    enabled: true,
+    repo: "lavatti/AIHOT",
+    branch: "test-server",
+    now: 1_005_000,
+    fetchImpl: fakeFetch,
+  });
+  assert.deepEqual(second, first);
+  assert.equal(calls, 1);
+});
+
+test("checkAvailableUpdate reads AIHOT_UPDATE_REPO when SITE.github is null", async () => {
+  const prevRepo = process.env.AIHOT_UPDATE_REPO;
+  const prevBranch = process.env.AIHOT_UPDATE_BRANCH;
+  process.env.AIHOT_UPDATE_REPO = "lavatti/AIHOT";
+  process.env.AIHOT_UPDATE_BRANCH = "test-server";
+  try {
+    const update = await checkAvailableUpdate("1c5ac40", {
+      now: 2_000_000,
+      fetchImpl: async () => new Response("9999999abcdef", { status: 200 }),
+    });
+    assert.deepEqual(update, {
+      sha: "9999999",
+      url: "https://github.com/lavatti/AIHOT/commit/9999999abcdef",
+    });
+  } finally {
+    if (prevRepo === undefined) delete process.env.AIHOT_UPDATE_REPO;
+    else process.env.AIHOT_UPDATE_REPO = prevRepo;
+    if (prevBranch === undefined) delete process.env.AIHOT_UPDATE_BRANCH;
+    else process.env.AIHOT_UPDATE_BRANCH = prevBranch;
+  }
+});

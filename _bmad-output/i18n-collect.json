@@ -1,17 +1,16 @@
 {
-  "generatedAt": "2026-12-13T17:49:34.588Z",
+  "generatedAt": "2026-12-13T23:38:15.648Z",
   "summary": {
-    "uniquePairs": 993,
-    "ruCovered": 993,
+    "uniquePairs": 1012,
+    "ruCovered": 1012,
     "ruMissing": 0,
     "nonTranslatableKeys": 10,
     "ruCoveragePercent": 100,
     "fragmentCalls": 61,
     "dynamicCalls": 275,
-    "hardcodedCjk": 347,
+    "hardcodedCjk": 314,
     "hardcodedBySurface": {
       "public": 20,
-      "site-config": 33,
       "industry-pack": 258,
       "contracts": 36
     }
@@ -51,7 +50,7 @@
       ],
       "sites": [
         "apps/web/app/components/shell/FontSelect.tsx:10",
-        "apps/web/app/components/shell/MoreMenu.tsx:106",
+        "apps/web/app/components/shell/MoreMenu.tsx:114",
         "apps/web/app/routes/more.tsx:109"
       ]
     },
@@ -88,7 +87,7 @@
       "sites": [
         "apps/web/app/components/shell/LanguageSwitch.tsx:34",
         "apps/web/app/components/shell/LanguageSwitch.tsx:77",
-        "apps/web/app/components/shell/MoreMenu.tsx:110",
+        "apps/web/app/components/shell/MoreMenu.tsx:118",
         "apps/web/app/routes/admin/content-item.tsx:279"
       ]
     },
@@ -100,8 +99,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/MoreMenu.tsx:79",
-        "apps/web/app/components/shell/MoreMenu.tsx:86"
+        "apps/web/app/components/shell/MoreMenu.tsx:87",
+        "apps/web/app/components/shell/MoreMenu.tsx:94"
       ]
     },
     {
@@ -112,7 +111,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/MoreMenu.tsx:103",
+        "apps/web/app/components/shell/MoreMenu.tsx:111",
         "apps/web/app/components/shell/ThemeSwitch.tsx:47",
         "apps/web/app/routes/more.tsx:104"
       ]
@@ -120,19 +119,19 @@
     {
       "en": "Edition",
       "zh": "版本",
-      "ru": "Издание",
+      "ru": "Выпуск",
       "surfaces": [
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/MoreMenu.tsx:115",
+        "apps/web/app/components/shell/MoreMenu.tsx:123",
         "apps/web/app/routes/more.tsx:117"
       ]
     },
     {
       "en": "New updates",
       "zh": "有新的更新",
-      "ru": "Есть обновления",
+      "ru": "Новые обновления",
       "surfaces": [
         "public"
       ],
@@ -146,32 +145,44 @@
     {
       "en": "Main",
       "zh": "主导航",
-      "ru": "Основная навигация",
+      "ru": "Основное",
       "surfaces": [
         "public"
       ],
       "sites": [
         "apps/web/app/components/shell/Sidebar.tsx:70",
-        "apps/web/app/components/shell/Sidebar.tsx:115"
+        "apps/web/app/components/shell/Sidebar.tsx:117"
       ]
     },
     {
       "en": "Open source on GitHub",
       "zh": "GitHub 开源",
-      "ru": "Открытый код на GitHub",
+      "ru": "Открытый исходный код на GitHub",
       "surfaces": [
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/Sidebar.tsx:143",
-        "apps/web/app/components/shell/Sidebar.tsx:144",
+        "apps/web/app/components/shell/Sidebar.tsx:145",
+        "apps/web/app/components/shell/Sidebar.tsx:146",
         "apps/web/app/routes/more.tsx:138"
+      ]
+    },
+    {
+      "en": "Update available",
+      "zh": "有新版本",
+      "ru": "Доступно обновление",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/shell/Sidebar.tsx:171",
+        "apps/web/app/components/shell/Sidebar.tsx:175"
       ]
     },
     {
       "en": "Tabs",
       "zh": "底部导航",
-      "ru": "Разделы",
+      "ru": "Вкладки",
       "surfaces": [
         "public"
       ],
@@ -193,14 +204,14 @@
     {
       "en": "System",
       "zh": "跟随系统",
-      "ru": "Система",
+      "ru": "Системная",
       "surfaces": [
         "public",
         "admin"
       ],
       "sites": [
         "apps/web/app/components/shell/ThemeSwitch.tsx:12",
-        "apps/web/app/routes/admin/layout.tsx:49"
+        "apps/web/app/routes/admin/layout.tsx:50"
       ]
     },
     {
@@ -363,7 +374,7 @@
       "sites": [
         "apps/web/app/components/shell/nav.ts:47",
         "apps/web/app/routes/admin/feedback.tsx:134",
-        "apps/web/app/routes/admin/layout.tsx:45",
+        "apps/web/app/routes/admin/layout.tsx:46",
         "apps/web/app/routes/feedback.tsx:23",
         "apps/web/app/routes/feedback.tsx:34",
         "apps/web/app/routes/feedback.tsx:269",
@@ -398,13 +409,13 @@
     {
       "en": "Me",
       "zh": "我的",
-      "ru": "Я",
+      "ru": "Профиль",
       "surfaces": [
         "public"
       ],
       "sites": [
         "apps/web/app/components/shell/nav.ts:145",
-        "apps/web/app/features/copy/CopyPage.tsx:47",
+        "apps/web/app/features/copy/CopyPage.tsx:48",
         "apps/web/app/routes/about.tsx:54",
         "apps/web/app/routes/agent.tsx:255",
         "apps/web/app/routes/changelog.tsx:201",
@@ -432,7 +443,7 @@
         "apps/web/app/features/item/ItemChrome.tsx:109",
         "apps/web/app/routes/admin/feedback.tsx:139",
         "apps/web/app/routes/admin/selectbench-run.tsx:77",
-        "apps/web/app/routes/admin/sources.tsx:54",
+        "apps/web/app/routes/admin/sources.tsx:53",
         "apps/web/app/routes/all.tsx:25",
         "apps/web/app/routes/all.tsx:74",
         "apps/web/app/routes/changelog.tsx:172",
@@ -460,7 +471,7 @@
     {
       "en": "Another report on this story is already in Top Picks",
       "zh": "这件事已有另一篇入选精选",
-      "ru": "Другой материал об этой истории уже попал в «Главное»",
+      "ru": "Другой материал об этой истории уже в разделе «Главное»",
       "surfaces": [
         "public"
       ],
@@ -482,7 +493,7 @@
     {
       "en": "Clear",
       "zh": "清空",
-      "ru": "Сбросить",
+      "ru": "Очистить",
       "surfaces": [
         "public"
       ],
@@ -566,8 +577,8 @@
       ],
       "sites": [
         "apps/web/app/components/ui/OutlineSheet.tsx:23",
-        "apps/web/app/features/copy/CopyPage.tsx:31",
         "apps/web/app/features/copy/CopyPage.tsx:32",
+        "apps/web/app/features/copy/CopyPage.tsx:33",
         "apps/web/app/features/item/ReaderTools.tsx:92",
         "apps/web/app/routes/item.tsx:128",
         "apps/web/app/routes/item.tsx:129"
@@ -623,7 +634,7 @@
     {
       "en": "This article has been removed. Browse the latest articles instead.",
       "zh": "这条内容已下架或撤回，可以去看看最新动态。",
-      "ru": "Эта статья удалена. Посмотрите свежие материалы.",
+      "ru": "Эта статья удалена. Посмотрите свежие статьи.",
       "surfaces": [
         "public"
       ],
@@ -634,7 +645,7 @@
     {
       "en": "Check the link or browse the latest articles.",
       "zh": "可以检查链接，或去看看最新动态。",
-      "ru": "Проверьте ссылку или посмотрите свежие материалы.",
+      "ru": "Проверьте ссылку или посмотрите свежие статьи.",
       "surfaces": [
         "public"
       ],
@@ -689,7 +700,7 @@
     {
       "en": "WeChat account",
       "zh": "公众号",
-      "ru": "Аккаунт WeChat",
+      "ru": "Аккаунт в WeChat",
       "surfaces": [
         "public"
       ],
@@ -723,14 +734,14 @@
         "apps/web/app/routes/admin/content.tsx:51",
         "apps/web/app/routes/admin/feedback.tsx:168",
         "apps/web/app/routes/admin/runs.tsx:173",
-        "apps/web/app/routes/admin/sources.tsx:78",
+        "apps/web/app/routes/admin/sources.tsx:77",
         "apps/web/app/routes/item.tsx:353"
       ]
     },
     {
       "en": "A source",
       "zh": "一个信源",
-      "ru": "Один источник",
+      "ru": "Источник",
       "surfaces": [
         "public"
       ],
@@ -752,7 +763,7 @@
     {
       "en": "Made Top Picks",
       "zh": "进了精选",
-      "ru": "Попало в «Главное»",
+      "ru": "Вошло в «Главное»",
       "surfaces": [
         "public"
       ],
@@ -774,7 +785,7 @@
     {
       "en": "Didn't make Top Picks",
       "zh": "没进精选",
-      "ru": "Не попало в «Главное»",
+      "ru": "Не вошло в «Главное»",
       "surfaces": [
         "public"
       ],
@@ -785,7 +796,7 @@
     {
       "en": "Too thin, a repeat or just marketing",
       "zh": "信息不够、重复或只是营销",
-      "ru": "Слишком поверхностный, повтор или просто реклама",
+      "ru": "Мало содержания, повтор или просто реклама",
       "surfaces": [
         "public"
       ],
@@ -796,7 +807,7 @@
     {
       "en": "Network error, please try again later",
       "zh": "网络错误，请稍后再试",
-      "ru": "Ошибка сети, попробуйте позже",
+      "ru": "Ошибка сети. Попробуйте позже",
       "surfaces": [
         "admin"
       ],
@@ -851,7 +862,7 @@
     {
       "en": "{n}d",
       "zh": "{n} 天",
-      "ru": "{n} д",
+      "ru": "{n} дн.",
       "surfaces": [
         "admin"
       ],
@@ -884,7 +895,7 @@
     {
       "en": "Web list",
       "zh": "网页列表",
-      "ru": "Веб-список",
+      "ru": "Список на сайте",
       "surfaces": [
         "admin"
       ],
@@ -895,7 +906,7 @@
     {
       "en": "WeChat MP",
       "zh": "公众号",
-      "ru": "WeChat MP",
+      "ru": "Публичный аккаунт WeChat",
       "surfaces": [
         "admin"
       ],
@@ -950,7 +961,7 @@
     {
       "en": "Healthy",
       "zh": "正常",
-      "ru": "Исправен",
+      "ru": "Работает нормально",
       "surfaces": [
         "admin"
       ],
@@ -961,33 +972,33 @@
     {
       "en": "Degraded",
       "zh": "不稳定",
-      "ru": "Нестабильно",
+      "ru": "Работает со сбоями",
       "surfaces": [
         "admin"
       ],
       "sites": [
         "apps/web/app/features/admin/labels.ts:22",
-        "apps/web/app/routes/admin/sources.tsx:45",
-        "apps/web/app/routes/admin/sources.tsx:54"
+        "apps/web/app/routes/admin/sources.tsx:44",
+        "apps/web/app/routes/admin/sources.tsx:53"
       ]
     },
     {
       "en": "Failing",
       "zh": "失败",
-      "ru": "Ошибки",
+      "ru": "Не работает",
       "surfaces": [
         "admin"
       ],
       "sites": [
         "apps/web/app/features/admin/labels.ts:23",
-        "apps/web/app/routes/admin/sources.tsx:44",
-        "apps/web/app/routes/admin/sources.tsx:54"
+        "apps/web/app/routes/admin/sources.tsx:43",
+        "apps/web/app/routes/admin/sources.tsx:53"
       ]
     },
     {
       "en": "Paused",
       "zh": "已暂停",
-      "ru": "Пауза",
+      "ru": "Приостановлен",
       "surfaces": [
         "admin"
       ],
@@ -995,14 +1006,14 @@
         "apps/web/app/features/admin/labels.ts:24",
         "apps/web/app/routes/admin/source.tsx:136",
         "apps/web/app/routes/admin/source.tsx:345",
-        "apps/web/app/routes/admin/sources.tsx:54",
-        "apps/web/app/routes/admin/sources.tsx:109"
+        "apps/web/app/routes/admin/sources.tsx:53",
+        "apps/web/app/routes/admin/sources.tsx:108"
       ]
     },
     {
       "en": "Unchecked",
       "zh": "未检查",
-      "ru": "Не проверялся",
+      "ru": "Не проверено",
       "surfaces": [
         "admin"
       ],
@@ -1013,7 +1024,7 @@
     {
       "en": "Public",
       "zh": "公开",
-      "ru": "Публично",
+      "ru": "Публичный доступ",
       "surfaces": [
         "admin"
       ],
@@ -1025,7 +1036,7 @@
     {
       "en": "Summary only",
       "zh": "仅摘要",
-      "ru": "Только сводка",
+      "ru": "Только краткое содержание",
       "surfaces": [
         "admin"
       ],
@@ -1038,7 +1049,7 @@
     {
       "en": "Withdrawn",
       "zh": "已下架",
-      "ru": "Снято",
+      "ru": "Отозвано",
       "surfaces": [
         "admin"
       ],
@@ -1064,7 +1075,7 @@
     {
       "en": "Triaged",
       "zh": "处理中",
-      "ru": "В работе",
+      "ru": "Рассмотрено",
       "surfaces": [
         "admin"
       ],
@@ -1075,7 +1086,7 @@
     {
       "en": "Replied",
       "zh": "已回复",
-      "ru": "Отвечен",
+      "ru": "Ответ отправлен",
       "surfaces": [
         "admin"
       ],
@@ -1086,7 +1097,7 @@
     {
       "en": "Resolved",
       "zh": "已解决",
-      "ru": "Решён",
+      "ru": "Решено",
       "surfaces": [
         "admin"
       ],
@@ -1151,14 +1162,217 @@
       ]
     },
     {
-      "en": "min score {n}",
-      "zh": "门槛不低于 {n}",
-      "ru": "мин. балл {n}",
+      "en": "Ecosystem & infrastructure",
+      "zh": "生态与基础设施",
+      "ru": "Экосистема и инфраструктура",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/admin/labels.ts:53"
+        "apps/web/app/features/admin/labels.ts:56",
+        "apps/web/app/features/admin/labels.ts:66"
+      ]
+    },
+    {
+      "en": "Benchmark & leaderboard",
+      "zh": "评测榜单",
+      "ru": "Бенчмарки и рейтинги",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:58",
+        "apps/web/app/features/admin/labels.ts:68"
+      ]
+    },
+    {
+      "en": "min score {n}",
+      "zh": "门槛不低于 {n}",
+      "ru": "мин. оценка {n}",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:70"
+      ]
+    },
+    {
+      "en": "Selection prefilter (domain relevance, high recall)",
+      "zh": "精选预筛（是否属于这个行业，宽召回）",
+      "ru": "Предварительный отбор (релевантность теме, высокий охват)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:74"
+      ]
+    },
+    {
+      "en": "Selection scoring (second vote in critical band; per-tier & category thresholds)",
+      "zh": "精选评分（首票落入临界带时补第二票，按信源分级与类别的门槛）",
+      "ru": "Оценка для отбора (второй голос в пограничной зоне; пороги по уровням и категориям)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:75"
+      ]
+    },
+    {
+      "en": "Content understanding (selected headline, summary, reason; inspects lead image)",
+      "zh": "内容理解（入选精选的标题、摘要、推荐理由，能看图时看首图）",
+      "ru": "Понимание контента (заголовок, сводка, причина отбора; анализ главного изображения)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:76"
+      ]
+    },
+    {
+      "en": "Headline & summary (unselected articles; merged when sharing structure model)",
+      "zh": "标题摘要（非精选文章的中文标题与摘要，与结构抽取同模型时合并输出）",
+      "ru": "Заголовок и сводка (для неотобранных статей; объединяется со структурой при общей модели)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:77"
+      ]
+    },
+    {
+      "en": "Wording mend (replaces site-disallowed terms in title, summary, reason)",
+      "zh": "改用词（标题、摘要、理由用了本站不用的词时，只改这些词）",
+      "ru": "Корректура формулировок (замена нежелательных терминов в заголовке, сводке, причине)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:78"
+      ]
+    },
+    {
+      "en": "Structure extraction (category, tags, entities, event facts; no reader copy)",
+      "zh": "结构抽取（分类、标签、主体公司、事件事实，不写读者文字）",
+      "ru": "Извлечение структуры (категория, теги, сущности, факты события; без текста для читателя)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:79"
+      ]
+    },
+    {
+      "en": "Event grouping (gray-zone arbitration, thread assignment, incremental value)",
+      "zh": "事件归组（编辑灰区仲裁、讨论帖归属、精选新增价值判断）",
+      "ru": "Группировка событий (арбитраж пограничных случаев, привязка тредов, оценка новизны)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:80"
+      ]
+    },
+    {
+      "en": "Story digest",
+      "zh": "事件综述",
+      "ru": "Обзор истории",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:81"
+      ]
+    },
+    {
+      "en": "Weekly & monthly report overview and themes (daily uses rules, no model)",
+      "zh": "周报月报的总述与主题（日报由规则算出，不用模型）",
+      "ru": "Обзор и темы еженедельных и ежемесячных дайджестов (ежедневный строится по правилам без модели)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:82"
+      ]
+    },
+    {
+      "en": "Translation (full text & quotes; English titles, summaries, stories & reports)",
+      "zh": "翻译（精选全文和引用帖的中文；有英文版的站点还有标题、摘要、事件和报告的英文）",
+      "ru": "Перевод (полный текст и цитаты; заголовки, сводки, истории и отчёты)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:83"
+      ]
+    },
+    {
+      "en": "Feedback triage (filters empty reader feedback before forwarding)",
+      "zh": "反馈筛选（读者反馈有没有内容，没有内容的不转发）",
+      "ru": "Фильтрация обратной связи (отсеивает пустые отзывы перед отправкой)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:84"
+      ]
+    },
+    {
+      "en": "Feishu Content (Main)",
+      "zh": "飞书内容主群",
+      "ru": "Контент Feishu (основной)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:87"
+      ]
+    },
+    {
+      "en": "Feishu Content (Mirror)",
+      "zh": "飞书内容镜像群",
+      "ru": "Контент Feishu (зеркало)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:88"
+      ]
+    },
+    {
+      "en": "DingTalk Content",
+      "zh": "钉钉内容群",
+      "ru": "Контент DingTalk",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:89"
+      ]
+    },
+    {
+      "en": "Feishu Reports (Daily / Weekly / Monthly)",
+      "zh": "飞书日报、周报、月报",
+      "ru": "Отчёты Feishu (день / неделя / месяц)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:90"
+      ]
+    },
+    {
+      "en": "Admin",
+      "zh": "管理员",
+      "ru": "Администратор",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/features/admin/labels.ts:92",
+        "apps/web/app/routes/admin/layout.tsx:109",
+        "apps/web/app/routes/admin/layout.tsx:138",
+        "apps/web/app/routes/admin-login.tsx:48"
       ]
     },
     {
@@ -1189,7 +1403,7 @@
     {
       "en": "Page {page}",
       "zh": "第 {page} 页",
-      "ru": "Стр. {page}",
+      "ru": "Страница {page}",
       "surfaces": [
         "admin"
       ],
@@ -1226,7 +1440,7 @@
     {
       "en": "Reason (logged to audit)",
       "zh": "原因（写进审计记录）",
-      "ru": "Причина (записывается в журнал аудита)",
+      "ru": "Причина (сохраняется в журнале аудита)",
       "surfaces": [
         "admin"
       ],
@@ -1237,7 +1451,7 @@
     {
       "en": "Why are you making this change?",
       "zh": "为什么做这个改动",
-      "ru": "Зачем вносится это изменение?",
+      "ru": "Почему вы вносите это изменение?",
       "surfaces": [
         "admin"
       ],
@@ -1299,7 +1513,7 @@
     {
       "en": "Copy manually",
       "zh": "请手动复制",
-      "ru": "Скопируйте вручную",
+      "ru": "Скопировать вручную",
       "surfaces": [
         "public"
       ],
@@ -1311,7 +1525,7 @@
     {
       "en": "JSON config",
       "zh": "JSON 配置",
-      "ru": "JSON-конфигурация",
+      "ru": "Конфигурация JSON",
       "surfaces": [
         "public"
       ],
@@ -1333,7 +1547,7 @@
     {
       "en": "Copy the server URL",
       "zh": "复制服务地址",
-      "ru": "Скопируйте адрес сервера",
+      "ru": "Скопируйте URL сервера",
       "surfaces": [
         "public"
       ],
@@ -1368,7 +1582,7 @@
     {
       "en": "Cursor, Cherry Studio and other clients set up with JSON",
       "zh": "Cursor、Cherry Studio 等用 JSON 配置的客户端",
-      "ru": "Cursor, Cherry Studio и другие клиенты, настраиваемые через JSON",
+      "ru": "Cursor, Cherry Studio и другие клиенты с настройкой через JSON",
       "surfaces": [
         "public"
       ],
@@ -1379,7 +1593,7 @@
     {
       "en": "Test it with your agent",
       "zh": "让 Agent 调一次",
-      "ru": "Проверьте на своём агенте",
+      "ru": "Проверьте работу со своим агентом",
       "surfaces": [
         "public"
       ],
@@ -1434,7 +1648,7 @@
     {
       "en": "The top 10 trending stories right now",
       "zh": "当前热点榜 Top 10",
-      "ru": "10 самых обсуждаемых историй прямо сейчас",
+      "ru": "10 самых популярных историй прямо сейчас",
       "surfaces": [
         "public"
       ],
@@ -1446,7 +1660,7 @@
     {
       "en": "What's trending right now?",
       "zh": "现在最热的是什么？",
-      "ru": "Что сейчас в тренде?",
+      "ru": "Что сейчас в трендах?",
       "surfaces": [
         "public"
       ],
@@ -1457,7 +1671,7 @@
     {
       "en": "A trending story's timeline and continuously updated AI summary",
       "zh": "一个热点事件的时间线和持续更新的综述",
-      "ru": "Хронология набирающей обсуждение истории и постоянно обновляемая сводка ИИ",
+      "ru": "Хронология популярной истории и постоянно обновляемая ИИ-сводка",
       "surfaces": [
         "public"
       ],
@@ -1490,7 +1704,7 @@
     {
       "en": "A regular query returns up to 30 items, trending up to 10 stories, and a story timeline up to 50 entries. Asking for more gets a clear error; the limits are never quietly loosened.",
       "zh": "普通查询最多 30 条，热点最多 10 个，事件时间线最多 50 条；超出范围会明确报错，不会自动放宽。",
-      "ru": "Обычный запрос возвращает до 30 материалов, тренды — до 10 историй, а хронология истории — до 50 записей. При запросе большего вы получите понятную ошибку: лимиты не ослабляются молча.",
+      "ru": "Обычный запрос возвращает до 30 материалов, запрос трендов — до 10 историй, а хронология истории — до 50 записей. Если запросить больше, вы получите понятную ошибку: лимиты никогда не увеличиваются без предупреждения.",
       "surfaces": [
         "public"
       ],
@@ -1501,7 +1715,7 @@
     {
       "en": "Headlines and summaries come from outside sources, so treat them only as reference material; the tools mark this safety boundary. Check important numbers, policies and quotes against the original.",
       "zh": "标题和摘要来自外部信源，只能当资料；工具会标出这条安全边界。重要的数字、政策和原话，请回原文核对。",
-      "ru": "Заголовки и сводки берутся из внешних источников, поэтому относитесь к ним только как к справочному материалу; инструменты отмечают эту границу безопасности. Важные цифры, правила и цитаты сверяйте с оригиналом.",
+      "ru": "Заголовки и сводки поступают из внешних источников, поэтому воспринимайте их только как справочный материал: инструменты явно обозначают эту границу безопасности. Сверяйте важные цифры, правила и цитаты с оригиналом.",
       "surfaces": [
         "public"
       ],
@@ -1524,7 +1738,7 @@
     {
       "en": "First check that the URL is complete and that your client supports remote Streamable HTTP. If new tools are missing, refresh the tool list or reconnect.",
       "zh": "先确认地址完整、客户端支持远程 Streamable HTTP；缺少新工具时，刷新工具列表或重新连接。",
-      "ru": "Сначала проверьте, что адрес указан полностью и ваш клиент поддерживает удалённый Streamable HTTP. Если новых инструментов нет, обновите список инструментов или переподключитесь.",
+      "ru": "Сначала убедитесь, что URL указан полностью и ваш клиент поддерживает удалённое подключение по Streamable HTTP. Если новые инструменты не появились, обновите список инструментов или подключитесь заново.",
       "surfaces": [
         "public"
       ],
@@ -1535,7 +1749,7 @@
     {
       "en": "No sign-in is needed. If your client asks for OAuth or an API key, choose \"None\".",
       "zh": "服务不需要登录；客户端问起 OAuth 或 API Key，选“无”即可。",
-      "ru": "Вход не требуется. Если клиент запрашивает OAuth или ключ API, выберите «None».",
+      "ru": "Вход не нужен. Если клиент запрашивает OAuth или API-ключ, выберите «Нет».",
       "surfaces": [
         "public"
       ],
@@ -1546,7 +1760,7 @@
     {
       "en": "If you get a 429 (too many requests), wait the time shown before trying again—don't retry in parallel.",
       "zh": "收到 429 就按提示等一会儿，不要并发重试。",
-      "ru": "Если получили ответ 429 (слишком много запросов), подождите указанное время и повторите — не повторяйте запросы параллельно.",
+      "ru": "Если вы получили ошибку 429 (слишком много запросов), подождите указанное время перед повторной попыткой. Не отправляйте повторные запросы параллельно.",
       "surfaces": [
         "public"
       ],
@@ -1568,7 +1782,7 @@
     {
       "en": "Recommended",
       "zh": "推荐",
-      "ru": "Рекомендуется",
+      "ru": "Рекомендуем",
       "surfaces": [
         "public"
       ],
@@ -1579,7 +1793,7 @@
     {
       "en": "The latest top picks (up to 50), each with its headline, summary, and links to the reading page and the original. A pick appears once it is in English.",
       "zh": "最新 50 条精选，带标题、摘要、站内阅读和原文链接。",
-      "ru": "Последние главные материалы (до 50) с заголовком, сводкой и ссылками на страницу чтения и оригинал. Материал появляется после того, как станет доступен на английском.",
+      "ru": "Последние материалы из раздела «Главное» (до 50): заголовок, краткое содержание и ссылки на страницу для чтения и оригинал. Материал появляется в ленте, когда становится доступен на английском языке.",
       "surfaces": [
         "public"
       ],
@@ -1599,9 +1813,9 @@
       ]
     },
     {
-      "en": "The same picks, with the original full text where the source allows republishing (not for sources written in Chinese) and the summary otherwise.",
+      "en": "The same picks, with the original full text where the source allows republishing and the summary otherwise.",
       "zh": "同样的 50 条；允许转载的来源直接附全文，其余仍是摘要。",
-      "ru": "Те же материалы с полным текстом оригинала, если источник разрешает перепечатку (не для источников на китайском), иначе — со сводкой.",
+      "ru": "Те же материалы с полным текстом оригинала, если источник разрешает перепубликацию. В остальных случаях — краткое содержание.",
       "surfaces": [
         "public"
       ],
@@ -1612,7 +1826,7 @@
     {
       "en": "Everything public from the last 7 days, newest first by original publish time, once it is in English.",
       "zh": "最近 7 天的公开动态，按原文发布时间倒序。",
-      "ru": "Всё публичное за последние 7 дней, сначала самое новое по времени первой публикации, после появления на английском.",
+      "ru": "Все общедоступные материалы за последние 7 дней, начиная с самых новых по времени публикации оригинала. Материалы появляются, когда становятся доступны на английском языке.",
       "surfaces": [
         "public"
       ],
@@ -1623,7 +1837,7 @@
     {
       "en": "Works with any mainstream RSS 2.0 reader, and with automation tools like n8n and Zapier. The feed URLs won't change",
       "zh": "兼容主流 RSS 2.0 阅读器，也能接 n8n、Zapier 这类自动化工具。地址长期不变",
-      "ru": "Работает с любым популярным RSS 2.0-ридером и с инструментами автоматизации вроде n8n и Zapier. Адреса лент не изменятся",
+      "ru": "Работает с любой популярной программой для чтения RSS 2.0 и инструментами автоматизации, такими как n8n и Zapier. URL лент не изменятся",
       "surfaces": [
         "public"
       ],
@@ -1659,7 +1873,7 @@
     {
       "en": "Copy a feed URL into your reader",
       "zh": "复制地址，用阅读器订阅",
-      "ru": "Скопируйте адрес ленты в свой ридер",
+      "ru": "Скопируйте URL ленты в свою программу для чтения RSS",
       "surfaces": [
         "public"
       ],
@@ -1671,7 +1885,7 @@
     {
       "en": "Copy feed URL",
       "zh": "复制地址",
-      "ru": "Копировать адрес ленты",
+      "ru": "Скопировать URL ленты",
       "surfaces": [
         "public"
       ],
@@ -1682,7 +1896,7 @@
     {
       "en": "Subscribe by category",
       "zh": "按分类订阅",
-      "ru": "Подписка по категориям",
+      "ru": "Подписаться по категориям",
       "surfaces": [
         "public"
       ],
@@ -1708,7 +1922,7 @@
     {
       "en": "Summary",
       "zh": "摘要",
-      "ru": "Сводка",
+      "ru": "Краткое содержание",
       "surfaces": [
         "public",
         "admin"
@@ -1748,7 +1962,7 @@
     {
       "en": "Your reader sends the ETag from its last check; if nothing has changed, it gets a tiny 304 response and skips downloading again. Refreshing every 30 minutes is plenty—faster checks won't bring newer items.",
       "zh": "阅读器会带着上次的 ETag 来问，内容没变时只回一个很小的 304，不重复下载。30 分钟刷新一次就够，更快也拿不到新的内容。",
-      "ru": "Ваш ридер отправляет ETag последней проверки; если ничего не изменилось, он получит крошечный ответ 304 и не будет скачивать данные снова. Обновления раз в 30 минут вполне достаточно — более частые проверки не принесут новых материалов.",
+      "ru": "Ваша программа для чтения RSS отправляет ETag с последней проверки. Если ничего не изменилось, она получает короткий ответ 304 и не скачивает данные повторно. Обновления раз в 30 минут вполне достаточно — более частые проверки не дадут более свежих материалов.",
       "surfaces": [
         "public"
       ],
@@ -1759,7 +1973,7 @@
     {
       "en": "Watch the latest news",
       "zh": "盯最新资讯",
-      "ru": "Следите за свежими новостями",
+      "ru": "Следить за последними новостями",
       "surfaces": [
         "public"
       ],
@@ -1770,7 +1984,7 @@
     {
       "en": "Sync all top picks",
       "zh": "同步全部精选",
-      "ru": "Синхронизация всего главного",
+      "ru": "Синхронизировать все материалы раздела «Главное»",
       "surfaces": [
         "public"
       ],
@@ -1781,7 +1995,7 @@
     {
       "en": " For top picks, save the snapshot cursor and read changes on the next sync. For news, check the first page for updates and use the list cursor only to page back. Reuse responses for their cache lifetime. Initialize MCP once per connection when making multiple queries.",
       "zh": " 同步精选时保存快照游标，下次从 changes 取变化。普通新闻从第一页检查更新，列表游标只用来向后翻页。同一份结果按响应缓存时间复用。用 MCP 连续查多条时，只在建立连接时初始化一次。",
-      "ru": " Для главного сохраните курсор снимка и читайте изменения при следующей синхронизации. Для новостей проверяйте первую страницу на обновления, а курсор списка используйте только для перехода назад. Переиспользуйте ответы в течение срока их кэша. При нескольких запросах инициализируйте MCP один раз на соединение.",
+      "ru": " Для раздела «Главное» сохраняйте курсор снимка и считывайте изменения при следующей синхронизации. Для новостей проверяйте обновления на первой странице, а курсор списка используйте только для перехода к более ранним материалам. Повторно используйте ответы в течение срока действия их кеша. При выполнении нескольких запросов инициализируйте MCP один раз на соединение.",
       "surfaces": [
         "public"
       ],
@@ -1792,7 +2006,7 @@
     {
       "en": "Anonymous GET, ready to use",
       "zh": "匿名 GET，拿来就能用",
-      "ru": "Анонимный GET, готов к работе",
+      "ru": "GET без авторизации, готов к использованию",
       "surfaces": [
         "public"
       ],
@@ -1814,7 +2028,7 @@
     {
       "en": "Filter by category",
       "zh": "按分类筛选",
-      "ru": "Фильтр по категории",
+      "ru": "Фильтровать по категории",
       "surfaces": [
         "public"
       ],
@@ -1836,7 +2050,7 @@
     {
       "en": "Lighter and faster",
       "zh": "用得省，也更快",
-      "ru": "Легче и быстрее",
+      "ru": "Меньше данных, выше скорость",
       "surfaces": [
         "public"
       ],
@@ -1869,7 +2083,7 @@
     {
       "en": "Fetch at the right pace",
       "zh": "按节奏取",
-      "ru": "Запрашивайте в нужном темпе",
+      "ru": "Запрашивайте данные с нужной частотой",
       "surfaces": [
         "public"
       ],
@@ -1902,7 +2116,7 @@
     {
       "en": "What it's for",
       "zh": "用来做什么",
-      "ru": "Для чего",
+      "ru": "Назначение",
       "surfaces": [
         "public"
       ],
@@ -1924,7 +2138,7 @@
     {
       "en": "Top picks, or all news from the last 7 days; filter by category, time window or keyword",
       "zh": "精选或最近 7 天全部动态，可按分类、时间窗、关键词筛",
-      "ru": "Главное или все новости за последние 7 дней; фильтр по категории, периоду или ключевому слову",
+      "ru": "Главное или все новости за последние 7 дней; фильтрация по категории, временному интервалу или ключевому слову",
       "surfaces": [
         "public"
       ],
@@ -1958,7 +2172,7 @@
     {
       "en": "A story's coverage timeline, AI summary and related stories",
       "zh": "一个事件的报道时间线、AI 综述和相关事件",
-      "ru": "Хронология освещения истории, сводка ИИ и связанные истории",
+      "ru": "Хронология освещения истории, краткое изложение от ИИ и связанные истории",
       "surfaces": [
         "public"
       ],
@@ -1969,7 +2183,7 @@
     {
       "en": "When needed",
       "zh": "需要时",
-      "ru": "По необходимости",
+      "ru": "По мере необходимости",
       "surfaces": [
         "public"
       ],
@@ -1992,7 +2206,7 @@
     {
       "en": "The Daily for a given date; retracted stories are removed from it",
       "zh": "指定日期日报；撤稿会移除引用",
-      "ru": "Дайджест за указанную дату; отозванные истории из него удаляются",
+      "ru": "Дайджест за указанную дату; отозванные истории удаляются из него",
       "surfaces": [
         "public"
       ],
@@ -2003,7 +2217,7 @@
     {
       "en": "Once the cache expires, check for updates with the ETag",
       "zh": "缓存过期后须带 ETag 验证更新",
-      "ru": "После истечения кэша проверяйте обновления через ETag",
+      "ru": "После истечения срока действия кеша проверяйте обновления с помощью ETag",
       "surfaces": [
         "public"
       ],
@@ -2038,7 +2252,7 @@
     {
       "en": "Weekly and Monthly",
       "zh": "周报与月报",
-      "ru": "Недельные и месячные выпуски",
+      "ru": "Еженедельные и ежемесячные выпуски",
       "surfaces": [
         "public"
       ],
@@ -2049,7 +2263,7 @@
     {
       "en": "The latest Weekly: the lead story, an overview and the week's key stories, grouped by section",
       "zh": "最新一期周报：头条、总述和一周重点，按栏目分好",
-      "ru": "Последний недельный выпуск: главная история, обзор и ключевые истории недели по разделам",
+      "ru": "Последний еженедельный выпуск: главная история, обзор и ключевые истории недели, сгруппированные по разделам",
       "surfaces": [
         "public"
       ],
@@ -2060,7 +2274,7 @@
     {
       "en": "A given week, as an ISO week like 2026-W39; retracted stories are removed from it",
       "zh": "指定一周，ISO 周如 2026-W39；撤稿会移除引用",
-      "ru": "Указанная неделя в формате ISO, например 2026-W39; отозванные истории из неё удаляются",
+      "ru": "Указанная неделя в формате ISO, например 2026-W39; отозванные истории удаляются из выпуска",
       "surfaces": [
         "public"
       ],
@@ -2071,7 +2285,7 @@
     {
       "en": "Index of Weekly issues",
       "zh": "周报索引",
-      "ru": "Список недельных выпусков",
+      "ru": "Список еженедельных выпусков",
       "surfaces": [
         "public"
       ],
@@ -2093,7 +2307,7 @@
     {
       "en": "The latest Monthly",
       "zh": "最新一期月报",
-      "ru": "Последний месячный выпуск",
+      "ru": "Последний ежемесячный выпуск",
       "surfaces": [
         "public"
       ],
@@ -2115,7 +2329,7 @@
     {
       "en": "Index of Monthly issues",
       "zh": "月报索引",
-      "ru": "Список месячных выпусков",
+      "ru": "Список ежемесячных выпусков",
       "surfaces": [
         "public"
       ],
@@ -2148,7 +2362,7 @@
     {
       "en": "Full top picks sync",
       "zh": "完整精选同步",
-      "ru": "Полная синхронизация главного",
+      "ru": "Полная синхронизация раздела «Главное»",
       "surfaces": [
         "public"
       ],
@@ -2159,7 +2373,7 @@
     {
       "en": "All current top picks, paginated so you can fetch the full set",
       "zh": "当前全部精选，分页一次拿全",
-      "ru": "Все текущие главные материалы постранично, чтобы можно было получить весь набор",
+      "ru": "Все текущие материалы раздела «Главное» с постраничной выдачей для загрузки полного набора",
       "surfaces": [
         "public"
       ],
@@ -2181,7 +2395,7 @@
     {
       "en": "What's been added, changed or dropped from top picks since",
       "zh": "之后的新增、修改和撤选",
-      "ru": "Что добавлено, изменено или убрано из главного с прошлого раза",
+      "ru": "Что добавлено, изменено или удалено из раздела «Главное» с момента",
       "surfaces": [
         "public"
       ],
@@ -2236,7 +2450,7 @@
     {
       "en": "Bad parameters: fix them using the OpenAPI definition and the returned code, and don't automatically switch to a broader query. An invalid or expired cursor (outside the time window) returns invalid_cursor—start again from the first page.",
       "zh": "参数不对：按 OpenAPI 和返回的 code 修正，不要自动换成更宽的查询。cursor 无效或滑出时间窗返回 invalid_cursor，从第一页重来。",
-      "ru": "Неверные параметры: исправьте их по определению OpenAPI и возвращённому коду и не переходите автоматически к более широкому запросу. Недействительный или просроченный курсор (вне временного окна) возвращает invalid_cursor — начните заново с первой страницы.",
+      "ru": "Некорректные параметры: исправьте их, используя определение OpenAPI и полученный код ошибки. Не переходите автоматически к более широкому запросу. Недействительный или просроченный курсор (за пределами временного окна) возвращает invalid_cursor — начните заново с первой страницы.",
       "surfaces": [
         "public"
       ],
@@ -2247,7 +2461,7 @@
     {
       "en": "snapshot_required: incremental sync can't safely continue from here. Fetch a full snapshot again.",
       "zh": "snapshot_required：增量没法安全续上，重新取一次完整快照。",
-      "ru": "snapshot_required: инкрементальную синхронизацию здесь безопасно продолжить нельзя. Снова получите полный снимок.",
+      "ru": "snapshot_required: продолжать инкрементальную синхронизацию с этой точки небезопасно. Загрузите полный снимок заново.",
       "surfaces": [
         "public"
       ],
@@ -2258,7 +2472,7 @@
     {
       "en": "Too many requests: wait as Retry-After says, and don't retry in parallel.",
       "zh": "请求太密：按 Retry-After 等待，不要并发重试。",
-      "ru": "Слишком много запросов: подождите время из Retry-After и не повторяйте запросы параллельно.",
+      "ru": "Слишком много запросов: подождите, как указано в Retry-After, и не выполняйте повторные попытки параллельно.",
       "surfaces": [
         "public"
       ],
@@ -2269,7 +2483,7 @@
     {
       "en": "Back off exponentially and use your last good result in the meantime; the public service comes with no SLA.",
       "zh": "指数退避，先用上次成功的结果；公开服务不承诺 SLA。",
-      "ru": "Увеличивайте паузу экспоненциально и тем временем используйте последний удачный результат; у публичного сервиса нет SLA.",
+      "ru": "Увеличивайте интервал между повторными попытками экспоненциально, а пока используйте последний успешный результат. Для публичного сервиса SLA не предусмотрено.",
       "surfaces": [
         "public"
       ],
@@ -2285,7 +2499,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/copy/CopyPage.tsx:19"
+        "apps/web/app/features/copy/CopyPage.tsx:20"
       ]
     },
     {
@@ -2302,7 +2516,7 @@
     {
       "en": "Same story in Top Picks: ",
       "zh": "同一件事，精选收录的是",
-      "ru": "Та же история в «Главном»: ",
+      "ru": "Та же история в разделе «Главное»: ",
       "surfaces": [
         "public"
       ],
@@ -2327,7 +2541,7 @@
     {
       "en": "Top Picks or All",
       "zh": "看精选或全部",
-      "ru": "«Главное» или все",
+      "ru": "Главное или всё",
       "surfaces": [
         "public"
       ],
@@ -2349,7 +2563,7 @@
     {
       "en": "Any",
       "zh": "不限",
-      "ru": "Любой",
+      "ru": "Любые",
       "surfaces": [
         "public"
       ],
@@ -2360,7 +2574,7 @@
     {
       "en": "Clear tag filter",
       "zh": "取消标签筛选",
-      "ru": "Сбросить фильтр по тегу",
+      "ru": "Сбросить фильтр по тегам",
       "surfaces": [
         "public"
       ],
@@ -2372,7 +2586,7 @@
     {
       "en": "Tag filter",
       "zh": "标签筛选",
-      "ru": "Фильтр по тегу",
+      "ru": "Фильтр по тегам",
       "surfaces": [
         "public"
       ],
@@ -2384,7 +2598,7 @@
     {
       "en": "Clear tag",
       "zh": "取消标签",
-      "ru": "Сбросить тег",
+      "ru": "Убрать тег",
       "surfaces": [
         "public"
       ],
@@ -2407,7 +2621,7 @@
     {
       "en": "Search titles and summaries",
       "zh": "搜索标题和摘要",
-      "ru": "Поиск по заголовкам и сводкам",
+      "ru": "Поиск по заголовкам и кратким описаниям",
       "surfaces": [
         "public"
       ],
@@ -2419,7 +2633,7 @@
     {
       "en": "Search titles, summaries…",
       "zh": "搜索标题、摘要…",
-      "ru": "Поиск по заголовкам, сводкам…",
+      "ru": "Поиск по заголовкам, кратким описаниям…",
       "surfaces": [
         "public"
       ],
@@ -2431,7 +2645,7 @@
     {
       "en": "Rising",
       "zh": "热度上升",
-      "ru": "Растёт",
+      "ru": "Набирают активность",
       "surfaces": [
         "public"
       ],
@@ -2442,7 +2656,7 @@
     {
       "en": "Cooling",
       "zh": "热度回落",
-      "ru": "Остывает",
+      "ru": "Теряют активность",
       "surfaces": [
         "public"
       ],
@@ -2465,7 +2679,7 @@
     {
       "en": "Trending now",
       "zh": "当前热点",
-      "ru": "Сейчас в тренде",
+      "ru": "Сейчас в трендах",
       "surfaces": [
         "public"
       ],
@@ -2536,7 +2750,7 @@
     {
       "en": "Other reports on this story",
       "zh": "这件事的其他报道",
-      "ru": "Другие материалы об этой истории",
+      "ru": "Другие публикации по этой истории",
       "surfaces": [
         "public"
       ],
@@ -2547,7 +2761,7 @@
     {
       "en": "Updates and other reports on this story",
       "zh": "这件事的进展和其他报道",
-      "ru": "Обновления и другие материалы об этой истории",
+      "ru": "Обновления и другие публикации по этой истории",
       "surfaces": [
         "public"
       ],
@@ -2581,7 +2795,7 @@
     {
       "en": "Unread only",
       "zh": "只看未读",
-      "ru": "Только непрочитанные",
+      "ru": "Только непрочитанное",
       "surfaces": [
         "public"
       ],
@@ -2592,7 +2806,7 @@
     {
       "en": "You've read all of these",
       "zh": "这批精选都读过了",
-      "ru": "Вы прочитали всё",
+      "ru": "Вы всё это уже прочитали",
       "surfaces": [
         "public"
       ],
@@ -2603,7 +2817,7 @@
     {
       "en": "Couldn't load older picks. Try again below.",
       "zh": "加载更早内容失败，点下方重试按钮继续查看。",
-      "ru": "Не удалось загрузить более старые материалы. Повторите ниже.",
+      "ru": "Не удалось загрузить более ранние материалы. Попробуйте ещё раз ниже.",
       "surfaces": [
         "public"
       ],
@@ -2614,7 +2828,7 @@
     {
       "en": "Use “Load more” below for older unread picks.",
       "zh": "点下方“加载更多”，继续看更早的未读精选。",
-      "ru": "Нажмите «Загрузить ещё» ниже, чтобы увидеть более старые непрочитанные материалы.",
+      "ru": "Нажмите «Загрузить ещё» ниже, чтобы увидеть более ранние непрочитанные материалы.",
       "surfaces": [
         "public"
       ],
@@ -2625,7 +2839,7 @@
     {
       "en": "No unread top picks",
       "zh": "没有未读的精选内容",
-      "ru": "Нет непрочитанных главных материалов",
+      "ru": "В разделе «Главное» нет непрочитанных материалов",
       "surfaces": [
         "public"
       ],
@@ -2636,7 +2850,7 @@
     {
       "en": "Turn off “Unread only” to see everything.",
       "zh": "关掉「只看未读」可以看到全部内容。",
-      "ru": "Выключите «Только непрочитанные», чтобы увидеть всё.",
+      "ru": "Отключите «Только непрочитанное», чтобы увидеть всё.",
       "surfaces": [
         "public"
       ],
@@ -2647,7 +2861,7 @@
     {
       "en": "No top picks match this filter yet",
       "zh": "这个筛选下还没有精选内容",
-      "ru": "Пока нет главных материалов по этому фильтру",
+      "ru": "В разделе «Главное» пока нет материалов по этому фильтру",
       "surfaces": [
         "public"
       ],
@@ -2691,7 +2905,7 @@
     {
       "en": "Remove from Saved",
       "zh": "取消收藏",
-      "ru": "Убрать из сохранённого",
+      "ru": "Удалить из сохранённого",
       "surfaces": [
         "public"
       ],
@@ -2713,8 +2927,8 @@
         "apps/web/app/features/feed/parts.tsx:81",
         "apps/web/app/features/item/ReaderTools.tsx:85",
         "apps/web/app/routes/admin/feedback.tsx:88",
-        "apps/web/app/routes/admin/settings.tsx:70",
-        "apps/web/app/routes/admin/settings.tsx:75",
+        "apps/web/app/routes/admin/settings.tsx:71",
+        "apps/web/app/routes/admin/settings.tsx:76",
         "apps/web/app/routes/admin/source.tsx:245",
         "apps/web/app/routes/starred.tsx:218",
         "apps/web/app/routes/starred.tsx:219"
@@ -2723,7 +2937,7 @@
     {
       "en": "Some sources are delayed, so the 6-hour change isn't shown right now",
       "zh": "部分来源更新稍慢，暂不与 6 小时前对比",
-      "ru": "Некоторые источники отстают, поэтому изменение за 6 часов сейчас не показывается",
+      "ru": "Данные из некоторых источников поступают с задержкой, поэтому изменение за 6 часов сейчас не отображается",
       "surfaces": [
         "public"
       ],
@@ -2745,7 +2959,7 @@
     {
       "en": "Compared with 6 hours ago",
       "zh": "较 6 小时前",
-      "ru": "По сравнению с 6 часами назад",
+      "ru": "По сравнению с данными 6 часов назад",
       "surfaces": [
         "public"
       ],
@@ -2796,7 +3010,7 @@
     {
       "en": "Copy code",
       "zh": "复制代码",
-      "ru": "Копировать код",
+      "ru": "Скопировать код",
       "surfaces": [
         "public"
       ],
@@ -2808,7 +3022,7 @@
     {
       "en": "View full size",
       "zh": "查看大图",
-      "ru": "Посмотреть в полном размере",
+      "ru": "Открыть в полном размере",
       "surfaces": [
         "public"
       ],
@@ -2844,7 +3058,7 @@
     {
       "en": "More actions",
       "zh": "更多操作",
-      "ru": "Ещё действия",
+      "ru": "Другие действия",
       "surfaces": [
         "public"
       ],
@@ -2873,7 +3087,7 @@
     {
       "en": "AI brief",
       "zh": "AI 导读",
-      "ru": "Сводка ИИ",
+      "ru": "Краткое изложение от ИИ",
       "surfaces": [
         "public"
       ],
@@ -2885,7 +3099,7 @@
     {
       "en": "View on X",
       "zh": "原推",
-      "ru": "Смотреть в X",
+      "ru": "Посмотреть в X",
       "surfaces": [
         "public"
       ],
@@ -2898,20 +3112,20 @@
     {
       "en": "Can't load this page",
       "zh": "暂时无法加载",
-      "ru": "Не удаётся загрузить страницу",
+      "ru": "Не удалось загрузить страницу",
       "surfaces": [
         "public"
       ],
       "sites": [
         "apps/web/app/features/item/ItemChrome.tsx:167",
-        "apps/web/app/root.tsx:89",
-        "apps/web/app/root.tsx:174"
+        "apps/web/app/root.tsx:96",
+        "apps/web/app/root.tsx:181"
       ]
     },
     {
       "en": "The link may be wrong, or this article has been taken down.",
       "zh": "链接可能有误，或者这篇内容已经下架。",
-      "ru": "Возможно, ссылка неверна или статья снята с публикации.",
+      "ru": "Возможно, ссылка неверна или статья удалена.",
       "surfaces": [
         "public"
       ],
@@ -2922,7 +3136,7 @@
     {
       "en": "The service is busy right now. Please try again later.",
       "zh": "服务暂时繁忙，请稍后再试。",
-      "ru": "Сервис сейчас занят. Повторите попытку позже.",
+      "ru": "Сервис сейчас перегружен. Попробуйте позже.",
       "surfaces": [
         "public"
       ],
@@ -2933,7 +3147,7 @@
     {
       "en": "Try again",
       "zh": "重试",
-      "ru": "Повторить",
+      "ru": "Попробовать снова",
       "surfaces": [
         "public"
       ],
@@ -2967,7 +3181,7 @@
     {
       "en": "Couldn't create the image. Please try again later.",
       "zh": "海报生成失败，请稍后再试。",
-      "ru": "Не удалось создать изображение. Повторите попытку позже.",
+      "ru": "Не удалось создать изображение. Попробуйте позже.",
       "surfaces": [
         "public"
       ],
@@ -2978,7 +3192,7 @@
     {
       "en": "Long-press the image to save or share it.",
       "zh": "长按图片保存或分享",
-      "ru": "Нажмите и удерживайте изображение, чтобы сохранить или поделиться им.",
+      "ru": "Нажмите и удерживайте изображение, чтобы сохранить его или поделиться им.",
       "surfaces": [
         "public"
       ],
@@ -2989,7 +3203,7 @@
     {
       "en": "Long-press or right-click the image to copy it.",
       "zh": "长按或右键图片可复制",
-      "ru": "Нажмите и удерживайте изображение или щёлкните правой кнопкой, чтобы скопировать его.",
+      "ru": "Нажмите и удерживайте изображение или щёлкните по нему правой кнопкой мыши, чтобы скопировать его.",
       "surfaces": [
         "public"
       ],
@@ -3022,7 +3236,7 @@
     {
       "en": "Quoting",
       "zh": "引用",
-      "ru": "Цитата",
+      "ru": "Цитирование",
       "surfaces": [
         "public"
       ],
@@ -3033,7 +3247,7 @@
     {
       "en": "View the quoted post on X ",
       "zh": "在 X 查看被引用的帖子 ",
-      "ru": "Посмотреть цитируемый пост в X ",
+      "ru": "Посмотреть цитируемую публикацию в X ",
       "surfaces": [
         "public"
       ],
@@ -3044,7 +3258,7 @@
     {
       "en": "Reading tools",
       "zh": "阅读工具",
-      "ru": "Инструменты чтения",
+      "ru": "Инструменты для чтения",
       "surfaces": [
         "public"
       ],
@@ -3077,7 +3291,7 @@
     {
       "en": "See the full story",
       "zh": "查看完整事件",
-      "ru": "Смотреть всю историю",
+      "ru": "Посмотреть всю историю",
       "surfaces": [
         "public"
       ],
@@ -3123,7 +3337,7 @@
     {
       "en": "Switch between daily, weekly and monthly",
       "zh": "切换日报、周报、月报",
-      "ru": "Переключение между дневными, недельными и месячными выпусками",
+      "ru": "Переключайтесь между ежедневными, еженедельными и ежемесячными выпусками",
       "surfaces": [
         "public"
       ],
@@ -3156,7 +3370,7 @@
     {
       "en": "See the full daily archive",
       "zh": "查看完整日报归档",
-      "ru": "Смотреть весь архив дайджестов",
+      "ru": "Посмотреть полный архив дайджестов",
       "surfaces": [
         "public"
       ],
@@ -3178,14 +3392,14 @@
     {
       "en": "Official",
       "zh": "一手",
-      "ru": "Официально",
+      "ru": "Официальный источник",
       "surfaces": [
         "public",
         "admin"
       ],
       "sites": [
         "apps/web/app/features/report/ReportPaper.tsx:103",
-        "apps/web/app/routes/admin/sources.tsx:99",
+        "apps/web/app/routes/admin/sources.tsx:98",
         "apps/web/app/routes/story.tsx:209",
         "apps/web/app/routes/story.tsx:475"
       ]
@@ -3228,7 +3442,7 @@
     {
       "en": "This item has been taken down or is now shown differently.",
       "zh": "该内容已下架或调整展示方式。",
-      "ru": "Этот материал снят с публикации или теперь отображается иначе.",
+      "ru": "Этот материал удалён или теперь отображается иначе.",
       "surfaces": [
         "public"
       ],
@@ -3253,7 +3467,7 @@
     {
       "en": "Today's",
       "zh": "今日",
-      "ru": "Сегодняшний",
+      "ru": "За сегодня",
       "surfaces": [
         "public"
       ],
@@ -3264,7 +3478,7 @@
     {
       "en": "This week's",
       "zh": "本周",
-      "ru": "Этой недели",
+      "ru": "За эту неделю",
       "surfaces": [
         "public"
       ],
@@ -3275,7 +3489,7 @@
     {
       "en": "This month's",
       "zh": "本月",
-      "ru": "Этого месяца",
+      "ru": "За этот месяц",
       "surfaces": [
         "public"
       ],
@@ -3286,7 +3500,7 @@
     {
       "en": "Briefs",
       "zh": "快讯",
-      "ru": "Кратко",
+      "ru": "Краткие новости",
       "surfaces": [
         "public"
       ],
@@ -3299,7 +3513,7 @@
     {
       "en": "Front page",
       "zh": "头版",
-      "ru": "Первая полоса",
+      "ru": "Главная страница",
       "surfaces": [
         "public"
       ],
@@ -3346,7 +3560,7 @@
     {
       "en": "Previous and next issues",
       "zh": "前后日报",
-      "ru": "Предыдущий и следующий выпуски",
+      "ru": "Предыдущие и следующие выпуски",
       "surfaces": [
         "public"
       ],
@@ -3415,7 +3629,7 @@
     {
       "en": "Recent searches",
       "zh": "最近搜索",
-      "ru": "Недавние запросы",
+      "ru": "Недавние поисковые запросы",
       "surfaces": [
         "public"
       ],
@@ -3470,7 +3684,7 @@
     {
       "en": "Not enough data yet to draw a trend.",
       "zh": "数据还在积累中，暂时画不出趋势。",
-      "ru": "Пока недостаточно данных для построения тренда.",
+      "ru": "Пока недостаточно данных, чтобы определить тенденцию.",
       "surfaces": [
         "public"
       ],
@@ -3537,7 +3751,7 @@
     {
       "en": "This chart only tracks a consistent set of sources, so its numbers may differ from the live total heat.",
       "zh": "曲线仅统计同一批持续追踪的来源，数值可能与实时总热度不同。",
-      "ru": "Этот график учитывает только постоянный набор источников, поэтому его значения могут отличаться от текущей суммарной активности.",
+      "ru": "Этот график учитывает только постоянный набор источников, поэтому его показатели могут отличаться от текущей суммарной активности.",
       "surfaces": [
         "public"
       ],
@@ -3559,7 +3773,7 @@
     {
       "en": "This file is too large to import.",
       "zh": "文件太大，导入不了。",
-      "ru": "Этот файл слишком велик для импорта.",
+      "ru": "Этот файл слишком большой для импорта.",
       "surfaces": [
         "public"
       ],
@@ -3570,7 +3784,7 @@
     {
       "en": "Couldn't open this file. Choose a backup you exported from Saved.",
       "zh": "打不开这个文件。请选之前从收藏页导出的备份文件。",
-      "ru": "Не удалось открыть файл. Выберите резервную копию, экспортированную из «Сохранённого».",
+      "ru": "Не удалось открыть файл. Выберите резервную копию, экспортированную из раздела «Сохранённое».",
       "surfaces": [
         "public"
       ],
@@ -3581,7 +3795,7 @@
     {
       "en": "This isn't a Saved backup. Choose the file you exported from Saved.",
       "zh": "这不是收藏备份文件。请选之前从收藏页导出的那个文件。",
-      "ru": "Это не резервная копия «Сохранённого». Выберите файл, экспортированный из «Сохранённого».",
+      "ru": "Это не резервная копия раздела «Сохранённое». Выберите файл, экспортированный из раздела «Сохранённое».",
       "surfaces": [
         "public"
       ],
@@ -3592,7 +3806,7 @@
     {
       "en": "Couldn't read the saved items on this device. Nothing was imported so your data isn't overwritten.",
       "zh": "这台设备上已有的收藏数据无法读取，为避免覆盖，这次没有导入。",
-      "ru": "Не удалось прочитать сохранённые материалы на этом устройстве. Ничего не импортировано, чтобы не перезаписать ваши данные.",
+      "ru": "Не удалось прочитать сохранённые материалы на этом устройстве. Чтобы не перезаписать ваши данные, импорт не выполнен.",
       "surfaces": [
         "public"
       ],
@@ -3603,7 +3817,7 @@
     {
       "en": "Browser storage is full or unavailable, so nothing was imported.",
       "zh": "浏览器存储已满或不可用，这次没有导入任何内容。",
-      "ru": "Хранилище браузера заполнено или недоступно, поэтому ничего не импортировано.",
+      "ru": "Хранилище браузера заполнено или недоступно. Импорт не выполнен.",
       "surfaces": [
         "public"
       ],
@@ -3614,7 +3828,7 @@
     {
       "en": "Top Picks RSS",
       "zh": "精选 RSS",
-      "ru": "RSS «Главного»",
+      "ru": "RSS раздела «Главное»",
       "surfaces": [
         "public"
       ],
@@ -3654,7 +3868,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:86"
+        "apps/web/app/root.tsx:93"
       ]
     },
     {
@@ -3665,8 +3879,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:88",
-        "apps/web/app/root.tsx:174"
+        "apps/web/app/root.tsx:95",
+        "apps/web/app/root.tsx:181"
       ]
     },
     {
@@ -3677,7 +3891,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:108"
+        "apps/web/app/root.tsx:115"
       ]
     },
     {
@@ -3688,46 +3902,13 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:174"
+        "apps/web/app/root.tsx:181"
       ]
     },
     {
       "en": "This page has been removed or withdrawn. Browse the latest news instead.",
       "zh": "这条内容已经下架或撤回，可以去看看最新动态。",
-      "ru": "Эта страница удалена или отозвана. Посмотрите последние новости.",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/root.tsx:178"
-      ]
-    },
-    {
-      "en": "The link may be wrong, or this page has been taken down.",
-      "zh": "链接可能有误，或者这条内容已经下架。",
-      "ru": "Возможно, ссылка неверна или страница снята с публикации.",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/root.tsx:180"
-      ]
-    },
-    {
-      "en": "Something went wrong while loading this page. Reload and try again.",
-      "zh": "页面暂时无法显示，请重新加载后再试。",
-      "ru": "При загрузке страницы что-то пошло не так. Перезагрузите и повторите.",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/root.tsx:181"
-      ]
-    },
-    {
-      "en": "Reload",
-      "zh": "重新加载",
-      "ru": "Перезагрузить",
+      "ru": "Эта страница удалена или снята с публикации. Посмотрите свежие новости.",
       "surfaces": [
         "public"
       ],
@@ -3736,14 +3917,47 @@
       ]
     },
     {
-      "en": "Back to Top Picks",
-      "zh": "回到精选",
-      "ru": "Назад к «Главному»",
+      "en": "The link may be wrong, or this page has been taken down.",
+      "zh": "链接可能有误，或者这条内容已经下架。",
+      "ru": "Возможно, ссылка неверна или страница удалена.",
       "surfaces": [
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:188",
+        "apps/web/app/root.tsx:187"
+      ]
+    },
+    {
+      "en": "Something went wrong while loading this page. Reload and try again.",
+      "zh": "页面暂时无法显示，请重新加载后再试。",
+      "ru": "При загрузке страницы произошла ошибка. Обновите страницу и попробуйте снова.",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/root.tsx:188"
+      ]
+    },
+    {
+      "en": "Reload",
+      "zh": "重新加载",
+      "ru": "Обновить",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/root.tsx:192"
+      ]
+    },
+    {
+      "en": "Back to Top Picks",
+      "zh": "回到精选",
+      "ru": "Вернуться в «Главное»",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/root.tsx:195",
         "apps/web/app/routes/feedback.tsx:283",
         "apps/web/app/routes/search-busy.tsx:69"
       ]
@@ -3756,7 +3970,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:191",
+        "apps/web/app/root.tsx:198",
         "apps/web/app/routes/search-busy.tsx:68"
       ]
     },
@@ -3785,7 +3999,7 @@
     {
       "en": "Collect",
       "zh": "采集",
-      "ru": "Сбор",
+      "ru": "Собрать",
       "surfaces": [
         "public"
       ],
@@ -3796,7 +4010,7 @@
     {
       "en": "Store",
       "zh": "收录",
-      "ru": "Хранение",
+      "ru": "Сохранить",
       "surfaces": [
         "public"
       ],
@@ -3807,7 +4021,7 @@
     {
       "en": "Pick",
       "zh": "精选",
-      "ru": "Отбор",
+      "ru": "Отобрать",
       "surfaces": [
         "public",
         "admin"
@@ -3821,7 +4035,7 @@
     {
       "en": "Publish",
       "zh": "成刊",
-      "ru": "Публикация",
+      "ru": "Опубликовать",
       "surfaces": [
         "public"
       ],
@@ -3854,7 +4068,7 @@
     {
       "en": "If you find it useful, come join us",
       "zh": "如果觉得有点用，欢迎加入",
-      "ru": "Если вам это полезно, присоединяйтесь",
+      "ru": "Если вам полезно то, что мы делаем, присоединяйтесь",
       "surfaces": [
         "public"
       ],
@@ -3865,7 +4079,7 @@
     {
       "en": "Latest top pick",
       "zh": "最近精选",
-      "ru": "Последний главный материал",
+      "ru": "Последнее в «Главном»",
       "surfaces": [
         "public"
       ],
@@ -3876,7 +4090,7 @@
     {
       "en": "Terms and privacy",
       "zh": "规则与隐私",
-      "ru": "Условия и конфиденциальность",
+      "ru": "Условия использования и конфиденциальность",
       "surfaces": [
         "public"
       ],
@@ -3893,13 +4107,13 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:30",
-        "apps/web/app/routes/admin/layout.tsx:55"
+        "apps/web/app/routes/admin/layout.tsx:56"
       ]
     },
     {
       "en": "All manual actions: who, when, what changed, and why.",
       "zh": "所有人工操作：谁、何时、改了什么、为什么。",
-      "ru": "Все ручные действия: кто, когда, что изменил и зачем.",
+      "ru": "Все действия вручную: кто, когда, что изменил и почему.",
       "surfaces": [
         "admin"
       ],
@@ -3971,8 +4185,8 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:41",
-        "apps/web/app/routes/admin/models.tsx:131",
-        "apps/web/app/routes/admin/models.tsx:152",
+        "apps/web/app/routes/admin/models.tsx:136",
+        "apps/web/app/routes/admin/models.tsx:157",
         "apps/web/app/routes/admin/runs.tsx:107",
         "apps/web/app/routes/admin/runs.tsx:158",
         "apps/web/app/routes/admin/runs.tsx:228",
@@ -4005,13 +4219,13 @@
     {
       "en": "Actor",
       "zh": "操作人",
-      "ru": "Исполнитель",
+      "ru": "Инициатор",
       "surfaces": [
         "admin"
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:44",
-        "apps/web/app/routes/admin/models.tsx:135"
+        "apps/web/app/routes/admin/models.tsx:140"
       ]
     },
     {
@@ -4023,7 +4237,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:45",
-        "apps/web/app/routes/admin/models.tsx:134",
+        "apps/web/app/routes/admin/models.tsx:139",
         "apps/web/app/routes/admin/runs.tsx:75"
       ]
     },
@@ -4041,7 +4255,7 @@
     {
       "en": "Before/After",
       "zh": "前后",
-      "ru": "До/После",
+      "ru": "До/после",
       "surfaces": [
         "admin"
       ],
@@ -4100,7 +4314,7 @@
     {
       "en": "Manual override",
       "zh": "人工修正",
-      "ru": "Ручная правка",
+      "ru": "Ручное переопределение",
       "surfaces": [
         "admin"
       ],
@@ -4112,7 +4326,7 @@
     {
       "en": "Refresh presentation",
       "zh": "刷新正文展示",
-      "ru": "Обновить отображение",
+      "ru": "Обновить представление",
       "surfaces": [
         "admin"
       ],
@@ -4124,7 +4338,7 @@
     {
       "en": "Re-evaluate",
       "zh": "重新评估",
-      "ru": "Переоценить",
+      "ru": "Оценить повторно",
       "surfaces": [
         "admin"
       ],
@@ -4147,7 +4361,7 @@
     {
       "en": "Not public-eligible",
       "zh": "不进公开面",
-      "ru": "Не для публичного показа",
+      "ru": "Не соответствует условиям публикации",
       "surfaces": [
         "admin"
       ],
@@ -4158,7 +4372,7 @@
     {
       "en": "Backfill",
       "zh": "历史回灌",
-      "ru": "Дозагрузка истории",
+      "ru": "Дозагрузка исторических данных",
       "surfaces": [
         "admin"
       ],
@@ -4180,7 +4394,7 @@
     {
       "en": "Manual override v{v}",
       "zh": "有人工设置 v{v}",
-      "ru": "Ручная правка v{v}",
+      "ru": "Ручное переопределение v{v}",
       "surfaces": [
         "admin"
       ],
@@ -4192,7 +4406,7 @@
     {
       "en": "Processing pipeline",
       "zh": "处理链路",
-      "ru": "Цепочка обработки",
+      "ru": "Конвейер обработки",
       "surfaces": [
         "admin"
       ],
@@ -4203,7 +4417,7 @@
     {
       "en": "Site full text",
       "zh": "站内全文",
-      "ru": "Полный текст на сайте",
+      "ru": "Полный текст с сайта",
       "surfaces": [
         "admin"
       ],
@@ -4214,7 +4428,7 @@
     {
       "en": "Allowed",
       "zh": "允许",
-      "ru": "Разрешён",
+      "ru": "Разрешено",
       "surfaces": [
         "admin"
       ],
@@ -4226,7 +4440,7 @@
     {
       "en": "Disallowed",
       "zh": "不允许",
-      "ru": "Запрещён",
+      "ru": "Запрещено",
       "surfaces": [
         "admin"
       ],
@@ -4238,7 +4452,7 @@
     {
       "en": "API full text",
       "zh": "对外全文",
-      "ru": "Полный текст в API",
+      "ru": "Полный текст через API",
       "surfaces": [
         "admin"
       ],
@@ -4262,7 +4476,7 @@
     {
       "en": "{n} times",
       "zh": "{n} 次",
-      "ru": "{n} раз(а)",
+      "ru": "{n} раз",
       "surfaces": [
         "admin"
       ],
@@ -4309,7 +4523,7 @@
     {
       "en": "Claimed {time}, unverified",
       "zh": "声称 {time}，未采信",
-      "ru": "Заявлено {time}, не подтверждено",
+      "ru": "Заявленное время: {time}, не проверено",
       "surfaces": [
         "admin"
       ],
@@ -4331,7 +4545,7 @@
     {
       "en": "Body & revisions",
       "zh": "正文与修订",
-      "ru": "Текст и ревизии",
+      "ru": "Текст и редакции",
       "surfaces": [
         "admin"
       ],
@@ -4342,7 +4556,7 @@
     {
       "en": "Rev {v}",
       "zh": "第 {v} 版",
-      "ru": "Ревизия {v}",
+      "ru": "Ред. {v}",
       "surfaces": [
         "admin"
       ],
@@ -4364,7 +4578,7 @@
     {
       "en": "{n} chars",
       "zh": "{n} 字符",
-      "ru": "{n} симв.",
+      "ru": "Символов: {n}",
       "surfaces": [
         "admin"
       ],
@@ -4375,7 +4589,7 @@
     {
       "en": "Initial revision only",
       "zh": "只有初始版本",
-      "ru": "Только исходная версия",
+      "ru": "Только исходная редакция",
       "surfaces": [
         "admin"
       ],
@@ -4386,7 +4600,7 @@
     {
       "en": "Re-extract body",
       "zh": "重新抽取正文",
-      "ru": "Переизвлечь текст",
+      "ru": "Повторно извлечь текст",
       "surfaces": [
         "admin"
       ],
@@ -4409,7 +4623,7 @@
     {
       "en": "Score",
       "zh": "分数",
-      "ru": "Оценка",
+      "ru": "Балл",
       "surfaces": [
         "admin"
       ],
@@ -4421,7 +4635,7 @@
     {
       "en": "Input v{v}",
       "zh": "输入 v{v}",
-      "ru": "Вход v{v}",
+      "ru": "Входные данные v{v}",
       "surfaces": [
         "admin"
       ],
@@ -4432,7 +4646,7 @@
     {
       "en": "Receipt #{id}",
       "zh": "回执 #{id}",
-      "ru": "Чек #{id}",
+      "ru": "Квитанция №{id}",
       "surfaces": [
         "admin"
       ],
@@ -4446,7 +4660,7 @@
     {
       "en": "No evaluation yet (queued or failed)",
       "zh": "还没有判断（等待队列或失败）",
-      "ru": "Оценки ещё нет (в очереди или ошибка)",
+      "ru": "Оценки пока нет (в очереди или произошёл сбой)",
       "surfaces": [
         "admin"
       ],
@@ -4457,7 +4671,7 @@
     {
       "en": "Signal-only sources are not editorially evaluated",
       "zh": "氛围信源不做编辑判断",
-      "ru": "Источники сигналов не оцениваются редакцией",
+      "ru": "Источники, используемые только для сигналов, не проходят редакционную оценку",
       "surfaces": [
         "admin"
       ],
@@ -4501,7 +4715,7 @@
     {
       "en": "Visible {time}",
       "zh": "可见于 {time}",
-      "ru": "Видимо {time}",
+      "ru": "Видно с {time}",
       "surfaces": [
         "admin"
       ],
@@ -4512,7 +4726,7 @@
     {
       "en": "immediately",
       "zh": "立即",
-      "ru": "сразу",
+      "ru": "немедленно",
       "surfaces": [
         "admin"
       ],
@@ -4559,7 +4773,7 @@
     {
       "en": "Body display",
       "zh": "正文展示",
-      "ru": "Показ текста",
+      "ru": "Отображение основного текста",
       "surfaces": [
         "admin"
       ],
@@ -4570,7 +4784,7 @@
     {
       "en": "Include full text in public API",
       "zh": "对外可带全文",
-      "ru": "Передавать полный текст в публичном API",
+      "ru": "Включать полный текст в публичный API",
       "surfaces": [
         "admin"
       ],
@@ -4583,7 +4797,7 @@
     {
       "en": "Indexable (manual)",
       "zh": "可收录（手动标记）",
-      "ru": "Индексируется (вручную)",
+      "ru": "Индексация разрешена (вручную)",
       "surfaces": [
         "admin"
       ],
@@ -4594,7 +4808,7 @@
     {
       "en": "Indexable (auto pick)",
       "zh": "可收录（精选自动）",
-      "ru": "Индексируется (автоотбор)",
+      "ru": "Индексация разрешена (автоматический отбор)",
       "surfaces": [
         "admin"
       ],
@@ -4605,7 +4819,7 @@
     {
       "en": "Noindex (manual)",
       "zh": "不收录（手动排除）",
-      "ru": "Не индексируется (вручную)",
+      "ru": "Индексация запрещена (вручную)",
       "surfaces": [
         "admin"
       ],
@@ -4616,7 +4830,7 @@
     {
       "en": "Noindex",
       "zh": "不收录",
-      "ru": "Не индексируется",
+      "ru": "Индексация запрещена",
       "surfaces": [
         "admin"
       ],
@@ -4627,7 +4841,7 @@
     {
       "en": "No public projection (did not pass relevance or still processing)",
       "zh": "没有公开投影（未通过相关性或仍在处理）",
-      "ru": "Нет публичной проекции (не прошло отбор или ещё обрабатывается)",
+      "ru": "Нет публичного представления (не прошло проверку релевантности или ещё обрабатывается)",
       "surfaces": [
         "admin"
       ],
@@ -4649,7 +4863,7 @@
     {
       "en": "Picks sync ledger",
       "zh": "精选同步流水",
-      "ru": "Журнал синхронизации отбора",
+      "ru": "Журнал синхронизации отобранных материалов",
       "surfaces": [
         "admin"
       ],
@@ -4660,7 +4874,7 @@
     {
       "en": "{n} items",
       "zh": "{n} 条",
-      "ru": "{n} шт.",
+      "ru": "Материалов: {n}",
       "surfaces": [
         "admin"
       ],
@@ -4686,7 +4900,7 @@
     {
       "en": "Never entered the picks sync stream",
       "zh": "没有进入过精选同步流",
-      "ru": "Не попадало в поток синхронизации отбора",
+      "ru": "Не поступало в поток синхронизации отобранных материалов",
       "surfaces": [
         "admin"
       ],
@@ -4697,7 +4911,7 @@
     {
       "en": "Story grouping",
       "zh": "事件归组",
-      "ru": "Группировка в историю",
+      "ru": "Группировка по историям",
       "surfaces": [
         "admin"
       ],
@@ -4763,7 +4977,7 @@
     {
       "en": "Fact #{id}",
       "zh": "事实 #{id}",
-      "ru": "Факт #{id}",
+      "ru": "Факт №{id}",
       "surfaces": [
         "admin"
       ],
@@ -4787,7 +5001,7 @@
     {
       "en": "Detach from story",
       "zh": "移出事件",
-      "ru": "Убрать из истории",
+      "ru": "Отсоединить от истории",
       "surfaces": [
         "admin"
       ],
@@ -4821,7 +5035,7 @@
     {
       "en": "No delivery records",
       "zh": "没有推送记录",
-      "ru": "Записей доставки нет",
+      "ru": "Нет записей о доставке",
       "surfaces": [
         "admin"
       ],
@@ -4865,7 +5079,7 @@
     {
       "en": "Identity key",
       "zh": "身份键",
-      "ru": "Ключ идентичности",
+      "ru": "Ключ идентификации",
       "surfaces": [
         "admin"
       ],
@@ -4888,7 +5102,7 @@
     {
       "en": "No manual actions",
       "zh": "没有人工操作",
-      "ru": "Ручных действий нет",
+      "ru": "Нет ручных действий",
       "surfaces": [
         "admin"
       ],
@@ -4921,7 +5135,7 @@
     {
       "en": "Reverts the detail page to noindex and removes it from the sitemap; even Top Picks will not auto-index until marked again.",
       "zh": "详情页改回 noindex 并移出站点地图；即使是精选，也不再自动收录，直到重新标记。",
-      "ru": "Возвращает странице noindex и убирает её из sitemap; даже «Главное» не будет индексироваться автоматически.",
+      "ru": "Возвращает странице материала директиву noindex и удаляет её из карты сайта. Даже попадание в «Главное» не включит автоматическую индексацию, пока вы снова не разрешите её.",
       "surfaces": [
         "admin"
       ],
@@ -4932,7 +5146,7 @@
     {
       "en": "Detail pages default to noindex and Top Picks auto-index. Marking sets index (when public), adds to sitemap, and submits to IndexNow.",
       "zh": "详情页默认 noindex，精选内容自动收录。标记后（仅在公开状态下）改为 index、进入站点地图，并在下一次 IndexNow 提交。适合有独立价值、摘要与正文完整的内容。",
-      "ru": "По умолчанию у страниц стоит noindex; отметка включает index (если материал публичный), добавляет в sitemap и отправляет в IndexNow.",
+      "ru": "По умолчанию страницы материалов имеют директиву noindex, а материалы в разделе «Главное» индексируются автоматически. Разрешение индексации устанавливает директиву index для общедоступной страницы, добавляет её в карту сайта и отправляет в IndexNow.",
       "surfaces": [
         "admin"
       ],
@@ -4954,7 +5168,7 @@
     {
       "en": "Marked as indexable",
       "zh": "已标记为可收录",
-      "ru": "Отмечено для индексации",
+      "ru": "Индексация разрешена",
       "surfaces": [
         "admin"
       ],
@@ -4965,7 +5179,7 @@
     {
       "en": "Applies across web, API, RSS, MCP, sync stream, and search index, and refreshes cache. Verify source identity before taking down.",
       "zh": "改动会同时作用于网页、API、RSS、MCP、同步流和搜索索引，并刷新缓存。来源方要求下架时，先核实身份与范围。",
-      "ru": "Применяется к сайту, API, RSS, MCP, потоку синхронизации и поисковому индексу. Перед снятием проверьте источник.",
+      "ru": "Применяется на сайте, в API, RSS, MCP, потоке синхронизации и поисковом индексе, а также обновляет кеш. Перед удалением проверьте подлинность источника.",
       "surfaces": [
         "admin"
       ],
@@ -4998,7 +5212,7 @@
     {
       "en": "Shown normally",
       "zh": "正常展示",
-      "ru": "Обычный показ",
+      "ru": "Показывается как обычно",
       "surfaces": [
         "admin"
       ],
@@ -5009,7 +5223,7 @@
     {
       "en": "Hides full text, keeps headline and summary",
       "zh": "不展示正文，保留标题摘要",
-      "ru": "Скрывает полный текст, оставляет заголовок и сводку",
+      "ru": "Скрывает полный текст, сохраняя заголовок и краткое содержание",
       "surfaces": [
         "admin"
       ],
@@ -5020,7 +5234,7 @@
     {
       "en": "Removed from all outputs; URL returns 404",
       "zh": "所有出口移除，链接 404",
-      "ru": "Удалено отовсюду; URL отдаёт 404",
+      "ru": "Удалено из всех каналов выдачи; URL возвращает код 404",
       "surfaces": [
         "admin"
       ],
@@ -5031,7 +5245,7 @@
     {
       "en": "Manual values take precedence over model output and survive reprocessing; blank fields are left unchanged or cleared if previously overridden.",
       "zh": "人工值优先于模型输出，之后的重处理不会覆盖；留空的字段不修正，已有的修正留空即清除。",
-      "ru": "Ручные значения имеют приоритет над моделью и сохраняются при переобработке; пустые поля не меняются.",
+      "ru": "Значения, заданные вручную, имеют приоритет над результатами модели и сохраняются при повторной обработке. Пустые поля остаются без изменений или очищаются, если ранее были переопределены.",
       "surfaces": [
         "admin"
       ],
@@ -5042,7 +5256,7 @@
     {
       "en": "Save override",
       "zh": "保存修正",
-      "ru": "Сохранить правку",
+      "ru": "Сохранить переопределение",
       "surfaces": [
         "admin"
       ],
@@ -5053,7 +5267,7 @@
     {
       "en": "Override saved and republished",
       "zh": "修正已保存并重新发布",
-      "ru": "Правка сохранена и перепубликована",
+      "ru": "Переопределение сохранено, материал опубликован заново",
       "surfaces": [
         "admin"
       ],
@@ -5077,7 +5291,7 @@
     {
       "en": "No override",
       "zh": "不修正",
-      "ru": "Без правки",
+      "ru": "Без переопределения",
       "surfaces": [
         "admin"
       ],
@@ -5112,7 +5326,7 @@
     {
       "en": "Use model",
       "zh": "按模型",
-      "ru": "По модели",
+      "ru": "Использовать модель",
       "surfaces": [
         "admin"
       ],
@@ -5124,7 +5338,7 @@
     {
       "en": "Clear score",
       "zh": "撤销评分",
-      "ru": "Снять оценку",
+      "ru": "Сбросить оценку",
       "surfaces": [
         "admin"
       ],
@@ -5135,7 +5349,7 @@
     {
       "en": "Manual score",
       "zh": "人工评分",
-      "ru": "Ручная оценка",
+      "ru": "Оценка вручную",
       "surfaces": [
         "admin"
       ],
@@ -5157,7 +5371,7 @@
     {
       "en": "Force pick",
       "zh": "强制入选",
-      "ru": "Принудительно выбрать",
+      "ru": "Принудительно отобрать",
       "surfaces": [
         "admin"
       ],
@@ -5190,7 +5404,7 @@
     {
       "en": "Normal",
       "zh": "正常",
-      "ru": "Обычно",
+      "ru": "Обычный режим",
       "surfaces": [
         "admin"
       ],
@@ -5201,7 +5415,7 @@
     {
       "en": "Silent (do not notify even if picked)",
       "zh": "静默（入选也不推送）",
-      "ru": "Тихий режим (не уведомлять при отборе)",
+      "ru": "Без уведомлений (даже при отборе)",
       "surfaces": [
         "admin"
       ],
@@ -5212,7 +5426,7 @@
     {
       "en": "Unmute",
       "zh": "取消静默",
-      "ru": "Снять тихий режим",
+      "ru": "Включить уведомления",
       "surfaces": [
         "admin"
       ],
@@ -5223,7 +5437,7 @@
     {
       "en": "Re-evaluate current revision",
       "zh": "对当前修订重新评估",
-      "ru": "Переоценить текущую ревизию",
+      "ru": "Повторно оценить текущую редакцию",
       "surfaces": [
         "admin"
       ],
@@ -5234,7 +5448,7 @@
     {
       "en": "Starts a new model call (billed and recorded with a receipt). Duplicate clicks on the same submission are deduplicated.",
       "zh": "会发起一次新的模型调用（计费并记录回执）。同一次提交重复点击不会重复收费。",
-      "ru": "Запускает новый вызов модели (с тарификацией и чеком). Повторные нажатия дедуплицируются.",
+      "ru": "Запускает новый вызов модели (платный, с сохранением квитанции). Повторные нажатия при отправке одного и того же запроса не создают дубликатов.",
       "surfaces": [
         "admin"
       ],
@@ -5245,7 +5459,7 @@
     {
       "en": "Queued for evaluation",
       "zh": "已加入评估队列",
-      "ru": "Добавлено в очередь оценки",
+      "ru": "В очереди на оценку",
       "surfaces": [
         "admin"
       ],
@@ -5256,7 +5470,7 @@
     {
       "en": "Checks the original page for image, link, and layout changes. Keeps existing summary, translation, pick status, and story membership when text matches.",
       "zh": "先检查原网页的图片、链接和排版变化。文字内容相同时保留现有摘要、译文、精选和事件归属。",
-      "ru": "Проверяет оригинал на изменения изображений, ссылок и разметки. Сохраняет сводку и перевод, если текст не изменился.",
+      "ru": "Проверяет исходную страницу на изменения изображений, ссылок и вёрстки. Если текст совпадает, сохраняет существующие краткое содержание, перевод, статус отбора и принадлежность к истории.",
       "surfaces": [
         "admin"
       ],
@@ -5267,7 +5481,7 @@
     {
       "en": "Apply presentation update",
       "zh": "应用展示更新",
-      "ru": "Применить обновление",
+      "ru": "Применить обновление оформления",
       "surfaces": [
         "admin"
       ],
@@ -5289,7 +5503,7 @@
     {
       "en": "Presentation updated",
       "zh": "正文展示已更新",
-      "ru": "Отображение обновлено",
+      "ru": "Оформление обновлено",
       "surfaces": [
         "admin"
       ],
@@ -5300,7 +5514,7 @@
     {
       "en": "Images {before} → {after}, links {lBefore} → {lAfter}.",
       "zh": "图片 {before} → {after}，链接 {lBefore} → {lAfter}。",
-      "ru": "Изображения {before} → {after}, ссылки {lBefore} → {lAfter}.",
+      "ru": "Изображения: {before} → {after}, ссылки: {lBefore} → {lAfter}.",
       "surfaces": [
         "admin"
       ],
@@ -5311,7 +5525,7 @@
     {
       "en": "Presentation update is ready to apply.",
       "zh": "可以应用本次展示更新。",
-      "ru": "Обновление готово к применению.",
+      "ru": "Обновление оформления готово к применению.",
       "surfaces": [
         "admin"
       ],
@@ -5322,7 +5536,7 @@
     {
       "en": "Current presentation needs no update.",
       "zh": "当前正文展示无需更新。",
-      "ru": "Обновление не требуется.",
+      "ru": "Текущее оформление не требует обновления.",
       "surfaces": [
         "admin"
       ],
@@ -5333,7 +5547,7 @@
     {
       "en": "Existing translation text will be preserved with updated images and links.",
       "zh": "中文译文会保留原有文字，并同步图片和链接。",
-      "ru": "Существующий перевод сохранится, изображения и ссылки обновятся.",
+      "ru": "Существующий текст перевода будет сохранён, а изображения и ссылки — обновлены.",
       "surfaces": [
         "admin"
       ],
@@ -5344,7 +5558,7 @@
     {
       "en": "Re-extract",
       "zh": "重新抽取",
-      "ru": "Переизвлечь",
+      "ru": "Извлечь повторно",
       "surfaces": [
         "admin"
       ],
@@ -5355,7 +5569,7 @@
     {
       "en": "Queued for extraction",
       "zh": "已加入抽取队列",
-      "ru": "Добавлено в очередь извлечения",
+      "ru": "В очереди на извлечение",
       "surfaces": [
         "admin"
       ],
@@ -5366,7 +5580,7 @@
     {
       "en": "Manual story memberships will not be overwritten.",
       "zh": "人工归组的成员关系不会被覆盖。",
-      "ru": "Ручная привязка к историям не перезаписывается.",
+      "ru": "Добавление материалов в истории вручную не будет перезаписано.",
       "surfaces": [
         "admin"
       ],
@@ -5377,7 +5591,7 @@
     {
       "en": "Queued for grouping",
       "zh": "已加入归组队列",
-      "ru": "Добавлено в очередь группировки",
+      "ru": "В очереди на группировку",
       "surfaces": [
         "admin"
       ],
@@ -5388,7 +5602,7 @@
     {
       "en": "This item will be shown standalone and the story page will update.",
       "zh": "这条内容会作为独立内容展示，事件页随之更新。",
-      "ru": "Материал будет показан отдельно, страница истории обновится.",
+      "ru": "Этот материал будет показан отдельно, а страница истории обновится.",
       "surfaces": [
         "admin"
       ],
@@ -5399,7 +5613,7 @@
     {
       "en": "Detach",
       "zh": "移出",
-      "ru": "Убрать",
+      "ru": "Отсоединить",
       "surfaces": [
         "admin"
       ],
@@ -5410,7 +5624,7 @@
     {
       "en": "Detached from story",
       "zh": "已移出事件",
-      "ru": "Убрано из истории",
+      "ru": "Материал отсоединён от истории",
       "surfaces": [
         "admin"
       ],
@@ -5432,7 +5646,7 @@
     {
       "en": "Merge story #{id} ({title}) into another story; old links will redirect.",
       "zh": "把事件 #{id}（{title}）并入另一个事件；旧链接会跳转到新事件。",
-      "ru": "Объединить историю #{id} ({title}) с другой историей; старые ссылки будут перенаправлять.",
+      "ru": "Объединить историю №{id} ({title}) с другой историей; старые ссылки будут перенаправлять на неё.",
       "surfaces": [
         "admin"
       ],
@@ -5476,7 +5690,7 @@
     {
       "en": "Visible as #ID on the diagnostics page of any item in the target story",
       "zh": "在目标事件任一内容的诊断页里可以看到 #编号",
-      "ru": "Указан как #ID на странице диагностики любого материала целевой истории",
+      "ru": "Отображается как #ID на странице диагностики любого материала в целевой истории",
       "surfaces": [
         "admin"
       ],
@@ -5487,7 +5701,7 @@
     {
       "en": "e.g. 1234",
       "zh": "例如 1234",
-      "ru": "например, 1234",
+      "ru": "Например, 1234",
       "surfaces": [
         "admin"
       ],
@@ -5504,13 +5718,13 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/content.tsx:28",
-        "apps/web/app/routes/admin/layout.tsx:43"
+        "apps/web/app/routes/admin/layout.tsx:44"
       ]
     },
     {
       "en": "Find any item by ID, URL, or title to inspect its full pipeline; takedowns, summary-only, edits, and reprocessing live on the detail page.",
       "zh": "按 ID、原文链接或标题找到任何一条内容，看它从信源到公开出口的完整链路；下架、仅摘要、人工修正和重处理都在详情页。",
-      "ru": "Найдите любой материал по ID, ссылке или заголовку, чтобы проверить весь его путь; снятие с публикации, режим «только сводка», правки и повторная обработка — на странице материала.",
+      "ru": "Найдите материал по ID, URL или заголовку, чтобы просмотреть все этапы его обработки. Удаление из публикации, режим «только краткое содержание», редактирование и повторная обработка доступны на странице материала.",
       "surfaces": [
         "admin"
       ],
@@ -5521,7 +5735,7 @@
     {
       "en": "Item ID, URL, or title keyword",
       "zh": "内容 ID、URL 或标题关键词",
-      "ru": "ID материала, ссылка или ключевое слово заголовка",
+      "ru": "ID материала, URL или ключевое слово из заголовка",
       "surfaces": [
         "admin"
       ],
@@ -5532,7 +5746,7 @@
     {
       "en": "Search content",
       "zh": "搜索内容",
-      "ru": "Поиск по контенту",
+      "ru": "Поиск контента",
       "surfaces": [
         "admin"
       ],
@@ -5554,7 +5768,7 @@
     {
       "en": "Showing latest 50",
       "zh": "仅显示最近 50 条",
-      "ru": "Показаны последние 50",
+      "ru": "Показаны последние 50 материалов",
       "surfaces": [
         "admin"
       ],
@@ -5565,7 +5779,7 @@
     {
       "en": "No matches found.",
       "zh": "没有找到。URL 会先规范化再比对；标题支持中英文片段。",
-      "ru": "Ничего не найдено.",
+      "ru": "Совпадений не найдено.",
       "surfaces": [
         "admin"
       ],
@@ -5585,7 +5799,7 @@
         "apps/web/app/routes/admin/feedback.tsx:63",
         "apps/web/app/routes/admin/runs.tsx:140",
         "apps/web/app/routes/admin/runs.tsx:156",
-        "apps/web/app/routes/admin/settings.tsx:124",
+        "apps/web/app/routes/admin/settings.tsx:128",
         "apps/web/app/routes/admin/source.tsx:262",
         "apps/web/app/routes/admin/source.tsx:270"
       ]
@@ -5604,7 +5818,7 @@
     {
       "en": "Grouped under this suggestion",
       "zh": "归入建议池的这一条",
-      "ru": "Отнесено к этому предложению",
+      "ru": "Сгруппировано в рамках этого предложения",
       "surfaces": [
         "admin"
       ],
@@ -5615,7 +5829,7 @@
     {
       "en": "Same source (irreversible hash of IP and browser family)",
       "zh": "同一来源（IP 与浏览器家族的不可逆标识）",
-      "ru": "Тот же источник (необратимый хеш IP и браузера)",
+      "ru": "Один и тот же источник (необратимый хеш IP-адреса и семейства браузера)",
       "surfaces": [
         "admin"
       ],
@@ -5626,7 +5840,7 @@
     {
       "en": "{n} from same source",
       "zh": "同来源 {n} 条",
-      "ru": "{n} с того же источника",
+      "ru": "Из одного источника: {n}",
       "surfaces": [
         "admin"
       ],
@@ -5648,7 +5862,7 @@
     {
       "en": "Email temporarily banned",
       "zh": "邮箱已临时封禁",
-      "ru": "Email временно заблокирован",
+      "ru": "Адрес электронной почты временно заблокирован",
       "surfaces": [
         "admin"
       ],
@@ -5692,7 +5906,7 @@
     {
       "en": "Feedback screenshot",
       "zh": "反馈截图",
-      "ru": "Скриншот к отзыву",
+      "ru": "Скриншот отзыва",
       "surfaces": [
         "admin"
       ],
@@ -5714,7 +5928,7 @@
     {
       "en": "Screenshot failed to forward to Feishu and was deleted.",
       "zh": "截图未能转到飞书，已删除。",
-      "ru": "Не удалось переслать скриншот в Feishu; файл удалён.",
+      "ru": "Не удалось переслать скриншот в Feishu. Скриншот удалён.",
       "surfaces": [
         "admin"
       ],
@@ -5744,7 +5958,7 @@
         "apps/web/app/routes/admin/feedback.tsx:71",
         "apps/web/app/routes/admin/runs.tsx:230",
         "apps/web/app/routes/admin/source-new.tsx:56",
-        "apps/web/app/routes/admin/sources.tsx:89"
+        "apps/web/app/routes/admin/sources.tsx:88"
       ]
     },
     {
@@ -5772,7 +5986,7 @@
     {
       "en": "Internal note (staff only)",
       "zh": "处理备注（仅内部可见）",
-      "ru": "Внутренняя заметка (только для команды)",
+      "ru": "Внутренняя заметка (только для сотрудников)",
       "surfaces": [
         "admin"
       ],
@@ -5783,7 +5997,7 @@
     {
       "en": "Grouped suggestion",
       "zh": "归入的建议",
-      "ru": "Связанное предложение",
+      "ru": "Объединённое предложение",
       "surfaces": [
         "admin"
       ],
@@ -5794,7 +6008,7 @@
     {
       "en": "Group under suggestion (use one name per idea)",
       "zh": "归入的建议（同一需求用同一个名字）",
-      "ru": "Объединить под названием идеи",
+      "ru": "Объединить в предложение (одно название на идею)",
       "surfaces": [
         "admin"
       ],
@@ -5827,7 +6041,7 @@
     {
       "en": "Reject feedback with this email; auto-expires in 48h",
       "zh": "拒绝填写这个邮箱的反馈，48 小时后自动解除",
-      "ru": "Отклонять отзывы с этим email; снимается через 48 ч",
+      "ru": "Отклонять отзывы с этим адресом электронной почты; блокировка автоматически снимается через 48 ч",
       "surfaces": [
         "admin"
       ],
@@ -5838,7 +6052,7 @@
     {
       "en": "Temp-ban email",
       "zh": "临时封禁邮箱",
-      "ru": "Бан email (48 ч)",
+      "ru": "Временно заблокировать адрес электронной почты",
       "surfaces": [
         "admin"
       ],
@@ -5871,7 +6085,7 @@
     {
       "en": "Ban this feedback source",
       "zh": "封禁这个反馈来源",
-      "ru": "Заблокировать источник отзывов",
+      "ru": "Заблокировать этот источник отзывов",
       "surfaces": [
         "admin"
       ],
@@ -5882,7 +6096,7 @@
     {
       "en": "Future feedback from this source will be rejected. Source ID cannot be reversed to an IP.",
       "zh": "同一来源之后提交反馈会被拒绝。来源标识不可还原成 IP。",
-      "ru": "Будущие отзывы из этого источника будут отклоняться. ID источника нельзя восстановить до IP.",
+      "ru": "Будущие отзывы из этого источника будут отклоняться. По идентификатору источника невозможно восстановить IP-адрес.",
       "surfaces": [
         "admin"
       ],
@@ -5915,7 +6129,7 @@
     {
       "en": "Temporarily ban this feedback email",
       "zh": "临时封禁这个反馈邮箱",
-      "ru": "Временно заблокировать этот email",
+      "ru": "Временно заблокировать этот адрес почты для обратной связи",
       "surfaces": [
         "admin"
       ],
@@ -5926,7 +6140,7 @@
     {
       "en": "Feedback with this email will be blocked for 48 hours across networks and browsers. Emails are unverified—use only for confirmed abuse; this does not block other emails or site access.",
       "zh": "填写这个邮箱的反馈将暂停 48 小时，换网络或浏览器也生效。邮箱未经验证，请只在确认持续滥用后使用；不会连带封禁其他邮箱或访问网页。",
-      "ru": "Отзывы с этим email будут блокироваться 48 часов независимо от сети и браузера. Используйте только при подтверждённом спаме.",
+      "ru": "Отправка обратной связи с этим адресом почты будет заблокирована на 48 часов во всех сетях и браузерах. Адреса почты не проверяются — используйте блокировку только при подтверждённых злоупотреблениях. Она не блокирует другие адреса и доступ к сайту.",
       "surfaces": [
         "admin"
       ],
@@ -5937,7 +6151,7 @@
     {
       "en": "Ban 48h",
       "zh": "封禁 48 小时",
-      "ru": "Бан на 48 ч",
+      "ru": "Заблокировать на 48 ч",
       "surfaces": [
         "admin"
       ],
@@ -5948,7 +6162,7 @@
     {
       "en": "Email temporarily banned for 48h",
       "zh": "邮箱已临时封禁 48 小时",
-      "ru": "Email временно заблокирован на 48 ч",
+      "ru": "Адрес почты временно заблокирован на 48 ч",
       "surfaces": [
         "admin"
       ],
@@ -5970,7 +6184,7 @@
     {
       "en": "Delete message, email, page URL, and screenshot, keeping only handling records. Irreversible.",
       "zh": "删除正文、邮箱、页面地址和截图，只保留处理记录。不可恢复。",
-      "ru": "Удалить текст, email, URL и скриншот, оставив только запись обработки. Необратимо.",
+      "ru": "Удалить сообщение, адрес почты, URL страницы и скриншот, сохранив только записи об обработке. Отменить удаление нельзя.",
       "surfaces": [
         "admin"
       ],
@@ -6014,7 +6228,7 @@
     {
       "en": "Search content, email, URL",
       "zh": "搜索内容、邮箱、页面",
-      "ru": "Поиск по тексту, email, URL",
+      "ru": "Поиск по содержимому, почте, URL",
       "surfaces": [
         "admin"
       ],
@@ -6025,7 +6239,7 @@
     {
       "en": "Search feedback",
       "zh": "搜索反馈",
-      "ru": "Поиск отзывов",
+      "ru": "Поиск обратной связи",
       "surfaces": [
         "admin"
       ],
@@ -6036,7 +6250,7 @@
     {
       "en": "Suggestions pool",
       "zh": "建议池",
-      "ru": "Пул предложений",
+      "ru": "Список предложений",
       "surfaces": [
         "admin"
       ],
@@ -6047,7 +6261,7 @@
     {
       "en": "Sorted by supporters",
       "zh": "按提出人数排序",
-      "ru": "По числу поддержавших",
+      "ru": "По числу сторонников",
       "surfaces": [
         "admin"
       ],
@@ -6069,7 +6283,7 @@
     {
       "en": "No matching feedback",
       "zh": "没有符合条件的反馈",
-      "ru": "Нет подходящих отзывов",
+      "ru": "Нет подходящей обратной связи",
       "surfaces": [
         "admin"
       ],
@@ -6080,7 +6294,7 @@
     {
       "en": "Feedback bans",
       "zh": "反馈封禁",
-      "ru": "Блокировки отзывов",
+      "ru": "Блокировки обратной связи",
       "surfaces": [
         "admin"
       ],
@@ -6091,7 +6305,7 @@
     {
       "en": "Email",
       "zh": "邮箱",
-      "ru": "Email",
+      "ru": "Электронная почта",
       "surfaces": [
         "admin"
       ],
@@ -6102,7 +6316,7 @@
     {
       "en": "Auto-expires {time}",
       "zh": "{time} 自动解除",
-      "ru": "Автоснятие {time}",
+      "ru": "Автоматическое снятие блокировки: {time}",
       "surfaces": [
         "admin"
       ],
@@ -6113,7 +6327,7 @@
     {
       "en": "Unbanned",
       "zh": "已解除封禁",
-      "ru": "Разблокировано",
+      "ru": "Блокировка снята",
       "surfaces": [
         "admin"
       ],
@@ -6124,7 +6338,7 @@
     {
       "en": "Unban",
       "zh": "解除",
-      "ru": "Разблокировать",
+      "ru": "Снять блокировку",
       "surfaces": [
         "admin"
       ],
@@ -6135,12 +6349,12 @@
     {
       "en": "Content",
       "zh": "内容",
-      "ru": "Контент",
+      "ru": "Содержимое",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:41"
+        "apps/web/app/routes/admin/layout.tsx:42"
       ]
     },
     {
@@ -6151,8 +6365,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:44",
-        "apps/web/app/routes/admin/sources.tsx:37"
+        "apps/web/app/routes/admin/layout.tsx:45",
+        "apps/web/app/routes/admin/sources.tsx:36"
       ]
     },
     {
@@ -6163,7 +6377,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:51",
+        "apps/web/app/routes/admin/layout.tsx:52",
         "apps/web/app/routes/admin/runs.tsx:55"
       ]
     },
@@ -6175,8 +6389,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:52",
-        "apps/web/app/routes/admin/models.tsx:42"
+        "apps/web/app/routes/admin/layout.tsx:53",
+        "apps/web/app/routes/admin/models.tsx:47"
       ]
     },
     {
@@ -6187,33 +6401,21 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:54",
-        "apps/web/app/routes/admin/settings.tsx:110",
+        "apps/web/app/routes/admin/layout.tsx:55",
+        "apps/web/app/routes/admin/settings.tsx:113",
         "apps/web/app/routes/admin/source.tsx:167"
-      ]
-    },
-    {
-      "en": "Admin",
-      "zh": "后台",
-      "ru": "Админка",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/layout.tsx:104",
-        "apps/web/app/routes/admin-login.tsx:48"
       ]
     },
     {
       "en": "Dev",
       "zh": "开发",
-      "ru": "Разработка",
+      "ru": "Разработчик",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:122",
-        "apps/web/app/routes/admin/layout.tsx:134"
+        "apps/web/app/routes/admin/layout.tsx:127",
+        "apps/web/app/routes/admin/layout.tsx:139"
       ]
     },
     {
@@ -6224,18 +6426,18 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:125"
+        "apps/web/app/routes/admin/layout.tsx:130"
       ]
     },
     {
       "en": "Admin override",
       "zh": "后台切换",
-      "ru": "Переопределение в админке",
+      "ru": "Переопределение администратором",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:21"
+        "apps/web/app/routes/admin/models.tsx:22"
       ]
     },
     {
@@ -6246,51 +6448,51 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:22"
+        "apps/web/app/routes/admin/models.tsx:23"
       ]
     },
     {
       "en": "Code default",
       "zh": "代码默认",
-      "ru": "По умолчанию в коде",
+      "ru": "Значение по умолчанию в коде",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:23"
+        "apps/web/app/routes/admin/models.tsx:24"
       ]
     },
     {
       "en": "Provider did not report cost; estimate from token count and your model pricing",
       "zh": "服务商没有返回费用，按 token 数和你的模型单价自己估算",
-      "ru": "Провайдер не вернул стоимость; оценивайте по числу токенов и тарифу модели",
+      "ru": "Провайдер не сообщил стоимость; оценка по количеству токенов и вашим тарифам на модель",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:29"
+        "apps/web/app/routes/admin/models.tsx:30"
       ]
     },
     {
       "en": "Unpriced",
       "zh": "未定价",
-      "ru": "Без цены",
+      "ru": "Стоимость не определена",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:29"
+        "apps/web/app/routes/admin/models.tsx:30"
       ]
     },
     {
       "en": "Active model per capability, its source (admin override > env var > code default), and recent success rate, latency, and cost. Switching affects only new jobs; check SelectBench before changing the selection model.",
       "zh": "每项能力当前用哪个模型、来自哪里（后台切换 > 环境变量 > 代码默认），以及近期的成功率、耗时与费用。切换只影响之后的新任务，已有结果不重算；换精选模型前先看 SelectBench 同批对比。",
-      "ru": "Активная модель для каждой задачи, источник настройки (админка > env > код), а также доля успеха, задержка и стоимость. Переключение влияет только на новые задачи.",
+      "ru": "Активная модель для каждой функции, источник её настройки (переопределение администратором > переменная окружения > значение по умолчанию в коде), а также доля успешных вызовов, задержка и стоимость за последнее время. Переключение влияет только на новые задания; перед сменой модели отбора проверьте SelectBench.",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:43"
+        "apps/web/app/routes/admin/models.tsx:48"
       ]
     },
     {
@@ -6301,7 +6503,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:44"
+        "apps/web/app/routes/admin/models.tsx:49"
       ]
     },
     {
@@ -6312,7 +6514,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:44"
+        "apps/web/app/routes/admin/models.tsx:49"
       ]
     },
     {
@@ -6323,7 +6525,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:44"
+        "apps/web/app/routes/admin/models.tsx:49"
       ]
     },
     {
@@ -6334,40 +6536,40 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:57"
+        "apps/web/app/routes/admin/models.tsx:62"
       ]
     },
     {
       "en": "Fallback {model}",
       "zh": "备用 {model}",
-      "ru": "Резерв {model}",
+      "ru": "Резервная модель {model}",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:59"
+        "apps/web/app/routes/admin/models.tsx:64"
       ]
     },
     {
       "en": "Primary & fallback paused",
       "zh": "主备均暂停，等待恢复",
-      "ru": "Основная и резервная на паузе",
+      "ru": "Основная и резервная модели приостановлены",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:60"
+        "apps/web/app/routes/admin/models.tsx:65"
       ]
     },
     {
       "en": "Failover active",
       "zh": "正在接续",
-      "ru": "Работает резерв",
+      "ru": "Резервная модель задействована",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:60"
+        "apps/web/app/routes/admin/models.tsx:65"
       ]
     },
     {
@@ -6378,7 +6580,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:61"
+        "apps/web/app/routes/admin/models.tsx:66"
       ]
     },
     {
@@ -6389,18 +6591,18 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:61"
+        "apps/web/app/routes/admin/models.tsx:66"
       ]
     },
     {
       "en": "Probes primary after {time}",
       "zh": "{time} 后随新请求复查主模型",
-      "ru": "Проверка основной после {time}",
+      "ru": "Проверка основной модели после {time}",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:62"
+        "apps/web/app/routes/admin/models.tsx:67"
       ]
     },
     {
@@ -6411,8 +6613,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:74",
-        "apps/web/app/routes/admin/models.tsx:165"
+        "apps/web/app/routes/admin/models.tsx:79",
+        "apps/web/app/routes/admin/models.tsx:170"
       ]
     },
     {
@@ -6423,9 +6625,9 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:85",
-        "apps/web/app/routes/admin/models.tsx:150",
-        "apps/web/app/routes/admin/models.tsx:172",
+        "apps/web/app/routes/admin/models.tsx:90",
+        "apps/web/app/routes/admin/models.tsx:155",
+        "apps/web/app/routes/admin/models.tsx:177",
         "apps/web/app/routes/admin/selectbench.tsx:66"
       ]
     },
@@ -6437,7 +6639,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:86"
+        "apps/web/app/routes/admin/models.tsx:91"
       ]
     },
     {
@@ -6448,7 +6650,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:87",
+        "apps/web/app/routes/admin/models.tsx:92",
         "apps/web/app/routes/admin/runs.tsx:142"
       ]
     },
@@ -6460,29 +6662,29 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:88"
+        "apps/web/app/routes/admin/models.tsx:93"
       ]
     },
     {
       "en": "Success rate",
       "zh": "成功率",
-      "ru": "Успешность",
+      "ru": "Доля успешных вызовов",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:91"
+        "apps/web/app/routes/admin/models.tsx:96"
       ]
     },
     {
       "en": "Failed {failed} · Unknown {unknown}",
       "zh": "失败 {failed} · 结果未知 {unknown}",
-      "ru": "Ошибки {failed} · Неизвестно {unknown}",
+      "ru": "С ошибкой: {failed} · Неизвестно: {unknown}",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:95"
+        "apps/web/app/routes/admin/models.tsx:100"
       ]
     },
     {
@@ -6493,18 +6695,18 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:98"
+        "apps/web/app/routes/admin/models.tsx:103"
       ]
     },
     {
       "en": "In / Out tokens",
       "zh": "输入 / 输出 token",
-      "ru": "Токены вход / выход",
+      "ru": "Входные / выходные токены",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:99"
+        "apps/web/app/routes/admin/models.tsx:104"
       ]
     },
     {
@@ -6515,29 +6717,29 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:102"
+        "apps/web/app/routes/admin/models.tsx:107"
       ]
     },
     {
       "en": "Estimated from usage × unit price",
       "zh": "按用量 × 单价推算",
-      "ru": "Оценка по объёму × тарифу",
+      "ru": "Оценка: объём использования × цена за единицу",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:108"
+        "apps/web/app/routes/admin/models.tsx:113"
       ]
     },
     {
       "en": "No calls in the last {days} days",
       "zh": "{days} 天内没有调用",
-      "ru": "Нет вызовов за последние {days} дн.",
+      "ru": "За последние {days} дн. вызовов не было",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:116"
+        "apps/web/app/routes/admin/models.tsx:121"
       ]
     },
     {
@@ -6548,7 +6750,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:116"
+        "apps/web/app/routes/admin/models.tsx:121"
       ]
     },
     {
@@ -6559,18 +6761,18 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:124"
+        "apps/web/app/routes/admin/models.tsx:129"
       ]
     },
     {
       "en": "Capability",
       "zh": "能力",
-      "ru": "Задача",
+      "ru": "Возможность",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:132"
+        "apps/web/app/routes/admin/models.tsx:137"
       ]
     },
     {
@@ -6581,18 +6783,18 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:133"
+        "apps/web/app/routes/admin/models.tsx:138"
       ]
     },
     {
       "en": "No model switches yet",
       "zh": "还没有在后台切换过模型",
-      "ru": "Модели в админке ещё не переключались",
+      "ru": "Переключений моделей пока не было",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:139"
+        "apps/web/app/routes/admin/models.tsx:144"
       ]
     },
     {
@@ -6603,7 +6805,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:142"
+        "apps/web/app/routes/admin/models.tsx:147"
       ]
     },
     {
@@ -6614,7 +6816,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:142",
+        "apps/web/app/routes/admin/models.tsx:147",
         "apps/web/app/routes/admin/selectbench-run.tsx:57"
       ]
     },
@@ -6626,7 +6828,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:149"
+        "apps/web/app/routes/admin/models.tsx:154"
       ]
     },
     {
@@ -6637,19 +6839,19 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:151",
+        "apps/web/app/routes/admin/models.tsx:156",
         "apps/web/app/routes/admin/selectbench-run.tsx:102"
       ]
     },
     {
       "en": "No benchmark runs imported yet",
       "zh": "还没有导入对比运行",
-      "ru": "Запуски сравнения ещё не импортированы",
+      "ru": "Запуски бенчмарков пока не импортированы",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:156"
+        "apps/web/app/routes/admin/models.tsx:161"
       ]
     },
     {
@@ -6660,24 +6862,13 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:163"
+        "apps/web/app/routes/admin/models.tsx:168"
       ]
     },
     {
       "en": "Affects only new jobs. \"Restore default\" reverts to the env var or code default.",
       "zh": "只影响之后的新任务。选“恢复默认”会回到环境变量或代码默认。",
-      "ru": "Влияет только на новые задачи. «По умолчанию» возвращает значение из env или кода.",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/models.tsx:164"
-      ]
-    },
-    {
-      "en": "Switched; takes effect on next call",
-      "zh": "已切换，下一次调用生效",
-      "ru": "Переключено; вступит в силу при следующем вызове",
+      "ru": "Влияет только на новые задания. «Восстановить по умолчанию» возвращает значение из переменной окружения или значение по умолчанию из кода.",
       "surfaces": [
         "admin"
       ],
@@ -6686,14 +6877,25 @@
       ]
     },
     {
-      "en": "Restore default ({env} or {def})",
-      "zh": "恢复默认（{env} 或 {def}）",
-      "ru": "По умолчанию ({env} или {def})",
+      "en": "Switched; takes effect on next call",
+      "zh": "已切换，下一次调用生效",
+      "ru": "Модель переключена; изменение вступит в силу при следующем вызове",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:181"
+        "apps/web/app/routes/admin/models.tsx:174"
+      ]
+    },
+    {
+      "en": "Restore default ({env} or {def})",
+      "zh": "恢复默认（{env} 或 {def}）",
+      "ru": "Восстановить по умолчанию ({env} или {def})",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/models.tsx:186"
       ]
     },
     {
@@ -6710,7 +6912,7 @@
     {
       "en": "Retrying",
       "zh": "等待重试",
-      "ru": "Повтор",
+      "ru": "Повторная попытка",
       "surfaces": [
         "admin"
       ],
@@ -6721,7 +6923,7 @@
     {
       "en": "Active",
       "zh": "执行中",
-      "ru": "Активные",
+      "ru": "Активно",
       "surfaces": [
         "admin",
         "public"
@@ -6734,7 +6936,7 @@
     {
       "en": "Jobs, queues, source delays, and receipts/deliveries needing review. Auto-refreshes every 20s · Last checked",
       "zh": "任务、队列、信源延迟与需要人工核对的回执和投递。每 20 秒自动刷新 · 最近检查",
-      "ru": "Задачи, очереди, задержки источников и подтверждения/доставки, требующие проверки. Автообновление каждые 20 с · Последняя проверка",
+      "ru": "Задания, очереди, задержки источников и подтверждения получения/доставки, требующие проверки. Автообновление каждые 20 с · Последняя проверка",
       "surfaces": [
         "admin"
       ],
@@ -6745,7 +6947,7 @@
     {
       "en": "Running",
       "zh": "运行中",
-      "ru": "Работает",
+      "ru": "Выполняется",
       "surfaces": [
         "admin"
       ],
@@ -6758,7 +6960,7 @@
     {
       "en": "Heartbeat lost",
       "zh": "心跳中断",
-      "ru": "Нет сигнала",
+      "ru": "Сигнал активности потерян",
       "surfaces": [
         "admin"
       ],
@@ -6769,7 +6971,7 @@
     {
       "en": "No heartbeat",
       "zh": "无心跳",
-      "ru": "Нет данных",
+      "ru": "Нет сигнала активности",
       "surfaces": [
         "admin"
       ],
@@ -6780,7 +6982,7 @@
     {
       "en": "Heartbeat",
       "zh": "心跳",
-      "ru": "Пульс",
+      "ru": "Сигнал активности",
       "surfaces": [
         "admin"
       ],
@@ -6791,7 +6993,7 @@
     {
       "en": "Worker has not reported",
       "zh": "worker 未上报心跳",
-      "ru": "Воркер не выходил на связь",
+      "ru": "Фоновый обработчик не отправил отчёт",
       "surfaces": [
         "admin"
       ],
@@ -6802,7 +7004,7 @@
     {
       "en": "Queue backlog",
       "zh": "队列积压",
-      "ru": "Очередь задач",
+      "ru": "Накопившиеся задания в очереди",
       "surfaces": [
         "admin"
       ],
@@ -6813,7 +7015,7 @@
     {
       "en": "Queued and retrying",
       "zh": "排队与等待重试",
-      "ru": "В очереди и повторяются",
+      "ru": "В очереди и на повторной обработке",
       "surfaces": [
         "admin"
       ],
@@ -6824,7 +7026,7 @@
     {
       "en": "Failed jobs",
       "zh": "失败的定时任务",
-      "ru": "Ошибки задач",
+      "ru": "Неудачные задания",
       "surfaces": [
         "admin"
       ],
@@ -6857,7 +7059,7 @@
     {
       "en": "Pending deliveries",
       "zh": "投递待核实",
-      "ru": "Ожидают доставки",
+      "ru": "Ожидающие доставки",
       "surfaces": [
         "admin"
       ],
@@ -6868,7 +7070,7 @@
     {
       "en": "Picks awaiting deduplication",
       "zh": "等待去重确认的精选",
-      "ru": "Материалы на проверке дубликатов",
+      "ru": "Отобранные материалы ожидают удаления дублей",
       "surfaces": [
         "admin"
       ],
@@ -6879,7 +7081,7 @@
     {
       "en": "{n} waiting",
       "zh": "{n} 条等待",
-      "ru": "ожидает {n}",
+      "ru": "В ожидании: {n}",
       "surfaces": [
         "admin"
       ],
@@ -6890,7 +7092,7 @@
     {
       "en": "{n} over 10m",
       "zh": "{n} 条超过 10 分钟",
-      "ru": "{n} дольше 10 мин",
+      "ru": "В ожидании более 10 мин: {n}",
       "surfaces": [
         "admin"
       ],
@@ -6901,7 +7103,7 @@
     {
       "en": "These items meet pick criteria and are awaiting deduplication before entering Top Picks. Up to 30 oldest shown.",
       "zh": "这些新闻已达到精选条件，确认是否重复后才会进入精选。最多展示等待最久的 30 条。",
-      "ru": "Эти материалы прошли отбор и ожидают проверки на дубликаты перед попаданием в «Главное». Показаны до 30 самых старых.",
+      "ru": "Эти материалы соответствуют критериям отбора и ожидают удаления дублей перед попаданием в раздел «Главное». Показаны до 30 материалов с самым долгим ожиданием.",
       "surfaces": [
         "admin"
       ],
@@ -6912,7 +7114,7 @@
     {
       "en": "Waiting since",
       "zh": "开始等待",
-      "ru": "Ожидает с",
+      "ru": "В ожидании с",
       "surfaces": [
         "admin"
       ],
@@ -6934,7 +7136,7 @@
     {
       "en": "Needs manual action",
       "zh": "需处理后恢复",
-      "ru": "Требует ручного вмешательства",
+      "ru": "Требуется ручное действие",
       "surfaces": [
         "admin"
       ],
@@ -6945,7 +7147,7 @@
     {
       "en": "Waiting for paid receipt",
       "zh": "等待付费结果自动恢复",
-      "ru": "Ожидание чека платного запроса",
+      "ru": "Ожидание квитанции об оплате",
       "surfaces": [
         "admin"
       ],
@@ -6967,7 +7169,7 @@
     {
       "en": "Awaiting identity check",
       "zh": "等待身份确认",
-      "ru": "Ожидание проверки",
+      "ru": "Ожидание проверки идентичности",
       "surfaces": [
         "admin"
       ],
@@ -7012,7 +7214,7 @@
     {
       "en": "Oldest {time}",
       "zh": "最早 {time}",
-      "ru": "Самая старая {time}",
+      "ru": "Самое долгое ожидание: {time}",
       "surfaces": [
         "admin"
       ],
@@ -7023,7 +7225,7 @@
     {
       "en": "Oldest queued",
       "zh": "最早排队",
-      "ru": "Самая ранняя в очереди",
+      "ru": "Дольше всего в очереди",
       "surfaces": [
         "admin"
       ],
@@ -7034,7 +7236,7 @@
     {
       "en": "Scheduled jobs",
       "zh": "定时任务",
-      "ru": "Запланированные задачи",
+      "ru": "Задачи по расписанию",
       "surfaces": [
         "admin"
       ],
@@ -7057,7 +7259,7 @@
     {
       "en": "Last",
       "zh": "上次",
-      "ru": "Последний",
+      "ru": "Последний запуск",
       "surfaces": [
         "admin"
       ],
@@ -7081,7 +7283,7 @@
     {
       "en": "24h Failed",
       "zh": "24h 失败",
-      "ru": "Ошибки 24 ч",
+      "ru": "Сбоев за 24 ч",
       "surfaces": [
         "admin"
       ],
@@ -7092,7 +7294,7 @@
     {
       "en": "Failed queue jobs (24h)",
       "zh": "24 小时内失败的队列任务",
-      "ru": "Упавшие задачи очереди (24 ч)",
+      "ru": "Сбои задач в очереди (24 ч)",
       "surfaces": [
         "admin"
       ],
@@ -7103,7 +7305,7 @@
     {
       "en": "Failed",
       "zh": "失败",
-      "ru": "Ошибки",
+      "ru": "Сбои",
       "surfaces": [
         "admin"
       ],
@@ -7114,7 +7316,7 @@
     {
       "en": "Latest",
       "zh": "最近",
-      "ru": "Последняя",
+      "ru": "Последний сбой",
       "surfaces": [
         "admin"
       ],
@@ -7137,7 +7339,7 @@
     {
       "en": "Paid receipts needing review",
       "zh": "需要核对的付费回执",
-      "ru": "Чеки платных вызовов к проверке",
+      "ru": "Оплаченные квитанции, требующие проверки",
       "surfaces": [
         "admin"
       ],
@@ -7148,7 +7350,7 @@
     {
       "en": "No pending receipts",
       "zh": "没有待处理的回执",
-      "ru": "Нет чеков на проверке",
+      "ru": "Нет квитанций, ожидающих проверки",
       "surfaces": [
         "admin"
       ],
@@ -7159,7 +7361,7 @@
     {
       "en": "Receipt",
       "zh": "回执",
-      "ru": "Чек",
+      "ru": "Квитанция",
       "surfaces": [
         "admin"
       ],
@@ -7176,7 +7378,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/runs.tsx:141",
-        "apps/web/app/routes/admin/settings.tsx:136"
+        "apps/web/app/routes/admin/settings.tsx:141"
       ]
     },
     {
@@ -7209,7 +7411,7 @@
     {
       "en": "Deliveries needing review",
       "zh": "需要核实的投递",
-      "ru": "Доставки к проверке",
+      "ru": "Доставки, требующие проверки",
       "surfaces": [
         "admin"
       ],
@@ -7220,7 +7422,7 @@
     {
       "en": "No pending deliveries",
       "zh": "没有待核实的投递",
-      "ru": "Нет доставок на проверке",
+      "ru": "Нет доставок, ожидающих проверки",
       "surfaces": [
         "admin"
       ],
@@ -7231,7 +7433,7 @@
     {
       "en": "Target",
       "zh": "目标",
-      "ru": "Цель",
+      "ru": "Назначение",
       "surfaces": [
         "admin"
       ],
@@ -7242,7 +7444,7 @@
     {
       "en": "Resolve",
       "zh": "处理",
-      "ru": "Обработать",
+      "ru": "Устранить",
       "surfaces": [
         "admin"
       ],
@@ -7253,7 +7455,7 @@
     {
       "en": "Lagging or failing sources",
       "zh": "延迟或失败的信源",
-      "ru": "Задерживающиеся или сбойные источники",
+      "ru": "Источники с задержками или сбоями",
       "surfaces": [
         "admin"
       ],
@@ -7264,7 +7466,7 @@
     {
       "en": "All failing sources",
       "zh": "全部失败信源",
-      "ru": "Все сбойные источники",
+      "ru": "Все источники со сбоями",
       "surfaces": [
         "admin"
       ],
@@ -7275,7 +7477,7 @@
     {
       "en": "All sources on schedule",
       "zh": "信源都按时采集",
-      "ru": "Все источники по расписанию",
+      "ru": "Все источники работают по расписанию",
       "surfaces": [
         "admin"
       ],
@@ -7293,26 +7495,26 @@
       "sites": [
         "apps/web/app/routes/admin/runs.tsx:174",
         "apps/web/app/routes/admin/source.tsx:132",
-        "apps/web/app/routes/admin/sources.tsx:105"
+        "apps/web/app/routes/admin/sources.tsx:104"
       ]
     },
     {
       "en": "Last OK",
       "zh": "上次成功",
-      "ru": "Последний успех",
+      "ru": "Последний успешный запуск",
       "surfaces": [
         "admin"
       ],
       "sites": [
         "apps/web/app/routes/admin/runs.tsx:175",
         "apps/web/app/routes/admin/source.tsx:274",
-        "apps/web/app/routes/admin/sources.tsx:114"
+        "apps/web/app/routes/admin/sources.tsx:113"
       ]
     },
     {
       "en": "Next due",
       "zh": "应抓",
-      "ru": "Следующий сбор",
+      "ru": "Следующий запуск",
       "surfaces": [
         "admin"
       ],
@@ -7323,7 +7525,7 @@
     {
       "en": "Processing failures (30d, by error)",
       "zh": "处理失败（30 天，按错误归类）",
-      "ru": "Ошибки обработки (30 дн., по типу)",
+      "ru": "Сбои обработки (за 30 дней, по ошибкам)",
       "surfaces": [
         "admin"
       ],
@@ -7334,7 +7536,7 @@
     {
       "en": "Retrying {n}",
       "zh": "等待重试 {n} 条",
-      "ru": "Повтор: {n}",
+      "ru": "Повторная попытка: {n}",
       "surfaces": [
         "admin"
       ],
@@ -7345,7 +7547,7 @@
     {
       "en": "Requeue all",
       "zh": "全部重新处理",
-      "ru": "Перезапустить все",
+      "ru": "Вернуть всё в очередь",
       "surfaces": [
         "admin"
       ],
@@ -7356,7 +7558,7 @@
     {
       "en": "No processing failures",
       "zh": "没有处理失败",
-      "ru": "Ошибок обработки нет",
+      "ru": "Сбоев обработки нет",
       "surfaces": [
         "admin"
       ],
@@ -7367,7 +7569,7 @@
     {
       "en": "Count",
       "zh": "条数",
-      "ru": "Кол-во",
+      "ru": "Количество",
       "surfaces": [
         "admin"
       ],
@@ -7389,7 +7591,7 @@
     {
       "en": "View",
       "zh": "查看",
-      "ru": "Открыть",
+      "ru": "Просмотреть",
       "surfaces": [
         "admin"
       ],
@@ -7400,7 +7602,7 @@
     {
       "en": "Requeue",
       "zh": "重新处理",
-      "ru": "Перезапустить",
+      "ru": "Вернуть в очередь",
       "surfaces": [
         "admin"
       ],
@@ -7412,7 +7614,7 @@
     {
       "en": "Job timeline",
       "zh": "任务时间线",
-      "ru": "Хронология задач",
+      "ru": "Хронология задания",
       "surfaces": [
         "admin"
       ],
@@ -7423,7 +7625,7 @@
     {
       "en": "Started",
       "zh": "开始",
-      "ru": "Начало",
+      "ru": "Время запуска",
       "surfaces": [
         "admin"
       ],
@@ -7447,7 +7649,7 @@
     {
       "en": "External ingest",
       "zh": "外部上报",
-      "ru": "Внешняя загрузка",
+      "ru": "Загрузка внешних данных",
       "surfaces": [
         "admin"
       ],
@@ -7458,7 +7660,7 @@
     {
       "en": "No external ingest reports yet",
       "zh": "还没有外部上报（采集脚本）",
-      "ru": "Отчётов внешней загрузки пока нет",
+      "ru": "Отчётов о загрузке внешних данных пока нет",
       "surfaces": [
         "admin"
       ],
@@ -7480,7 +7682,7 @@
     {
       "en": "Started {time}",
       "zh": "启动于 {time}",
-      "ru": "Запущен {time}",
+      "ru": "Время запуска: {time}",
       "surfaces": [
         "admin"
       ],
@@ -7491,7 +7693,7 @@
     {
       "en": "Review receipt #{id}",
       "zh": "核对回执 #{id}",
-      "ru": "Проверка чека #{id}",
+      "ru": "Проверка квитанции №{id}",
       "surfaces": [
         "admin"
       ],
@@ -7502,7 +7704,7 @@
     {
       "en": "Requests still unknown after auto-recovery require manual release. Check billing first; if approved before verifying, select Unknown billing and note authorization. Releasing will re-run the call.",
       "zh": "自动恢复后仍未知的请求需要人工放行。核对计费情况；暂时无法核对但已获准恢复时，选择计费未知并写明授权。放行后会再次调用，可能重复计费。",
-      "ru": "Запросы с неизвестным статусом после автовосстановления требуют ручного подтверждения. Сначала проверьте биллинг.",
+      "ru": "Запросы, чей статус остался неизвестным после автоматического восстановления, нужно вручную разрешить к повторному выполнению. Сначала проверьте списания. Если повторное выполнение одобрено до проверки, выберите «Статус списания неизвестен» и укажите, кто дал разрешение. После разрешения вызов будет выполнен повторно.",
       "surfaces": [
         "admin"
       ],
@@ -7513,7 +7715,7 @@
     {
       "en": "Record & release",
       "zh": "记录并放行",
-      "ru": "Записать и отпустить",
+      "ru": "Сохранить и разрешить повтор",
       "surfaces": [
         "admin"
       ],
@@ -7524,7 +7726,7 @@
     {
       "en": "Released",
       "zh": "已放行",
-      "ru": "Отпущено",
+      "ru": "Повтор разрешён",
       "surfaces": [
         "admin"
       ],
@@ -7535,7 +7737,7 @@
     {
       "en": "Was provider billed?",
       "zh": "供应商是否计费",
-      "ru": "Было ли списание у провайдера?",
+      "ru": "Провайдер списал оплату?",
       "surfaces": [
         "admin"
       ],
@@ -7546,7 +7748,7 @@
     {
       "en": "Not billed (request rejected)",
       "zh": "未计费（请求没有被接受）",
-      "ru": "Не списано (запрос отклонён)",
+      "ru": "Оплата не списана (запрос отклонён)",
       "surfaces": [
         "admin"
       ],
@@ -7557,7 +7759,7 @@
     {
       "en": "Billed (response not retrieved)",
       "zh": "已计费（结果没有取回）",
-      "ru": "Списано (ответ не получен)",
+      "ru": "Оплата списана (ответ не получен)",
       "surfaces": [
         "admin"
       ],
@@ -7568,7 +7770,7 @@
     {
       "en": "Billing unknown (approved to recover)",
       "zh": "计费未知（已获准恢复）",
-      "ru": "Неизвестно (восстановление одобрено)",
+      "ru": "Статус списания неизвестен (восстановление одобрено)",
       "surfaces": [
         "admin"
       ],
@@ -7579,7 +7781,7 @@
     {
       "en": "Requeue this failure group",
       "zh": "重新处理这一类失败",
-      "ru": "Перезапустить эту группу ошибок",
+      "ru": "Вернуть эту группу сбоев в очередь",
       "surfaces": [
         "admin"
       ],
@@ -7590,7 +7792,7 @@
     {
       "en": "Requeue all failures",
       "zh": "重新处理全部失败",
-      "ru": "Перезапустить все ошибки",
+      "ru": "Вернуть все сбои в очередь",
       "surfaces": [
         "admin"
       ],
@@ -7601,7 +7803,7 @@
     {
       "en": "These items will re-enter the processing queue (body, selection, publish). Model calls will be billed again; provider-rejected items may fail again.",
       "zh": "这些文章会重新进入处理队列（正文、判断、发布）。模型调用会重新计费；供应商拒绝的内容可能再次失败。",
-      "ru": "Материалы вернутся в очередь обработки. Вызовы моделей будут оплачены повторно.",
+      "ru": "Эти материалы снова попадут в очередь обработки (текст, отбор, публикация). Вызовы модели будут оплачены повторно; материалы, отклонённые провайдером, могут снова завершиться ошибкой.",
       "surfaces": [
         "admin"
       ],
@@ -7623,7 +7825,7 @@
     {
       "en": "Resolve delivery",
       "zh": "处理投递",
-      "ru": "Обработать доставку",
+      "ru": "Уточнить статус доставки",
       "surfaces": [
         "admin"
       ],
@@ -7634,7 +7836,7 @@
     {
       "en": "Check the target Feishu group first. Resend only if confirmed missing; dev environments do not actually send.",
       "zh": "先到对应飞书群确认有没有收到。确认没收到再重发；开发环境不会真的发出。",
-      "ru": "Сначала проверьте целевую группу Feishu. Повторяйте отправку только если сообщение точно не дошло.",
+      "ru": "Сначала проверьте целевую группу Feishu. Отправляйте повторно, только если подтвердили, что сообщения нет; в средах разработки фактическая отправка не выполняется.",
       "surfaces": [
         "admin"
       ],
@@ -7656,7 +7858,7 @@
     {
       "en": "Received in group; mark delivered",
       "zh": "群里已收到，标记为已送达",
-      "ru": "Получено в группе; отметить доставленным",
+      "ru": "Получено в группе; отметить как доставленное",
       "surfaces": [
         "admin"
       ],
@@ -7678,7 +7880,7 @@
     {
       "en": "Missing in group; resend",
       "zh": "群里没有，重新发送",
-      "ru": "Не получено в группе; отправить повторно",
+      "ru": "Нет в группе; отправить повторно",
       "surfaces": [
         "admin"
       ],
@@ -7712,7 +7914,7 @@
     {
       "en": "Either",
       "zh": "两可",
-      "ru": "Допустимо оба",
+      "ru": "Любой вариант",
       "surfaces": [
         "admin"
       ],
@@ -7735,7 +7937,7 @@
     {
       "en": "Not recorded",
       "zh": "未记录",
-      "ru": "Не указано",
+      "ru": "Не записано",
       "surfaces": [
         "admin"
       ],
@@ -7746,7 +7948,7 @@
     {
       "en": "Valid F1",
       "zh": "有效输出 F1",
-      "ru": "Валидный F1",
+      "ru": "F1 валидных ответов",
       "surfaces": [
         "admin"
       ],
@@ -7757,7 +7959,7 @@
     {
       "en": "Valid acc",
       "zh": "有效输出准确",
-      "ru": "Валид. точн.",
+      "ru": "Доля верных среди валидных",
       "surfaces": [
         "admin"
       ],
@@ -7768,7 +7970,7 @@
     {
       "en": "Cov",
       "zh": "覆盖",
-      "ru": "Покр.",
+      "ru": "Охват",
       "surfaces": [
         "admin"
       ],
@@ -7779,7 +7981,7 @@
     {
       "en": "Full acc",
       "zh": "完整准确",
-      "ru": "Полн. точн.",
+      "ru": "Общая доля верных",
       "surfaces": [
         "admin"
       ],
@@ -7790,7 +7992,7 @@
     {
       "en": "Prec",
       "zh": "精确",
-      "ru": "Точн.",
+      "ru": "Точность",
       "surfaces": [
         "admin"
       ],
@@ -7801,7 +8003,7 @@
     {
       "en": "Rec",
       "zh": "召回",
-      "ru": "Полн.",
+      "ru": "Полнота",
       "surfaces": [
         "admin"
       ],
@@ -7812,7 +8014,7 @@
     {
       "en": "Gold pick",
       "zh": "金标入选",
-      "ru": "Эталон",
+      "ru": "Эталонный выбор",
       "surfaces": [
         "admin"
       ],
@@ -7823,7 +8025,7 @@
     {
       "en": "FP",
       "zh": "误选",
-      "ru": "Ложн. сраб.",
+      "ru": "FP",
       "surfaces": [
         "admin"
       ],
@@ -7834,7 +8036,7 @@
     {
       "en": "FN",
       "zh": "漏选",
-      "ru": "Пропуск",
+      "ru": "FN",
       "surfaces": [
         "admin"
       ],
@@ -7845,7 +8047,7 @@
     {
       "en": "Decisive err",
       "zh": "决定失败",
-      "ru": "Решающ. ош.",
+      "ru": "Ошибки при однозначной оценке",
       "surfaces": [
         "admin"
       ],
@@ -7856,7 +8058,7 @@
     {
       "en": "Either err",
       "zh": "两可失败",
-      "ru": "Спорн. ош.",
+      "ru": "Ошибки при допустимости любого варианта",
       "surfaces": [
         "admin"
       ],
@@ -7867,7 +8069,7 @@
     {
       "en": "False positive",
       "zh": "误选",
-      "ru": "Ложное срабатывание",
+      "ru": "Ложноположительный результат",
       "surfaces": [
         "admin"
       ],
@@ -7878,7 +8080,7 @@
     {
       "en": "False negative",
       "zh": "漏选",
-      "ru": "Пропуск",
+      "ru": "Ложноотрицательный результат",
       "surfaces": [
         "admin"
       ],
@@ -7889,7 +8091,7 @@
     {
       "en": "True positive",
       "zh": "选对",
-      "ru": "Верный отбор",
+      "ru": "Истинноположительный результат",
       "surfaces": [
         "admin"
       ],
@@ -7900,7 +8102,7 @@
     {
       "en": "True negative",
       "zh": "正确不选",
-      "ru": "Верный отказ",
+      "ru": "Истинноотрицательный результат",
       "surfaces": [
         "admin"
       ],
@@ -7933,7 +8135,7 @@
     {
       "en": "Unstratified",
       "zh": "未分层",
-      "ru": "Без страты",
+      "ru": "Без стратификации",
       "surfaces": [
         "admin"
       ],
@@ -7944,7 +8146,7 @@
     {
       "en": "Disagreements only",
       "zh": "只看模型之间有分歧的",
-      "ru": "Только расхождения моделей",
+      "ru": "Только расхождения",
       "surfaces": [
         "admin"
       ],
@@ -7966,7 +8168,7 @@
     {
       "en": "Filtered by {model}",
       "zh": "筛选按 {model}",
-      "ru": "Фильтр по {model}",
+      "ru": "Фильтр по модели {model}",
       "surfaces": [
         "admin"
       ],
@@ -8010,7 +8212,7 @@
     {
       "en": "No matching samples",
       "zh": "没有符合条件的样本",
-      "ru": "Нет подходящих образцов",
+      "ru": "Нет подходящих примеров",
       "surfaces": [
         "admin"
       ],
@@ -8021,7 +8223,7 @@
     {
       "en": "Model comparison for selection judgment: compare each model's pick decisions on the same gold-standard set. Runs are generated and imported by scripts/eval-selection.ts, or you can upload a report file.",
       "zh": "精选判断的模型对比：同一批人工金标样本，逐条比较各模型的入选决定。运行由 scripts/eval-selection.ts 产生并自动导入；也可以上传报告文件。",
-      "ru": "Сравнение моделей по качеству отбора: решения каждой модели на одном и том же эталонном наборе. Запуски создаются и импортируются через scripts/eval-selection.ts, также можно загрузить файл отчёта.",
+      "ru": "Сравнение моделей по решениям об отборе: сравните решения каждой модели на одном и том же эталонном наборе. Результаты прогонов создаются и импортируются скриптом scripts/eval-selection.ts. Также можно загрузить файл отчёта.",
       "surfaces": [
         "admin"
       ],
@@ -8043,7 +8245,7 @@
     {
       "en": "File is not a valid report JSON",
       "zh": "文件不是合法的报告 JSON",
-      "ru": "Файл не является корректным JSON отчёта",
+      "ru": "Файл не является корректным JSON-отчётом",
       "surfaces": [
         "admin"
       ],
@@ -8065,7 +8267,7 @@
     {
       "en": "Prompt version not recorded",
       "zh": "提示版本未记录",
-      "ru": "Версия промпта не указана",
+      "ru": "Версия промпта не записана",
       "surfaces": [
         "admin"
       ],
@@ -8076,7 +8278,7 @@
     {
       "en": "Valid accuracy",
       "zh": "有效输出准确率",
-      "ru": "Точность (валид.)",
+      "ru": "Доля верных ответов среди валидных",
       "surfaces": [
         "admin"
       ],
@@ -8098,7 +8300,7 @@
     {
       "en": "Full accuracy",
       "zh": "完整准确率",
-      "ru": "Полная точность",
+      "ru": "Доля верных ответов по всему набору",
       "surfaces": [
         "admin"
       ],
@@ -8109,7 +8311,7 @@
     {
       "en": "Precision",
       "zh": "精确率",
-      "ru": "Точность (Precision)",
+      "ru": "Точность",
       "surfaces": [
         "admin"
       ],
@@ -8120,7 +8322,7 @@
     {
       "en": "Recall",
       "zh": "召回率",
-      "ru": "Полнота (Recall)",
+      "ru": "Полнота",
       "surfaces": [
         "admin"
       ],
@@ -8131,7 +8333,7 @@
     {
       "en": "Selected rate",
       "zh": "入选比例",
-      "ru": "Доля отбора",
+      "ru": "Доля отобранных",
       "surfaces": [
         "admin"
       ],
@@ -8142,7 +8344,7 @@
     {
       "en": "Gold selected",
       "zh": "金标入选",
-      "ru": "Эталонный отбор",
+      "ru": "Отобрано в эталоне",
       "surfaces": [
         "admin"
       ],
@@ -8175,7 +8377,7 @@
     {
       "en": "In/Out tokens",
       "zh": "输入/输出 tokens",
-      "ru": "Токены вход/выход",
+      "ru": "Входные/выходные токены",
       "surfaces": [
         "admin"
       ],
@@ -8186,7 +8388,7 @@
     {
       "en": "Highest valid F1",
       "zh": "有效输出 F1 最高",
-      "ru": "Лучший валидный F1",
+      "ru": "Наивысший допустимый F1",
       "surfaces": [
         "admin"
       ],
@@ -8197,7 +8399,7 @@
     {
       "en": "{n} item results",
       "zh": "{n} 条逐条结果",
-      "ru": "{n} результатов по элементам",
+      "ru": "Результаты по элементам: {n}",
       "surfaces": [
         "admin"
       ],
@@ -8208,7 +8410,7 @@
     {
       "en": "Browse items",
       "zh": "逐条浏览",
-      "ru": "Просмотр по элементам",
+      "ru": "Просмотреть элементы",
       "surfaces": [
         "admin"
       ],
@@ -8219,7 +8421,7 @@
     {
       "en": "No benchmark runs yet. Run scripts/eval-selection.ts and they will appear here automatically.",
       "zh": "还没有对比运行。运行 scripts/eval-selection.ts 后会自动出现在这里。",
-      "ru": "Запусков сравнения пока нет. Запустите scripts/eval-selection.ts, и они появятся здесь автоматически.",
+      "ru": "Пока нет запусков бенчмарка. Запустите scripts/eval-selection.ts, и они появятся здесь автоматически.",
       "surfaces": [
         "admin"
       ],
@@ -8235,7 +8437,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:25"
+        "apps/web/app/routes/admin/settings.tsx:26"
       ]
     },
     {
@@ -8246,18 +8448,18 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:38"
+        "apps/web/app/routes/admin/settings.tsx:39"
       ]
     },
     {
       "en": "{label} updated; About page refreshes within 5 minutes",
       "zh": "{label}已更换，关于页 5 分钟内更新",
-      "ru": "{label} обновлён; страница «О проекте» обновится в течение 5 минут",
+      "ru": "Обновлено: {label}. Страница «О нас» обновится в течение 5 минут",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:45"
+        "apps/web/app/routes/admin/settings.tsx:46"
       ]
     },
     {
@@ -8268,29 +8470,29 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:48"
+        "apps/web/app/routes/admin/settings.tsx:49"
       ]
     },
     {
       "en": "Adjust rate limit for {service}",
       "zh": "调整 {service} 的请求上限",
-      "ru": "Изменить лимит запросов для {service}",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/settings.tsx:73"
-      ]
-    },
-    {
-      "en": "Rate limits act as a circuit breaker for paid requests: once exceeded, calls pause and retry per window. Enter 0 to disable this service immediately.",
-      "zh": "上限是付费请求的熔断：超过后请求暂停并按窗口重试。填 0 表示立即停用这个服务。",
-      "ru": "Лимиты работают как предохранитель для платных запросов: при превышении вызовы приостанавливаются. Укажите 0 для немедленного отключения сервиса.",
+      "ru": "Настроить ограничение частоты запросов для {service}",
       "surfaces": [
         "admin"
       ],
       "sites": [
         "apps/web/app/routes/admin/settings.tsx:74"
+      ]
+    },
+    {
+      "en": "Rate limits act as a circuit breaker for paid requests: once exceeded, calls pause and retry per window. Enter 0 to disable this service immediately.",
+      "zh": "上限是付费请求的熔断：超过后请求暂停并按窗口重试。填 0 表示立即停用这个服务。",
+      "ru": "Ограничения частоты запросов служат предохранителем для платных запросов: при превышении лимита вызовы приостанавливаются, а повторные попытки выполняются с учётом временного окна. Введите 0, чтобы немедленно отключить этот сервис.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:75"
       ]
     },
     {
@@ -8301,7 +8503,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:78"
+        "apps/web/app/routes/admin/settings.tsx:79"
       ]
     },
     {
@@ -8312,7 +8514,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:89"
+        "apps/web/app/routes/admin/settings.tsx:90"
       ]
     },
     {
@@ -8323,29 +8525,29 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:89"
+        "apps/web/app/routes/admin/settings.tsx:90"
       ]
     },
     {
       "en": "Once disabled, new notifications will no longer be sent to this destination.",
       "zh": "停用后新的推送不再发往这个群。",
-      "ru": "После отключения новые уведомления перестанут отправляться в этот канал.",
+      "ru": "После отключения новые уведомления больше не будут отправляться этому получателю.",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:96"
+        "apps/web/app/routes/admin/settings.tsx:97"
       ]
     },
     {
       "en": "Activation time is recorded: earlier items are not backfilled. Dev and staging environments never send real notifications even when enabled.",
       "zh": "启用时间会被记录：启用之前的内容不会补推。开发与彩排环境即使启用也不会真的发出。",
-      "ru": "Время включения фиксируется: более ранние материалы не досылаются. В dev/staging реальные уведомления не отправляются.",
+      "ru": "Время включения фиксируется: уведомления о более ранних элементах не отправляются. Среды разработки и предварительного тестирования никогда не отправляют реальные уведомления, даже если отправка включена.",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:96"
+        "apps/web/app/routes/admin/settings.tsx:97"
       ]
     },
     {
@@ -8356,40 +8558,40 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:101"
+        "apps/web/app/routes/admin/settings.tsx:102"
       ]
     },
     {
       "en": "Operational settings configurable without code changes. Every change is recorded in the audit log.",
       "zh": "不改代码即可替换的运营设置。每次修改都写入审计记录。",
-      "ru": "Операционные настройки без правки кода. Каждое изменение записывается в журнал аудита.",
+      "ru": "Операционные настройки, доступные без изменения кода. Каждое изменение фиксируется в журнале аудита.",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:110"
+        "apps/web/app/routes/admin/settings.tsx:113"
       ]
     },
     {
       "en": "About page QR codes",
       "zh": "关于页二维码",
-      "ru": "QR-коды на странице «О проекте»",
+      "ru": "QR-коды на странице «О нас»",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:112"
+        "apps/web/app/routes/admin/settings.tsx:115"
       ]
     },
     {
       "en": "WeChat Official Account QR",
       "zh": "微信公众号二维码",
-      "ru": "QR-код WeChat",
+      "ru": "QR-код официального аккаунта WeChat",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:114"
+        "apps/web/app/routes/admin/settings.tsx:117"
       ]
     },
     {
@@ -8400,40 +8602,40 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:115"
+        "apps/web/app/routes/admin/settings.tsx:118"
       ]
     },
     {
       "en": "Notification destinations",
       "zh": "通知目的地",
-      "ru": "Каналы уведомлений",
+      "ru": "Получатели уведомлений",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:118"
+        "apps/web/app/routes/admin/settings.tsx:121"
       ]
     },
     {
       "en": "Destination",
       "zh": "目的地",
-      "ru": "Канал",
+      "ru": "Получатель",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:123"
+        "apps/web/app/routes/admin/settings.tsx:127"
       ]
     },
     {
       "en": "Enabled at {time}",
       "zh": "启用于 {time}",
-      "ru": "Включено {time}",
+      "ru": "Включено в {time}",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:124"
+        "apps/web/app/routes/admin/settings.tsx:128"
       ]
     },
     {
@@ -8444,18 +8646,18 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:124"
+        "apps/web/app/routes/admin/settings.tsx:128"
       ]
     },
     {
       "en": "7d Deliveries",
       "zh": "7 天投递",
-      "ru": "Доставки за 7 дн.",
+      "ru": "Доставки за 7 дней",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:125"
+        "apps/web/app/routes/admin/settings.tsx:129"
       ]
     },
     {
@@ -8466,18 +8668,18 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:131"
+        "apps/web/app/routes/admin/settings.tsx:136"
       ]
     },
     {
       "en": "Used: last 1h / last 24h",
       "zh": "已用：近 1 小时 / 近 24 小时",
-      "ru": "Использовано: за 1 ч / за 24 ч",
+      "ru": "Использовано: за последний час / за последние 24 часа",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:131"
+        "apps/web/app/routes/admin/settings.tsx:136"
       ]
     },
     {
@@ -8488,7 +8690,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:137"
+        "apps/web/app/routes/admin/settings.tsx:142"
       ]
     },
     {
@@ -8499,7 +8701,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:138"
+        "apps/web/app/routes/admin/settings.tsx:143"
       ]
     },
     {
@@ -8510,7 +8712,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:139"
+        "apps/web/app/routes/admin/settings.tsx:144"
       ]
     },
     {
@@ -8521,13 +8723,13 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:140"
+        "apps/web/app/routes/admin/settings.tsx:145"
       ]
     },
     {
       "en": "Configuration is not valid JSON: {msg}",
       "zh": "配置不是合法 JSON：{msg}",
-      "ru": "Конфигурация не является корректным JSON: {msg}",
+      "ru": "Конфигурация содержит некорректный JSON: {msg}",
       "surfaces": [
         "admin"
       ],
@@ -8545,13 +8747,13 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/source-new.tsx:46",
-        "apps/web/app/routes/admin/sources.tsx:39"
+        "apps/web/app/routes/admin/sources.tsx:38"
       ]
     },
     {
       "en": "Check duplicates and preview first: prefer stable protocols like RSS/JSON. A source is ready once its first fetch succeeds with real items. Official status requires operator or cross-link evidence.",
       "zh": "先判重、先预览：优先 RSS/JSON 等稳定协议；首抓成功且有真实条目才算接入完成。一手身份要有运营主体或官方交叉链接证据。",
-      "ru": "Сначала проверьте дубликаты и предпросмотр: отдавайте приоритет стабильным протоколам RSS/JSON. Источник считается подключённым после первого успешного сбора реальных материалов.",
+      "ru": "Сначала проверьте дубликаты и предварительный просмотр: отдавайте предпочтение стабильным протоколам, таким как RSS/JSON. Источник готов к работе после первой успешной загрузки реальных материалов. Официальный статус требует подтверждения от оператора или перекрёстными ссылками.",
       "surfaces": [
         "admin"
       ],
@@ -8562,7 +8764,7 @@
     {
       "en": "Source definition",
       "zh": "信源定义",
-      "ru": "Параметры источника",
+      "ru": "Описание источника",
       "surfaces": [
         "admin"
       ],
@@ -8573,7 +8775,7 @@
     {
       "en": "Lowercase letters, digits, and hyphens; immutable after creation",
       "zh": "小写字母、数字和连字符，创建后不可改",
-      "ru": "Строчные латинские буквы, цифры и дефисы; после создания не изменяется",
+      "ru": "Строчные буквы, цифры и дефисы; нельзя изменить после создания",
       "surfaces": [
         "admin"
       ],
@@ -8607,7 +8809,7 @@
     {
       "en": "Interval (minutes)",
       "zh": "采集间隔（分钟）",
-      "ru": "Интервал сбора (минуты)",
+      "ru": "Интервал (минуты)",
       "surfaces": [
         "admin"
       ],
@@ -8626,7 +8828,7 @@
       "sites": [
         "apps/web/app/routes/admin/source-new.tsx:71",
         "apps/web/app/routes/admin/source.tsx:182",
-        "apps/web/app/routes/admin/sources.tsx:92"
+        "apps/web/app/routes/admin/sources.tsx:91"
       ]
     },
     {
@@ -8704,7 +8906,7 @@
     {
       "en": "Fetch config (JSON)",
       "zh": "采集配置（JSON）",
-      "ru": "Конфигурация сбора (JSON)",
+      "ru": "Конфигурация загрузки (JSON)",
       "surfaces": [
         "admin"
       ],
@@ -8716,7 +8918,7 @@
     {
       "en": "This URL is already monitored: ",
       "zh": "这个地址已经在监控：",
-      "ru": "Этот адрес уже отслеживается: ",
+      "ru": "Этот URL уже отслеживается: ",
       "surfaces": [
         "admin"
       ],
@@ -8727,7 +8929,7 @@
     {
       "en": ". Not created.",
       "zh": "。没有新建。",
-      "ru": ". Создание отменено.",
+      "ru": ". Не создано.",
       "surfaces": [
         "admin"
       ],
@@ -8738,7 +8940,7 @@
     {
       "en": "Preview fetch",
       "zh": "预览抓取",
-      "ru": "Предпросмотр сбора",
+      "ru": "Пробная загрузка",
       "surfaces": [
         "admin"
       ],
@@ -8760,7 +8962,7 @@
     {
       "en": "Preview: {count} items ({ms}ms)",
       "zh": "预览：{count} 条（{ms}ms）",
-      "ru": "Предпросмотр: {count} шт. ({ms} мс)",
+      "ru": "Предпросмотр: элементов — {count} ({ms} мс)",
       "surfaces": [
         "admin"
       ],
@@ -8782,7 +8984,7 @@
     {
       "en": "Fill in the configuration and click \"Preview fetch\" to inspect items before saving.",
       "zh": "填好配置后点“预览抓取”，这里显示将会采集到的条目（不入库）。",
-      "ru": "Заполните конфигурацию и нажмите «Предпросмотр сбора», чтобы увидеть материалы без сохранения в базу.",
+      "ru": "Заполните настройки и нажмите «Пробная загрузка», чтобы просмотреть элементы перед сохранением.",
       "surfaces": [
         "admin"
       ],
@@ -8793,7 +8995,7 @@
     {
       "en": "No publish date",
       "zh": "无发布时间",
-      "ru": "Дата публикации не указана",
+      "ru": "Нет даты публикации",
       "surfaces": [
         "admin"
       ],
@@ -8805,7 +9007,7 @@
     {
       "en": "No items fetched.",
       "zh": "没有抓到条目。",
-      "ru": "Материалы не получены.",
+      "ru": "Элементы не загружены.",
       "surfaces": [
         "admin"
       ],
@@ -8816,7 +9018,7 @@
     {
       "en": "Preview config",
       "zh": "预览当前配置",
-      "ru": "Предпросмотр настроек",
+      "ru": "Предпросмотр конфигурации",
       "surfaces": [
         "admin"
       ],
@@ -8827,7 +9029,7 @@
     {
       "en": "Queued for fetch",
       "zh": "已加入采集队列",
-      "ru": "Добавлено в очередь сбора",
+      "ru": "В очереди на загрузку",
       "surfaces": [
         "admin"
       ],
@@ -8838,7 +9040,7 @@
     {
       "en": "Fetch now",
       "zh": "立即采集",
-      "ru": "Собрать сейчас",
+      "ru": "Загрузить сейчас",
       "surfaces": [
         "admin"
       ],
@@ -8873,7 +9075,7 @@
     {
       "en": "{n} consecutive failures",
       "zh": "连续失败 {n} 次",
-      "ru": "{n} сбоев подряд",
+      "ru": "Сбоев подряд: {n}",
       "surfaces": [
         "admin"
       ],
@@ -8884,7 +9086,7 @@
     {
       "en": "Last OK {time}",
       "zh": "上次成功 {time}",
-      "ru": "Последний успех {time}",
+      "ru": "Последняя успешная загрузка: {time}",
       "surfaces": [
         "admin"
       ],
@@ -8895,7 +9097,7 @@
     {
       "en": "Total items",
       "zh": "累计条目",
-      "ru": "Всего материалов",
+      "ru": "Всего элементов",
       "surfaces": [
         "admin"
       ],
@@ -8906,7 +9108,7 @@
     {
       "en": "Last 7d",
       "zh": "近 7 天",
-      "ru": "За 7 дн.",
+      "ru": "За последние 7 дней",
       "surfaces": [
         "admin"
       ],
@@ -8928,7 +9130,7 @@
     {
       "en": "Preview: {count} items ({ms}ms, not saved)",
       "zh": "预览：{count} 条（{ms}ms，未入库）",
-      "ru": "Предпросмотр: {count} шт. ({ms} мс, не сохранено)",
+      "ru": "Предпросмотр: элементов — {count} ({ms} мс, не сохранены)",
       "surfaces": [
         "admin"
       ],
@@ -8950,7 +9152,7 @@
     {
       "en": "No items fetched. Check the URL, selectors, or login requirements.",
       "zh": "没有抓到条目。检查地址、选择器或登录要求。",
-      "ru": "Материалы не получены. Проверьте URL, селекторы или требования входа.",
+      "ru": "Элементы не загружены. Проверьте URL, селекторы и требования к авторизации.",
       "surfaces": [
         "admin"
       ],
@@ -8972,7 +9174,7 @@
     {
       "en": "Fetch method",
       "zh": "采集方式",
-      "ru": "Способ сбора",
+      "ru": "Способ загрузки",
       "surfaces": [
         "admin"
       ],
@@ -8983,7 +9185,7 @@
     {
       "en": "Keeps source and history; enter the full config for the new method and preview",
       "zh": "调整后保留信源与历史内容；请填写对应的完整配置并预览",
-      "ru": "Сохраняет источник и историю; укажите полную конфигурацию для нового способа и проверьте предпросмотр",
+      "ru": "Источник и история сохраняются; укажите полную конфигурацию для нового способа и запустите предпросмотр",
       "surfaces": [
         "admin"
       ],
@@ -8994,7 +9196,7 @@
     {
       "en": "Signal-only sources count toward trend heat but do not publish standalone items",
       "zh": "氛围只作热点讨论证据，不单独成为内容",
-      "ru": "Источники сигналов учитываются только в трендах и не публикуются как отдельные материалы",
+      "ru": "Источники только для сигналов учитываются в активности трендов, но не публикуют отдельные материалы",
       "surfaces": [
         "admin"
       ],
@@ -9016,7 +9218,7 @@
     {
       "en": "Discussion group ID",
       "zh": "讨论分组 ID",
-      "ru": "ID группы обсуждений",
+      "ru": "ID группы обсуждения",
       "surfaces": [
         "admin"
       ],
@@ -9027,7 +9229,7 @@
     {
       "en": "Shared by multiple accounts of the same org so heat counts once",
       "zh": "同一机构的多个账号共用，热度只算一次",
-      "ru": "Общий ID для нескольких аккаунтов одной организации",
+      "ru": "Общий для нескольких аккаунтов одной организации, чтобы активность учитывалась один раз",
       "surfaces": [
         "admin"
       ],
@@ -9049,7 +9251,7 @@
     {
       "en": "{n} unsaved changes",
       "zh": "{n} 项改动未保存",
-      "ru": "Несохранённых изменений: {n}",
+      "ru": "Несохранённые изменения: {n}",
       "surfaces": [
         "admin"
       ],
@@ -9082,7 +9284,7 @@
     {
       "en": "No items collected yet",
       "zh": "还没有采集到内容",
-      "ru": "Материалы ещё не собирались",
+      "ru": "Материалы ещё не собраны",
       "surfaces": [
         "admin"
       ],
@@ -9093,7 +9295,7 @@
     {
       "en": "Last fetch",
       "zh": "上次抓取",
-      "ru": "Последний сбор",
+      "ru": "Последняя загрузка",
       "surfaces": [
         "admin"
       ],
@@ -9104,7 +9306,7 @@
     {
       "en": "Next fetch",
       "zh": "下次抓取",
-      "ru": "Следующий сбор",
+      "ru": "Следующая загрузка",
       "surfaces": [
         "admin"
       ],
@@ -9115,7 +9317,7 @@
     {
       "en": "Created",
       "zh": "创建",
-      "ru": "Создан",
+      "ru": "Создано",
       "surfaces": [
         "admin"
       ],
@@ -9137,7 +9339,7 @@
     {
       "en": "Fetch runs",
       "zh": "采集记录",
-      "ru": "Запуски сбора",
+      "ru": "Запуски загрузки",
       "surfaces": [
         "admin"
       ],
@@ -9148,7 +9350,7 @@
     {
       "en": "No fetch runs yet",
       "zh": "还没有采集记录",
-      "ru": "Запусков сбора пока нет",
+      "ru": "Запусков загрузки ещё не было",
       "surfaces": [
         "admin"
       ],
@@ -9159,7 +9361,7 @@
     {
       "en": "An earlier stretch of posts could not be read; some items may have been missed",
       "zh": "有一段更早的帖子没能读完，其中的内容可能漏采",
-      "ru": "Более ранние записи не удалось прочитать; часть материалов могла быть пропущена",
+      "ru": "Не удалось прочитать более раннюю часть публикаций; некоторые материалы могли быть пропущены",
       "surfaces": [
         "admin"
       ],
@@ -9170,7 +9372,7 @@
     {
       "en": "May miss items",
       "zh": "可能漏采",
-      "ru": "Возможны пропуски",
+      "ru": "Возможны пропуски материалов",
       "surfaces": [
         "admin"
       ],
@@ -9181,7 +9383,7 @@
     {
       "en": "More posts than one run can read; the rest continues in subsequent runs",
       "zh": "帖子多于一轮能读的页数，余下的在后面几轮接着读",
-      "ru": "Записей больше, чем можно прочитать за один раз; остаток добирается в следующих запусках",
+      "ru": "Публикаций больше, чем можно прочитать за один запуск; оставшиеся будут прочитаны при следующих запусках",
       "surfaces": [
         "admin"
       ],
@@ -9192,7 +9394,7 @@
     {
       "en": "Backlog {n}",
       "zh": "续读 {n} 段",
-      "ru": "Хвост {n}",
+      "ru": "В очереди: {n}",
       "surfaces": [
         "admin"
       ],
@@ -9214,7 +9416,7 @@
     {
       "en": "No manual changes",
       "zh": "没有人工修改",
-      "ru": "Ручных изменений нет",
+      "ru": "Нет изменений, внесённых вручную",
       "surfaces": [
         "admin"
       ],
@@ -9236,7 +9438,7 @@
     {
       "en": "Fetch method changed from {from} to {to}; history kept.",
       "zh": "采集方式由 {from} 调整为 {to}，保留历史内容。",
-      "ru": "Способ сбора изменён с {from} на {to}; история сохранена.",
+      "ru": "Способ загрузки изменён с {from} на {to}; история сохранена.",
       "surfaces": [
         "admin"
       ],
@@ -9247,7 +9449,7 @@
     {
       "en": "Will update: {fields}",
       "zh": "将修改：{fields}",
-      "ru": "Будет изменено: {fields}",
+      "ru": "Будут обновлены: {fields}",
       "surfaces": [
         "admin"
       ],
@@ -9269,7 +9471,7 @@
     {
       "en": "Pause this source",
       "zh": "暂停这个信源",
-      "ru": "Приостановить источник",
+      "ru": "Приостановить сбор из этого источника",
       "surfaces": [
         "admin"
       ],
@@ -9280,7 +9482,7 @@
     {
       "en": "Resume this source",
       "zh": "恢复这个信源",
-      "ru": "Возобновить источник",
+      "ru": "Возобновить сбор из этого источника",
       "surfaces": [
         "admin"
       ],
@@ -9302,7 +9504,7 @@
     {
       "en": "Queues an immediate fetch upon resuming.",
       "zh": "恢复后会立即排队采集一次。",
-      "ru": "Ставит немедленный сбор в очередь после возобновления.",
+      "ru": "При возобновлении сразу ставит сбор в очередь.",
       "surfaces": [
         "admin"
       ],
@@ -9313,7 +9515,7 @@
     {
       "en": "Resumed",
       "zh": "已恢复",
-      "ru": "Возобновлено",
+      "ru": "Сбор возобновлён",
       "surfaces": [
         "admin"
       ],
@@ -9324,12 +9526,12 @@
     {
       "en": "Sorted by health (failing first). Open a source to preview fetches, collect manually, or adjust intervals.",
       "zh": "列表按健康度排序：失败的在最前。点进详情可以预览抓取、手动采集、调整频率与参与方式。",
-      "ru": "Отсортировано по состоянию (сначала сбойные). Откройте источник, чтобы просмотреть загрузки, запустить сбор вручную или изменить интервалы.",
+      "ru": "Сортировка по состоянию: сначала источники с ошибками. Откройте источник, чтобы просмотреть результаты сбора, запустить сбор вручную или изменить интервалы.",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:38"
+        "apps/web/app/routes/admin/sources.tsx:37"
       ]
     },
     {
@@ -9340,7 +9542,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:42"
+        "apps/web/app/routes/admin/sources.tsx:41"
       ]
     },
     {
@@ -9351,7 +9553,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:43"
+        "apps/web/app/routes/admin/sources.tsx:42"
       ]
     },
     {
@@ -9362,7 +9564,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:51"
+        "apps/web/app/routes/admin/sources.tsx:50"
       ]
     },
     {
@@ -9373,7 +9575,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:51"
+        "apps/web/app/routes/admin/sources.tsx:50"
       ]
     },
     {
@@ -9384,7 +9586,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:55"
+        "apps/web/app/routes/admin/sources.tsx:54"
       ]
     },
     {
@@ -9395,7 +9597,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:56"
+        "apps/web/app/routes/admin/sources.tsx:55"
       ]
     },
     {
@@ -9406,7 +9608,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:62"
+        "apps/web/app/routes/admin/sources.tsx:61"
       ]
     },
     {
@@ -9417,7 +9619,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:63"
+        "apps/web/app/routes/admin/sources.tsx:62"
       ]
     },
     {
@@ -9428,7 +9630,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:115"
+        "apps/web/app/routes/admin/sources.tsx:114"
       ]
     },
     {
@@ -9439,29 +9641,29 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:115"
+        "apps/web/app/routes/admin/sources.tsx:114"
       ]
     },
     {
       "en": "7d Items",
       "zh": "7 天条目",
-      "ru": "За 7 дн.",
+      "ru": "Материалы за 7 дней",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:116"
+        "apps/web/app/routes/admin/sources.tsx:115"
       ]
     },
     {
       "en": "30d Picks",
       "zh": "30 天精选",
-      "ru": "Отбор 30 дн.",
+      "ru": "Отобрано за 30 дней",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:117"
+        "apps/web/app/routes/admin/sources.tsx:116"
       ]
     },
     {
@@ -9478,7 +9680,7 @@
     {
       "en": "Admin password is not set: configure ADMIN_PASSWORD (at least 12 characters) in .env and restart.",
       "zh": "还没有设置管理员密码：在 .env 里设置 ADMIN_PASSWORD（至少 12 位），重启后再登录。",
-      "ru": "Пароль администратора не задан: укажите ADMIN_PASSWORD (не менее 12 символов) в .env и перезапустите сервис.",
+      "ru": "Пароль администратора не задан: задайте ADMIN_PASSWORD (не менее 12 символов) в .env и перезапустите приложение.",
       "surfaces": [
         "admin"
       ],
@@ -9489,7 +9691,7 @@
     {
       "en": "Too many attempts. Please try again in 15 minutes.",
       "zh": "尝试次数太多，请 15 分钟后再试。",
-      "ru": "Слишком много попыток. Повторите через 15 минут.",
+      "ru": "Слишком много попыток. Попробуйте ещё раз через 15 минут.",
       "surfaces": [
         "admin"
       ],
@@ -9555,7 +9757,7 @@
     {
       "en": "Scripts, bots, mini apps, dashboards",
       "zh": "脚本、机器人、小程序、看板",
-      "ru": "Скрипты, боты, мини-приложения, дашборды",
+      "ru": "Скрипты, боты, мини-приложения, панели мониторинга",
       "surfaces": [
         "public"
       ],
@@ -9583,7 +9785,7 @@
       ],
       "sites": [
         "apps/web/app/routes/agent.tsx:55",
-        "apps/web/app/routes/terms.tsx:34"
+        "apps/web/app/routes/terms.tsx:35"
       ]
     },
     {
@@ -9625,7 +9827,7 @@
     {
       "en": "Tell us your platform, version and the error on the feedback page. Don't send tokens or local files.",
       "zh": "把平台、版本和报错写在反馈页，别发 token 或本地文件。",
-      "ru": "Сообщите на странице обратной связи свою платформу, версию и текст ошибки. Не отправляйте токены и локальные файлы.",
+      "ru": "Укажите платформу, версию и ошибку на странице обратной связи. Не отправляйте токены или локальные файлы.",
       "surfaces": [
         "public"
       ],
@@ -9660,7 +9862,7 @@
     {
       "en": "Service issues",
       "zh": "服务异常",
-      "ru": "Проблемы с сервисом",
+      "ru": "Проблемы в работе сервиса",
       "surfaces": [
         "public"
       ],
@@ -9682,7 +9884,7 @@
     {
       "en": "Anonymous, read-only · No API key needed",
       "zh": "匿名只读 · 无需 Key",
-      "ru": "Анонимно, только чтение · Ключ API не нужен",
+      "ru": "Анонимный доступ, только чтение · Ключ API не нужен",
       "surfaces": [
         "public"
       ],
@@ -9715,7 +9917,7 @@
     {
       "en": "Newest (titles and summaries)",
       "zh": "按时间（搜标题和摘要）",
-      "ru": "Сначала новые (заголовки и сводки)",
+      "ru": "Сначала новые (по заголовкам и кратким описаниям)",
       "surfaces": [
         "public"
       ],
@@ -9726,7 +9928,7 @@
     {
       "en": "Most relevant (with full text)",
       "zh": "按相关度（含正文）",
-      "ru": "Самые релевантные (с полным текстом)",
+      "ru": "Сначала релевантные (по полному тексту)",
       "surfaces": [
         "public"
       ],
@@ -9748,7 +9950,7 @@
     {
       "en": "Try “Most relevant” to search the full text too",
       "zh": "试试“按相关度”，连正文一起搜",
-      "ru": "Попробуйте «Самые релевантные», чтобы искать и по полному тексту",
+      "ru": "Выберите «Сначала релевантные», чтобы искать и по полному тексту",
       "surfaces": [
         "public"
       ],
@@ -9781,7 +9983,7 @@
     {
       "en": "Nothing here with these filters yet.",
       "zh": "这个筛选下暂时没有内容。",
-      "ru": "С этими фильтрами здесь пока ничего нет.",
+      "ru": "По этим фильтрам пока ничего нет.",
       "surfaces": [
         "public"
       ],
@@ -9792,7 +9994,7 @@
     {
       "en": "Only the first 50 pages are shown. For older news, use Search or Topics.",
       "zh": "最多提供 50 页，更早的内容请使用搜索或主题页。",
-      "ru": "Показаны только первые 50 страниц. Для более старых новостей используйте поиск или темы.",
+      "ru": "Показаны только первые 50 страниц. Для поиска более ранних новостей перейдите в «Поиск» или «Темы».",
       "surfaces": [
         "public"
       ],
@@ -9837,7 +10039,7 @@
     {
       "en": "Retirements",
       "zh": "下线",
-      "ru": "Выводимые из работы функции",
+      "ru": "Вывод из эксплуатации",
       "surfaces": [
         "public"
       ],
@@ -9893,7 +10095,7 @@
     {
       "en": "Tell us what you’d like to see or what isn’t working for you.",
       "zh": "想要的功能、用着不顺的地方，都可以在反馈页告诉我们。",
-      "ru": "Расскажите, что вы хотели бы увидеть или что у вас не работает.",
+      "ru": "Расскажите, чего вам не хватает или что у вас не работает.",
       "surfaces": [
         "public"
       ],
@@ -9904,7 +10106,7 @@
     {
       "en": "New features, improvements and retirements.",
       "zh": "新功能、调整、下线，都写在这里。",
-      "ru": "Новые функции, улучшения и выводимые из работы функции.",
+      "ru": "Новые функции, улучшения и отключение устаревших возможностей.",
       "surfaces": [
         "public"
       ],
@@ -9949,7 +10151,7 @@
     {
       "en": "A screenshot helps; cover anything sensitive first",
       "zh": "有截图更好，记得先遮盖敏感信息",
-      "ru": "Скриншот поможет; сначала закройте всё конфиденциальное",
+      "ru": "Скриншот поможет разобраться — сначала скройте конфиденциальные данные",
       "surfaces": [
         "public"
       ],
@@ -9982,7 +10184,7 @@
     {
       "en": "If you represent one of our sources and want something corrected, taken down or shown differently, include a link to the article and let us know.",
       "zh": "如果你是来源方，希望更正、下架或调整展示方式，写明对应的文章链接和你的诉求即可。",
-      "ru": "Если вы представляете один из наших источников и хотите что-то исправить, снять с публикации или показать иначе, приложите ссылку на статью и сообщите нам.",
+      "ru": "Если вы представляете один из наших источников и хотите что-то исправить, удалить или изменить отображение, напишите нам и приложите ссылку на статью.",
       "surfaces": [
         "public"
       ],
@@ -10004,7 +10206,7 @@
     {
       "en": "Screenshots must be 5 MB or smaller.",
       "zh": "截图原图不超过 5 MB。",
-      "ru": "Размер скриншота — не более 5 МБ.",
+      "ru": "Размер скриншота не должен превышать 5 МБ.",
       "surfaces": [
         "public"
       ],
@@ -10015,7 +10217,7 @@
     {
       "en": "Please enter your feedback.",
       "zh": "请写下反馈内容。",
-      "ru": "Пожалуйста, введите ваш отзыв.",
+      "ru": "Пожалуйста, напишите свой отзыв.",
       "surfaces": [
         "public"
       ],
@@ -10026,7 +10228,7 @@
     {
       "en": "Connection failed. Your draft is saved on this device—try sending again later.",
       "zh": "网络不太顺，草稿已保存在本机，稍后再提交。",
-      "ru": "Не удалось соединиться. Черновик сохранён на этом устройстве — попробуйте отправить позже.",
+      "ru": "Не удалось подключиться. Черновик сохранён на этом устройстве — попробуйте отправить его позже.",
       "surfaces": [
         "public"
       ],
@@ -10037,7 +10239,7 @@
     {
       "en": "Got it. Thank you",
       "zh": "收到了，谢谢你",
-      "ru": "Принято. Спасибо",
+      "ru": "Получили. Спасибо",
       "surfaces": [
         "public"
       ],
@@ -10059,7 +10261,7 @@
     {
       "en": "Tell us what you think",
       "zh": "说说你的想法",
-      "ru": "Расскажите, что вы думаете",
+      "ru": "Поделитесь своим мнением",
       "surfaces": [
         "public"
       ],
@@ -10070,7 +10272,7 @@
     {
       "en": "What's on your mind?",
       "zh": "想说点什么？",
-      "ru": "О чём вы хотите сообщить?",
+      "ru": "О чём хотите рассказать?",
       "surfaces": [
         "public"
       ],
@@ -10092,7 +10294,7 @@
     {
       "en": "Remove screenshot",
       "zh": "移除截图",
-      "ru": "Убрать скриншот",
+      "ru": "Удалить скриншот",
       "surfaces": [
         "public"
       ],
@@ -10103,7 +10305,7 @@
     {
       "en": "Add a screenshot of the problem",
       "zh": "添加一张问题截图",
-      "ru": "Добавьте скриншот проблемы",
+      "ru": "Добавить скриншот проблемы",
       "surfaces": [
         "public"
       ],
@@ -10114,7 +10316,7 @@
     {
       "en": "You can also paste or drop it here · ",
       "zh": "粘贴或拖到这里也可以 · ",
-      "ru": "Можно также вставить или перетащить его сюда · ",
+      "ru": "Также можно вставить или перетащить его сюда · ",
       "surfaces": [
         "public"
       ],
@@ -10125,7 +10327,7 @@
     {
       "en": "Cover anything sensitive first. PNG, JPEG or WebP, up to 5 MB",
       "zh": "请先遮盖敏感信息；PNG、JPEG 或 WebP，原图不超过 5 MB",
-      "ru": "Сначала закройте всё конфиденциальное. PNG, JPEG или WebP, до 5 МБ",
+      "ru": "Сначала скройте все конфиденциальные данные. PNG, JPEG или WebP, до 5 МБ",
       "surfaces": [
         "public"
       ],
@@ -10147,7 +10349,7 @@
     {
       "en": "Surging",
       "zh": "爆",
-      "ru": "Резкий рост",
+      "ru": "Всплеск обсуждений",
       "surfaces": [
         "public"
       ],
@@ -10158,7 +10360,7 @@
     {
       "en": "Discussion is growing fast",
       "zh": "讨论快速增加",
-      "ru": "Обсуждение быстро растёт",
+      "ru": "Обсуждение быстро набирает обороты",
       "surfaces": [
         "public"
       ],
@@ -10180,7 +10382,7 @@
     {
       "en": "First reported in the last 6 hours",
       "zh": "首报 6 小时内",
-      "ru": "Впервые опубликовано за последние 6 часов",
+      "ru": "Первые сообщения появились за последние 6 часов",
       "surfaces": [
         "public"
       ],
@@ -10202,7 +10404,7 @@
     {
       "en": "Discussion is still growing",
       "zh": "讨论仍在增加",
-      "ru": "Обсуждение продолжает расти",
+      "ru": "Обсуждение продолжает набирать обороты",
       "surfaces": [
         "public"
       ],
@@ -10280,7 +10482,7 @@
     {
       "en": "Live",
       "zh": "实时热度",
-      "ru": "Онлайн",
+      "ru": "В реальном времени",
       "surfaces": [
         "public"
       ],
@@ -10291,7 +10493,7 @@
     {
       "en": "Nothing trending right now",
       "zh": "暂时没有热点",
-      "ru": "Сейчас ничего не в тренде",
+      "ru": "Сейчас в трендах ничего нет",
       "surfaces": [
         "public"
       ],
@@ -10302,7 +10504,7 @@
     {
       "en": "No story is being discussed by enough sources yet.",
       "zh": "还没有足够多来源共同讨论的事件。",
-      "ru": "Пока ни одну историю не обсуждает достаточно источников.",
+      "ru": "Пока ни одну историю не обсуждает достаточно большое число источников.",
       "surfaces": [
         "public"
       ],
@@ -10324,7 +10526,7 @@
     {
       "en": "More trending stories",
       "zh": "其余热点",
-      "ru": "Ещё истории в тренде",
+      "ru": "Другие истории в трендах",
       "surfaces": [
         "public"
       ],
@@ -10335,7 +10537,7 @@
     {
       "en": "Also trending ",
       "zh": "继续看 ",
-      "ru": "Также в тренде ",
+      "ru": "Также в трендах ",
       "surfaces": [
         "public"
       ],
@@ -10346,7 +10548,7 @@
     {
       "en": "Participants · 24-hour trend · Heat index",
       "zh": "参与者 · 24 小时走势 · 热度指数",
-      "ru": "Участники · Тренд за 24 часа · Индекс активности",
+      "ru": "Участники · Динамика за 24 часа · Индекс активности",
       "surfaces": [
         "public"
       ],
@@ -10357,7 +10559,7 @@
     {
       "en": "How is heat calculated?",
       "zh": "热度是怎么算的？",
-      "ru": "Как считается активность?",
+      "ru": "Как рассчитывается активность?",
       "surfaces": [
         "public"
       ],
@@ -10390,7 +10592,7 @@
     {
       "en": "Heat measures how many accounts and organizations are discussing the same story. Repeat posts by the same account or organization count once, and newer posts carry more weight, halving every 24 hours. Heat shows how lively the discussion is, not how good the coverage is.",
       "zh": "热度看的是有多少账号和机构在讨论同一件事：同一家重复发只算一次，越近的讨论分量越重，每过 24 小时减半。它反映讨论有多热闹，不代表报道质量。",
-      "ru": "Активность показывает, сколько аккаунтов и организаций обсуждают одну и ту же историю. Повторные публикации одного аккаунта или организации считаются один раз, а более новые публикации весят больше: вес уменьшается вдвое каждые 24 часа. Активность отражает оживлённость обсуждения, а не качество освещения.",
+      "ru": "Активность показывает, сколько аккаунтов и организаций обсуждают одну и ту же историю. Повторные публикации одного аккаунта или организации учитываются один раз. Более свежие публикации имеют больший вес, который уменьшается вдвое каждые 24 часа. Активность отражает оживлённость обсуждения, а не качество освещения темы.",
       "surfaces": [
         "public"
       ],
@@ -10401,7 +10603,7 @@
     {
       "en": "The list covers the last 48 hours. Trend lines only compare sources we've tracked continuously, so they reflect our coverage rather than everyone online. When there isn't enough comparable history, no trend line is shown.",
       "zh": "榜单只看过去 48 小时。走势只拿同一批一直在看的来源比较，反映的是我们看得到的范围，不代表全网人数；没有可比的历史时，不画走势线。",
-      "ru": "Список охватывает последние 48 часов. Линии тренда сравнивают только источники, которые мы отслеживали непрерывно, поэтому они отражают наш охват, а не всех в сети. Если сопоставимой истории недостаточно, линия тренда не показывается.",
+      "ru": "В списке — материалы за последние 48 часов. Линии тренда строятся только по источникам, которые мы отслеживали непрерывно, поэтому они отражают наш охват, а не весь интернет. Если сопоставимых данных за прошлые периоды недостаточно, линия тренда не отображается.",
       "surfaces": [
         "public"
       ],
@@ -10412,7 +10614,7 @@
     {
       "en": "The source list includes only public reports; some accounts and organizations in the discussion are not shown in it. An organization posting on several platforms counts as one, so there can be fewer participants than sources. Open a story to see the reports and views from different sides.",
       "zh": "来源名单只列能公开阅读的报道；参与讨论的还有一些不在名单里展示的账号和机构。同一家机构在不同平台发帖合并算一家，所以参与者可能比来源还少。点进事件，可以看各方的报道和观点。",
-      "ru": "Список источников включает только публичные сообщения; некоторые аккаунты и организации из обсуждения в нём не показаны. Организация, публикующая на нескольких платформах, считается один раз, поэтому участников может быть меньше, чем источников. Откройте историю, чтобы увидеть сообщения и мнения разных сторон.",
+      "ru": "В список источников входят только публичные публикации; некоторые аккаунты и организации, участвующие в обсуждении, в нём не показаны. Организация, публикующая материалы на нескольких платформах, считается одним участником, поэтому участников может быть меньше, чем источников. Откройте историю, чтобы увидеть публикации и мнения разных сторон.",
       "surfaces": [
         "public"
       ],
@@ -10423,7 +10625,7 @@
     {
       "en": "Markdown copied",
       "zh": "Markdown 已复制",
-      "ru": "Markdown скопирован",
+      "ru": "Текст в формате Markdown скопирован",
       "surfaces": [
         "public"
       ],
@@ -10445,7 +10647,7 @@
     {
       "en": "Full text · AI translation",
       "zh": "正文 · AI 翻译",
-      "ru": "Полный текст · Перевод ИИ",
+      "ru": "Полный текст · Перевод с помощью ИИ",
       "surfaces": [
         "public"
       ],
@@ -10479,7 +10681,7 @@
     {
       "en": "Share link",
       "zh": "分享链接",
-      "ru": "Ссылка для отправки",
+      "ru": "Поделиться ссылкой",
       "surfaces": [
         "public"
       ],
@@ -10490,7 +10692,7 @@
     {
       "en": "Copy link",
       "zh": "复制链接",
-      "ru": "Копировать ссылку",
+      "ru": "Скопировать ссылку",
       "surfaces": [
         "public"
       ],
@@ -10501,7 +10703,7 @@
     {
       "en": "Copy as Markdown",
       "zh": "复制 Markdown",
-      "ru": "Копировать как Markdown",
+      "ru": "Скопировать в формате Markdown",
       "surfaces": [
         "public"
       ],
@@ -10512,7 +10714,7 @@
     {
       "en": "Export as Markdown",
       "zh": "导出 Markdown",
-      "ru": "Экспорт в Markdown",
+      "ru": "Экспортировать в Markdown",
       "surfaces": [
         "public"
       ],
@@ -10523,7 +10725,7 @@
     {
       "en": "Featured in",
       "zh": "收录于",
-      "ru": "Вошло в",
+      "ru": "Включено в",
       "surfaces": [
         "public"
       ],
@@ -10545,7 +10747,7 @@
     {
       "en": "Only a summary and a link to the original are available here.",
       "zh": "本站只提供摘要与原文链接。",
-      "ru": "Здесь доступны только сводка и ссылка на оригинал.",
+      "ru": "Здесь доступны только краткое содержание и ссылка на оригинал.",
       "surfaces": [
         "public"
       ],
@@ -10578,7 +10780,7 @@
     {
       "en": "The translation isn't complete yet. Switch to the original for the full text.",
       "zh": "译文尚不完整，完整内容请切换到原文。",
-      "ru": "Перевод пока не завершён. Для полного текста переключитесь на оригинал.",
+      "ru": "Перевод ещё не завершён. Переключитесь на оригинал, чтобы прочитать полный текст.",
       "surfaces": [
         "public"
       ],
@@ -10621,9 +10823,22 @@
       ]
     },
     {
+      "en": "Terms",
+      "zh": "使用条款",
+      "ru": "Условия использования",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/privacy.tsx:29",
+        "apps/web/app/routes/terms.tsx:21",
+        "apps/web/app/routes/terms.tsx:38"
+      ]
+    },
+    {
       "en": "Feedback page",
       "zh": "反馈页",
-      "ru": "странице обратной связи",
+      "ru": "Страница обратной связи",
       "surfaces": [
         "public"
       ],
@@ -10634,7 +10849,7 @@
     {
       "en": "Report not found",
       "zh": "报告不存在",
-      "ru": "Выпуск не найден",
+      "ru": "Публикация не найдена",
       "surfaces": [
         "public"
       ],
@@ -10645,12 +10860,12 @@
     {
       "en": "The first issue will appear here once it's out.",
       "zh": "第一期发布后会出现在这里。",
-      "ru": "Первый выпуск появится здесь, когда выйдет.",
+      "ru": "Первый выпуск появится здесь после выхода.",
       "surfaces": [
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/report-latest.tsx:67"
+        "apps/web/app/routes/report-latest.tsx:73"
       ]
     },
     {
@@ -10668,7 +10883,7 @@
     {
       "en": "A lot of people are searching right now. Try again in a few seconds—you can still browse the news as usual.",
       "zh": "现在搜索的人比较多，稍等几秒再试。列表浏览不受影响。",
-      "ru": "Сейчас многие ищут. Повторите через несколько секунд — новости по-прежнему можно просматривать.",
+      "ru": "Сейчас поиском пользуется много людей. Попробуйте ещё раз через несколько секунд — новости по-прежнему можно просматривать как обычно.",
       "surfaces": [
         "public"
       ],
@@ -10679,7 +10894,7 @@
     {
       "en": "You can search again now.",
       "zh": "现在可以再搜一次了。",
-      "ru": "Теперь можно искать снова.",
+      "ru": "Теперь можно повторить поиск.",
       "surfaces": [
         "public"
       ],
@@ -10690,7 +10905,7 @@
     {
       "en": "Search again",
       "zh": "再搜一次",
-      "ru": "Искать снова",
+      "ru": "Повторить поиск",
       "surfaces": [
         "public"
       ],
@@ -10701,7 +10916,7 @@
     {
       "en": "appearance setting applied",
       "zh": "已沿用导入的深浅色设置",
-      "ru": "настройка оформления применена",
+      "ru": "Настройка оформления применена",
       "surfaces": [
         "public"
       ],
@@ -10712,7 +10927,7 @@
     {
       "en": "font setting applied",
       "zh": "已沿用导入的字体设置",
-      "ru": "настройка шрифта применена",
+      "ru": "Настройка шрифта применена",
       "surfaces": [
         "public"
       ],
@@ -10723,7 +10938,7 @@
     {
       "en": "read history couldn't be saved (browser storage is full or unavailable)",
       "zh": "已读记录没能保存（浏览器存储已满或不可用）",
-      "ru": "не удалось сохранить историю прочтений (хранилище браузера заполнено или недоступно)",
+      "ru": "Не удалось сохранить историю прочитанного (хранилище браузера заполнено или недоступно)",
       "surfaces": [
         "public"
       ],
@@ -10734,7 +10949,7 @@
     {
       "en": "Couldn't put it back: Saved is full (500 items), or browser storage isn't available.",
       "zh": "没能放回收藏：收藏已满 500 条，或浏览器存储不可用。",
-      "ru": "Не удалось вернуть: «Сохранённое» заполнено (500 материалов) или хранилище браузера недоступно.",
+      "ru": "Не удалось вернуть: раздел «Сохранённое» заполнен (500 материалов) или хранилище браузера недоступно.",
       "surfaces": [
         "public"
       ],
@@ -10745,7 +10960,7 @@
     {
       "en": "No sign-in needed: saved items are kept in this browser. They don't carry over if you clear browser data or switch devices, so export a backup before you switch.",
       "zh": "不用登录，收藏直接存在这个浏览器里；清除浏览器数据或换设备都不会同步，换设备前可以先导出备份。",
-      "ru": "Вход не нужен: сохранённое хранится в этом браузере. Оно не переносится при очистке данных браузера или смене устройства, поэтому перед этим экспортируйте резервную копию.",
+      "ru": "Вход в аккаунт не нужен: сохранённые материалы хранятся в этом браузере. Они не сохранятся при очистке данных браузера и не перенесутся на другое устройство, поэтому перед сменой устройства экспортируйте резервную копию.",
       "surfaces": [
         "public"
       ],
@@ -10767,7 +10982,7 @@
     {
       "en": "Nothing saved yet. Select the bookmark on any story to save it here.",
       "zh": "还没有收藏。点卡片或文章里的书签，就能收进来。",
-      "ru": "Пока ничего не сохранено. Нажмите закладку у любой истории, чтобы сохранить её здесь.",
+      "ru": "Здесь пока ничего нет. Нажмите на значок закладки у любой истории, чтобы сохранить её здесь.",
       "surfaces": [
         "public"
       ],
@@ -10778,7 +10993,7 @@
     {
       "en": "See Top Picks →",
       "zh": "去看精选 →",
-      "ru": "Перейти к «Главному» →",
+      "ru": "Перейти в «Главное» →",
       "surfaces": [
         "public"
       ],
@@ -10789,7 +11004,7 @@
     {
       "en": "This story has been taken down. It stays in Saved until you remove it.",
       "zh": "这条内容已经下架，收藏会一直保留，直到你手动移除。",
-      "ru": "Эта история снята с публикации. Она остаётся в «Сохранённом», пока вы её не уберёте.",
+      "ru": "Эта история снята с публикации. Она останется в разделе «Сохранённое», пока вы её не удалите.",
       "surfaces": [
         "public"
       ],
@@ -10800,7 +11015,7 @@
     {
       "en": "Only the summary of this story is available now.",
       "zh": "这条内容现在只提供摘要。",
-      "ru": "Сейчас доступна только сводка этой истории.",
+      "ru": "Сейчас доступно только краткое содержание этой истории.",
       "surfaces": [
         "public"
       ],
@@ -10834,7 +11049,7 @@
     {
       "en": "Developing",
       "zh": "持续跟踪",
-      "ru": "Развивающиеся",
+      "ru": "События развиваются",
       "surfaces": [
         "public"
       ],
@@ -10846,7 +11061,7 @@
     {
       "en": "Back to Trending",
       "zh": "返回热点榜",
-      "ru": "Назад к трендам",
+      "ru": "Назад в «Тренды»",
       "surfaces": [
         "public"
       ],
@@ -10857,7 +11072,7 @@
     {
       "en": "Multi-source event archive",
       "zh": "多信源事件归档",
-      "ru": "Архив событий из нескольких источников",
+      "ru": "Архив событий по нескольким источникам",
       "surfaces": [
         "public"
       ],
@@ -10868,7 +11083,7 @@
     {
       "en": "No multi-source stories yet",
       "zh": "暂时还没有多信源事件",
-      "ru": "Пока нет историй из нескольких источников",
+      "ru": "Историй с несколькими источниками пока нет",
       "surfaces": [
         "public"
       ],
@@ -10879,7 +11094,7 @@
     {
       "en": "Stories covered by multiple independent sources will be archived here.",
       "zh": "有多个来源共同报道的事件会归档在这里。",
-      "ru": "Истории, освещённые несколькими независимыми источниками, будут архивироваться здесь.",
+      "ru": "Здесь будут храниться истории, освещённые несколькими независимыми источниками.",
       "surfaces": [
         "public"
       ],
@@ -10901,7 +11116,7 @@
     {
       "en": "Watching",
       "zh": "观察中",
-      "ru": "Наблюдаем",
+      "ru": "Следим за событиями",
       "surfaces": [
         "public"
       ],
@@ -10923,7 +11138,7 @@
     {
       "en": "Hide summary",
       "zh": "收起摘要",
-      "ru": "Скрыть сводку",
+      "ru": "Скрыть краткое содержание",
       "surfaces": [
         "public"
       ],
@@ -10934,7 +11149,7 @@
     {
       "en": "Show summary",
       "zh": "展开摘要",
-      "ru": "Показать сводку",
+      "ru": "Показать краткое содержание",
       "surfaces": [
         "public"
       ],
@@ -10945,7 +11160,7 @@
     {
       "en": "All reports",
       "zh": "全部报道",
-      "ru": "Все сообщения",
+      "ru": "Все публикации",
       "surfaces": [
         "public"
       ],
@@ -10967,7 +11182,7 @@
     {
       "en": "AI summary",
       "zh": "AI 综述",
-      "ru": "Сводка ИИ",
+      "ru": "Сводка от ИИ",
       "surfaces": [
         "public"
       ],
@@ -10978,7 +11193,7 @@
     {
       "en": "Written by AI from the coverage",
       "zh": "AI 根据报道生成",
-      "ru": "Составлена ИИ по материалам освещения",
+      "ru": "Составлено ИИ на основе публикаций",
       "surfaces": [
         "public"
       ],
@@ -10989,7 +11204,7 @@
     {
       "en": "Story summary",
       "zh": "事件摘要",
-      "ru": "Сводка истории",
+      "ru": "Краткое содержание истории",
       "surfaces": [
         "public"
       ],
@@ -11000,7 +11215,7 @@
     {
       "en": "Report excerpt",
       "zh": "报道摘要",
-      "ru": "Фрагмент сообщения",
+      "ru": "Отрывок из материала",
       "surfaces": [
         "public"
       ],
@@ -11033,7 +11248,7 @@
     {
       "en": "Trending story",
       "zh": "热点事件",
-      "ru": "История в тренде",
+      "ru": "История в трендах",
       "surfaces": [
         "public"
       ],
@@ -11066,7 +11281,7 @@
     {
       "en": "The story so far",
       "zh": "先了解这件事",
-      "ru": "История на данный момент",
+      "ru": "Что известно на данный момент",
       "surfaces": [
         "public"
       ],
@@ -11077,7 +11292,7 @@
     {
       "en": "No summary yet. Start with the coverage timeline below.",
       "zh": "暂时还没有综述，先看下面的报道时间线。",
-      "ru": "Сводки пока нет. Начните с хронологии освещения ниже.",
+      "ru": "Краткого содержания пока нет. Начните с хронологии публикаций ниже.",
       "surfaces": [
         "public"
       ],
@@ -11088,7 +11303,7 @@
     {
       "en": "Sort updates",
       "zh": "事件进展排序",
-      "ru": "Сортировка обновлений",
+      "ru": "Сортировать обновления",
       "surfaces": [
         "public"
       ],
@@ -11134,7 +11349,7 @@
     {
       "en": "Follow the coverage to see the story from different sides.",
       "zh": "沿着报道，了解事件的不同侧面。",
-      "ru": "Следите за освещением, чтобы увидеть историю с разных сторон.",
+      "ru": "Следите за публикациями, чтобы увидеть историю с разных сторон.",
       "surfaces": [
         "public"
       ],
@@ -11145,7 +11360,7 @@
     {
       "en": "Sort coverage timeline",
       "zh": "报道时间线排序",
-      "ru": "Сортировка хронологии освещения",
+      "ru": "Сортировать хронологию публикаций",
       "surfaces": [
         "public"
       ],
@@ -11156,7 +11371,7 @@
     {
       "en": "Filter reports",
       "zh": "报道筛选",
-      "ru": "Фильтр сообщений",
+      "ru": "Фильтровать материалы",
       "surfaces": [
         "public"
       ],
@@ -11167,7 +11382,7 @@
     {
       "en": "No reports match this filter.",
       "zh": "这个筛选下没有报道。",
-      "ru": "Нет сообщений по этому фильтру.",
+      "ru": "Нет материалов, соответствующих этому фильтру.",
       "surfaces": [
         "public"
       ],
@@ -11178,7 +11393,7 @@
     {
       "en": "Heat over time",
       "zh": "本事件热度走势",
-      "ru": "Активность во времени",
+      "ru": "Динамика активности",
       "surfaces": [
         "public"
       ],
@@ -11189,7 +11404,7 @@
     {
       "en": "Same storyline",
       "zh": "同一故事线",
-      "ru": "Тот же сюжет",
+      "ru": "Та же сюжетная линия",
       "surfaces": [
         "public"
       ],
@@ -11200,7 +11415,7 @@
     {
       "en": "Why it's trending",
       "zh": "为什么热",
-      "ru": "Почему это в тренде",
+      "ru": "Почему это в трендах",
       "surfaces": [
         "public"
       ],
@@ -11211,7 +11426,7 @@
     {
       "en": "Some sources haven't updated fully recently, so the actual discussion may be larger.",
       "zh": "部分来源近期更新不完整，实际讨论范围可能更大。",
-      "ru": "Некоторые источники давно не обновлялись полностью, поэтому реальное обсуждение может быть шире.",
+      "ru": "В последнее время некоторые источники обновлялись не полностью, поэтому реальный масштаб обсуждения может быть больше.",
       "surfaces": [
         "public"
       ],
@@ -11233,7 +11448,7 @@
     {
       "en": "Show all official reports in the timeline",
       "zh": "在时间线筛选全部官方报道",
-      "ru": "Показать все официальные сообщения в хронологии",
+      "ru": "Показать все официальные материалы в хронологии",
       "surfaces": [
         "public"
       ],
@@ -11255,7 +11470,7 @@
     {
       "en": "First reported",
       "zh": "最早报道",
-      "ru": "Впервые опубликовано",
+      "ru": "Первые сообщения",
       "surfaces": [
         "public"
       ],
@@ -11277,7 +11492,7 @@
     {
       "en": "All the reports on this story are gathered here, and new updates will be added as they come.",
       "zh": "同一事件的报道集中在这里，新的进展会继续补充。",
-      "ru": "Все сообщения по этой истории собраны здесь, новые обновления будут добавляться по мере появления.",
+      "ru": "Здесь собраны все сообщения об этой истории. Новые сообщения будут добавляться по мере поступления.",
       "surfaces": [
         "public"
       ],
@@ -11293,7 +11508,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/terms.tsx:33"
+        "apps/web/app/routes/terms.tsx:34"
       ]
     },
     {
@@ -11321,7 +11536,7 @@
     {
       "en": "No top picks on this topic yet",
       "zh": "这个主题暂时还没有精选内容",
-      "ru": "Пока нет главных материалов по этой теме",
+      "ru": "В разделе «Главное» пока нет материалов по этой теме",
       "surfaces": [
         "public"
       ],
@@ -11332,7 +11547,7 @@
     {
       "en": "No new top picks in the last 30 days",
       "zh": "近 30 天暂无新精选",
-      "ru": "За последние 30 дней новых главных материалов нет",
+      "ru": "За последние 30 дней в разделе «Главное» не было новых материалов",
       "surfaces": [
         "public"
       ],
@@ -11343,7 +11558,7 @@
   ],
   "fragmentCalls": [
     {
-      "at": "apps/web/app/components/shell/Sidebar.tsx:156",
+      "at": "apps/web/app/components/shell/Sidebar.tsx:158",
       "zh": "<>由 {SITE.poweredBy.name} 驱动</>",
       "en": "<>Powered by {SITE.poweredBy.name}</>",
       "surface": "public"
@@ -11721,7 +11936,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/components/shell/Sidebar.tsx:112",
+      "at": "apps/web/app/components/shell/Sidebar.tsx:114",
       "code": "t(`${SITE.name} 首页`, `${SITE.name} home`)",
       "surface": "public"
     },
@@ -11966,7 +12181,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/copy/CopyPage.tsx:23",
+      "at": "apps/web/app/features/copy/CopyPage.tsx:18",
       "code": "t(k, COPY_KEY_LABELS_EN[k] ?? k)",
       "surface": "public"
     },
@@ -12431,7 +12646,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/root.tsx:69",
+      "at": "apps/web/app/root.tsx:76",
       "code": "t(`${SITE.name} — 精选`, `${SITE.name} — Top Picks`)",
       "surface": "public"
     },
@@ -12876,12 +13091,12 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/report-latest.tsx:41",
-      "code": "t(SEO_TITLES.latestReport(kind, reportDateLabel(kind, report.key)), (ENGLISH?.seoTitles ?? SEO_TITLE",
+      "at": "apps/web/app/routes/report-latest.tsx:42",
+      "code": "t(\n        SEO_TITLES.latestReport(kind, reportDateLabel(kind, report.key)),\n        ENGLISH?.seoTit",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/report-latest.tsx:67",
+      "at": "apps/web/app/routes/report-latest.tsx:73",
       "code": "t(subjectAfter(\"还没有发布\", REPORT_NAMES[kind]), `No ${withSubject(REPORT_NAMES_EN[kind])} issues yet`)",
       "surface": "public"
     },
@@ -13178,179 +13393,14 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/terms.tsx:37",
+      "at": "apps/web/app/routes/terms.tsx:38",
       "text": "版本",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/terms.tsx:37",
+      "at": "apps/web/app/routes/terms.tsx:38",
       "text": "生效日期",
       "surface": "public"
-    },
-    {
-      "at": "site/site.ts:227",
-      "text": "件",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:227",
-      "text": "大事",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:229",
-      "text": "个来源",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:229",
-      "text": "件一手发布",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:229",
-      "text": "条精选",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:229",
-      "text": "期日报",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:231",
-      "text": "件大事",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:233",
-      "text": "今日安静，无大事发生",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:233",
-      "text": "北京时间 {start} 至 {end}，没有新的",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:233",
-      "text": "大事",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:233",
-      "text": "。",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:351",
-      "text": "热点榜",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:351",
-      "text": "：今日热门事件排行",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:355",
-      "text": "资讯",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:355",
-      "text": "API、MCP 与 RSS：接进你的 Agent",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:357",
-      "text": "关于",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:357",
-      "text": "：",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "日报",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "每日",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "新闻",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "：",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "（",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "）",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "周报",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "：一周大事回顾（",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "）",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "月报",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "：",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:360",
-      "text": "大事回顾",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:363",
-      "text": "最新消息与动态",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:363",
-      "text": "最新动态与进展",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:363",
-      "text": "（",
-      "surface": "site-config"
-    },
-    {
-      "at": "site/site.ts:363",
-      "text": "更新）",
-      "surface": "site-config"
     },
     {
       "at": "industry/english.ts:15",

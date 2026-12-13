@@ -224,13 +224,13 @@ export const REPORTS = {
    * 一期里的一条怎么称呼（“4 件大事”）：没有头条时的标题（“这一天的 4 件 AI 大事”）、报头和往期目录的条数、
    * 周报月报没有总述时的那句话，以及订阅说明里的“按栏目分好的大事”都用它。
    */
-  entry: { measure: "件", noun: "大事" },
+  entry: { measure: "", noun: "stories" },
   /** 报头上其余几个数字后面的说法；精选数和日报期数在关于页、主题页也这样写。 */
-  metricUnits: { sourcesCount: "个来源", firstPartyEvents: "件一手发布", selectedCount: "条精选", reportsCovered: "期日报" },
+  metricUnits: { sourcesCount: "sources", firstPartyEvents: "first-party releases", selectedCount: "curated", reportsCovered: "daily issues" },
   /** 报告分享图上“共几条”的说法。 */
-  shareUnit: "件大事",
+  shareUnit: "stories",
   /** 日报时段内有资料经过评判、但没有新大事时的标题与导语。 */
-  quiet: { title: "今日安静，无大事发生", paragraph: `${subjectAfter("北京时间 {start} 至 {end}，没有新的", "大事")}。` },
+  quiet: { title: "Quiet day — no major events", paragraph: `No major ${SITE.subject} events between {start} and {end}.` },
 };
 
 /** 运维告警（只发给站长）里随部署而变的几处说法。 */
@@ -348,17 +348,17 @@ export function subjectAfter(text: string, noun?: string): string {
  */
 export const SEO_TITLES = {
   /** 热点榜（/hot）。 */
-  hot: `${withSubject("热点榜")}：今日热门事件排行`,
+  hot: `${SITE.subject} Hotlist: Top Events Today`,
   /** 全部动态（/all），不含搜索和筛选结果。 */
   all: `Latest ${SITE.subject} News: Live Updates`,
   /** Agent 接入页（/agent）。 */
-  agent: `${withSubject("资讯")} API、MCP 与 RSS：接进你的 Agent`,
+  agent: `${SITE.subject} API, MCP & RSS: Connect Your Agent`,
   /** 关于页（/about）的完整标题，已含站名。 */
-  about: `关于 ${SITE.name}：${SITE.tagline}`,
+  about: `About ${SITE.name}: ${SITE.tagline}`,
   /** 日报、周报、月报的最新一期（/daily、/weekly、/monthly）；date 是这一期的日期：“11月7日”“10月26日—11月1日”“2026年10月”。 */
   latestReport: (kind: "daily" | "weekly" | "monthly", date: string): string =>
-    ({ daily: `${withSubject("日报")}：${subjectAfter("每日", "新闻")}（${date}）`, weekly: `${withSubject("周报")}：一周大事回顾（${date}）`, monthly: `${withSubject("月报")}：${date} 大事回顾` })[kind],
+    ({ daily: `${SITE.subject} Daily: ${date}`, weekly: `${SITE.subject} Weekly: ${date}`, monthly: `${SITE.subject} Monthly: ${date}` })[kind],
   /** 主题页第一页：公司搜“最新消息”，方向和内容类型搜“最新进展”；updated 是最新一篇精选的日期（“11月7日”），没有时为 null。 */
   topic: (name: string, group: "company" | "field" | "genre", updated: string | null): string =>
-    `${name} ${group === "company" ? "最新消息与动态" : "最新动态与进展"}${updated ? `（${updated}更新）` : ""}`,
+    `${name} — ${group === "company" ? "Latest News & Updates" : "Latest Updates & Insights"}${updated ? ` (Updated ${updated})` : ""}`,
 };

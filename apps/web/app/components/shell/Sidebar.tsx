@@ -95,7 +95,9 @@ function Rail({ dot }: { dot: boolean }) {
 
 export function Sidebar({ changelogVersion }: { changelogVersion: string | null }) {
   const dot = useChangelogDot(changelogVersion);
-  const rootData = useRouteLoaderData("root") as { commit?: string | null } | undefined;
+  const rootData = useRouteLoaderData("root") as
+    | { commit?: string | null; update?: { sha: string; url: string } | null }
+    | undefined;
   const pathname = pagePath(useLocation().pathname);
   const locale = useLocale();
   const t = useT();
@@ -156,9 +158,24 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
                 {t(<>由 {SITE.poweredBy.name} 驱动</>, <>Powered by {SITE.poweredBy.name}</>)}
               </a>
             )}
-            <span className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4">
-              {`v${SITE.interfaceVersion}`}{rootData?.commit ? <span data-testid="build-commit"> · {rootData.commit}</span> : null}
-            </span>
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+              <span className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4">
+                {`v${SITE.interfaceVersion}`}{rootData?.commit ? <span data-testid="build-commit"> · {rootData.commit}</span> : null}
+              </span>
+              {rootData?.update ? (
+                <a
+                  href={rootData.update.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-testid="update-available"
+                  title={`${t("有新版本", "Update available")}: ${rootData.update.sha}`}
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-accent-soft px-1.5 py-0.5 text-ui-micro-6 font-medium leading-none text-accent transition hover:opacity-80"
+                >
+                  <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  {t("有新版本", "Update available")}
+                </a>
+              ) : null}
+            </div>
             <Filings className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4 hover:text-ink-3" badgeSize={10} />
           </div>
         </div>

@@ -46,7 +46,7 @@ test.beforeAll(async () => {
       };
     }
   });
-  web = await startWebServer(api);
+  web = await startWebServer(api, { AIHOT_COMMIT_SHA: "1c5ac40" });
 });
 
 test.afterAll(async () => {
@@ -77,6 +77,7 @@ test("public UI has no horizontal overflow and persists UI locale across reload"
   // Verify UI locale persistence without triggering extra API/LLM calls
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(web.origin, { waitUntil: "networkidle" });
+  await expect(page.getByTestId("build-commit")).toBeVisible();
 
   for (const locale of LOCALES) {
     await page.evaluate((loc) => {
@@ -165,8 +166,8 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
     expect(check.title, `Chinese browser <title> on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
   }
 
-  // Public pages (/, /more, /feedback, /privacy, /terms) have no Chinese leaks, "(in Chinese)" leftovers, or Chinese <title>
-  for (const publicPath of ["/", "/more", "/feedback", "/privacy", "/terms"]) {
+  // All public pages have no Chinese leaks, "(in Chinese)" leftovers, or Chinese <title>
+  for (const publicPath of ["/", "/hot", "/all", "/about", "/agent", "/topics", "/daily", "/weekly", "/monthly", "/more", "/feedback", "/privacy", "/terms", "/changelog"]) {
     await page.goto(`${web.origin}${publicPath}`, { waitUntil: "networkidle" });
     const check = await page.evaluate(() => ({
       text: document.body.innerText.replace(/中文/g, ""),

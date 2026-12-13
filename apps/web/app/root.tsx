@@ -4,6 +4,7 @@ import {
 import { latestVersion } from "./lib/changelog-version.server";
 import { SITE } from "@aihot/site";
 import { resolveCommitSha } from "./lib/release.server";
+import { checkAvailableUpdate } from "./lib/update-check.server";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Route } from "./+types/root";
@@ -34,13 +35,18 @@ export const links: Route.LinksFunction = () => [
 ];
 
 /** The release rendering this document: once a newer one is deployed, a render error reloads the page (entry.client). */
-export function loader({ request, context }: Route.LoaderArgs) {
+export async function loader({ request, context }: Route.LoaderArgs) {
   for (const m of webModules()) {
     const headers = m.root?.documentHeaders?.(request);
     if (headers) context.set(documentRead, { ...context.get(documentRead), ...headers });
   }
   const sha = resolveCommitSha();
-  return { changelogVersion: latestVersion, release: process.env.AIHOT_RELEASE ?? null, commit: sha !== "unknown" ? sha.slice(0, 7) : null };
+  return {
+    changelogVersion: latestVersion,
+    release: process.env.AIHOT_RELEASE ?? null,
+    commit: sha !== "unknown" ? sha.slice(0, 7) : null,
+    update: await checkAvailableUpdate(sha),
+  };
 }
 
 export const shouldRevalidate: ShouldRevalidateFunction = () => false;
