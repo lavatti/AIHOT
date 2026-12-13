@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { useRevalidator, useRouteLoaderData } from "react-router";
 import type { AdminMe } from "@aihot/contracts/admin";
 import { toast } from "./toast";
+import { useT } from "../../lib/i18n";
 
 /** A command the api refused; the message is its explanation. */
 class AdminError extends Error {}
@@ -18,6 +19,7 @@ function newKey() {
 
 export function useAdminAction() {
   const me = useAdminMe();
+  const t = useT();
   const revalidator = useRevalidator();
   const [pending, setPending] = useState<string | null>(null);
   const keys = useRef(new Map<string, string>());
@@ -48,14 +50,14 @@ export function useAdminAction() {
         }
         const text = await res.text();
         const json = text ? JSON.parse(text) : null;
-        if (!res.ok) throw new AdminError(json?.detail ?? `请求失败（${res.status}）`);
+        if (!res.ok) throw new AdminError(json?.detail ?? t(`请求失败（${res.status}）`, `Request failed (${res.status})`));
         keys.current.delete(label);
         if (opts.success) toast(opts.success, "ok");
         if (opts.revalidate !== false) revalidator.revalidate();
         // null means failure to callers; an empty success (204) is an empty object.
         return (json ?? {}) as T;
       } catch (error) {
-        toast(error instanceof AdminError ? error.message : "网络错误，请稍后再试", "error");
+        toast(error instanceof AdminError ? error.message : t("网络错误，请稍后再试", "Network error, please try again later"), "error");
         return null;
       } finally {
         setPending(null);

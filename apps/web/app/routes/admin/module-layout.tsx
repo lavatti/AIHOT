@@ -4,6 +4,7 @@
 import { data, Outlet, useNavigation } from "react-router";
 import { SITE } from "@aihot/site";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
+import { useT } from "../../lib/i18n";
 import { MODULES } from "@aihot/site/modules";
 import { NavigationProgress } from "../../components/shell/Chrome";
 import { AdminArea } from "../../features/admin/area";
@@ -27,6 +28,7 @@ export default function ModuleAdminLayout(props: { loaderData: { name: string } 
 }
 
 function ModuleAdminLayoutPage({ loaderData }: { loaderData: { name: string } }) {
+  const t = useT();
   const navigation = useNavigation();
   const brand = (
     <span className="flex items-center gap-2">
@@ -34,7 +36,7 @@ function ModuleAdminLayoutPage({ loaderData }: { loaderData: { name: string } })
       <span className="text-ui-body font-semibold tracking-tight text-ink">{`${SITE.name} Admin`}</span>
     </span>
   );
-  const back = `回到 ${SITE.name}`;
+  const back = t(`回到 ${SITE.name}`, `Back to ${SITE.name}`);
   return (
     <div className="flex min-h-dvh bg-bg">
       <NavigationProgress active={navigation.state === "loading"} />

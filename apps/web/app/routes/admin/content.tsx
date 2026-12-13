@@ -50,22 +50,22 @@ export default function Content({ loaderData }: Route.ComponentProps) {
               { key: "src", label: t("信源", "Source"), render: (r) => <span className="whitespace-nowrap">{r.source}</span> },
               {
                 key: "st",
-                label: "状态",
+                label: t("状态", "Status"),
                 render: (r) => (
                   <span className="flex flex-wrap gap-1">
-                    {r.selected && <Badge tone="accent">精选</Badge>}
+                    {r.selected && <Badge tone="accent">{t("精选", "Top Pick")}</Badge>}
                     {r.visibility && <Badge tone={r.visibility === "public" ? "muted" : "warn"}>{VISIBILITY_LABEL[r.visibility] ?? r.visibility}</Badge>}
                     {!r.visibility && <Badge>{r.processing_state}</Badge>}
                   </span>
                 ),
               },
-              { key: "sc", label: "分数", align: "right", render: (r) => r.score ?? "—" },
-              { key: "d", label: "发现", render: (r) => <Time at={r.discovered_at} /> },
+              { key: "sc", label: t("分数", "Score"), align: "right", render: (r) => r.score ?? "—" },
+              { key: "d", label: t("发现", "Discovered"), render: (r) => <Time at={r.discovered_at} /> },
             ]}
           />
         </Card>
       )}
-      {!q && <Empty>输入 ID、链接或标题开始查找。</Empty>}
+      {!q && <Empty>{t("输入 ID、链接或标题开始查找。", "Enter an ID, URL, or title to search.")}</Empty>}
     </AdminPage>
   );
 }
