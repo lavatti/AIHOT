@@ -8,14 +8,19 @@ import path from "node:path";
 export function resolveCommitSha(cwd = process.cwd()): string {
   const env = process.env.AIHOT_COMMIT_SHA?.trim();
   if (env && env !== "unknown") return env;
-  try {
-    const file = path.join(cwd, ".aihot-commit");
-    if (existsSync(file)) {
-      const sha = readFileSync(file, "utf8").trim();
-      if (sha && sha !== "unknown") return sha;
+  const candidates = [
+    path.join(cwd, ".aihot-commit"),
+    path.resolve(import.meta.dirname, "../../../.aihot-commit"),
+  ];
+  for (const file of candidates) {
+    try {
+      if (existsSync(file)) {
+        const sha = readFileSync(file, "utf8").trim();
+        if (sha && sha !== "unknown") return sha;
+      }
+    } catch {
+      // ignore read errors
     }
-  } catch {
-    // ignore read errors
   }
   return "unknown";
 }
