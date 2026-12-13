@@ -242,7 +242,7 @@ test("homepage renders Organization.sameAs without deprecated JSON-LD and keeps 
   assert.equal(ld.some((n) => n["@type"] === "FAQPage"), false, "must not emit deprecated FAQPage JSON-LD");
 
   // Existing homepage UI stays untouched: original H1, no extra evergreen hub nav, no card topic/story pills, no FeedEnd archive block.
-  assert.equal($("h1").text().trim(), "精选");
+  assert.equal($("h1").text().trim(), "Top Picks");
   assert.equal($('nav[aria-label="常青栏目索引"]').length, 0);
   assert.equal($('article[data-item-id="home-card-1"] a[href^="/topics/"]').length, 0);
   assert.equal($('article[data-item-id="home-card-1"] a[href^="/story/"]').length, 0);
