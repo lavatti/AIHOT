@@ -8,10 +8,16 @@
 - [`_bmad-output/i18n-dynamic-review.csv`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-dynamic-review.csv) — **275** dynamic `t()` calls classified by surface and runtime behavior.
 - [`_bmad-output/i18n-coverage-matrix.md`](file:///mnt/workspace/Artanovskaya-projects/AI_Content_System/AIHOT-productization/_bmad-output/i18n-coverage-matrix.md) — Surface-by-surface audit matrix (`admin-hardcoded: 670 → 0`).
 
-## 2. Lingo.dev MCP Capabilities & Limitations
-- **Verified account:** `ets.info@gmail.com` (Org: `Lavatti`, Engine: `eng_kCo0SknLDa2L9yiveXZ3`) via `users_me`, `billing_status`, `engines_list`.
-- **Available MCP operations:** Account & engine management (`engines_*`, `glossaries_*`, `rulesets_*`, `brandVoices_*`, `measurements_*`, `analytics_*`).
-- **Limitation:** The hosted Lingo.dev MCP server does **not** expose a batch repository-file translation tool (bulk translation in Lingo.dev is handled by `@lingo.dev/cli` `push`/`pull` with `LINGO_API_KEY`). Therefore, all 983 Russian UI entries in `RU_ALL` were translated and validated locally with automated placeholder/conflict gates rather than via Lingo MCP batch translation.
+## 2. Lingo.dev MCP & CLI Engine Verification
+- **Verified account:** `ets.info@gmail.com` (Org: `Lavatti` / `org_ZfsMnC0Kl0J546CQWcOv`, Engine: `eng_kCo0SknLDa2L9yiveXZ3`) via `users_me`, `billing_status`, `engines_list`, and `lingo.dev auth`.
+- **Glossary synced:** Added 15 binding LabourLens EN→RU terms (`Top Picks` → `Главное`, `Trending` → `Тренды`, `Saved` → `Сохранённое`, `Source` → `Источник`, `Daily` → `Дайджест`, `Heat` → `Активность`, `Story` → `История`, `Hiring` → `Найм`, `Compensation` → `Зарплаты`, `Policy` → `Регулирование`, `Research` → `Исследования`, `Remote` → `Удалёнка`, `Skills` → `Навыки`, plus non-translatable `LabourLens` and `Artanovskaya`) to glossary `gls_u6KnSClCgBBc8pGWhWx1` via Lingo MCP `glossaryTerms_createMany`.
+- **CLI Engine Run (`i18n.json` + `i18n.lock`):** Executed `npx lingo.dev run --target-locale ru` against `packages/contracts/src/locales/lingo/en.json` → `ru.json` with **Brand voice**, **Translation memory**, **Glossary**, and **Quality assurance** enabled:
+  - **983 / 983** user-facing keys processed (`0 failed`)
+  - **0** placeholder mismatches (`{n}`, `{time}`, `{model}`, `{id}`, etc.)
+  - **0** CJK character leaks
+  - **434** exact matches with `RU_ALL`, **549** stylistic/synonym variants recorded in `_bmad-output/i18n-review-table.csv` (`Lingo.dev (RU)` column)
+  - Caught 2 untranslated English UI labels in `RU_ALL` (`Email` → `Электронная почта`, `WeChat MP` → `Публичный аккаунт WeChat`).
+- **MCP Scope Note:** The hosted Lingo.dev MCP server (`https://mcp.lingo.dev/mcp`) manages account, engines, glossaries, rulesets, brand voices, and measurements, while batch file translation & QA execution run through `i18n.json` + `lingo.dev` CLI.
 
 ## 3. Binding Terminology Glossary (EN → RU)
 
