@@ -46,4 +46,8 @@ export const RU_UI: Readonly<Record<string, string>> = {
   "Settings": "Настройки",
   "Audit Log": "Журнал аудита",
   "Update available": "Доступно обновление",
+  "Overview": "Обзор",
+  "Approvals Queue": "Очередь одобрений",
+  "Service Tokens": "Сервисные токены",
+  "Read-Only Config": "Конфигурация (чтение)",
 };

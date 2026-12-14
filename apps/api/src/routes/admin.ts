@@ -5,17 +5,11 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { AdminMe, AdminSourceUpdate } from "@aihot/contracts/admin";
 import { actorOf } from "@aihot/backend/admin/auth";
 import { navCounts } from "@aihot/backend/admin/navigation";
-import { listAudit } from "@aihot/backend/audit";
+import { humanPrincipal } from "@aihot/backend/admin/principal";
+import { AdminService } from "@aihot/backend/admin/service";
 import { importSelectBenchRun, listSelectBenchRuns, selectBenchRun } from "@aihot/backend/admin/selectbench";
-import { modelsOverview, switchModel } from "@aihot/backend/admin/models";
-import { contentChain, overrideFields, rerun, searchContent, setSeoIndexed, setVisibility } from "@aihot/backend/admin/content";
-import { detachFromFact, mergeStories } from "@aihot/backend/events/corrections";
-import { banFeedbackEmail, banSource, eraseFeedback, feedbackScreenshot, listFeedback, unbanSource, updateFeedback } from "@aihot/backend/admin/feedback";
-import { requeueFailedArticles, runsOverview } from "@aihot/backend/admin/runs";
-import { resolveDelivery } from "@aihot/backend/notify/deliver";
-import { releaseReceipt } from "@aihot/backend/operations/recover";
-import { replaceContactQr, setTargetEnabled, settingsOverview, updateBudget } from "@aihot/backend/admin/settings";
-import { createSource, fetchNow, listSources, previewSource, previewStoredSource, sourceDetail, updateSource } from "@aihot/backend/admin/sources";
+import { banFeedbackEmail, banSource, feedbackScreenshot, unbanSource } from "@aihot/backend/admin/feedback";
+import { replaceContactQr } from "@aihot/backend/admin/settings";
 import { clampedInt, sendProblem } from "../http/respond.ts";
 import { adminHandler } from "./admin-auth.ts";
 
@@ -38,44 +32,44 @@ export function registerAdmin(app: FastifyInstance) {
   app.get("/api/admin/me", adminHandler(async (_req, _reply, admin): Promise<AdminMe> => ({ name: admin.name, csrf: admin.csrf, dev: admin.dev })));
 
   // Sources
-  app.get("/api/admin/sources", adminHandler(async (req) => {
+  app.get("/api/admin/sources", adminHandler(async (req, _reply, admin) => {
     const f = q(req);
-    return listSources({ q: f.q, kind: f.kind, health: f.health, mode: f.mode, use: f.use, enabled: f.enabled as "true" | "false" | undefined, page: page(req) });
+    return AdminService.listSources(humanPrincipal(admin), { q: f.q, kind: f.kind, health: f.health, mode: f.mode, use: f.use, enabled: f.enabled as "true" | "false" | undefined, page: page(req) });
   }));
-  app.post("/api/admin/sources", adminHandler(async (req, _reply, admin) => createSource(body(req), actorOf(admin))));
-  app.post("/api/admin/sources/preview", adminHandler(async (req) => previewSource(body(req) as never)));
-  app.get("/api/admin/sources/:id", adminHandler(async (req, reply) => orNotFound(req, reply, await sourceDetail(param(req, "id")))));
+  app.post("/api/admin/sources", adminHandler(async (req, _reply, admin) => AdminService.createSource(humanPrincipal(admin), body(req))));
+  app.post("/api/admin/sources/preview", adminHandler(async (req, _reply, admin) => AdminService.previewSource(humanPrincipal(admin), body(req) as never)));
+  app.get("/api/admin/sources/:id", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.sourceDetail(humanPrincipal(admin), param(req, "id")))));
   app.patch("/api/admin/sources/:id", adminHandler(async (req, reply, admin) => {
     const b = body<AdminSourceUpdate>(req);
-    return orNotFound(req, reply, await updateSource(param(req, "id"), b, actorOf(admin)));
+    return orNotFound(req, reply, await AdminService.updateSource(humanPrincipal(admin), param(req, "id"), b));
   }));
-  app.post("/api/admin/sources/:id/preview", adminHandler(async (req, reply) => orNotFound(req, reply, await previewStoredSource(param(req, "id")))));
-  app.post("/api/admin/sources/:id/fetch", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await fetchNow(param(req, "id"), actorOf(admin)))));
+  app.post("/api/admin/sources/:id/preview", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.previewStoredSource(humanPrincipal(admin), param(req, "id")))));
+  app.post("/api/admin/sources/:id/fetch", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.fetchNow(humanPrincipal(admin), param(req, "id")))));
 
   // Content and events
-  app.get("/api/admin/content", adminHandler(async (req) => ({ rows: await searchContent(q(req).q ?? "") })));
-  app.get("/api/admin/content/:id", adminHandler(async (req, reply) => orNotFound(req, reply, await contentChain(param(req, "id")))));
-  app.post("/api/admin/content/:id/visibility", adminHandler(async (req, _reply, admin) => setVisibility(param(req, "id"), body(req) as never, actorOf(admin))));
-  app.post("/api/admin/content/:id/seo", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await setSeoIndexed(param(req, "id"), body(req) as never, actorOf(admin)))));
-  app.post("/api/admin/content/:id/override", adminHandler(async (req, _reply, admin) => overrideFields(param(req, "id"), body(req) as never, actorOf(admin))));
+  app.get("/api/admin/content", adminHandler(async (req, _reply, admin) => ({ rows: await AdminService.searchContent(humanPrincipal(admin), q(req).q ?? "") })));
+  app.get("/api/admin/content/:id", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.contentChain(humanPrincipal(admin), param(req, "id")))));
+  app.post("/api/admin/content/:id/visibility", adminHandler(async (req, _reply, admin) => AdminService.setVisibility(humanPrincipal(admin), param(req, "id"), body(req) as never)));
+  app.post("/api/admin/content/:id/seo", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.setSeoIndexed(humanPrincipal(admin), param(req, "id"), body(req) as never))));
+  app.post("/api/admin/content/:id/override", adminHandler(async (req, _reply, admin) => AdminService.overrideFields(humanPrincipal(admin), param(req, "id"), body(req) as never)));
   app.post("/api/admin/content/:id/rerun", adminHandler(async (req, reply, admin) => {
     const b = body<import("@aihot/contracts/admin").AdminRerun>(req);
     const requestId = String(req.headers["idempotency-key"] ?? "");
-    return orNotFound(req, reply, await rerun(param(req, "id"), b.step, requestId, actorOf(admin), { preview: b.preview, version: b.version }));
+    return orNotFound(req, reply, await AdminService.rerunContent(humanPrincipal(admin), param(req, "id"), b.step, requestId, { preview: b.preview, version: b.version }));
   }));
-  app.post("/api/admin/content/:id/detach", adminHandler(async (req, _reply, admin) => detachFromFact(param(req, "id"), String(body(req).reason ?? ""), actorOf(admin))));
+  app.post("/api/admin/content/:id/detach", adminHandler(async (req, _reply, admin) => AdminService.detachFromFact(humanPrincipal(admin), param(req, "id"), String(body(req).reason ?? ""))));
   app.post("/api/admin/stories/merge", adminHandler(async (req, _reply, admin) => {
     const b = body<{ from: number; into: number; reason: string }>(req);
-    return mergeStories(Number(b.from), Number(b.into), b.reason, actorOf(admin));
+    return AdminService.mergeStories(humanPrincipal(admin), Number(b.from), Number(b.into), b.reason);
   }));
 
   // Feedback
-  app.get("/api/admin/feedback", adminHandler(async (req) => {
+  app.get("/api/admin/feedback", adminHandler(async (req, _reply, admin) => {
     const f = q(req);
-    return listFeedback({ status: f.status, kind: f.kind, idea: f.idea, q: f.q, page: page(req) });
+    return AdminService.listFeedback(humanPrincipal(admin), { status: f.status, kind: f.kind, idea: f.idea, q: f.q, page: page(req) });
   }));
-  app.patch("/api/admin/feedback/:id", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await updateFeedback(Number(param(req, "id")), body(req) as never, actorOf(admin)))));
-  app.post("/api/admin/feedback/:id/erase", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await eraseFeedback(Number(param(req, "id")), String(body(req).reason ?? ""), actorOf(admin)))));
+  app.patch("/api/admin/feedback/:id", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.updateFeedback(humanPrincipal(admin), Number(param(req, "id")), body(req) as never))));
+  app.post("/api/admin/feedback/:id/erase", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.eraseFeedback(humanPrincipal(admin), Number(param(req, "id")), String(body(req).reason ?? "")))));
   app.get("/api/admin/feedback/:id/screenshot", adminHandler(async (req, reply) => {
     const file = await feedbackScreenshot(Number(param(req, "id")));
     const data = file ? await readFile(file).catch(() => null) : null;
@@ -95,29 +89,34 @@ export function registerAdmin(app: FastifyInstance) {
   }));
 
   // Runs
-  app.get("/api/admin/runs", adminHandler(async () => runsOverview()));
-  app.post("/api/admin/receipts/:id/release", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await releaseReceipt(Number(param(req, "id")), body(req) as never, actorOf(admin)))));
-  app.post("/api/admin/deliveries/:id/resolve", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await resolveDelivery(Number(param(req, "id")), body(req) as never, actorOf(admin)))));
-  app.post("/api/admin/processing/requeue", adminHandler(async (req, _reply, admin) => requeueFailedArticles(body(req) as never, actorOf(admin))));
+  app.get("/api/admin/runs", adminHandler(async (_req, _reply, admin) => AdminService.runsOverview(humanPrincipal(admin))));
+  app.post("/api/admin/receipts/:id/release", adminHandler(async (req, reply, admin) => {
+    const b = body<{ note?: string; reason?: string }>(req);
+    return orNotFound(req, reply, await AdminService.releaseReceipt(humanPrincipal(admin), Number(param(req, "id")), String(b.note ?? b.reason ?? "")));
+  }));
+  app.post("/api/admin/deliveries/:id/resolve", adminHandler(async (req, reply, admin) => {
+    const b = body<{ outcome: "sent" | "drop" | "resend"; note: string }>(req);
+    return orNotFound(req, reply, await AdminService.resolveDelivery(humanPrincipal(admin), Number(param(req, "id")), b.outcome, String(b.note ?? "")));
+  }));
+  app.post("/api/admin/processing/requeue", adminHandler(async (req, _reply, admin) => AdminService.requeueFailed(humanPrincipal(admin), body(req) as never)));
 
   // Settings
-  app.get("/api/admin/settings", adminHandler(async () => settingsOverview()));
+  app.get("/api/admin/settings", adminHandler(async (_req, _reply, admin) => AdminService.settingsOverview(humanPrincipal(admin))));
   app.post("/api/admin/settings/contact-qr", adminHandler(async (req, _reply, admin) => {
     const b = body<{ slot: "wechatQr" | "feishuQr"; image: string }>(req);
     return replaceContactQr({ slot: b.slot, data: decodeImage(b.image) }, actorOf(admin));
   }));
   app.post("/api/admin/notify-targets/:key", adminHandler(async (req, reply, admin) => {
     const b = body<{ enabled: boolean; reason: string }>(req);
-    return orNotFound(req, reply, await setTargetEnabled(param(req, "key"), !!b.enabled, b.reason, actorOf(admin)));
+    return orNotFound(req, reply, await AdminService.setTargetEnabled(humanPrincipal(admin), param(req, "key"), !!b.enabled, b.reason));
   }));
-  app.put("/api/admin/budgets/:service", adminHandler(async (req, _reply, admin) => updateBudget(param(req, "service"), body(req) as never, actorOf(admin))));
-
+  app.put("/api/admin/budgets/:service", adminHandler(async (req, _reply, admin) => AdminService.updateBudget(humanPrincipal(admin), param(req, "service"), body(req) as never)));
 
   // Models and evaluation
-  app.get("/api/admin/models", adminHandler(async (req) => modelsOverview(clampedInt(q(req).days, 1, 90, 7))));
+  app.get("/api/admin/models", adminHandler(async (req, _reply, admin) => AdminService.modelsOverview(humanPrincipal(admin), clampedInt(q(req).days, 1, 90, 7))));
   app.post("/api/admin/models/:capability", adminHandler(async (req, _reply, admin) => {
     const b = body<{ model: string | null; reason: string }>(req);
-    return switchModel(param(req, "capability"), b.model ?? null, String(b.reason ?? ""), actorOf(admin));
+    return AdminService.switchModel(humanPrincipal(admin), param(req, "capability"), b.model ?? null, String(b.reason ?? ""));
   }));
 
   // SelectBench
@@ -131,7 +130,41 @@ export function registerAdmin(app: FastifyInstance) {
     return importSelectBenchRun(b.report, String(b.label || "导入的对比运行"), actorOf(admin));
   }));
 
-  // Attention counts for the navigation, and the audit trail.
+  // Attention counts for the navigation, overview, config, tokens, approvals, and the audit trail.
   app.get("/api/admin/nav-counts", adminHandler(async () => navCounts()));
-  app.get("/api/admin/audit", adminHandler(async (req) => listAudit({ subject: q(req).subject, action: q(req).action, page: page(req) })));
+  app.get("/api/admin/overview", adminHandler(async (_req, _reply, admin) => AdminService.systemOverview(humanPrincipal(admin))));
+  app.get("/api/admin/config", adminHandler(async (_req, _reply, admin) => AdminService.readonlyConfig(humanPrincipal(admin))));
+  app.get("/api/admin/tokens", adminHandler(async (_req, _reply, admin) => ({ rows: await AdminService.listTokens(humanPrincipal(admin)) })));
+  app.post("/api/admin/tokens", adminHandler(async (req, reply, admin) => {
+    const b = body<{ actorLabel: string; role?: string; scopes: string[]; tenantScope?: string | null; ttlDays?: number; reason?: string }>(req);
+    const created = await AdminService.createToken(humanPrincipal(admin), b, req.id);
+    return reply.code(201).send(created);
+  }));
+  app.delete("/api/admin/tokens/:id", adminHandler(async (req, reply, admin) => {
+    const reason = String(body(req).reason ?? q(req).reason ?? "Revoked by operator");
+    return orNotFound(req, reply, await AdminService.revokeToken(humanPrincipal(admin), Number(param(req, "id")), reason, req.id));
+  }));
+  app.get("/api/admin/approvals", adminHandler(async (req, _reply, admin) => ({
+    rows: await AdminService.listApprovals(humanPrincipal(admin), q(req).status),
+  })));
+  app.post("/api/admin/approvals/:id/approve", adminHandler(async (req, reply, admin) => {
+    const b = body<{ reason?: string }>(req);
+    return orNotFound(req, reply, await AdminService.decideApproval(humanPrincipal(admin), param(req, "id"), "approved", b.reason, req.id));
+  }));
+  app.post("/api/admin/approvals/:id/reject", adminHandler(async (req, reply, admin) => {
+    const b = body<{ reason?: string }>(req);
+    return orNotFound(req, reply, await AdminService.decideApproval(humanPrincipal(admin), param(req, "id"), "rejected", b.reason, req.id));
+  }));
+  app.get("/api/admin/audit", adminHandler(async (req, _reply, admin) => {
+    const f = q(req);
+    return AdminService.listAudit(humanPrincipal(admin), {
+      subject: f.subject,
+      action: f.action,
+      actor: f.actor,
+      actorType: f.actorType,
+      result: f.result,
+      requestId: f.requestId,
+      page: page(req),
+    });
+  }));
 }

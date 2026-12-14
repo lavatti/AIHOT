@@ -18,6 +18,33 @@ test.beforeAll(async () => {
     if (url.pathname === "/api/admin/nav-counts") {
       return {};
     }
+    if (url.pathname === "/api/admin/overview") {
+      return {
+        health: { dbOk: true, release: null, commit: "f9dbade", adminMcpEnabled: true },
+        sources: { total: 0, enabled: 0, failing: 0, degraded: 0 },
+        runs: { stuckReceipts: 0, unknownDeliveries: 0, failedArticles: 0 },
+        approvals: { pending: 0 },
+        tokens: { active: 0 },
+        recentAudit: [],
+      };
+    }
+    if (url.pathname === "/api/admin/tokens") {
+      return { rows: [] };
+    }
+    if (url.pathname === "/api/admin/approvals") {
+      return { rows: [] };
+    }
+    if (url.pathname === "/api/admin/audit") {
+      return { page: 1, rows: [] };
+    }
+    if (url.pathname === "/api/admin/config") {
+      return {
+        site: { name: "LabourLens", subject: "Labour Market", timezone: "UTC", interfaceVersion: "4.0.0", englishEnabled: false, adminMcpEnabled: true, auditHashChainEnabled: false },
+        categories: [{ key: "ai-models", label: "Hiring" }],
+        topics: [{ slug: "ilo", name: "ILO", group: "company" }],
+        selection: { thresholds: { T1: 60 }, understandFloor: 50, browseFloor: 40 },
+      };
+    }
     if (url.pathname === "/api/admin/sources") {
       return { rows: [], totals: { total: 0, enabled: 0, failing: 0, degraded: 0 }, page: 1, useLabels: {} };
     }
@@ -150,7 +177,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await page.keyboard.press("Escape");
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  for (const adminPath of ["/admin/sources", "/admin/settings", "/admin/models"]) {
+  for (const adminPath of ["/admin", "/admin/iam/tokens", "/admin/approvals", "/admin/audit", "/admin/config", "/admin/sources", "/admin/settings", "/admin/models"]) {
     await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
     if (adminPath === "/admin/sources") {
       await expect(page.getByTestId("build-commit")).toBeVisible();

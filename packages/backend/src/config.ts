@@ -73,6 +73,12 @@ export const config = {
   devAdmin: env.DEV_AUTH_ROLE === "admin" ? { displayName: env.DEV_AUTH_DISPLAY_NAME || "Dev Admin" } : null,
   /** The admin password (at least 12 characters), for sites with admin pages. */
   adminPassword: env.ADMIN_PASSWORD || null,
+  /** Enables the authenticated Admin & IMS MCP endpoint (/api/admin/mcp). */
+  adminMcpEnabled: bool("ADMIN_MCP_ENABLED", true),
+  /** Optional comma-separated IP/CIDR allowlist for /api/admin/mcp (empty = all allowed). */
+  adminMcpAllowedCidrs: (env.ADMIN_MCP_ALLOWED_CIDRS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+  /** Enables SHA-256 hash chaining (prev_hash -> entry_hash) on audit_log inserts. */
+  auditHashChainEnabled: bool("AUDIT_HASH_CHAIN_ENABLED", false),
 };
 
 export type CredentialGroup = "models" | "collectors" | "integrations" | "auth";

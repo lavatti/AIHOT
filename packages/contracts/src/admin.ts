@@ -62,16 +62,19 @@ export interface AdminRerun {
 }
 
 /** Items waiting for the admin, shown on the navigation. */
-export type AdminNavCounts = Partial<Record<"feedback" | "sources" | "runs", number>>;
+export type AdminNavCounts = Partial<Record<"feedback" | "sources" | "runs" | "approvals", number>>;
 
 /** One manual change (audit_log), as a history list shows it. */
 export interface AdminAuditEntry {
   created_at: Timestamp;
   actor: string;
+  actor_type?: "human" | "agent" | "system";
   action: string;
   reason: string | null;
   before: unknown;
   after: unknown;
+  result?: "success" | "rejected" | "conflict" | "failed";
+  approval_ref?: string | null;
 }
 
 export interface AdminAuditRow extends AdminAuditEntry {
@@ -439,4 +442,157 @@ export interface AdminSelectBenchCases {
   run: AdminSelectBenchRun;
   rows: Array<{ case_id: string; title: string; stratum: string | null; gold: "select" | "reject" | "either"; by_model: Record<string, AdminSelectBenchDecision> }>;
   strata: Array<{ stratum: string | null; n: number }>;
+}
+
+// Stage 2A: Principal, Scopes, Service Tokens, Approvals, System Overview & Read-Only Config
+
+export type ActorType = "human" | "agent";
+export type AutonomyLevel = "L0" | "L1" | "L2" | "L3";
+
+export const ALL_ADMIN_SCOPES = [
+  "ops:read",
+  "ops:recover",
+  "sources:read",
+  "sources:draft",
+  "sources:write",
+  "sources:run",
+  "sources:bulk",
+  "models:read",
+  "models:write",
+  "budgets:write",
+  "content:read",
+  "content:write",
+  "content:rerun",
+  "settings:read",
+  "settings:write",
+  "notify:write",
+  "feedback:read",
+  "feedback:write",
+  "feedback:erase",
+  "config:read",
+  "audit:read",
+  "approvals:read",
+  "approvals:decide",
+  "iam:manage",
+] as const;
+
+export type AdminScope = typeof ALL_ADMIN_SCOPES[number];
+
+/** Scopes that may be granted to an AI-agent / service token (excludes L0 & L3 human-only scopes). */
+export const AGENT_ALLOWED_SCOPES: readonly AdminScope[] = [
+  "ops:read",
+  "ops:recover",
+  "sources:read",
+  "sources:draft",
+  "sources:write",
+  "sources:run",
+  "models:read",
+  "models:write",
+  "content:read",
+  "content:write",
+  "content:rerun",
+  "settings:read",
+  "feedback:read",
+  "feedback:write",
+  "config:read",
+  "audit:read",
+  "approvals:read",
+];
+
+export interface Principal {
+  actor: string;
+  actorType: ActorType;
+  role: string;
+  scopes: readonly string[];
+  tenantScope: string | null;
+  tokenId?: number;
+}
+
+export interface AdminServiceToken {
+  id: number;
+  actor_label: string;
+  actor_type: "agent";
+  role: string;
+  scopes: string[];
+  tenant_scope: string | null;
+  token_prefix: string;
+  created_by: string;
+  expires_at: Timestamp;
+  revoked_at: Timestamp | null;
+  revoked_by: string | null;
+  last_used_at: Timestamp | null;
+  created_at: Timestamp;
+}
+
+export interface AdminServiceTokenCreated {
+  token: AdminServiceToken;
+  plaintextToken: string;
+}
+
+export interface ApprovalDiffEntry {
+  path: string;
+  op: "add" | "replace" | "remove";
+  before: unknown;
+  after: unknown;
+}
+
+export interface AdminApproval {
+  id: string;
+  requester_actor: string;
+  requester_type: string;
+  action: string;
+  subject: string;
+  target_ids: string[];
+  params_hash: string;
+  diff: ApprovalDiffEntry[];
+  impact_summary: { affectedCount?: number; riskLevel?: string; warnings?: string[] };
+  status: "pending_human" | "approved" | "rejected" | "expired";
+  reason: string | null;
+  approved_by: string | null;
+  approved_at: Timestamp | null;
+  rejected_reason: string | null;
+  used_at: Timestamp | null;
+  expires_at: Timestamp;
+  created_at: Timestamp;
+}
+
+export interface DryRunResult {
+  dryRun: true;
+  action: string;
+  subject: string;
+  valid: boolean;
+  diff: ApprovalDiffEntry[];
+  impactSummary: { affectedCount: number; riskLevel: string; warnings: string[] };
+  approval?: {
+    required: true;
+    mode: "human_approval_required";
+    approvalId: string;
+    status: "pending_human";
+    expiresAt: Timestamp;
+    humanApprovalRequired: true;
+  };
+}
+
+export interface AdminSystemOverview {
+  health: { dbOk: boolean; release: string | null; commit: string; adminMcpEnabled: boolean };
+  sources: { total: number; enabled: number; failing: number; degraded: number };
+  runs: { stuckReceipts: number; unknownDeliveries: number; failedArticles: number };
+  approvals: { pending: number };
+  tokens: { active: number };
+  recentAudit: AdminAuditRow[];
+}
+
+export interface AdminConfigSnapshot {
+  site: {
+    name: string;
+    subject: string;
+    timezone: string;
+    interfaceVersion: string;
+    englishEnabled: boolean;
+    adminMcpEnabled: boolean;
+    auditHashChainEnabled: boolean;
+  };
+  categories: Array<{ key: string; label: string }>;
+  topics: Array<{ slug: string; name: string; group: string }>;
+  selection: { thresholds: Record<string, number>; understandFloor: number; browseFloor: number };
 }

@@ -1,0 +1,33 @@
+# Политика автономности AI-агентов (Autonomy Matrix)
+
+- **Роль:** Winston (System Architect)
+- **Статус:** Зафиксировано (Stage 1 — согласовано с Политикой безопасности и [mcp-tools-catalog.md](./mcp-tools-catalog.md))
+- **Принцип разделения обязанностей:** AI-агент (`actor_type = 'agent'`) **никогда** не может подтвердить собственную мутацию уровня L2 или выполнить операцию уровня L3/L0.
+
+---
+
+## 1. Строгая 4-уровневая модель автономности (L1 / L2 / L3 / L0)
+
+| Уровень | Название | Кто выполняет | Механизм исполнения |
+|---|---|---|---|
+| **L1** | **Autonomous (Read & Safe Prep)** | AI-агент самостоятельно в пределах `scopes` и `tenantScope` | Прямой вызов read/preview/validate-инструментов или создание безопасных черновиков (`enabled: false`, `pending_review`). |
+| **L2** | **Dry-Run -> Human Approval -> Retry** | Инициирует AI-агент, **одобряет человек**, применяет повторный вызов с `approval_id` | Трёхшаговый цикл: 1) агент вызывает `dry_run: true`, создавая заявку в `admin_approvals` и получая `approval_id` с привязкой к агенту, операции, `params_hash` и TTL; 2) **отдельный человек** (`actor_type = 'human'`, `approvals:decide`) одобряет заявку в `/admin/approvals`; 3) агент повторяет вызов с `approval_id` (сервер проверяет `status === 'approved'`, `requester_actor === ctx.actor`, `params_hash`, TTL `approved_at`, и помечает `used_at`) или UI выполняет операцию напрямую. **Самоподтверждение агентом запрещено.** |
+| **L3** | **Human-Only (Admin UI / API)** | **Только человек** через авторизованный Admin UI или Admin REST API | Технически заблокировано для `actor_type = 'agent'` (инструменты скрыты из `tools/list` агента и отклоняются с `403` при прямом вызове). |
+| **L0** | **Forbidden for Agents** | Только владелец (`super_admin`) / серверный CLI / инфраструктура | Полный технический запрет для AI-агентов независимо от выданных токенов и scopes (IAM/токены, секреты, произвольный SQL/код, изменение/удаление `audit_log`). |
+
+---
+
+## 2. Полная матрица автономности (100% согласована с `mcp-tools-catalog.md`)
+
+| # | Категория действий | Инструменты / Операции | Уровень автономности | Конкретные условия, лимиты и обоснование |
+|---|---|---|---|---|
+| **1** | **Чтение, диагностика, предпросмотр и валидация** | `ops.overview`, `ops.runs_list`, `sources.list`, `sources.get`, `sources.preview`, `content.search`, `content.get_chain`, `models.overview`, `settings.overview`, `config.get`, `config.diff`, `config.validate`, `modules.list`, `audit.list`, `feedback.list`, `ims.query` | **L1** | Разрешено в пределах `scopes` и `tenantScope`. Секреты (`.env`, ключи, вебхуки) всегда маскируются через `SecretRedactor`. `sources.preview` выполняет SSRF-проверку и не пишет в БД. Rate limit: 120 req/min на токен. |
+| **2** | **Подготовка черновиков (без активации и публикации)** | `sources.create` (только `enabled: false`), `ims.upsert_draft` (`pending_review`) | **L1** | `sources.create` для агента принудительно создаёт отключённый черновик (`enabled: false`) с Zod + SSRF-проверкой и `reason`. `ims.upsert_draft` создаёт только `pending_review` без изменения верифицированных профилей. |
+| **3** | **Включение, пауза, обновление и внеочередной сбор источника** | `sources.update` (1 источник), `sources.fetch_now` (1 источник) | **L2** | Обе операции меняют состояние пайплайна или инициируют внеочередные внешние HTTP-запросы и расход LLM: обязательны `dry_run: true` -> `approval_id` -> одобрение человека в `/admin/approvals` -> повторный вызов с `approval_id`. Запрещено отключать последний активный `editorial`-источник в отрасли. Для `fetch_now` действует дополнительный кулдаун 60 сек/источник. |
+| **4** | **Массовое управление источниками** | `sources.bulk_toggle` | **L3** | Массовое включение/отключение источников несёт риск остановки всего сбора данных или шторма запросов; выполняется только человеком через Admin UI/API. |
+| **5** | **Конфигурация, таксономия, пороги и откат версий** | `config.apply` (добавление/обновление `taxonomy`, `selection`, `prompts_policy`, `industry_pack`, `module:*`), `config.rollback` | **L2** (стандартное обновление/откат) / **L3** (удаление активных категорий/тем, на которые ссылаются публикации, без миграции) | Обязательны `config.validate`, оптимистичная блокировка `expectedVersion`, `dry_run` diff и отдельное одобрение человека. Удаление используемых категорий без карты миграции заблокировано для агентов (L3). |
+| **6** | **Модели и повторная обработка контента** | `models.switch`, `content.rerun` (1 статья), `ops.requeue_failed` (`<= 10` статей) | **L2** (одиночный `content.rerun` / `requeue <= 10` / `models.switch`) / **L3** (`ops.requeue_failed > 10` или массовый `content.rerun`) | `models.switch` проверяет `capabilityAcceptsModel` (включая `vision`). Перезапуск 1 статьи (`content.rerun`) или `requeue <= 10` требует L2 (одобрение человека) из-за прямого расхода LLM; массовый `requeue > 10` и массовый `rerun` доступны только человеку (L3). |
+| **7** | **Модерация контента, события и обратная связь** | `content.moderate` (1 материал), `events.correct` (1 история), `feedback.update` (1 запись) | **L2** (одиночные правки) / **L3** (массовое скрытие `> 10` за 5 мин и `feedback.erase`) | Одиночные изменения видимости, SEO, override, detach/merge или статуса feedback требуют L2 (`dry_run` + одобрение человека). Безвозвратное удаление PII (`feedback.erase`) и массовое снятие публикаций — строго L3 (человек). |
+| **8** | **Восстановление `unknown` состояний LLM/уведомлений** | `ops.release_receipt` (только `billed === false`), `ops.resolve_delivery`, `ops.release_receipt` (`billed === true` или `null`) | **L2** (`ops.release_receipt` при подтверждённом `billed === false`) / **L3** (`ops.resolve_delivery` и `ops.release_receipt` при `billed === true \| null`) | Соответствует инвариантам `operations/recover.ts` и `notify/deliver.ts`: исключает двойной биллинг LLM и дублирование сообщений во внешних чатах. |
+| **9** | **Бюджеты, каналы уведомлений, модули и публикация IMS** | `budgets.update`, `notify.toggle_target`, `modules.toggle`, `ims.publish` | **L3** | Прямое финансовое влияние, управление внешними уведомлениями, включение/выключение модулей и публикация верифицированных IMS-профилей выполняются исключительно человеком через Admin UI/API. |
+| **10** | **IAM, токены, секреты, произвольный код и аудит** | `iam.manage_token`, чтение/запись `.env` и секретов, произвольный SQL/DDL/код, `UPDATE`/`DELETE` на `audit_log` | **L0** | Технически заблокировано для `actor_type = 'agent'` на уровне шлюза, `AdminService` и роли БД. Управление сервисными аккаунтами и токенами выполняет только `super_admin` через Admin UI или серверный CLI. |

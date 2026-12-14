@@ -42,6 +42,7 @@ const nav = (t: ReturnType<typeof useT>): Array<{ group: string; items: AdminNav
   {
     group: t("内容", "Content"),
     items: [
+      { to: "/admin", label: t("系统概览", "Overview") },
       { to: "/admin/content", label: t("内容诊断", "Content Diagnostics") },
       { to: "/admin/sources", label: t("信源", "Sources"), count: "sources", tone: "bad" },
       { to: "/admin/feedback", label: t("反馈", "Feedback"), count: "feedback", tone: "accent" },
@@ -50,10 +51,13 @@ const nav = (t: ReturnType<typeof useT>): Array<{ group: string; items: AdminNav
   {
     group: t("系统", "System"),
     items: [
+      { to: "/admin/approvals", label: t("审批队列", "Approvals Queue"), count: "approvals", tone: "accent" },
+      { to: "/admin/iam/tokens", label: t("服务令牌", "Service Tokens") },
       { to: "/admin/runs", label: t("运行", "Runs"), count: "runs", tone: "bad" },
       { to: "/admin/models", label: t("模型与评测", "Models & Eval") },
       { to: "/admin/selectbench", label: "SelectBench" },
       { to: "/admin/settings", label: t("设置", "Settings") },
+      { to: "/admin/config", label: t("只读配置", "Read-Only Config") },
       { to: "/admin/audit", label: t("审计记录", "Audit Log") },
     ],
   },

@@ -45,6 +45,7 @@ export default [
   // A site without admin pages (null ADMIN settings) answers 404 here (the layout); signing in serves every site.
   layout("routes/admin/layout.tsx", { id: "admin-layout" }, [
     route("admin", "routes/admin/index.tsx"),
+    route("admin/overview", "routes/admin/index.tsx", { id: "admin-overview" }),
     route("admin/content", "routes/admin/content.tsx"),
     route("admin/content/:id", "routes/admin/content-item.tsx"),
     route("admin/sources", "routes/admin/sources.tsx"),
@@ -56,6 +57,9 @@ export default [
     route("admin/selectbench", "routes/admin/selectbench.tsx"),
     route("admin/selectbench/:runId", "routes/admin/selectbench-run.tsx"),
     route("admin/settings", "routes/admin/settings.tsx"),
+    route("admin/approvals", "routes/admin/approvals.tsx"),
+    route("admin/iam/tokens", "routes/admin/tokens.tsx"),
+    route("admin/config", "routes/admin/config.tsx"),
     route("admin/audit", "routes/admin/audit.tsx"),
   ]),
 ] satisfies RouteConfig;

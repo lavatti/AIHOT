@@ -4,6 +4,7 @@ import { ZodError } from "zod";
 import { safeReturn, SIGN_IN_HOME } from "@aihot/contracts/admin";
 import { ADMIN } from "@aihot/site";
 import { config } from "@aihot/backend/config";
+import { ApprovalRequiredError, ForbiddenError, UnauthorizedError, ValidationError } from "@aihot/backend/admin/principal";
 import {
   cookie,
   endSession,
@@ -66,6 +67,10 @@ export function adminHandler(fn: AdminHandler) {
 }
 
 function handlerError(req: FastifyRequest, reply: FastifyReply, error: unknown) {
+  if (error instanceof UnauthorizedError) return sendProblem(req, reply, { status: 401, code: error.code, detail: error.message });
+  if (error instanceof ForbiddenError) return sendProblem(req, reply, { status: 403, code: error.code, detail: error.message });
+  if (error instanceof ValidationError) return sendProblem(req, reply, { status: 422, code: error.code, detail: error.message });
+  if (error instanceof ApprovalRequiredError) return sendProblem(req, reply, { status: 428, code: error.code, detail: error.message });
   if (error instanceof ZodError) {
     return sendProblem(req, reply, { status: 400, code: "invalid_request", detail: error.issues.map((issue) => `${issue.path.join(".") || "请求"}: ${issue.message}`).join("; ").slice(0, 300) });
   }
