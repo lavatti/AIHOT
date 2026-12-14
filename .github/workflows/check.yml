@@ -5,9 +5,9 @@ name: Check
 
 on:
   push:
-    branches: [main, develop, test-server]
+    branches: [main, develop]
   pull_request:
-    branches: [main, develop, test-server]
+    branches: [main, develop]
   workflow_dispatch:
 
 permissions:
