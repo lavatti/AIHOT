@@ -5,6 +5,7 @@ import type { Route } from "./+types/layout";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { NavigationProgress } from "../../components/shell/Chrome";
 import { MoreMenu } from "../../components/shell/MoreMenu";
+import { VersionStamp } from "../../components/shell/Sidebar";
 import { AdminArea } from "../../features/admin/area";
 import type { AdminMe, AdminNavCounts } from "@aihot/contracts/admin";
 import { Toaster } from "../../features/admin/toast";
@@ -129,6 +130,9 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
           <form method="post" action="/api/auth/logout">
             <button type="submit" className="text-ink-4 hover:text-ink-2">{t("退出登录", "Sign out")}</button>
           </form>
+          <div className="pt-1">
+            <VersionStamp showUpdate />
+          </div>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">

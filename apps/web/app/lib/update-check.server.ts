@@ -1,9 +1,8 @@
 import { SITE } from "@aihot/site";
 
-export interface UpdateInfo {
-  sha: string;
-  url: string;
-}
+export type UpdateInfo =
+  | { status: "update-available"; sha: string; url: string }
+  | { status: "latest"; sha: string };
 
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 1500;
@@ -66,9 +65,12 @@ export async function checkAvailableUpdate(
     }
     const remoteSha = (await res.text()).trim().toLowerCase();
     const shortRemote = remoteSha.slice(0, 7);
-    const value = /^[0-9a-f]{7,40}$/.test(remoteSha) && shortRemote !== shortCurrent
-      ? { sha: shortRemote, url: `https://github.com/${repo}/commit/${remoteSha}` }
-      : null;
+    let value: UpdateInfo | null = null;
+    if (/^[0-9a-f]{7,40}$/.test(remoteSha)) {
+      value = shortRemote === shortCurrent
+        ? { status: "latest", sha: shortRemote }
+        : { status: "update-available", sha: shortRemote, url: `https://github.com/${repo}/commit/${remoteSha}` };
+    }
     cached = { key, at: now, value };
     return value;
   } catch {

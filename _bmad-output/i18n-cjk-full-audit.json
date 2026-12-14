@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:38:17.032Z",
+  "generatedAt": "2026-12-14T00:20:05.985Z",
   "totalFilesScanned": 202,
   "filesWithCjkCount": 101,
   "totalCjkLines": 1536,
@@ -140,45 +140,45 @@
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 114,
-      "category": "t-call",
-      "snippet": "<Link to=\"/\" className=\"mb-4 flex h-[50px] shrink-0 items-center px-1 text-ink\" aria-label={t(`${SITE.name} 首页`, `${SITE.name} home`)}>"
-    },
-    {
-      "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 117,
-      "category": "t-call",
-      "snippet": "<nav ref={navRef} className={`scrollbar-thin -mx-1 flex-1 overflow-y-auto px-1 short:flex-none short:overflow-visible ${navOverscroll}`} ari"
-    },
-    {
-      "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 145,
-      "category": "t-call",
-      "snippet": "aria-label={t(\"GitHub 开源\", \"Open source on GitHub\")}"
-    },
-    {
-      "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 146,
-      "category": "t-call",
-      "snippet": "title={t(\"GitHub 开源\", \"Open source on GitHub\")}"
-    },
-    {
-      "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 158,
+      "line": 110,
       "category": "t-call",
       "snippet": "{t(<>由 {SITE.poweredBy.name} 驱动</>, <>Powered by {SITE.poweredBy.name}</>)}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 171,
+      "line": 123,
       "category": "t-call",
-      "snippet": "title={`${t(\"有新版本\", \"Update available\")}: ${rootData.update.sha}`}"
+      "snippet": "title={`${t(\"有新版本\", \"Update available\")}: ${update.sha}`}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 175,
+      "line": 127,
       "category": "t-call",
       "snippet": "{t(\"有新版本\", \"Update available\")}"
+    },
+    {
+      "file": "apps/web/app/components/shell/Sidebar.tsx",
+      "line": 157,
+      "category": "t-call",
+      "snippet": "<Link to=\"/\" className=\"mb-4 flex h-[50px] shrink-0 items-center px-1 text-ink\" aria-label={t(`${SITE.name} 首页`, `${SITE.name} home`)}>"
+    },
+    {
+      "file": "apps/web/app/components/shell/Sidebar.tsx",
+      "line": 160,
+      "category": "t-call",
+      "snippet": "<nav ref={navRef} className={`scrollbar-thin -mx-1 flex-1 overflow-y-auto px-1 short:flex-none short:overflow-visible ${navOverscroll}`} ari"
+    },
+    {
+      "file": "apps/web/app/components/shell/Sidebar.tsx",
+      "line": 188,
+      "category": "t-call",
+      "snippet": "aria-label={t(\"GitHub 开源\", \"Open source on GitHub\")}"
+    },
+    {
+      "file": "apps/web/app/components/shell/Sidebar.tsx",
+      "line": 189,
+      "category": "t-call",
+      "snippet": "title={t(\"GitHub 开源\", \"Open source on GitHub\")}"
     },
     {
       "file": "apps/web/app/components/shell/TabBar.tsx",
@@ -4184,85 +4184,85 @@
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 42,
+      "line": 43,
       "category": "t-call",
       "snippet": "group: t(\"内容\", \"Content\"),"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 44,
+      "line": 45,
       "category": "t-call",
       "snippet": "{ to: \"/admin/content\", label: t(\"内容诊断\", \"Content Diagnostics\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 45,
+      "line": 46,
       "category": "t-call",
       "snippet": "{ to: \"/admin/sources\", label: t(\"信源\", \"Sources\"), count: \"sources\", tone: \"bad\" },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 46,
+      "line": 47,
       "category": "t-call",
       "snippet": "{ to: \"/admin/feedback\", label: t(\"反馈\", \"Feedback\"), count: \"feedback\", tone: \"accent\" },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 50,
+      "line": 51,
       "category": "t-call",
       "snippet": "group: t(\"系统\", \"System\"),"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 52,
+      "line": 53,
       "category": "t-call",
       "snippet": "{ to: \"/admin/runs\", label: t(\"运行\", \"Runs\"), count: \"runs\", tone: \"bad\" },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 53,
+      "line": 54,
       "category": "t-call",
       "snippet": "{ to: \"/admin/models\", label: t(\"模型与评测\", \"Models & Eval\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 55,
+      "line": 56,
       "category": "t-call",
       "snippet": "{ to: \"/admin/settings\", label: t(\"设置\", \"Settings\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 56,
+      "line": 57,
       "category": "t-call",
       "snippet": "{ to: \"/admin/audit\", label: t(\"审计记录\", \"Audit Log\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 109,
+      "line": 110,
       "category": "t-call",
       "snippet": "<span className=\"text-ui-body font-semibold tracking-tight text-ink\">{`${SITE.name} ${t(\"后台\", \"Admin\")}`}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 127,
+      "line": 128,
       "category": "t-call",
       "snippet": "{me.dev && <span className=\"rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber\">{t(\"开发\", \"Dev\")}</span>}"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 130,
+      "line": 131,
       "category": "t-call",
       "snippet": "<button type=\"submit\" className=\"text-ink-4 hover:text-ink-2\">{t(\"退出登录\", \"Sign out\")}</button>"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 138,
+      "line": 142,
       "category": "t-call",
       "snippet": "<span className=\"text-ui-body-sm font-semibold text-ink\">{`${SITE.name} ${t(\"后台\", \"Admin\")}`}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 139,
+      "line": 143,
       "category": "t-call",
       "snippet": "{me.dev && <span className=\"rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber\">{t(\"开发\", \"Dev\")}</span>}"
     },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:38:15.648Z",
+  "generatedAt": "2026-12-14T00:20:04.835Z",
   "summary": {
     "uniquePairs": 1012,
     "ruCovered": 1012,
@@ -151,20 +151,7 @@
       ],
       "sites": [
         "apps/web/app/components/shell/Sidebar.tsx:70",
-        "apps/web/app/components/shell/Sidebar.tsx:117"
-      ]
-    },
-    {
-      "en": "Open source on GitHub",
-      "zh": "GitHub 开源",
-      "ru": "Открытый исходный код на GitHub",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/components/shell/Sidebar.tsx:145",
-        "apps/web/app/components/shell/Sidebar.tsx:146",
-        "apps/web/app/routes/more.tsx:138"
+        "apps/web/app/components/shell/Sidebar.tsx:160"
       ]
     },
     {
@@ -175,8 +162,21 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/Sidebar.tsx:171",
-        "apps/web/app/components/shell/Sidebar.tsx:175"
+        "apps/web/app/components/shell/Sidebar.tsx:123",
+        "apps/web/app/components/shell/Sidebar.tsx:127"
+      ]
+    },
+    {
+      "en": "Open source on GitHub",
+      "zh": "GitHub 开源",
+      "ru": "Открытый исходный код на GitHub",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/shell/Sidebar.tsx:188",
+        "apps/web/app/components/shell/Sidebar.tsx:189",
+        "apps/web/app/routes/more.tsx:138"
       ]
     },
     {
@@ -211,7 +211,7 @@
       ],
       "sites": [
         "apps/web/app/components/shell/ThemeSwitch.tsx:12",
-        "apps/web/app/routes/admin/layout.tsx:50"
+        "apps/web/app/routes/admin/layout.tsx:51"
       ]
     },
     {
@@ -374,7 +374,7 @@
       "sites": [
         "apps/web/app/components/shell/nav.ts:47",
         "apps/web/app/routes/admin/feedback.tsx:134",
-        "apps/web/app/routes/admin/layout.tsx:46",
+        "apps/web/app/routes/admin/layout.tsx:47",
         "apps/web/app/routes/feedback.tsx:23",
         "apps/web/app/routes/feedback.tsx:34",
         "apps/web/app/routes/feedback.tsx:269",
@@ -1370,8 +1370,8 @@
       ],
       "sites": [
         "apps/web/app/features/admin/labels.ts:92",
-        "apps/web/app/routes/admin/layout.tsx:109",
-        "apps/web/app/routes/admin/layout.tsx:138",
+        "apps/web/app/routes/admin/layout.tsx:110",
+        "apps/web/app/routes/admin/layout.tsx:142",
         "apps/web/app/routes/admin-login.tsx:48"
       ]
     },
@@ -4107,7 +4107,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:30",
-        "apps/web/app/routes/admin/layout.tsx:56"
+        "apps/web/app/routes/admin/layout.tsx:57"
       ]
     },
     {
@@ -5718,7 +5718,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/content.tsx:28",
-        "apps/web/app/routes/admin/layout.tsx:44"
+        "apps/web/app/routes/admin/layout.tsx:45"
       ]
     },
     {
@@ -6354,7 +6354,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:42"
+        "apps/web/app/routes/admin/layout.tsx:43"
       ]
     },
     {
@@ -6365,7 +6365,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:45",
+        "apps/web/app/routes/admin/layout.tsx:46",
         "apps/web/app/routes/admin/sources.tsx:36"
       ]
     },
@@ -6377,7 +6377,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:52",
+        "apps/web/app/routes/admin/layout.tsx:53",
         "apps/web/app/routes/admin/runs.tsx:55"
       ]
     },
@@ -6389,7 +6389,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:53",
+        "apps/web/app/routes/admin/layout.tsx:54",
         "apps/web/app/routes/admin/models.tsx:47"
       ]
     },
@@ -6401,7 +6401,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:55",
+        "apps/web/app/routes/admin/layout.tsx:56",
         "apps/web/app/routes/admin/settings.tsx:113",
         "apps/web/app/routes/admin/source.tsx:167"
       ]
@@ -6414,8 +6414,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:127",
-        "apps/web/app/routes/admin/layout.tsx:139"
+        "apps/web/app/routes/admin/layout.tsx:128",
+        "apps/web/app/routes/admin/layout.tsx:143"
       ]
     },
     {
@@ -6426,7 +6426,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:130"
+        "apps/web/app/routes/admin/layout.tsx:131"
       ]
     },
     {
@@ -11558,7 +11558,7 @@
   ],
   "fragmentCalls": [
     {
-      "at": "apps/web/app/components/shell/Sidebar.tsx:158",
+      "at": "apps/web/app/components/shell/Sidebar.tsx:110",
       "zh": "<>由 {SITE.poweredBy.name} 驱动</>",
       "en": "<>Powered by {SITE.poweredBy.name}</>",
       "surface": "public"
@@ -11936,7 +11936,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/components/shell/Sidebar.tsx:114",
+      "at": "apps/web/app/components/shell/Sidebar.tsx:157",
       "code": "t(`${SITE.name} 首页`, `${SITE.name} home`)",
       "surface": "public"
     },

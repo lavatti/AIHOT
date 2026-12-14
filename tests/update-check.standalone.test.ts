@@ -13,7 +13,7 @@ test("parseGithubRepo extracts owner/repo from GitHub URLs and slugs", () => {
   assert.equal(parseGithubRepo(null), null);
 });
 
-test("checkAvailableUpdate returns null for unknown SHA or matching remote SHA", async () => {
+test("checkAvailableUpdate returns null for unknown SHA and 'latest' for matching remote SHA", async () => {
   assert.equal(await checkAvailableUpdate("unknown", { enabled: true, repo: "lavatti/AIHOT" }), null);
 
   const same = await checkAvailableUpdate("1c5ac40", {
@@ -22,7 +22,7 @@ test("checkAvailableUpdate returns null for unknown SHA or matching remote SHA",
     branch: "test-server",
     fetchImpl: async () => new Response("1c5ac40f60f7a108d3f8e7fdef6880a3ff7dfb55", { status: 200 }),
   });
-  assert.equal(same, null);
+  assert.deepEqual(same, { status: "latest", sha: "1c5ac40" });
 });
 
 test("checkAvailableUpdate returns update metadata when remote SHA differs and caches result", async () => {
@@ -40,6 +40,7 @@ test("checkAvailableUpdate returns update metadata when remote SHA differs and c
     fetchImpl: fakeFetch,
   });
   assert.deepEqual(first, {
+    status: "update-available",
     sha: "abcdef1",
     url: "https://github.com/lavatti/AIHOT/commit/abcdef1234567890abcdef1234567890abcdef12",
   });
@@ -66,6 +67,7 @@ test("checkAvailableUpdate reads AIHOT_UPDATE_REPO when SITE.github is null", as
       fetchImpl: async () => new Response("9999999abcdef", { status: 200 }),
     });
     assert.deepEqual(update, {
+      status: "update-available",
       sha: "9999999",
       url: "https://github.com/lavatti/AIHOT/commit/9999999abcdef",
     });

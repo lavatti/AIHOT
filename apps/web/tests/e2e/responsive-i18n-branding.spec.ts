@@ -78,6 +78,8 @@ test("public UI has no horizontal overflow and persists UI locale across reload"
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(web.origin, { waitUntil: "networkidle" });
   await expect(page.getByTestId("build-commit")).toBeVisible();
+  await expect(page.getByTestId("update-available")).toHaveCount(0);
+  await expect(page.getByTestId("version-latest")).toHaveCount(0);
 
   for (const locale of LOCALES) {
     await page.evaluate((loc) => {
@@ -147,8 +149,13 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await expect(page.getByRole("dialog", { name: "Ещё" })).toBeVisible();
   await page.keyboard.press("Escape");
 
+  await page.setViewportSize({ width: 1280, height: 800 });
   for (const adminPath of ["/admin/sources", "/admin/settings", "/admin/models"]) {
     await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
+    if (adminPath === "/admin/sources") {
+      await expect(page.getByTestId("build-commit")).toBeVisible();
+      await expect(page.getByText(/Artanovskaya/).first()).toBeVisible();
+    }
     const check = await page.evaluate(() => ({
       text: document.body.innerText,
       overflow: document.documentElement.scrollWidth > window.innerWidth,
