@@ -1,6 +1,7 @@
 import "./setup.ts";
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
+import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { Client } from "@modelcontextprotocol/client";
@@ -19,7 +20,7 @@ let adminMcpUrl = "";
 let humanCookie = "";
 let humanCsrf = "";
 
-const TEST_ADMIN_PASS = "stage3-owner-password-987654";
+const TEST_ADMIN_PASS = process.env.TEST_ADMIN_PASSWORD || randomBytes(18).toString("hex");
 
 async function humanReq<T = any>(method: string, route: string, body?: unknown): Promise<{ status: number; data: T }> {
   const headers: Record<string, string> = {

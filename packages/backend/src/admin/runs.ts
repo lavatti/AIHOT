@@ -14,6 +14,9 @@ const STALE_HEARTBEAT_MS = 3 * 60_000;
 type Runs = BeforeJson<AdminRuns>;
 
 export async function runsOverview(): Promise<Runs> {
+  const [{ hasBoss }] = await sql<[{ hasBoss: boolean }]>`
+    SELECT (to_regclass('pgboss.schedule') IS NOT NULL AND to_regclass('pgboss.job') IS NOT NULL) AS "hasBoss"
+  `;
   const [
     heartbeats,
     latest,
@@ -30,29 +33,35 @@ export async function runsOverview(): Promise<Runs> {
     [retrying],
   ] = await Promise.all([
     listHeartbeats(),
-    sql<Runs["jobs"]>`
-      WITH current_jobs AS (
-        -- Start with live schedules, so each indexed lookup reads one task rather than all history; a task
-        -- scheduled under several keys is still one task.
-        SELECT DISTINCT substring(name FROM 6) AS job FROM pgboss.schedule WHERE name LIKE 'cron.%'
-      )
-      SELECT current_jobs.job, latest.*, counts.failed_24h, counts.runs_24h
-      FROM current_jobs
-      JOIN LATERAL (
-        SELECT started_at, finished_at, status, left(error, 400) AS error FROM job_runs
-        WHERE job = current_jobs.job ORDER BY started_at DESC, id DESC LIMIT 1
-      ) latest ON true
-      CROSS JOIN LATERAL (
-        SELECT count(*) FILTER (WHERE status = 'failed')::int AS failed_24h, count(*)::int AS runs_24h
-        FROM job_runs WHERE job = current_jobs.job AND started_at > now() - interval '24 hours'
-      ) counts ORDER BY current_jobs.job`,
+    hasBoss
+      ? sql<Runs["jobs"]>`
+          WITH current_jobs AS (
+            -- Start with live schedules, so each indexed lookup reads one task rather than all history; a task
+            -- scheduled under several keys is still one task.
+            SELECT DISTINCT substring(name FROM 6) AS job FROM pgboss.schedule WHERE name LIKE 'cron.%'
+          )
+          SELECT current_jobs.job, latest.*, counts.failed_24h, counts.runs_24h
+          FROM current_jobs
+          JOIN LATERAL (
+            SELECT started_at, finished_at, status, left(error, 400) AS error FROM job_runs
+            WHERE job = current_jobs.job ORDER BY started_at DESC, id DESC LIMIT 1
+          ) latest ON true
+          CROSS JOIN LATERAL (
+            SELECT count(*) FILTER (WHERE status = 'failed')::int AS failed_24h, count(*)::int AS runs_24h
+            FROM job_runs WHERE job = current_jobs.job AND started_at > now() - interval '24 hours'
+          ) counts ORDER BY current_jobs.job`
+      : Promise.resolve([] as Runs["jobs"]),
     sql<Runs["timeline"]>`SELECT id, job, started_at, finished_at, status, left(error, 300) AS error FROM job_runs ORDER BY started_at DESC, id DESC LIMIT 80`,
-    sql<Runs["queues"]>`
-      SELECT name, state, count(*)::int AS n, min(created_on) AS oldest FROM pgboss.job
-      WHERE state IN ('created', 'retry', 'active') GROUP BY 1, 2 ORDER BY 1, 2`,
-    sql<Runs["failedJobs"]>`
-      SELECT name, count(*)::int AS failed, max(completed_on) AS last, left((array_agg(output::text ORDER BY completed_on DESC))[1], 300) AS last_output
-      FROM pgboss.job WHERE state = 'failed' AND completed_on > now() - interval '24 hours' GROUP BY 1 ORDER BY 2 DESC, 1`,
+    hasBoss
+      ? sql<Runs["queues"]>`
+          SELECT name, state, count(*)::int AS n, min(created_on) AS oldest FROM pgboss.job
+          WHERE state IN ('created', 'retry', 'active') GROUP BY 1, 2 ORDER BY 1, 2`
+      : Promise.resolve([] as Runs["queues"]),
+    hasBoss
+      ? sql<Runs["failedJobs"]>`
+          SELECT name, count(*)::int AS failed, max(completed_on) AS last, left((array_agg(output::text ORDER BY completed_on DESC))[1], 300) AS last_output
+          FROM pgboss.job WHERE state = 'failed' AND completed_on > now() - interval '24 hours' GROUP BY 1 ORDER BY 2 DESC, 1`
+      : Promise.resolve([] as Runs["failedJobs"]),
     sql<Runs["lagging"]>`
       SELECT id, name, kind, health, fail_count, last_ok_at, last_fetch_at, next_fetch_at, interval_minutes, left(last_error, 200) AS last_error
       FROM sources
