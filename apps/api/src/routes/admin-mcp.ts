@@ -31,11 +31,41 @@ function isRateLimited(tokenKey: string): boolean {
   return recent.length > RATE_LIMIT_PER_MIN;
 }
 
+function parseIpv4(ip: string): number | null {
+  const parts = ip.split(".");
+  if (parts.length !== 4) return null;
+  let num = 0;
+  for (const p of parts) {
+    if (!/^\d+$/.test(p)) return null;
+    const n = Number(p);
+    if (n < 0 || n > 255) return null;
+    num = (num << 8) | n;
+  }
+  return num >>> 0;
+}
+
 function ipAllowed(ip: string): boolean {
   const list = config.adminMcpAllowedCidrs;
   if (!list.length) return true;
   const normalized = ip.replace(/^::ffff:/, "");
-  return list.some((entry) => entry === normalized || entry === ip || (entry.endsWith("/") && normalized.startsWith(entry)));
+  const ip4 = parseIpv4(normalized);
+  return list.some((raw) => {
+    const entry = raw.trim();
+    if (!entry) return false;
+    if (entry === normalized || entry === ip) return true;
+    const slash = entry.indexOf("/");
+    if (slash === -1) return false;
+    const net = entry.slice(0, slash);
+    const prefix = Number(entry.slice(slash + 1));
+    if (!Number.isInteger(prefix)) return false;
+    if (net === "::1" && prefix === 128) return normalized === "::1";
+    const net4 = parseIpv4(net);
+    if (ip4 !== null && net4 !== null && prefix >= 0 && prefix <= 32) {
+      const mask = prefix === 0 ? 0 : (~0 << (32 - prefix)) >>> 0;
+      return (ip4 & mask) === (net4 & mask);
+    }
+    return false;
+  });
 }
 
 function toolOk(data: unknown) {

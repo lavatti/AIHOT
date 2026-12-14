@@ -229,7 +229,7 @@ export const AdminService = {
     return previewStoredSource(id);
   },
   async createSource(principal: Principal, input: Record<string, unknown>, meta: ExecMeta = {}) {
-    const { enabled, dry_run: _d, approval_id: _a, idempotency_key: _k, ...sourcePayload } = input;
+    const { enabled, dry_run: _d, approval_id: _a, idempotency_key: _k, reason: _r, ...sourcePayload } = input;
     // Agents may only create disabled drafts autonomously (L1); creating an already-enabled source requires L2.
     if (principal.actorType === "agent") {
       assertScope(principal, "sources:draft");
@@ -246,7 +246,14 @@ export const AdminService = {
           execute: () => createSource(sourcePayload, principal.actor),
         });
       }
-      return createSource(sourcePayload, principal.actor);
+      const res = await createSource(sourcePayload, principal.actor);
+      if (res.created && res.source.enabled !== false) {
+        const [disabled] = await sql<Array<typeof res.source>>`
+          UPDATE sources SET enabled = false WHERE id = ${res.source.id} RETURNING *
+        `;
+        if (disabled) return { created: true as const, source: disabled };
+      }
+      return res;
     }
     assertScope(principal, "sources:write");
     return createSource(sourcePayload, principal.actor);

@@ -14,6 +14,7 @@ const SECRET_VALUE_RE = /\b(?:aihot_adm_[0-9a-f]{8}\.[0-9a-f]{16,}|Bearer\s+[A-Z
 /** Masks sensitive fields and token patterns before storing snapshots in audit_log or returning diagnostics. */
 export function redactSecrets(value: unknown, depth = 0): unknown {
   if (depth > 8 || value === null || value === undefined) return value;
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value.toISOString();
   if (typeof value === "string") return value.replace(SECRET_VALUE_RE, "[REDACTED]");
   if (Array.isArray(value)) return value.map((item) => redactSecrets(item, depth + 1));
   if (typeof value === "object") {
