@@ -86,6 +86,7 @@
 - **Epic E3-2: Настройка среды AI-агента и сквозное доказательство готовности**
   - **S3-2.1:** Выпуск `service_tokens` с минимальными fine-grained скоупами (секрет показан 1 раз), подключение MCP-клиента агента (через `POST /api/admin/mcp` или локальный `stdio`-bridge без прямого доступа к БД).
   - **S3-2.2:** Сквозной smoke-прогон: `L1` (`previewSource`) → `L2` (`dry_run: true` с получением `approval_id` + `diff` → одобрение человеком в `/admin/approvals` → повторный вызов с `approval_id` и атомарной отметкой `used_at`) → проверка записи в UI **Audit Viewer** (`actor_type = 'agent'`, `before`/`after`, `approval_ref`, `request_id`).
+  - **Статус Stage 3 / 3.5 / 3.6 Phase C:** **PASS** — доказано реальным LLM-агентом `codex-cli 0.172.0` (`--oss --local-provider ollama`, `qwen2.5:7b-instruct` в изолированном `ollama/ollama:latest`, `scripts/stage36-phase-c-agent.mjs`, `13/13 PASS`), отчёт: [stage-3-6-phase-c-agent-runtime-validation.md](./stage-3-6-phase-c-agent-runtime-validation.md).
 
 ---
 

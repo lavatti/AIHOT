@@ -64,7 +64,7 @@ node scripts/stage36-validate.mjs
 | Category | Runtime / Transport | Status | Evidence / Blocker |
 |---|---|---|---|
 | **MCP SDK Client (Protocol Validation)** | `@modelcontextprotocol/client` (`StreamableHTTPClientTransport` & `StdioClientTransport` via `scripts/admin-mcp-bridge.ts`) | **PASS** | Verified in Stage 3 & Stage 3.5 (`stage3-agent-validation.test.ts` 4/4, `stage35-validate.mjs` 35/35) |
-| **Live LLM-Driven AI-Agent Runtime Turn** | Installed host CLIs: `agy 1.5.30`, `claude 2.1.346`, `codex-cli 0.172.0`, `gemini 0.34.0` (`ollama` not installed) | **BLOCKED** | All installed agent CLIs require commercial cloud LLM calls; Stage 3.6 prohibits paid external LLM calls and no local open-weight LLM runtime (`ollama`) is installed on the host. |
+| **Live LLM-Driven AI-Agent Runtime Turn** | `codex-cli 0.172.0` (`--oss --local-provider ollama`, `qwen2.5:7b-instruct` in disposable `ollama/ollama:latest` with `s2_ollama` `:ro`, `ctx=16384`) | **PASS** | Closed in `stage-3-6-phase-c-agent-runtime-validation.md` (`node scripts/stage36-phase-c-agent.mjs`, `13/13 PASS` across Streamable HTTP & `stdio` bridge). |
 
 ---
 
@@ -111,5 +111,5 @@ No new code defects were uncovered in the MSP backend/API/Web/Worker during Stag
 
 ## 10. Remaining Limitations
 
-- **Live LLM-Driven Agent Turn (Phase C):** **BLOCKED** on host due to lack of a local open-weight LLM runtime (`ollama`) and the Stage 3.6 prohibition on paid cloud LLM calls. Protocol-level MCP integration (`StreamableHTTPClientTransport` & `StdioClientTransport`) is **PASS**.
+- **Live LLM-Driven Agent Turn (Phase C):** **PASS** — closed via `scripts/stage36-phase-c-agent.mjs` (`codex-cli 0.172.0` + `qwen2.5:7b-instruct` in disposable `ollama/ollama:latest` mounting `s2_ollama` `:ro`, `ctx=16384`, `13/13 PASS`; ~38m on CPU+4GB-VRAM hardware). See [stage-3-6-phase-c-agent-runtime-validation.md](./stage-3-6-phase-c-agent-runtime-validation.md).
 - **CI:** GitHub Actions auto-triggers on `test-server` remain intentionally disabled per `AGENTS.md` §1 (free-tier protection); all checks are verified locally on Node 22 + PostgreSQL 17.
