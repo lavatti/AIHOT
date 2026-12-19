@@ -112,3 +112,9 @@
 | **Изоляция `tenant_id` в существующих таблицах (Фаза 2B)** | **Высокая** | Таблицы `sources`, `articles`, `stories`, `publications`, `reports`, `notify_targets` не имеют `tenant_id`. | **Риск:** утечка данных организации в публичный `/api/mcp` или `/hot`. **Мера:** nullable `tenant_id` в Фазе 2B и обязательные DB-тесты на изоляцию. |
 | **Инвариант `deliveries` (`unknown`) и `ops.recover`** | **Низкая (внимание к деталям)** | `deliveries` в статусе `unknown` намеренно не ретраятся автоматически. | **Риск:** дубли в чатах или двойной биллинг. **Мера:** `resolve_delivery` и спорные `release_receipt` строго в **L3 (Human Approval / Human-Only)** с явным решением и `reason`. |
 | **Локальный CI-гейт на Node 22** | **Операционная особенность** | Хост работает на Node `v22.x`, тогда как CI использует Node `24` (`--test-global-setup`). | **Мера:** строго использовать схему из `AGENTS.md` с `docker` RAM-Postgres и `--import ./tests/databases.ts`, не использовать `git push` для отладки. |
+
+---
+
+## Proposed Future Backlog (Unapproved Research Output)
+
+- **BMAD Governance & Quality Enhancement (`khazix-skills` @ `d7d6b2b` Research):** Unapproved candidate backlog (`P0-1`, `P0-2`, `P1-1`..`P1-3`, `P2-1`..`P2-2`) covering Task 0 baseline verification, `STATES.md` boundary ledger, advisory second-model review lens in `bmad-review`, post-milestone doc sync, and optional skill hygiene/PDF helpers is documented in [khazix-skills-bmad-research.md](../khazix-skills-bmad-research.md). **Status:** Proposed only; requires explicit Platform Owner directive before any implementation.

@@ -284,6 +284,35 @@ test("HTTP & MCP Contract + NEG-05 Isolation: /api/mcp (public) vs /api/admin/mc
     assert.equal(callRes.statusCode, 200);
     assert.ok(callRes.body.includes("dbOk"));
 
+    // 3b. Authenticated /api/admin/mcp exposes scoped prompts & returns PRE-CHECK/POST-CHECK prompt text
+    const promptsList = await app.inject({
+      method: "POST",
+      url: "/api/admin/mcp",
+      headers: {
+        authorization: `Bearer ${issued.plaintextToken}`,
+        "content-type": "application/json",
+        accept: "application/json, text/event-stream",
+      },
+      payload: { jsonrpc: "2.0", id: 41, method: "prompts/list", params: {} },
+    });
+    assert.equal(promptsList.statusCode, 200);
+    assert.ok(promptsList.body.includes("admin.health-and-triage"));
+    assert.ok(!promptsList.body.includes("admin.l2-prepare-change"));
+
+    const promptGet = await app.inject({
+      method: "POST",
+      url: "/api/admin/mcp",
+      headers: {
+        authorization: `Bearer ${issued.plaintextToken}`,
+        "content-type": "application/json",
+        accept: "application/json, text/event-stream",
+      },
+      payload: { jsonrpc: "2.0", id: 42, method: "prompts/get", params: { name: "admin.health-and-triage" } },
+    });
+    assert.equal(promptGet.statusCode, 200);
+    assert.ok(promptGet.body.includes("STEP 1 (PRE-CHECK)"));
+    assert.ok(promptGet.body.includes("STEP 3 (SELF-CHECK)"));
+
     // 4. Revoke token -> immediate 401 on /api/admin/mcp without restart
     await AdminService.revokeToken(HUMAN, issued.token.id, "Contract revoke");
     const afterRevoke = await app.inject({

@@ -10,6 +10,7 @@ import { verifyServiceToken } from "@aihot/backend/admin/tokens";
 import { redactSecrets } from "@aihot/backend/audit";
 import { config } from "@aihot/backend/config";
 import { clientIp, sendProblem } from "../http/respond.ts";
+import { ADMIN_MCP_INSTRUCTIONS, getErrorHint, registerAdminMcpPrompts } from "./admin-mcp-prompts.ts";
 
 const MAX_REQUEST_BODY_SIZE = 256 * 1024;
 const RATE_LIMIT_PER_MIN = 120;
@@ -80,11 +81,14 @@ function toolOk(data: unknown) {
 
 function toolFail(error: unknown) {
   const err = error as { code?: string; message?: string; statusCode?: number; approvalId?: string };
+  const status = err.statusCode ?? 400;
+  const hint = getErrorHint(err.code, status, err.message);
   const payload = {
     error: err.code ?? "error",
-    status: err.statusCode ?? 400,
+    status,
     message: err.message ?? String(error),
     ...(err.approvalId ? { approvalId: err.approvalId } : {}),
+    ...(hint ? { hint } : {}),
   };
   return {
     isError: true as const,
@@ -131,9 +135,10 @@ function buildAdminMcpServer(): McpServer {
   const server = new McpServer(
     { name: "aihot-admin-mcp", version: "1.0.0" },
     {
-      instructions: "Authenticated Admin & IMS MCP. L1 tools execute reads/previews/disabled drafts; L2 tools require dry_run: true -> human approval in /admin/approvals -> retry with approval_id. L0/L3 operations are forbidden for agents.",
+      instructions: ADMIN_MCP_INSTRUCTIONS,
     },
   );
+  registerAdminMcpPrompts(server, p);
 
   // ---- L1 Read & Diagnostics ----
   registerIfScoped(server, p, "ops:read", "ops.overview", {
@@ -234,16 +239,16 @@ function buildAdminMcpServer(): McpServer {
 
   // ---- L1 Draft / L2 Approval-Gated Write Tools ----
   registerIfScoped(server, p, "sources:draft", "sources.create", {
-    description: "[L1 Draft when enabled=false; L2 when enabled=true] Create a new source.",
+    description: "[L1 Draft when enabled=false; L2 when enabled=true] Create a new source. Use lowercase slug id (^[a-z0-9][a-z0-9-]{2,79}$). For rss use config: { feedUrl }.",
     inputSchema: z.strictObject({
-      id: z.string().min(1),
+      id: z.string().min(1).describe("Lowercase kebab-case slug matching ^[a-z0-9][a-z0-9-]{2,79}$"),
       name: z.string().min(1),
       kind: z.enum(["rss", "web_list", "json_list"]),
-      config: z.record(z.string(), z.unknown()),
+      config: z.record(z.string(), z.unknown()).describe("For kind='rss' use { feedUrl: 'https://...' } (NOT url). For web_list/json_list use { url: 'https://...' }."),
       tier: z.enum(["T1", "T1_5", "T2", "EXCLUDE_MP"]).default("T2"),
       participation_mode: z.enum(["editorial", "hot_signal", "isolated"]).default("editorial"),
       interval_minutes: z.number().int().min(5).max(1440).default(60),
-      enabled: z.boolean().default(false),
+      enabled: z.boolean().default(false).describe("Keep false for L1 safe drafts."),
       reason: z.string().min(3),
       dry_run: z.boolean().optional(),
       approval_id: z.string().optional(),
