@@ -302,12 +302,18 @@ export const failureGroupSql = (column = "processing_error") =>
  * Admin: failed articles of the last 30 days back into processing, all or one failure group. The
  * first ones are queued now; the sweep picks up the rest within minutes.
  */
-export async function requeueFailed(group: string | null): Promise<{ requeued: number }> {
-  const rows = await sql<{ id: string }[]>`
+export async function requeueFailed(group: string | null, db: Db = sql, maxItems = 500): Promise<{ requeued: number }> {
+  const limit = Math.min(Math.max(Math.trunc(maxItems), 1), 500);
+  const rows = await db<{ id: string }[]>`
     UPDATE articles SET processing_state = 'new', processing_attempts = 0, processing_retry_at = NULL, processing_error = NULL
-    WHERE processing_state = 'failed' AND discovered_at > now() - interval '30 days'
-      AND (${group}::text IS NULL OR ${failureGroupSql()} = ${group})
+    WHERE id IN (
+      SELECT id FROM articles
+      WHERE processing_state = 'failed' AND discovered_at > now() - interval '30 days'
+        AND (${group}::text IS NULL OR ${failureGroupSql()} = ${group})
+      ORDER BY discovered_at DESC
+      LIMIT ${limit}
+    )
     RETURNING id`;
-  for (const r of rows.slice(0, 500)) await queueProcessing(r.id);
+  for (const r of rows) await queueProcessing(r.id, { db });
   return { requeued: rows.length };
 }

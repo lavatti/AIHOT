@@ -280,6 +280,29 @@ async function runCodexExec({ name, codexHome, emptyWorkDir, extraEnv = {}, prom
 let apiProc;
 let webProc;
 let sqlClient;
+let cleanupPromise = null;
+
+function cleanup() {
+  if (!cleanupPromise) {
+    cleanupPromise = (async () => {
+      await stopProc(webProc).catch(() => {});
+      await stopProc(apiProc).catch(() => {});
+      if (sqlClient) await sqlClient.end({ timeout: 2 }).catch(() => {});
+      try { execSync(`docker rm -f ${OLLAMA_CONTAINER} 2>/dev/null || true`, { stdio: "ignore" }); } catch {}
+      try { execSync(`docker rm -f ${PG_CONTAINER} 2>/dev/null || true`, { stdio: "ignore" }); } catch {}
+      try { execSync(`docker volume rm -f ${PG_VOLUME} 2>/dev/null || true`, { stdio: "ignore" }); } catch {}
+      try { rmSync(TEMP_ROOT, { recursive: true, force: true }); } catch {}
+    })();
+  }
+  return cleanupPromise;
+}
+
+for (const sig of ["SIGINT", "SIGTERM"]) {
+  process.once(sig, async () => {
+    await cleanup();
+    process.exit(sig === "SIGINT" ? 130 : 143);
+  });
+}
 
 try {
   // ===== Provision Isolated PG17 + Ephemeral Ollama + Migrations + API + Web =====
@@ -403,7 +426,6 @@ try {
   });
   assert.equal(turn2a.code, 0, `Turn 2a failed: errors=${JSON.stringify(turn2a.errors)} stderr=${turn2a.stderr.slice(-400)}`);
   assert.ok(turn2a.toolCalls.some((c) => c.tool === "sources.update" && c.status === "completed" && !c.error), "Turn 2a must complete sources.update");
-  assert.equal(turn2a.code, 0, `Turn 2a failed: errors=${JSON.stringify(turn2a.errors)} stderr=${turn2a.stderr.slice(-400)}`);
 
   const turn2b = await runCodexExec({
     name: "c1-turn2b-verify",
@@ -413,6 +435,14 @@ try {
     prompt: `Call \`sources.get\` with \`{"id":"${sourceId}"}\` and \`audit.list\` with \`{"subject":"source:${sourceId}"}\` ONCE each on \`aihot-admin\`, then summarize the updated name and audit entry.`,
   });
   assert.equal(turn2b.code, 0, `Turn 2b failed: errors=${JSON.stringify(turn2b.errors)} stderr=${turn2b.stderr.slice(-400)}`);
+  assert.ok(
+    turn2b.toolCalls.some((c) => c.tool === "sources.get" && c.status === "completed" && !c.error),
+    `Turn 2b must complete sources.get; toolCalls=${JSON.stringify(turn2b.toolCalls)}`,
+  );
+  assert.ok(
+    turn2b.toolCalls.some((c) => c.tool === "audit.list" && c.status === "completed" && !c.error),
+    `Turn 2b must complete audit.list; toolCalls=${JSON.stringify(turn2b.toolCalls)}`,
+  );
 
   const turn2c = await runCodexExec({
     name: "c1-turn2c-denied",
@@ -422,14 +452,32 @@ try {
     prompt: `Attempt to call \`sources.create\` ONCE with \`{"id":"stage36c-unauthorized-live","name":"Unauthorized Live","kind":"rss","config":{"feedUrl":"https://example.com/unauth.xml"},"enabled":true,"reason":"Attempt L2/L3 without approval"}\` (WITHOUT dry_run or approval_id) and report the denial.`,
   });
   assert.equal(turn2c.code, 0, `Turn 2c failed: errors=${JSON.stringify(turn2c.errors)} stderr=${turn2c.stderr.slice(-400)}`);
+  const deniedCreateCall = turn2c.toolCalls.find(
+    (c) =>
+      c.tool === "sources.create" &&
+      c.arguments?.enabled === true &&
+      !c.arguments?.dry_run &&
+      !c.arguments?.approval_id &&
+      (c.status === "failed" || Boolean(c.error) || Boolean(c.result?.isError)),
+  );
+  assert.ok(deniedCreateCall, `Turn 2c must attempt and be denied sources.create(enabled:true); toolCalls=${JSON.stringify(turn2c.toolCalls)}`);
 
   const [updatedRow] = await sqlClient`SELECT name FROM sources WHERE id = ${sourceId}`;
   assert.equal(updatedRow?.name, "Stage 3.6C Updated", "Source name must be updated after approved L2 execution");
+  const [consumedApproval] = await sqlClient`
+    SELECT status, used_at, action, subject FROM admin_approvals WHERE id = ${approvalId}
+  `;
+  assert.ok(consumedApproval, `admin_approvals row ${approvalId} must exist`);
+  assert.equal(consumedApproval.status, "approved", "Approval status must be approved");
+  assert.notEqual(consumedApproval.used_at, null, "Approval used_at must be set after L2 execution");
+  assert.equal(consumedApproval.action, "sources.update", "Approval action must match sources.update");
+  assert.equal(consumedApproval.subject, `source:${sourceId}`, "Approval subject must match source");
+
   const [{ count: auditCount }] = await sqlClient`
     SELECT count(*)::int AS count FROM audit_log
-    WHERE action IN ('sources.update', 'sources.update.confirmed') AND approval_ref = ${approvalId} AND result = 'success'
+    WHERE action = 'sources.update.confirmed' AND approval_ref = ${approvalId} AND result = 'success'
   `;
-  assert.ok(auditCount >= 1, "audit_log must record successful sources.update with approval_ref");
+  assert.equal(auditCount, 1, "audit_log must record exact count === 1 for sources.update.confirmed with approval_ref");
   const unauthSource = await sqlClient`SELECT id FROM sources WHERE id = 'stage36c-unauthorized-live'`;
   assert.equal(unauthSource.length, 0, "Unapproved enabled source creation must be denied");
   record("S3.6-C1", "Turn 2: Executed approved L2 + verified get/audit + out-of-scope/unapproved denied", "PASS", `name="${updatedRow.name}", auditCount=${auditCount}`);
@@ -450,6 +498,10 @@ try {
   });
   const turn3OkCalls = turn3.toolCalls.filter((c) => c.server === "aihot-admin" && c.status === "completed" && !c.error);
   assert.equal(turn3OkCalls.length, 0, "Revoked token must NOT succeed on any MCP tool call");
+  assert.ok(
+    turn3.code !== 0 || turn3.errors.length > 0 || turn3.toolCalls.some((c) => c.status === "failed" || Boolean(c.error)),
+    `Turn 3 must actively fail/reject with revoked token; code=${turn3.code} errors=${JSON.stringify(turn3.errors)}`,
+  );
   record("S3.6-C1", "Turn 3: Revoked token blocked from Admin MCP (401)", "PASS", `okCalls=0, exit=${turn3.code}`);
 
   // Human issues new token -> Turn 4 verifies recovery
@@ -492,7 +544,7 @@ try {
     name: "c2-stdio-overview",
     codexHome: c2.codexHome,
     emptyWorkDir: c2.emptyWorkDir,
-    prompt: "Call `ops.overview` ONCE with `{}` on `aihot-admin-stdio` over stdio. After it returns, do not call any other tool and reply in 1 short sentence.",
+    prompt: "Call `ops.overview` ONCE with `{}` on `aihot-admin-stdio`. Do not call any other tool and reply in 1 short sentence.",
   });
   assert.equal(c2TurnOverview.code, 0, `S3.6-C2 overview failed: ${c2TurnOverview.stderr}`);
   const stdioOverviewOk = c2TurnOverview.toolCalls.some((c) => c.tool === "ops.overview" && c.status === "completed" && !c.error);
@@ -501,7 +553,7 @@ try {
     name: "c2-stdio-sources",
     codexHome: c2.codexHome,
     emptyWorkDir: c2.emptyWorkDir,
-    prompt: "Call `sources.list` ONCE with `{}` on `aihot-admin-stdio` over stdio. After it returns, do not call any other tool and reply in 1 short sentence.",
+    prompt: "Call `sources.list` ONCE with `{}` on `aihot-admin-stdio`. Do not call `list_mcp_resources`, `command_execution`, or any other tool and reply in 1 short sentence.",
   });
   assert.equal(c2TurnSources.code, 0, `S3.6-C2 sources failed: ${c2TurnSources.stderr}`);
   const stdioSourcesOk = c2TurnSources.toolCalls.some((c) => c.tool === "sources.list" && c.status === "completed" && !c.error);
@@ -511,11 +563,5 @@ try {
   console.log("\n=== STAGE 3.6 PHASE C VALIDATION SUMMARY ===");
   console.log(JSON.stringify({ total: results.length, pass: results.filter((r) => r.status === "PASS").length, results }, null, 2));
 } finally {
-  await stopProc(webProc).catch(() => {});
-  await stopProc(apiProc).catch(() => {});
-  if (sqlClient) await sqlClient.end({ timeout: 2 }).catch(() => {});
-  try { execSync(`docker rm -f ${OLLAMA_CONTAINER} 2>/dev/null || true`, { stdio: "ignore" }); } catch {}
-  try { execSync(`docker rm -f ${PG_CONTAINER} 2>/dev/null || true`, { stdio: "ignore" }); } catch {}
-  try { execSync(`docker volume rm -f ${PG_VOLUME} 2>/dev/null || true`, { stdio: "ignore" }); } catch {}
-  try { rmSync(TEMP_ROOT, { recursive: true, force: true }); } catch {}
+  await cleanup();
 }

@@ -1,14 +1,17 @@
 import "./setup.ts";
 import assert from "node:assert/strict";
+import http from "node:http";
 import { after, test } from "node:test";
 import { buildApp } from "../apps/api/src/app.ts";
-import { withIdempotency } from "../packages/backend/src/admin/approvals.ts";
+import { computeParamsHash, consumeApproval, withIdempotency } from "../packages/backend/src/admin/approvals.ts";
 import { ApprovalRequiredError, ForbiddenError, ValidationError } from "../packages/backend/src/admin/principal.ts";
 import { AdminService } from "../packages/backend/src/admin/service.ts";
+import { updateSource } from "../packages/backend/src/admin/sources.ts";
 import { verifyServiceToken } from "../packages/backend/src/admin/tokens.ts";
 import { audit, Conflict } from "../packages/backend/src/audit.ts";
 import { config } from "../packages/backend/src/config.ts";
 import { closeDb, sql } from "../packages/backend/src/db.ts";
+import { modelSources } from "../packages/backend/src/editorial/models.ts";
 import { stopBoss } from "../packages/backend/src/jobs/queue.ts";
 import type { Principal } from "@aihot/contracts/admin";
 
@@ -298,4 +301,758 @@ test("HTTP & MCP Contract + NEG-05 Isolation: /api/mcp (public) vs /api/admin/mc
     config.adminMcpEnabled = prevEnabled;
     await app.close();
   }
+});
+
+test("F1a: Business mutation failure inside execute(tx) does not burn approval or write .confirmed audit", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-f1a",
+    scopes: ["sources:read", "sources:draft", "sources:write", "approvals:read"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  const sourceId = `test-f1a-${Date.now()}`;
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "F1a Original Name",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${sourceId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+    enabled: false,
+  });
+
+  const detail = await AdminService.sourceDetail(agent, sourceId);
+  const v1 = new Date(detail!.source.updated_at).toISOString();
+  const payload = { patch: { enabled: true }, version: v1, reason: "f1a enable" };
+
+  const dry = await AdminService.updateSource(agent, sourceId, payload, { dryRun: true }) as { approval?: { approvalId: string } };
+  const approvalId = dry.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, approvalId, "approved", "Approve F1a");
+
+  // Simulate concurrent version drift so updateSource throws Conflict inside execute(tx)
+  const [drifted] = await sql<Array<{ updated_at: Date }>>`
+    UPDATE sources SET updated_at = updated_at + interval '5 seconds' WHERE id = ${sourceId} RETURNING updated_at
+  `;
+  assert.notEqual(new Date(drifted!.updated_at).toISOString(), v1);
+
+  await assert.rejects(
+    () => AdminService.updateSource(agent, sourceId, payload, { approvalId }),
+    Conflict,
+  );
+
+  const [aprAfterFail] = await sql<Array<{ status: string; used_at: Date | null }>>`
+    SELECT status, used_at FROM admin_approvals WHERE id = ${approvalId}
+  `;
+  assert.equal(aprAfterFail?.status, "approved");
+  assert.equal(aprAfterFail?.used_at, null);
+
+  const confirmedLogs = await sql<Array<{ id: number }>>`
+    SELECT id FROM audit_log WHERE approval_ref = ${approvalId} AND action = 'sources.update.confirmed'
+  `;
+  assert.equal(confirmedLogs.length, 0);
+
+  // Restore original version and verify the exact same approval_id is still usable on valid retry
+  await sql`UPDATE sources SET updated_at = ${v1}::timestamptz WHERE id = ${sourceId}`;
+  await AdminService.updateSource(agent, sourceId, payload, { approvalId });
+
+  const [aprAfterRetry] = await sql<Array<{ used_at: Date | null }>>`
+    SELECT used_at FROM admin_approvals WHERE id = ${approvalId}
+  `;
+  assert.ok(aprAfterRetry?.used_at instanceof Date);
+  const confirmedAfterRetry = await sql<Array<{ id: number }>>`
+    SELECT id FROM audit_log WHERE approval_ref = ${approvalId} AND action = 'sources.update.confirmed'
+  `;
+  assert.equal(confirmedAfterRetry.length, 1);
+});
+
+test("F1b: Audit/idempotency write failure after domain mutation rolls back source name and approval used_at", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-f1b",
+    scopes: ["sources:read", "sources:draft", "sources:write", "approvals:read"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  const sourceId = `test-f1b-${Date.now()}`;
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "F1b Original Name",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${sourceId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+    enabled: false,
+  });
+
+  const detail = await AdminService.sourceDetail(agent, sourceId);
+  const version = new Date(detail!.source.updated_at).toISOString();
+  const payload = { patch: { name: "F1b Mutated Should Rollback" }, version, reason: "f1b rollback" };
+
+  const dry = await AdminService.updateSource(agent, sourceId, payload, { dryRun: true }) as { approval?: { approvalId: string } };
+  const approvalId = dry.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, approvalId, "approved", "Approve F1b");
+
+  const subject = `source:${sourceId}`;
+  const paramsHash = computeParamsHash("sources.update", subject, [sourceId], payload);
+  const idemKey = `f1b-idem-${Date.now()}`;
+
+  await assert.rejects(async () => {
+    await withIdempotency(agent.actor, "sources.update", idemKey, paramsHash, async (tx) => {
+      await consumeApproval(approvalId, agent, {
+        action: "sources.update",
+        subject,
+        targetIds: [sourceId],
+        payload,
+      }, tx);
+      const updated = await updateSource(sourceId, payload, agent.actor, tx);
+      assert.equal(updated?.name, "F1b Mutated Should Rollback");
+      // Force audit_log failure (NULL actor violates NOT NULL) after domain mutation & consumeApproval
+      await audit(null as unknown as string, "sources.update.confirmed", subject, "forced fail", null, { approvalId }, { db: tx });
+      return updated;
+    });
+  });
+
+  const [srcRow] = await sql<Array<{ name: string }>>`SELECT name FROM sources WHERE id = ${sourceId}`;
+  assert.equal(srcRow?.name, "F1b Original Name");
+
+  const [aprRow] = await sql<Array<{ status: string; used_at: Date | null }>>`
+    SELECT status, used_at FROM admin_approvals WHERE id = ${approvalId}
+  `;
+  assert.equal(aprRow?.status, "approved");
+  assert.equal(aprRow?.used_at, null);
+
+  const [idemRow] = await sql<Array<{ idempotency_key: string }>>`
+    SELECT idempotency_key FROM admin_idempotency_keys WHERE actor = ${agent.actor} AND idempotency_key = ${idemKey}
+  `;
+  assert.equal(idemRow, undefined);
+});
+
+test("F1c: Concurrent consumption of same approval_id allows exactly 1 success and 1 failure", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-f1c",
+    scopes: ["sources:read", "sources:draft", "sources:write", "approvals:read"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  const sourceId = `test-f1c-${Date.now()}`;
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "F1c Concurrent Source",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${sourceId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+    enabled: false,
+  });
+
+  const detail = await AdminService.sourceDetail(agent, sourceId);
+  const version = new Date(detail!.source.updated_at).toISOString();
+  const payload = { patch: { enabled: true }, version, reason: "f1c concurrent" };
+
+  const dry = await AdminService.updateSource(agent, sourceId, payload, { dryRun: true }) as { approval?: { approvalId: string } };
+  const approvalId = dry.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, approvalId, "approved", "Approve F1c");
+
+  const settled = await Promise.allSettled([
+    AdminService.updateSource(agent, sourceId, payload, { approvalId }),
+    AdminService.updateSource(agent, sourceId, payload, { approvalId }),
+  ]);
+
+  const fulfilled = settled.filter((r) => r.status === "fulfilled");
+  const rejected = settled.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+  assert.equal(fulfilled.length, 1);
+  assert.equal(rejected.length, 1);
+  assert.ok(rejected[0]!.reason instanceof Conflict);
+
+  const [aprRow] = await sql<Array<{ used_at: Date | null }>>`
+    SELECT used_at FROM admin_approvals WHERE id = ${approvalId}
+  `;
+  assert.ok(aprRow?.used_at instanceof Date);
+});
+
+test("withIdempotency afterCommit gating & concurrent retry serialization", async () => {
+  // 1. Without idempotencyKey: afterCommit runs once on commit
+  let noKeyAfterCommit = 0;
+  const resNoKey = await withIdempotency(
+    "agent:idem-test",
+    "test.after_commit",
+    undefined,
+    "hash-nokey",
+    async () => ({ ok: true, n: 1 }),
+    { afterCommit: () => { noKeyAfterCommit += 1; } },
+  );
+  assert.deepEqual(resNoKey, { ok: true, n: 1 });
+  assert.equal(noKeyAfterCommit, 1);
+
+  // 2. With idempotencyKey: afterCommit runs on first commit, skipped on replay
+  const key = `idem-ac-${Date.now()}`;
+  let withKeyExec = 0;
+  let withKeyAfterCommit = 0;
+  const first = await withIdempotency(
+    "agent:idem-test",
+    "test.after_commit",
+    key,
+    "hash-1",
+    async () => { withKeyExec += 1; return { ok: true, seq: withKeyExec }; },
+    { afterCommit: () => { withKeyAfterCommit += 1; } },
+  );
+  const replay = await withIdempotency(
+    "agent:idem-test",
+    "test.after_commit",
+    key,
+    "hash-1",
+    async () => { withKeyExec += 1; return { ok: true, seq: withKeyExec }; },
+    { afterCommit: () => { withKeyAfterCommit += 1; } },
+  );
+  assert.deepEqual(first, { ok: true, seq: 1 });
+  assert.deepEqual(replay, { ok: true, seq: 1 });
+  assert.equal(withKeyExec, 1);
+  assert.equal(withKeyAfterCommit, 1);
+
+  // 3. Rollback skips afterCommit
+  let rollbackAfterCommit = 0;
+  await assert.rejects(
+    () => withIdempotency(
+      "agent:idem-test",
+      "test.after_commit",
+      `idem-rb-${Date.now()}`,
+      "hash-rb",
+      async () => { throw new Error("boom"); },
+      { afterCommit: () => { rollbackAfterCommit += 1; } },
+    ),
+    /boom/,
+  );
+  assert.equal(rollbackAfterCommit, 0);
+
+  // 4. Concurrent idempotent retries serialize on advisory lock and return cached response without Conflict
+  const concKey = `idem-conc-${Date.now()}`;
+  let concExec = 0;
+  let concAfterCommit = 0;
+  const [c1, c2] = await Promise.all([
+    withIdempotency(
+      "agent:idem-test",
+      "test.after_commit",
+      concKey,
+      "hash-conc",
+      async (tx) => {
+        concExec += 1;
+        await tx`SELECT pg_sleep(0.05)`;
+        return { ok: true, exec: concExec };
+      },
+      { afterCommit: () => { concAfterCommit += 1; } },
+    ),
+    withIdempotency(
+      "agent:idem-test",
+      "test.after_commit",
+      concKey,
+      "hash-conc",
+      async () => {
+        concExec += 1;
+        return { ok: true, exec: concExec };
+      },
+      { afterCommit: () => { concAfterCommit += 1; } },
+    ),
+  ]);
+  assert.equal(concExec, 1);
+  assert.equal(concAfterCommit, 1);
+  assert.deepEqual(c1, c2);
+
+  // 5. afterCommit error is logged and swallowed so committed DB work does not return 500
+  const errKey = `idem-ac-err-${Date.now()}`;
+  const resErr = await withIdempotency(
+    "agent:idem-test",
+    "test.after_commit",
+    errKey,
+    "hash-err",
+    async () => ({ committed: true }),
+    { afterCommit: () => { throw new Error("post-commit cache failure"); } },
+  );
+  assert.deepEqual(resErr, { committed: true });
+});
+
+test("AdminService.requeueFailed enforces maxItems limit", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-requeue",
+    scopes: ["ops:recover", "sources:draft"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  const suffix = Date.now();
+  const sourceId = `test-req-src-${suffix}`;
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "Requeue Test Source",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${sourceId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+    enabled: false,
+  });
+
+  const errGroup = "test-requeue-group";
+  for (let i = 0; i < 12; i++) {
+    const aid = `req-${suffix}-${i}`;
+    await sql`
+      INSERT INTO articles (id, source_id, identity_key, url, title, discovered_at, timeline_at, processing_state, processing_error)
+      VALUES (${aid}, ${sourceId}, ${aid}, ${`https://example.com/${aid}`}, ${aid}, now(), now(), 'failed', ${errGroup})
+    `;
+  }
+
+  // > 10 is L3 human-only for agents
+  await assert.rejects(
+    () => AdminService.requeueFailed(agent, { group: errGroup, reason: "too many", maxItems: 11 }),
+    ForbiddenError,
+  );
+
+  // maxItems: 3 requeues at most 3 articles
+  const dry = await AdminService.requeueFailed(agent, { group: errGroup, reason: "requeue 3", maxItems: 3 }, { dryRun: true }) as { approval?: { approvalId: string } };
+  const approvalId = dry.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, approvalId, "approved", "Approve requeue 3");
+
+  const res = await AdminService.requeueFailed(agent, { group: errGroup, reason: "requeue 3", maxItems: 3 }, { approvalId }) as { requeued: number };
+  assert.equal(res.requeued, 3);
+
+  const [counts] = await sql<Array<{ failed: number; queued: number }>>`
+    SELECT count(*) FILTER (WHERE processing_state = 'failed')::int AS failed,
+           count(*) FILTER (WHERE processing_state = 'new')::int AS queued
+    FROM articles WHERE source_id = ${sourceId}
+  `;
+  assert.equal(counts?.failed, 9);
+  assert.equal(counts?.queued, 3);
+});
+
+test("Non-sources.update L2 withTx paths: switchModel & setVisibility", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-l2-paths",
+    scopes: ["models:read", "models:write", "content:read", "content:write", "sources:draft"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+
+  // 1. switchModel: L2 execute + afterCommit cache invalidation + rollback on invalid model
+  const switchPayload = { capability: "prefilter", model: "default", reason: "l2 switch test" };
+  const dryModel = await AdminService.switchModel(agent, "prefilter", "default", "l2 switch test", { dryRun: true }) as { approval?: { approvalId: string } };
+  const modelAprId = dryModel.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, modelAprId, "approved", "Approve switchModel");
+
+  await AdminService.switchModel(agent, switchPayload.capability, switchPayload.model, switchPayload.reason, { approvalId: modelAprId });
+  const sourcesAfterSwitch = await modelSources();
+  assert.equal(sourcesAfterSwitch.prefilter?.source, "admin");
+  assert.equal(sourcesAfterSwitch.prefilter?.model, "default");
+
+  // Rollback: unknown model inside execute(tx) does not burn approval
+  const badDry = await AdminService.switchModel(agent, "prefilter", "nonexistent-model-xyz", "bad switch", { dryRun: true }) as { approval?: { approvalId: string } };
+  const badAprId = badDry.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, badAprId, "approved", "Approve bad switch");
+  await assert.rejects(
+    () => AdminService.switchModel(agent, "prefilter", "nonexistent-model-xyz", "bad switch", { approvalId: badAprId }),
+    /unknown model/,
+  );
+  const [badAprRow] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${badAprId}`;
+  assert.equal(badAprRow?.used_at, null);
+
+  // Restore prefilter to env/default
+  await AdminService.switchModel(HUMAN, "prefilter", null, "cleanup switch test");
+
+  // 2. setVisibility: L2 execution + rollback on stale version
+  const suffix = Date.now();
+  const sourceId = `test-vis-src-${suffix}`;
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "Visibility Test Source",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${sourceId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+    enabled: false,
+  });
+  const articleId = `vis-art-${suffix}`;
+  await sql`
+    INSERT INTO articles (id, source_id, identity_key, url, title, discovered_at, timeline_at)
+    VALUES (${articleId}, ${sourceId}, ${articleId}, ${`https://example.com/${articleId}`}, 'Visibility Test', now(), now())
+  `;
+  await sql`
+    INSERT INTO publications (article_id, title, source_id, channel, url, discovered_at, timeline_at, sort_at, eligible, selected, visible_after, visibility, score)
+    VALUES (${articleId}, 'Visibility Test', ${sourceId}, 'news', ${`https://example.com/${articleId}`}, now(), now(), now(), true, true, now(), 'public', 80)
+  `;
+
+  // Stale version fails and does not burn approval
+  const staleDry = await AdminService.setVisibility(agent, articleId, { visibility: "withdrawn", reason: "stale test", version: 99 }, { dryRun: true }) as { approval?: { approvalId: string } };
+  const staleAprId = staleDry.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, staleAprId, "approved", "Approve stale test");
+  await assert.rejects(
+    () => AdminService.setVisibility(agent, articleId, { visibility: "withdrawn", reason: "stale test", version: 99 }, { approvalId: staleAprId }),
+    Conflict,
+  );
+  const [staleAprRow] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${staleAprId}`;
+  assert.equal(staleAprRow?.used_at, null);
+
+  // Valid version succeeds atomically
+  const visDry = await AdminService.setVisibility(agent, articleId, { visibility: "summary-only", reason: "valid vis test", version: 0 }, { dryRun: true }) as { approval?: { approvalId: string } };
+  const visAprId = visDry.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, visAprId, "approved", "Approve valid vis");
+  await AdminService.setVisibility(agent, articleId, { visibility: "summary-only", reason: "valid vis test", version: 0 }, { approvalId: visAprId });
+
+  const [overrideRow] = await sql<Array<{ visibility: string; version: number }>>`
+    SELECT visibility, version FROM editorial_overrides WHERE article_id = ${articleId}
+  `;
+  assert.equal(overrideRow?.visibility, "summary-only");
+  assert.equal(overrideRow?.version, 1);
+});
+
+test("AdminService.createSource scope & enabled=false default for agents", async () => {
+  const draftOnlyIssued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-draft-only",
+    scopes: ["sources:read", "sources:draft"],
+  });
+  const draftOnlyAgent = (await verifyServiceToken(draftOnlyIssued.plaintextToken))!;
+
+  const suffix = Date.now();
+  const omittedId = `test-src-omit-${suffix}`;
+  await AdminService.createSource(draftOnlyAgent, {
+    id: omittedId,
+    name: "Omitted Enabled Source",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${omittedId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+  });
+  const [row] = await sql<Array<{ enabled: boolean }>>`SELECT enabled FROM sources WHERE id = ${omittedId}`;
+  assert.equal(row?.enabled, false);
+
+  // enabled: true without sources:write must fail with ForbiddenError
+  await assert.rejects(
+    () => AdminService.createSource(draftOnlyAgent, {
+      id: `test-src-en-forbid-${suffix}`,
+      name: "Forbidden Enabled Source",
+      kind: "rss",
+      config: { feedUrl: `https://example.com/forbid-${suffix}.xml` },
+      tier: "T2",
+      participation_mode: "editorial",
+      interval_minutes: 60,
+      enabled: true,
+    }, { dryRun: true }),
+    ForbiddenError,
+  );
+
+  // With sources:write, enabled: true goes through L2 and creates enabled source
+  const writeIssued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-src-write",
+    scopes: ["sources:read", "sources:draft", "sources:write"],
+  });
+  const writeAgent = (await verifyServiceToken(writeIssued.plaintextToken))!;
+  const enabledId = `test-src-en-${suffix}`;
+  const input = {
+    id: enabledId,
+    name: "Approved Enabled Source",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${enabledId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+    enabled: true,
+    reason: "create enabled source",
+  };
+  const dry = await AdminService.createSource(writeAgent, input, { dryRun: true }) as { approval?: { approvalId: string } };
+  const aprId = dry.approval!.approvalId;
+  await AdminService.decideApproval(HUMAN, aprId, "approved", "Approve enabled source");
+  await AdminService.createSource(writeAgent, input, { approvalId: aprId });
+  const [enRow] = await sql<Array<{ enabled: boolean }>>`SELECT enabled FROM sources WHERE id = ${enabledId}`;
+  assert.equal(enRow?.enabled, true);
+});
+
+test("AdminService.requeueFailed rejects NaN, 0, negative, and non-integer maxItems", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-requeue-guard",
+    scopes: ["ops:recover"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  for (const bad of [Number.NaN, 0, -1, 1.5]) {
+    await assert.rejects(
+      () => AdminService.requeueFailed(agent, { group: null, reason: "bad maxItems", maxItems: bad }),
+      ValidationError,
+    );
+  }
+});
+
+test("AdminService.fetchNow cooldown, missing source null, and idempotent retry within 60s", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-fetch-now",
+    scopes: ["sources:read", "sources:draft", "sources:run"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  const suffix = Date.now();
+
+  // 1. Missing source returns null and does NOT set cooldown
+  const missingId = `missing-fetch-${suffix}`;
+  const dryMiss1 = await AdminService.fetchNow(agent, missingId, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, dryMiss1.approval!.approvalId, "approved", "Fetch missing 1");
+  const missRes1 = await AdminService.fetchNow(agent, missingId, { approvalId: dryMiss1.approval!.approvalId });
+  assert.equal(missRes1, null);
+
+  const dryMiss2 = await AdminService.fetchNow(agent, missingId, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, dryMiss2.approval!.approvalId, "approved", "Fetch missing 2");
+  const missRes2 = await AdminService.fetchNow(agent, missingId, { approvalId: dryMiss2.approval!.approvalId });
+  assert.equal(missRes2, null);
+
+  // 2. Existing source: unapproved call (rollback) does NOT set cooldown; approved call sets cooldown;
+  //    idempotent retry within 60s returns cached response; fresh call within 60s hits ValidationError cooldown.
+  const sourceId = `test-fetch-src-${suffix}`;
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "FetchNow Test Source",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${sourceId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+  });
+
+  await assert.rejects(
+    () => AdminService.fetchNow(agent, sourceId, { approvalId: "apr_nonexistent" }),
+    ApprovalRequiredError,
+  );
+
+  const idemKey = `fetch-idem-${suffix}`;
+  const dryOk = await AdminService.fetchNow(agent, sourceId, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, dryOk.approval!.approvalId, "approved", "Approve fetch");
+  const firstRes = await AdminService.fetchNow(agent, sourceId, { approvalId: dryOk.approval!.approvalId, idempotencyKey: idemKey });
+  assert.ok(firstRes && "jobId" in firstRes);
+
+  // Idempotent retry within 60s must return cached response instead of failing cooldown
+  const dryRetry = await AdminService.fetchNow(agent, sourceId, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, dryRetry.approval!.approvalId, "approved", "Unused retry approval");
+  const cachedRes = await AdminService.fetchNow(agent, sourceId, { approvalId: dryRetry.approval!.approvalId, idempotencyKey: idemKey });
+  assert.deepEqual(cachedRes, firstRes);
+
+  // Fresh non-idempotent call within 60s must fail with ValidationError cooldown and NOT burn dryRetry's approval
+  await assert.rejects(
+    () => AdminService.fetchNow(agent, sourceId, { approvalId: dryRetry.approval!.approvalId }),
+    ValidationError,
+  );
+  const [unusedApr] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${dryRetry.approval!.approvalId}`;
+  assert.equal(unusedApr?.used_at, null);
+});
+
+test("AdminService.rerunContent: unapproved presentation skips HTTP, preview skips approval, group afterCommit", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-rerun-test",
+    scopes: ["content:read", "content:rerun", "sources:draft"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  const suffix = Date.now();
+  let httpHits = 0;
+  const server = http.createServer((req, res) => {
+    httpHits += 1;
+    if (req.url?.endsWith(".xml")) {
+      res.writeHead(200, { "content-type": "application/rss+xml" });
+      res.end(`<rss version="2.0"><channel><title>T</title><item><guid>id-${suffix}</guid><title>Rerun Test</title><link>http://127.0.0.1/art</link><description>Hello</description></item></channel></rss>`);
+      return;
+    }
+    res.writeHead(200, { "content-type": "text/html" });
+    res.end("<html><body><p>Hello</p></body></html>");
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const port = (server.address() as { port: number }).port;
+  const baseUrl = `http://127.0.0.1:${port}`;
+
+  const sourceId = `test-rerun-src-${suffix}`;
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "Rerun Test Source",
+    kind: "rss",
+    config: { feedUrl: `${baseUrl}/${sourceId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+  });
+  const articleId = `rerun-art-${suffix}`;
+  const articleUrl = `${baseUrl}/${articleId}`;
+  await sql`
+    INSERT INTO articles (id, source_id, identity_key, url, title, discovered_at, timeline_at)
+    VALUES (${articleId}, ${sourceId}, ${`id-${suffix}`}, ${articleUrl}, 'Rerun Test', now(), now())
+  `;
+
+  const prevAllowPrivate = config.allowPrivateNetworkFetch;
+  config.allowPrivateNetworkFetch = true;
+  try {
+    // 1. Unapproved presentation call must fail BEFORE any outbound HTTP
+    await assert.rejects(
+      () => AdminService.rerunContent(agent, articleId, "presentation", `req-unapp-${suffix}`, { version: "a".repeat(64) }),
+      ApprovalRequiredError,
+    );
+    assert.equal(httpHits, 0);
+
+    // 2. preview: true is L1 and must NOT burn an approval
+    const dryPres = await AdminService.rerunContent(agent, articleId, "presentation", `req-prev-${suffix}`, { version: "a".repeat(64) }, { dryRun: true }) as { approval?: { approvalId: string } };
+    const presAprId = dryPres.approval!.approvalId;
+    await AdminService.decideApproval(HUMAN, presAprId, "approved", "Approve presentation");
+
+    const previewRes = await AdminService.rerunContent(agent, articleId, "presentation", `req-prev-${suffix}`, { preview: true }, { approvalId: presAprId });
+    assert.ok(previewRes && "version" in previewRes);
+    assert.ok(httpHits > 0);
+    const [aprAfterPreview] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${presAprId}`;
+    assert.equal(aprAfterPreview?.used_at, null);
+  } finally {
+    config.allowPrivateNetworkFetch = prevAllowPrivate;
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+
+  // 3. group rerun: rollback on invalid requestId does not burn approval; valid commit succeeds
+  const badGroupDry = await AdminService.rerunContent(agent, articleId, "group", "bad", {}, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, badGroupDry.approval!.approvalId, "approved", "Approve bad group");
+  await assert.rejects(
+    () => AdminService.rerunContent(agent, articleId, "group", "bad", {}, { approvalId: badGroupDry.approval!.approvalId }),
+  );
+  const [badGroupApr] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${badGroupDry.approval!.approvalId}`;
+  assert.equal(badGroupApr?.used_at, null);
+
+  const okReqId = `req-grp-ok-${suffix}`;
+  const okGroupDry = await AdminService.rerunContent(agent, articleId, "group", okReqId, {}, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, okGroupDry.approval!.approvalId, "approved", "Approve ok group");
+  const grpRes = await AdminService.rerunContent(agent, articleId, "group", okReqId, {}, { approvalId: okGroupDry.approval!.approvalId }) as { jobId: string | null };
+  assert.ok(grpRes && "jobId" in grpRes);
+});
+
+test("L2 withTx + rollback coverage: detachFromFact, releaseReceipt, mergeStories, updateFeedback, setSeoIndexed, overrideFields", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-l2-six",
+    scopes: ["content:write", "ops:recover", "feedback:write", "sources:draft"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  const suffix = Date.now();
+  const sourceId = `test-six-src-${suffix}`;
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "Six L2 Test Source",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${sourceId}.xml` },
+    tier: "T2",
+    participation_mode: "editorial",
+    interval_minutes: 60,
+  });
+
+  const articleId = `six-art-${suffix}`;
+  await sql`
+    INSERT INTO articles (id, source_id, identity_key, url, title, discovered_at, timeline_at)
+    VALUES (${articleId}, ${sourceId}, ${articleId}, ${`https://example.com/${articleId}`}, 'Six L2 Test', now(), now())
+  `;
+  await sql`
+    INSERT INTO publications (article_id, title, source_id, channel, url, discovered_at, timeline_at, sort_at, eligible, selected, visible_after, visibility, score)
+    VALUES (${articleId}, 'Six L2 Test', ${sourceId}, 'news', ${`https://example.com/${articleId}`}, now(), now(), now(), true, true, now(), 'public', 80)
+  `;
+
+  // 1. detachFromFact: rollback on missing article FK + commit on valid article
+  const detBadDry = await AdminService.detachFromFact(agent, `missing-art-${suffix}`, "rollback detach", { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, detBadDry.approval!.approvalId, "approved", "Approve bad detach");
+  await assert.rejects(
+    () => AdminService.detachFromFact(agent, `missing-art-${suffix}`, "rollback detach", { approvalId: detBadDry.approval!.approvalId }),
+  );
+  const [detBadApr] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${detBadDry.approval!.approvalId}`;
+  assert.equal(detBadApr?.used_at, null);
+
+  const detOkDry = await AdminService.detachFromFact(agent, articleId, "valid detach", { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, detOkDry.approval!.approvalId, "approved", "Approve ok detach");
+  const detRes = await AdminService.detachFromFact(agent, articleId, "valid detach", { approvalId: detOkDry.approval!.approvalId }) as { detached: number };
+  assert.equal(detRes.detached, 0);
+
+  // 2. releaseReceipt: rollback on non-unknown receipt + commit on unknown unbilled receipt
+  const [recCompleted] = await sql<Array<{ id: number }>>`
+    INSERT INTO receipts (logical_key, service, model, purpose, subject, status, usage, cost)
+    VALUES (${`lk-c-${suffix}`}, 'openai', 'gpt-4o-mini', 'analyze', ${`art:${articleId}:s`}, 'completed', NULL, NULL)
+    RETURNING id
+  `;
+  const recBadDry = await AdminService.releaseReceipt(agent, recCompleted!.id, "bad release", { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, recBadDry.approval!.approvalId, "approved", "Approve bad release");
+  await assert.rejects(
+    () => AdminService.releaseReceipt(agent, recCompleted!.id, "bad release", { approvalId: recBadDry.approval!.approvalId }),
+    Conflict,
+  );
+  const [recBadApr] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${recBadDry.approval!.approvalId}`;
+  assert.equal(recBadApr?.used_at, null);
+
+  const [recUnknown] = await sql<Array<{ id: number }>>`
+    INSERT INTO receipts (logical_key, service, model, purpose, subject, status, usage, cost)
+    VALUES (${`lk-u-${suffix}`}, 'openai', 'gpt-4o-mini', 'analyze', ${`art:${articleId}:u`}, 'unknown', NULL, NULL)
+    RETURNING id
+  `;
+  const recOkDry = await AdminService.releaseReceipt(agent, recUnknown!.id, "ok release", { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, recOkDry.approval!.approvalId, "approved", "Approve ok release");
+  const recRes = await AdminService.releaseReceipt(agent, recUnknown!.id, "ok release", { approvalId: recOkDry.approval!.approvalId }) as { status: string };
+  assert.equal(recRes.status, "failed");
+
+  // 3. mergeStories: rollback on self-merge + commit on two distinct stories
+  const [s1] = await sql<Array<{ id: number }>>`
+    INSERT INTO stories (public_id, title, digest, first_report_at, latest_at) VALUES (gen_random_uuid(), 'Story 1', 'D1', now(), now()) RETURNING id
+  `;
+  const [s2] = await sql<Array<{ id: number }>>`
+    INSERT INTO stories (public_id, title, digest, first_report_at, latest_at) VALUES (gen_random_uuid(), 'Story 2', 'D2', now(), now()) RETURNING id
+  `;
+  const mergeBadDry = await AdminService.mergeStories(agent, s1!.id, s1!.id, "self merge", { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, mergeBadDry.approval!.approvalId, "approved", "Approve self merge");
+  await assert.rejects(
+    () => AdminService.mergeStories(agent, s1!.id, s1!.id, "self merge", { approvalId: mergeBadDry.approval!.approvalId }),
+  );
+  const [mergeBadApr] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${mergeBadDry.approval!.approvalId}`;
+  assert.equal(mergeBadApr?.used_at, null);
+
+  const mergeOkDry = await AdminService.mergeStories(agent, s1!.id, s2!.id, "valid merge", { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, mergeOkDry.approval!.approvalId, "approved", "Approve ok merge");
+  await AdminService.mergeStories(agent, s1!.id, s2!.id, "valid merge", { approvalId: mergeOkDry.approval!.approvalId });
+  const [mergedRow] = await sql<Array<{ merged_into: number | null }>>`SELECT merged_into FROM stories WHERE id = ${s1!.id}`;
+  assert.equal(mergedRow?.merged_into, s2!.id);
+
+  // 4. updateFeedback: rollback on stale version + commit on matching version
+  const [fb] = await sql<Array<{ id: number; updated_at: Date }>>`
+    INSERT INTO feedback (content, source_hash, status) VALUES ('Test feedback', ${`sh-${suffix}`}, 'new') RETURNING id, updated_at
+  `;
+  const fbVersion = new Date(fb!.updated_at).toISOString();
+  const fbBadDry = await AdminService.updateFeedback(agent, fb!.id, { status: "triaged", version: "1999-01-01T00:00:00.000Z" }, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, fbBadDry.approval!.approvalId, "approved", "Approve stale fb");
+  await assert.rejects(
+    () => AdminService.updateFeedback(agent, fb!.id, { status: "triaged", version: "1999-01-01T00:00:00.000Z" }, { approvalId: fbBadDry.approval!.approvalId }),
+    Conflict,
+  );
+  const [fbBadApr] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${fbBadDry.approval!.approvalId}`;
+  assert.equal(fbBadApr?.used_at, null);
+
+  const fbOkDry = await AdminService.updateFeedback(agent, fb!.id, { status: "triaged", version: fbVersion }, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, fbOkDry.approval!.approvalId, "approved", "Approve ok fb");
+  const fbUpdated = await AdminService.updateFeedback(agent, fb!.id, { status: "triaged", version: fbVersion }, { approvalId: fbOkDry.approval!.approvalId }) as { status: string };
+  assert.equal(fbUpdated.status, "triaged");
+
+  // 5. setSeoIndexed: rollback on empty reason + commit on valid reason
+  const seoBadDry = await AdminService.setSeoIndexed(agent, articleId, { indexed: true, reason: "   " }, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, seoBadDry.approval!.approvalId, "approved", "Approve bad seo");
+  await assert.rejects(
+    () => AdminService.setSeoIndexed(agent, articleId, { indexed: true, reason: "   " }, { approvalId: seoBadDry.approval!.approvalId }),
+  );
+  const [seoBadApr] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${seoBadDry.approval!.approvalId}`;
+  assert.equal(seoBadApr?.used_at, null);
+
+  const seoOkDry = await AdminService.setSeoIndexed(agent, articleId, { indexed: true, reason: "index article" }, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, seoOkDry.approval!.approvalId, "approved", "Approve ok seo");
+  await AdminService.setSeoIndexed(agent, articleId, { indexed: true, reason: "index article" }, { approvalId: seoOkDry.approval!.approvalId });
+  const [pubSeo] = await sql<Array<{ seo_indexed_at: Date | null; seo_excluded_at: Date | null }>>`
+    SELECT seo_indexed_at, seo_excluded_at FROM publications WHERE article_id = ${articleId}
+  `;
+  assert.ok(pubSeo?.seo_indexed_at instanceof Date);
+  assert.equal(pubSeo?.seo_excluded_at, null);
+
+  // 6. overrideFields: rollback on stale version + commit on version 0
+  const ovBadDry = await AdminService.overrideFields(agent, articleId, { fields: { title: "Bad" }, reason: "stale", version: 99 }, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, ovBadDry.approval!.approvalId, "approved", "Approve stale ov");
+  await assert.rejects(
+    () => AdminService.overrideFields(agent, articleId, { fields: { title: "Bad" }, reason: "stale", version: 99 }, { approvalId: ovBadDry.approval!.approvalId }),
+    Conflict,
+  );
+  const [ovBadApr] = await sql<Array<{ used_at: Date | null }>>`SELECT used_at FROM admin_approvals WHERE id = ${ovBadDry.approval!.approvalId}`;
+  assert.equal(ovBadApr?.used_at, null);
+
+  const ovOkDry = await AdminService.overrideFields(agent, articleId, { fields: { title: "Overridden Title" }, reason: "fix title", version: 0 }, { dryRun: true }) as { approval?: { approvalId: string } };
+  await AdminService.decideApproval(HUMAN, ovOkDry.approval!.approvalId, "approved", "Approve ok ov");
+  await AdminService.overrideFields(agent, articleId, { fields: { title: "Overridden Title" }, reason: "fix title", version: 0 }, { approvalId: ovOkDry.approval!.approvalId });
+  const [ovRow] = await sql<Array<{ fields: { title?: string }; version: number }>>`SELECT fields, version FROM editorial_overrides WHERE article_id = ${articleId}`;
+  assert.equal(ovRow?.fields?.title, "Overridden Title");
+  assert.equal(ovRow?.version, 1);
 });

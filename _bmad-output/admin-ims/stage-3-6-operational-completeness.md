@@ -64,7 +64,7 @@ node scripts/stage36-validate.mjs
 | Category | Runtime / Transport | Status | Evidence / Blocker |
 |---|---|---|---|
 | **MCP SDK Client (Protocol Validation)** | `@modelcontextprotocol/client` (`StreamableHTTPClientTransport` & `StdioClientTransport` via `scripts/admin-mcp-bridge.ts`) | **PASS** | Verified in Stage 3 & Stage 3.5 (`stage3-agent-validation.test.ts` 4/4, `stage35-validate.mjs` 35/35) |
-| **Live LLM-Driven AI-Agent Runtime Turn** | `codex-cli 0.172.0` (`--oss --local-provider ollama`, `qwen2.5:7b-instruct` in disposable `ollama/ollama:latest` with `s2_ollama` `:ro`, `ctx=16384`) | **PASS** | Closed in `stage-3-6-phase-c-agent-runtime-validation.md` (`node scripts/stage36-phase-c-agent.mjs`, `13/13 PASS` across Streamable HTTP & `stdio` bridge). |
+| **Live LLM-Driven AI-Agent Runtime Turn** | `codex-cli 0.172.0` (`--oss --local-provider ollama`, `qwen2.5:7b-instruct` in disposable `ollama/ollama:latest` with `s2_ollama` `:ro`, `ctx=16384`) | **PASS** | Closed in `stage-3-6-phase-c-agent-runtime-validation.md` (`node scripts/stage36-phase-c-agent.mjs`, `13/13 PASS` across Streamable HTTP & `stdio` bridge) and hardened in `E-S3.6-H` (`F1–F5` + `50/50` PG17). |
 
 ---
 

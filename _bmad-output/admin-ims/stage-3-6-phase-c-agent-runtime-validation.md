@@ -97,3 +97,27 @@ This closure was executed strictly under **BMAD**:
 cd AIHOT-productization
 node scripts/stage36-phase-c-agent.mjs
 ```
+
+---
+
+## 8. Stage 3.6 Phase C Hardening (`E-S3.6-H`, post-`8f12155`) — PASS
+
+Following the initial Phase C PASS (`8f12155`), a dedicated **BMAD Hardening Cycle** resolved Findings **F1–F5** and all review findings through full BMAD workflows (**Mary**, **Winston**, **John**, **Sofia**, **Amelia**, **Murat**, and independent **BMAD Code Review**):
+
+### Completed Hardening Stories
+- **`S3.6-H1` (F1 Core L2 Atomicity):** Added `withTx(db, fn)` in `packages/backend/src/db.ts`, updated `withIdempotency` in `packages/backend/src/admin/approvals.ts` (advisory lock serialization + `afterCommit` error isolation), and refactored `AdminService.runL2` (`packages/backend/src/admin/service.ts`) so `consumeApproval`, `spec.execute(tx)`, `audit(..., { db: tx })`, and `admin_idempotency_keys` execute atomically inside one `tx`, with `preExecute` validation and `afterCommit` gating.
+- **`S3.6-H2` (Thread `tx` Across All 13 L2 Chains):** Threaded `db: Db = sql` and `withTx` across `sources.ts`, `collect.ts`, `runs.ts`, `jobs/content.ts` (including `maxItems` limit enforcement), `operations/recover.ts`, `editorial/models.ts`, `admin/models.ts`, `admin/content.ts` (splitting `preparePresentationRefresh` outbound HTTP outside `tx` and bypassing `runL2` on `preview: true`), `events/corrections.ts` (`republishTx` + post-commit `invalidateDetach`/`invalidateRegroup`), `events/merge.ts`, and `admin/feedback.ts`.
+- **`S3.6-H3` (F2–F5 + `stdio` 2026-07-28 Protocol Fix):** Hardened `scripts/stage36-phase-c-agent.mjs` (explicit `turn2b`/`turn2c` tool-call & denial assertions, `admin_approvals.used_at` + `audit_log` `count === 1` checks, idempotent `cleanupPromise` on `finally`/`SIGINT`/`SIGTERM`, removed duplicate assertion) and updated `scripts/admin-mcp-bridge.ts` to forward `MCP-Protocol-Version`, `Mcp-Method`, and `Mcp-Name` headers for MCP `2026-07-28` envelopes.
+- **`S3.6-H4` (QA & Review):** Added `F1a`–`F1c` atomicity/rollback/concurrency tests and full L2 coverage in `tests/admin-msp.test.ts`.
+
+### Hardening Verification Results (after final edit)
+- `node scripts/stage36-phase-c-agent.mjs` — **PASS** (`13/13`, exit `0`, duration `42m03s`, both Streamable HTTP and `stdio` bridge via `codex-cli 0.172.0` + `qwen2.5:7b-instruct`)
+- `node scripts/check-migrations.ts` — **PASS**
+- `npm run typecheck` — **PASS** (all 7 targets)
+- `npm run test:i18n` — **PASS** (`13/13`)
+- `npm run test:standalone` — **PASS** (`416` pass, `0` fail, `6` skipped)
+- `tests/architecture.test.ts` — **PASS** (`4/4`)
+- `npm run build -w @aihot/web && npx playwright test tests/e2e/responsive-i18n-branding.spec.ts` — **PASS** (`4/4`)
+- Disposable PG17 7-suite integration (`admin-msp.test.ts`, `stage3-agent-validation.test.ts`, `admin-ops.test.ts`, `admin-corrections.test.ts`, `admin-session-migration.test.ts`, `admin-session-revocation.test.ts`, `private-routes.test.ts`) — **PASS** (`50/50`)
+- **Independent BMAD Code Review:** **PASS** (`0 Critical`, `0 Major`, `9 Minor`)
+

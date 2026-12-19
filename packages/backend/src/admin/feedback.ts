@@ -2,7 +2,7 @@
 // deletion on request (privacy notice: feedback material is removed once handling ends or when the sender asks).
 import type { AdminFeedback, BeforeJson } from "@aihot/contracts/admin";
 import sharp from "sharp";
-import { sql } from "../db.ts";
+import { sql, withTx, type Db } from "../db.ts";
 import { audit, Conflict } from "../audit.ts";
 import {
   deleteFeedbackScreenshotFile, feedbackEmailKey, feedbackScreenshotPath, readFeedbackScreenshotData, resetFeedbackSubmissionState,
@@ -64,12 +64,12 @@ export function feedbackIdeas() {
  * Status, kind, idea and note, against the version the admin read. Only a suggestion names an idea, so a
  * feedback reclassified as anything else leaves the pool.
  */
-export async function updateFeedback(id: number, input: { status?: string; kind?: string | null; idea?: string | null; note?: string | null; version: string }, actor: string) {
+export async function updateFeedback(id: number, input: { status?: string; kind?: string | null; idea?: string | null; note?: string | null; version: string }, actor: string, db: Db = sql) {
   if (input.status && !FEEDBACK_STATUSES.includes(input.status as FeedbackStatus)) throw new Error(`unknown status ${input.status}`);
   if (input.kind && !FEEDBACK_KINDS.includes(input.kind as FeedbackKind)) throw new Error(`unknown kind ${input.kind}`);
   const idea = input.idea === undefined ? undefined : input.idea?.trim() || null;
   if (idea && idea.length > IDEA_MAX) throw new Error(`建议名最多 ${IDEA_MAX} 字`);
-  return sql.begin(async (tx) => {
+  return withTx(db, async (tx) => {
     const [before] = await tx`SELECT id, status, kind, idea, note, updated_at FROM feedback WHERE id = ${id} FOR UPDATE`;
     if (!before) return null;
     if (new Date(before.updated_at as Date).toISOString() !== input.version) throw new Conflict("这条反馈已被修改，请刷新后再操作");

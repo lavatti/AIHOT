@@ -109,34 +109,29 @@ export async function decideApproval(
   });
 }
 
-/**
- * Verifies and atomically consumes an approved L2 request inside the caller's transaction.
- * Rejects missing, unapproved, expired, replayed, wrong-actor, or parameter-tampered requests.
- */
-export async function consumeApproval(
+type ApprovalRow = {
+  id: string;
+  requester_actor: string;
+  action: string;
+  subject: string;
+  target_ids: string[];
+  params_hash: string;
+  status: string;
+  approved_at: Date | null;
+  used_at: Date | null;
+  expires_at: Date;
+};
+
+async function verifyApprovalRow(
   approvalId: string | undefined,
+  row: ApprovalRow | undefined,
   principal: Principal,
   expected: { action: string; subject: string; targetIds: string[]; payload: unknown },
-  db: Db,
   requestId?: string,
 ): Promise<string> {
   if (!approvalId) {
     throw new ApprovalRequiredError(`L2 operation '${expected.action}' requires dry_run: true and human approval (approval_id).`);
   }
-
-  const [row] = await db<Array<{
-    id: string;
-    requester_actor: string;
-    action: string;
-    subject: string;
-    target_ids: string[];
-    params_hash: string;
-    status: string;
-    approved_at: Date | null;
-    used_at: Date | null;
-    expires_at: Date;
-  }>>`SELECT * FROM admin_approvals WHERE id = ${approvalId} FOR UPDATE`;
-
   if (!row) {
     await auditRejected(principal.actor, principal.actorType, expected.action, expected.subject, "Unknown approval_id", { approvalId }, requestId);
     throw new ApprovalRequiredError(`Unknown approval_id: ${approvalId}`);
@@ -164,12 +159,68 @@ export async function consumeApproval(
     await auditRejected(principal.actor, principal.actorType, expected.action, expected.subject, "Approval params_hash or action mismatch", { approvalId }, requestId);
     throw new ValidationError(`Approval ${approvalId} does not match the presented action or parameters (params_hash mismatch).`);
   }
+  return approvalId;
+}
+
+/**
+ * Read-only pre-flight check for an approved L2 request (used before outbound I/O outside a transaction).
+ * Does not lock or consume the approval; callers must still call `consumeApproval` inside their transaction.
+ */
+export async function validateApproval(
+  approvalId: string | undefined,
+  principal: Principal,
+  expected: { action: string; subject: string; targetIds: string[]; payload: unknown },
+  requestId?: string,
+): Promise<string> {
+  if (!approvalId) {
+    throw new ApprovalRequiredError(`L2 operation '${expected.action}' requires dry_run: true and human approval (approval_id).`);
+  }
+  const [row] = await sql<ApprovalRow[]>`SELECT * FROM admin_approvals WHERE id = ${approvalId}`;
+  return verifyApprovalRow(approvalId, row, principal, expected, requestId);
+}
+
+/**
+ * Verifies and atomically consumes an approved L2 request inside the caller's transaction.
+ * Rejects missing, unapproved, expired, replayed, wrong-actor, or parameter-tampered requests.
+ */
+export async function consumeApproval(
+  approvalId: string | undefined,
+  principal: Principal,
+  expected: { action: string; subject: string; targetIds: string[]; payload: unknown },
+  db: Db,
+  requestId?: string,
+): Promise<string> {
+  if (!approvalId) {
+    throw new ApprovalRequiredError(`L2 operation '${expected.action}' requires dry_run: true and human approval (approval_id).`);
+  }
+
+  const [row] = await db<ApprovalRow[]>`SELECT * FROM admin_approvals WHERE id = ${approvalId} FOR UPDATE`;
+  await verifyApprovalRow(approvalId, row, principal, expected, requestId);
 
   const [consumed] = await db<Array<{ id: string }>>`
     UPDATE admin_approvals SET used_at = now() WHERE id = ${approvalId} AND used_at IS NULL RETURNING id
   `;
   if (!consumed) throw new Conflict(`Approval ${approvalId} has already been used.`);
   return approvalId;
+}
+
+/** Read-only check of the idempotency cache so pre-transaction I/O can skip re-execution on replays. */
+export async function getIdempotentResponse<T>(
+  actor: string,
+  action: string,
+  idempotencyKey: string | undefined,
+  paramsHash: string,
+): Promise<{ hit: true; response: T } | { hit: false }> {
+  if (!idempotencyKey) return { hit: false };
+  const [existing] = await sql<Array<{ params_hash: string; response: T }>>`
+    SELECT params_hash, response FROM admin_idempotency_keys
+    WHERE actor = ${actor} AND action = ${action} AND idempotency_key = ${idempotencyKey} AND expires_at > now()
+  `;
+  if (!existing) return { hit: false };
+  if (existing.params_hash !== paramsHash) {
+    throw new Conflict(`Idempotency key '${idempotencyKey}' already used with different parameters.`);
+  }
+  return { hit: true, response: existing.response };
 }
 
 export async function listApprovals(status?: string): Promise<BeforeJson<AdminApproval>[]> {
@@ -181,6 +232,15 @@ export async function listApprovals(status?: string): Promise<BeforeJson<AdminAp
   `;
 }
 
+async function runAfterCommit<T>(afterCommit: ((result: T) => Promise<void> | void) | undefined, result: T): Promise<void> {
+  if (!afterCommit) return;
+  try {
+    await afterCommit(result);
+  } catch (err) {
+    console.error("[admin] afterCommit failed:", err);
+  }
+}
+
 /** Runs an idempotent mutation keyed by (actor, action, idempotency_key) with params_hash verification. */
 export async function withIdempotency<T>(
   actor: string,
@@ -188,10 +248,17 @@ export async function withIdempotency<T>(
   idempotencyKey: string | undefined,
   paramsHash: string,
   fn: (db: Db) => Promise<T>,
+  options?: { afterCommit?: (result: T) => Promise<void> | void },
 ): Promise<T> {
-  if (!idempotencyKey) return (await sql.begin(fn)) as T;
+  if (!idempotencyKey) {
+    const result = (await sql.begin(fn)) as T;
+    await runAfterCommit(options?.afterCommit, result);
+    return result;
+  }
 
-  return (await sql.begin(async (tx) => {
+  let executed = false;
+  const result = (await sql.begin(async (tx) => {
+    await tx`SELECT pg_advisory_xact_lock(hashtext(${`admin-idem:${actor}:${action}:${idempotencyKey}`}))`;
     const [existing] = await tx<Array<{ params_hash: string; response: T }>>`
       SELECT params_hash, response FROM admin_idempotency_keys
       WHERE actor = ${actor} AND action = ${action} AND idempotency_key = ${idempotencyKey} AND expires_at > now()
@@ -202,12 +269,16 @@ export async function withIdempotency<T>(
       }
       return existing.response;
     }
-    const result = await fn(tx);
+    const res = await fn(tx);
     await tx`
       INSERT INTO admin_idempotency_keys (actor, action, idempotency_key, params_hash, response, expires_at)
-      VALUES (${actor}, ${action}, ${idempotencyKey}, ${paramsHash}, ${tx.json(result as never)}, now() + interval '24 hours')
+      VALUES (${actor}, ${action}, ${idempotencyKey}, ${paramsHash}, ${tx.json(res as never)}, now() + interval '24 hours')
       ON CONFLICT (actor, action, idempotency_key) DO UPDATE SET params_hash = EXCLUDED.params_hash, response = EXCLUDED.response, expires_at = EXCLUDED.expires_at
     `;
-    return result;
+    executed = true;
+    return res;
   })) as T;
+
+  if (executed) await runAfterCommit(options?.afterCommit, result);
+  return result;
 }

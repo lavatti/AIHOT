@@ -3,23 +3,40 @@
 // written under the article's row lock, which automatic grouping takes too before it writes, and is
 // never undone by automatic grouping, retries or later revisions (only an explicit regroup).
 import { audit, Conflict } from "../audit.ts";
-import { sql, type Db, type Tx } from "../db.ts";
+import { sql, withTx, type Db, type Tx } from "../db.ts";
 import { enqueue, QUEUES } from "../jobs/queue.ts";
 import { groupingReset } from "../content/provenance.ts";
-import { publishArticle, publishArticleTx } from "../publication/publish.ts";
+import { publishArticle, publishArticleTx, republishTx } from "../publication/publish.ts";
 import { recordSignal, resetAutomatic } from "./group.ts";
 import { composeStoryDigest } from "./digest.ts";
 import { activeEditorialIndex, signalWaitingRing } from "./index.ts";
 import { mergeStoryInto } from "./merge.ts";
 import { emit } from "../modules.ts";
 
+export function invalidateDetach(id: string, facts: number[], stories: number[]): void {
+  for (const factId of facts) activeEditorialIndex.invalidateFact(Number(factId));
+  for (const storyId of stories) activeEditorialIndex.invalidateStory(Number(storyId));
+  signalWaitingRing.remove(id);
+}
+
+export function invalidateRegroup(id: string, stories: number[]): void {
+  for (const storyId of stories) activeEditorialIndex.invalidateStory(Number(storyId));
+  signalWaitingRing.remove(id);
+}
+
 /**
  * Takes an article out of its fact; it is shown on its own again and stays that way (automatic
  * grouping, retries and later revisions do not re-attach it; an explicit regroup does). Its heat
  * evidence leaves the old story, whose digest is rewritten.
  */
-export async function detachFromFact(id: string, reason: string, actor: string) {
-  const { facts, stories } = await sql.begin(async (tx) => {
+export async function detachFromFact(
+  id: string,
+  reason: string,
+  actor: string,
+  db: Db = sql,
+  onCommit?: (info: { facts: number[]; stories: number[] }) => void,
+) {
+  const { facts, stories } = await withTx(db, async (tx) => {
     // The grouping job writes under the same lock and reads this decision again before it does.
     await tx`SELECT 1 FROM articles WHERE id = ${id} FOR UPDATE`;
     const removed = await tx<{ fact_id: number }[]>`DELETE FROM fact_articles WHERE article_id = ${id} RETURNING fact_id`;
@@ -31,19 +48,18 @@ export async function detachFromFact(id: string, reason: string, actor: string) 
              ON CONFLICT (article_id) DO UPDATE SET reason = EXCLUDED.reason, actor = EXCLUDED.actor, created_at = now()`;
     await tx`UPDATE articles SET grouped_at = now(), grouping_status = 'complete', grouping_receipt_id = NULL, grouping_error = NULL,
       selection_adds_value = true, selection_value_reason = NULL WHERE id = ${id}`;
+    await republishTx(tx, id);
+    // The fact's other reports may take a new reading-group anchor.
+    if (factIds.length) {
+      const others = await tx<{ article_id: string }[]>`SELECT DISTINCT article_id FROM fact_articles WHERE fact_id = ANY(${factIds})`;
+      for (const o of others) await republishTx(tx, o.article_id);
+    }
+    for (const storyId of storyIds) await enqueue(QUEUES.digest, { storyId }, { singletonKey: `story:${storyId}` }, tx);
+    await audit(actor, "content.detach", `content:${id}`, reason, { facts: factIds, stories: storyIds }, null, { db: tx });
     return { facts: factIds, stories: storyIds };
   });
-  for (const factId of facts) activeEditorialIndex.invalidateFact(Number(factId));
-  for (const storyId of stories) activeEditorialIndex.invalidateStory(Number(storyId));
-  signalWaitingRing.remove(id);
-  await publishArticle(id);
-  // The fact's other reports may take a new reading-group anchor.
-  if (facts.length) {
-    const others = await sql<{ article_id: string }[]>`SELECT DISTINCT article_id FROM fact_articles WHERE fact_id = ANY(${facts})`;
-    for (const o of others) await publishArticle(o.article_id);
-  }
-  for (const storyId of stories) await enqueue(QUEUES.digest, { storyId }, { singletonKey: `story:${storyId}` });
-  await audit(actor, "content.detach", `content:${id}`, reason, { facts, stories }, null);
+  if (onCommit) onCommit({ facts, stories });
+  else if (db === sql) invalidateDetach(id, facts, stories);
   return { detached: facts.length };
 }
 
@@ -100,11 +116,11 @@ export async function moveToFact(id: string, factPublicId: string, reason: strin
 }
 
 /** Merges one story into another: facts move, the old public id keeps working as an alias. */
-export async function mergeStories(fromId: number, intoId: number, reason: string, actor: string) {
+export async function mergeStories(fromId: number, intoId: number, reason: string, actor: string, db: Db = sql) {
   if (fromId === intoId) throw new Error("cannot merge a story into itself");
-  const done = await mergeStoryInto(fromId, intoId, reason, actor);
+  const done = await mergeStoryInto(fromId, intoId, reason, actor, db);
   if (done) return done;
-  const found = await sql<{ id: number }[]>`SELECT id FROM stories WHERE id IN (${fromId}, ${intoId})`;
+  const found = await db<{ id: number }[]>`SELECT id FROM stories WHERE id IN (${fromId}, ${intoId})`;
   if (found.length < 2) throw new Error("story not found");
   throw new Conflict("两个事件都必须是未合并的事件");
 }
@@ -127,8 +143,21 @@ export async function rewriteStoryDigest(storyId: number, reason: string, actor:
  * decides again the report stands on its own and is evidence for no other. The same request id
  * queues one job.
  */
-export async function requestRegroup(articleId: string, requestId: string, db: Db = sql): Promise<string | null> {
-  if ("begin" in db) return (db as typeof sql).begin(tx => requestRegroup(articleId, requestId, tx));
+export async function requestRegroup(
+  articleId: string,
+  requestId: string,
+  db: Db = sql,
+  onAfterCommit?: (storyIds: number[]) => void,
+): Promise<string | null> {
+  if ("begin" in db) {
+    let storiesToInvalidate: number[] = [];
+    const jobId = await (db as typeof sql).begin((tx) =>
+      requestRegroup(articleId, requestId, tx, (ids) => { storiesToInvalidate = ids; })
+    );
+    if (onAfterCommit) onAfterCommit(storiesToInvalidate);
+    else invalidateRegroup(articleId, storiesToInvalidate);
+    return jobId;
+  }
   // The grouping job writes under the same lock and reads the manual state again before it does.
   await db`SELECT 1 FROM articles WHERE id = ${articleId} FOR UPDATE`;
   const previous = await db<{ story_id: number }[]>`
@@ -139,8 +168,7 @@ export async function requestRegroup(articleId: string, requestId: string, db: D
   await db`DELETE FROM grouping_overrides WHERE article_id = ${articleId}`;
   await resetAutomatic(db as Tx, articleId);
   await db`UPDATE articles SET ${groupingReset()} WHERE id = ${articleId}`;
-  for (const r of previous) activeEditorialIndex.invalidateStory(Number(r.story_id));
-  signalWaitingRing.remove(articleId);
+  if (onAfterCommit) onAfterCommit(previous.map((r) => Number(r.story_id)));
   const published = await publishArticleTx(db as Tx, articleId);
   if (published?.changed || previous.length) await emit("articleChanged", {
     id: articleId, kind: "content", reduced: published?.reduced, reason: "regroup requested", previousStoryIds: previous.map((r) => r.story_id),

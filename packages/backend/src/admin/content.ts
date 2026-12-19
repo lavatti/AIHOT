@@ -6,13 +6,13 @@ import { z } from "zod";
 import { correctReportClassification } from "../reports/correct.ts";
 import type { AdminContentChain, AdminContentRow, AdminPublication, AdminPresentationRefresh, AdminRerun, BeforeJson } from "@aihot/contracts/admin";
 import { ARTICLE_ID_PATTERN, CATEGORY_KEYS } from "@aihot/contracts/taxonomy";
-import { sql, type Db, type Tx } from "../db.ts";
+import { sql, withTx, type Db, type Tx } from "../db.ts";
 import { enqueue, QUEUES } from "../jobs/queue.ts";
 import { needsGrouping, queueProcessing } from "../jobs/content.ts";
 import { identityKeyForUrl, normalizeUrl } from "../lib/url.ts";
 import { publishArticleTx, setSeoDecision } from "../publication/publish.ts";
 import { emit } from "../modules.ts";
-import { requestRegroup } from "../events/corrections.ts";
+import { invalidateRegroup, requestRegroup } from "../events/corrections.ts";
 import { syncArticleEventCopyTx } from "../events/copy.ts";
 import { resetAutomatic } from "../events/group.ts";
 import { materialIdentityForUrl, contentHash, decideTimeline, explicitBackfill, isHistorical, updatePresentation, type MediaItem } from "../content/materials.ts";
@@ -248,9 +248,15 @@ async function overrideRow(id: string, tx: Tx) {
  * Public / summary-only / withdrawn. Applies to the site, API, RSS, MCP, the sync ledger and the
  * search index through the one publication projection; ETags change with the content.
  */
-export async function setVisibility(id: string, input: { visibility: "public" | "summary-only" | "withdrawn"; reason: string; version: number }, actor: string) {
+export async function setVisibility(
+  id: string,
+  input: { visibility: "public" | "summary-only" | "withdrawn"; reason: string; version: number },
+  actor: string,
+  db: Db = sql,
+  onHot?: () => void,
+) {
   z.object({ visibility: z.enum(["public", "summary-only", "withdrawn"]), reason: z.string().trim().min(1), version: z.number().int().nonnegative() }).parse(input);
-  const { hot, published } = await sql.begin(async (tx) => {
+  const { hot, published } = await withTx(db, async (tx) => {
     const before = await overrideRow(id, tx);
     if (before.version !== input.version) throw new Conflict(STALE);
     await tx`
@@ -270,14 +276,17 @@ export async function setVisibility(id: string, input: { visibility: "public" | 
     return { hot, published };
   });
   // Ranking reads committed publications; until this completes, its public reader checks live scope.
-  if (hot) await computeHotRanking();
+  if (hot) {
+    if (onHot) onHot();
+    else if (db === sql) await computeHotRanking();
+  }
   return published;
 }
 
 /** Marks a detail page for search indexing (sitemap, IndexNow, robots) or removes the mark. */
-export async function setSeoIndexed(id: string, input: { indexed: boolean; reason: string }, actor: string) {
+export async function setSeoIndexed(id: string, input: { indexed: boolean; reason: string }, actor: string, db: Db = sql) {
   z.object({ indexed: z.boolean(), reason: z.string().trim().min(1) }).parse(input);
-  return sql.begin(async (tx) => {
+  return withTx(db, async (tx) => {
     await tx`SELECT id FROM articles WHERE id = ${id} FOR UPDATE`;
     const [before] = await tx<{ indexable: boolean }[]>`SELECT indexable FROM publications WHERE article_id = ${id}`;
     if (!before) return null;
@@ -303,10 +312,10 @@ const FieldsSchema = z
   .strict();
 
 /** Manual corrections win over model output; `clear` removes a correction. */
-export async function overrideFields(id: string, input: { fields: unknown; clear?: string[]; reason: string; version: number }, actor: string) {
+export async function overrideFields(id: string, input: { fields: unknown; clear?: string[]; reason: string; version: number }, actor: string, db: Db = sql) {
   z.object({ reason: z.string().trim().min(1), version: z.number().int().nonnegative(), clear: z.array(z.string()).optional() }).parse(input);
   const fields = FieldsSchema.parse(input.fields ?? {});
-  const published = await sql.begin(async (tx) => {
+  const published = await withTx(db, async (tx) => {
     const before = await overrideRow(id, tx);
     if (before.version !== input.version) throw new Conflict(STALE);
     const next: Record<string, unknown> = { ...before.fields, ...fields };
@@ -335,14 +344,15 @@ export async function overrideFields(id: string, input: { fields: unknown; clear
  * Re-runs a pipeline step for the current revision. Re-evaluation is a new paid model call bound to
  * the request id, so submitting the same request twice neither enqueues nor pays twice.
  */
-export function rerun(id: string, step: "presentation", requestId: string, actor: string, options: Pick<AdminRerun, "preview" | "version">): Promise<AdminPresentationRefresh | null>;
-export function rerun(id: string, step: "extract" | "analyze" | "group", requestId: string, actor: string): Promise<{ jobId: string | null } | null>;
-export function rerun(id: string, step: AdminRerun["step"], requestId: string, actor: string, options: Pick<AdminRerun, "preview" | "version">): Promise<AdminPresentationRefresh | { jobId: string | null } | null>;
-export async function rerun(id: string, step: AdminRerun["step"], requestId: string, actor: string, options: Pick<AdminRerun, "preview" | "version"> = {}) {
+export function rerun(id: string, step: "presentation", requestId: string, actor: string, options: Pick<AdminRerun, "preview" | "version">, db?: Db): Promise<AdminPresentationRefresh | null>;
+export function rerun(id: string, step: "extract" | "analyze" | "group", requestId: string, actor: string, options?: Pick<AdminRerun, "preview" | "version">, db?: Db, onGroupCommit?: (invalidate: () => void) => void): Promise<{ jobId: string | null } | null>;
+export function rerun(id: string, step: AdminRerun["step"], requestId: string, actor: string, options?: Pick<AdminRerun, "preview" | "version">, db?: Db, onGroupCommit?: (invalidate: () => void) => void): Promise<AdminPresentationRefresh | { jobId: string | null } | null>;
+export async function rerun(id: string, step: AdminRerun["step"], requestId: string, actor: string, options: Pick<AdminRerun, "preview" | "version"> = {}, db: Db = sql, onGroupCommit?: (invalidate: () => void) => void) {
   z.enum(["extract", "analyze", "group", "presentation"]).parse(step);
   z.string().regex(/^[\w-]{8,80}$/, "a stable request id is required").parse(requestId);
-  if (step === "presentation") return refreshPresentation(id, options, requestId, actor);
-  return sql.begin(async (tx) => {
+  if (step === "presentation") return refreshPresentation(id, options, requestId, actor, db);
+  let invalidateGroup: (() => void) | null = null;
+  const res = await withTx(db, async (tx) => {
     const [a] = await tx`SELECT id FROM articles WHERE id = ${id} FOR UPDATE`;
     if (!a) return null;
     // Queue singleton keys expire when a job completes. The committed command remains in the audit.
@@ -351,8 +361,11 @@ export async function rerun(id: string, step: AdminRerun["step"], requestId: str
         AND actor = ${actor} AND request_id = ${requestId} ORDER BY id DESC LIMIT 1`;
     if (prior) return { jobId: prior.after.jobId };
     let jobId: string | null;
-    if (step === "group") jobId = await requestRegroup(id, requestId, tx);
-    else {
+    if (step === "group") {
+      jobId = await requestRegroup(id, requestId, tx, (storyIds) => {
+        invalidateGroup = () => invalidateRegroup(id, storyIds);
+      });
+    } else {
       await tx`UPDATE articles SET processing_state = 'new', processing_error = NULL, processing_attempts = 0, processing_retry_at = NULL,
                   body_status = CASE WHEN ${step === "extract"} THEN 'pending' ELSE body_status END WHERE id = ${id}`;
       jobId = await queueProcessing(id, { step, ...(step === "analyze" ? { attemptTag: `admin:${requestId}` } : {}), db: tx });
@@ -360,6 +373,11 @@ export async function rerun(id: string, step: AdminRerun["step"], requestId: str
     await audit(actor, `content.rerun.${step}`, `content:${id}`, null, null, { jobId, requestId }, { requestId, db: tx });
     return { jobId };
   });
+  if (invalidateGroup) {
+    if (onGroupCommit) onGroupCommit(invalidateGroup);
+    else if (db === sql) (invalidateGroup as () => void)();
+  }
+  return res;
 }
 
 async function presentationSnapshot(id: string, db: Db = sql, lock = false) {
@@ -369,20 +387,34 @@ async function presentationSnapshot(id: string, db: Db = sql, lock = false) {
       tr.body_html AS tr_html,tr.origin AS tr_origin
     FROM articles a JOIN sources s ON s.id=a.source_id
     LEFT JOIN translations tr ON tr.article_id=a.id AND tr.lang='zh' AND tr.revision=a.revision
-    WHERE a.id=${id} ${lock ? sql`FOR UPDATE OF a` : sql``}`;
+    WHERE a.id=${id} ${lock ? db`FOR UPDATE OF a` : db``}`;
   return a;
 }
 
-/** Preview and apply through the existing audited command, without analysis, date changes or paid extraction. */
-async function refreshPresentation(id: string, options: Pick<AdminRerun, "preview" | "version">, requestId: string, actor: string): Promise<AdminPresentationRefresh | null> {
+export type PreparedPresentationRefresh =
+  | { kind: "immediate"; result: AdminPresentationRefresh }
+  | {
+      kind: "ready";
+      snapshot: NonNullable<Awaited<ReturnType<typeof presentationSnapshot>>>;
+      got: { html: string; text: string; images: MediaItem[] };
+      result: AdminPresentationRefresh;
+    };
+
+/** Performs snapshot read and outbound HTTP fetch outside any DB transaction so locks are never held across network I/O. */
+export async function preparePresentationRefresh(
+  id: string,
+  options: Pick<AdminRerun, "preview" | "version">,
+  requestId: string,
+  actor: string,
+): Promise<PreparedPresentationRefresh | null> {
   const input = z.object({ preview: z.boolean().optional(), version: z.string().regex(/^[a-f0-9]{64}$/).optional() }).parse(options);
   if (!input.preview && !input.version) throw new Conflict("请先预览正文展示变化");
   if (!input.preview) {
     const [prior] = await sql<{ after: { result: AdminPresentationRefresh } }[]>`SELECT after FROM audit_log
       WHERE subject=${`content:${id}`} AND action='content.rerun.presentation' AND actor=${actor} AND request_id=${requestId} ORDER BY id DESC LIMIT 1`;
-    if (prior) return prior.after.result;
+    if (prior) return { kind: "immediate", result: prior.after.result };
   }
-  const a = await presentationSnapshot(id);
+  const a = await presentationSnapshot(id, sql);
   if (!a) return null;
   // A feed can publish different wording from its web page. Refresh the same source material first.
   let got: { html: string; text: string; images: MediaItem[] } | null = null;
@@ -414,10 +446,24 @@ async function refreshPresentation(id: string, options: Pick<AdminRerun, "previe
   const result: AdminPresentationRefresh = { revision: a.revision, version, ready: reason === null, applied: false,
     changed: !!got && (got.html !== a.body_html || stableJson(got.images) !== stableJson(a.media)), reason,
     images: { before: before.images, after: after.images }, links: { before: before.links, after: after.links }, translation };
-  if (input.preview) return result;
+  if (input.preview) return { kind: "immediate", result };
   if (input.version !== version) throw new Conflict("正文或原网页在预览后变化，请重新预览");
   if (reason || !got) throw new Conflict(reason ?? "正文未能抽取");
-  return sql.begin(async tx => {
+  return { kind: "ready", snapshot: a, got, result };
+}
+
+/** Applies a pre-fetched presentation refresh inside a transaction under row lock. */
+export async function applyPresentationRefresh(
+  id: string,
+  prepared: PreparedPresentationRefresh | null,
+  requestId: string,
+  actor: string,
+  db: Db = sql,
+): Promise<AdminPresentationRefresh | null> {
+  if (!prepared) return null;
+  if (prepared.kind === "immediate") return prepared.result;
+  const { snapshot: a, got, result } = prepared;
+  return withTx(db, async tx => {
     const current = await presentationSnapshot(id, tx, true);
     const [prior] = await tx<{ after: { result: AdminPresentationRefresh } }[]>`SELECT after FROM audit_log
       WHERE subject=${`content:${id}`} AND action='content.rerun.presentation' AND actor=${actor} AND request_id=${requestId} ORDER BY id DESC LIMIT 1`;
@@ -431,4 +477,10 @@ async function refreshPresentation(id: string, options: Pick<AdminRerun, "previe
       { result: applied, bodyHtml: got.html, media: got.images }, { requestId, db: tx });
     return applied;
   });
+}
+
+/** Preview and apply through the existing audited command, without analysis, date changes or paid extraction. */
+async function refreshPresentation(id: string, options: Pick<AdminRerun, "preview" | "version">, requestId: string, actor: string, db: Db = sql): Promise<AdminPresentationRefresh | null> {
+  const prepared = await preparePresentationRefresh(id, options, requestId, actor);
+  return applyPresentationRefresh(id, prepared, requestId, actor, db);
 }

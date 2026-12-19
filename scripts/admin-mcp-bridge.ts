@@ -9,25 +9,57 @@ if (!token) {
   process.exit(1);
 }
 
+let negotiatedProtocolVersion: string | null = null;
+
+function trackNegotiatedVersion(payload: string) {
+  try {
+    const res = JSON.parse(payload) as { result?: { protocolVersion?: unknown } };
+    if (typeof res.result?.protocolVersion === "string" && res.result.protocolVersion) {
+      negotiatedProtocolVersion = res.result.protocolVersion;
+    }
+  } catch {}
+}
+
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 rl.on("line", async (line) => {
   const trimmed = line.trim();
   if (!trimmed) return;
   let reqId: string | number | null | undefined;
+  let parsedReq: { id?: string | number | null; method?: string; params?: Record<string, unknown> } | null = null;
+  let metaProto: string | null = null;
   try {
-    const parsed = JSON.parse(trimmed) as { id?: string | number | null };
-    reqId = parsed.id;
+    parsedReq = JSON.parse(trimmed) as { id?: string | number | null; method?: string; params?: Record<string, unknown> };
+    reqId = parsedReq.id;
+    const meta = parsedReq.params?._meta as Record<string, unknown> | undefined;
+    if (typeof meta?.["io.modelcontextprotocol/protocolVersion"] === "string" && meta["io.modelcontextprotocol/protocolVersion"]) {
+      metaProto = meta["io.modelcontextprotocol/protocolVersion"];
+      negotiatedProtocolVersion = metaProto;
+    }
   } catch {
     reqId = null;
   }
   try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      Accept: "application/json, text/event-stream",
+      Authorization: `Bearer ${token}`,
+    };
+    if (metaProto) {
+      headers["MCP-Protocol-Version"] = metaProto;
+      if (reqId !== undefined && typeof parsedReq?.method === "string" && parsedReq.method) {
+        headers["Mcp-Method"] = parsedReq.method;
+      }
+    } else if (parsedReq?.method !== "initialize" && negotiatedProtocolVersion) {
+      headers["MCP-Protocol-Version"] = negotiatedProtocolVersion;
+    }
+    if (parsedReq?.method === "tools/call" && typeof parsedReq.params?.name === "string" && parsedReq.params.name) {
+      headers["Mcp-Name"] = parsedReq.params.name;
+    } else if (parsedReq?.method === "resources/read" && typeof parsedReq.params?.uri === "string" && parsedReq.params.uri) {
+      headers["Mcp-Name"] = parsedReq.params.uri;
+    }
     const res = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json, text/event-stream",
-        Authorization: `Bearer ${token}`,
-      },
+      headers,
       body: trimmed,
     });
     const text = (await res.text()).trim();
@@ -61,11 +93,15 @@ rl.on("line", async (line) => {
       for (const sseLine of text.split(/\r?\n/)) {
         if (sseLine.startsWith("data:")) {
           const payload = sseLine.slice(5).trim();
-          if (payload) process.stdout.write(`${payload}\n`);
+          if (payload) {
+            trackNegotiatedVersion(payload);
+            process.stdout.write(`${payload}\n`);
+          }
         }
       }
       return;
     }
+    trackNegotiatedVersion(text);
     process.stdout.write(`${text}\n`);
   } catch (error) {
     if (reqId !== undefined) {

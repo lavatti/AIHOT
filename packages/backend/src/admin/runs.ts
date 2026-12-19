@@ -2,7 +2,7 @@
 // heartbeats, and the receipts and deliveries whose outcome needs an operator (resolved in
 // operations/recover.ts and notify/deliver.ts).
 import type { AdminRuns, BeforeJson } from "@aihot/contracts/admin";
-import { sql } from "../db.ts";
+import { sql, withTx, type Db } from "../db.ts";
 import { listHeartbeats } from "../operations/heartbeat.ts";
 import { audit } from "../audit.ts";
 import { failureGroupSql, requeueFailed } from "../jobs/content.ts";
@@ -111,9 +111,11 @@ export async function runsOverview(): Promise<Runs> {
 }
 
 /** Failed articles (one failure group, or all of the last 30 days) back into processing. */
-export async function requeueFailedArticles(input: { group: string | null; reason: string }, actor: string) {
+export async function requeueFailedArticles(input: { group: string | null; reason: string; maxItems?: number }, actor: string, db: Db = sql) {
   if (!input.reason?.trim()) throw new Error("reason is required");
-  const result = await requeueFailed(input.group);
-  await audit(actor, "processing.requeue", input.group ? `failure:${input.group.slice(0, 80)}` : "failure:all", input.reason, null, result);
-  return result;
+  return withTx(db, async (tx) => {
+    const result = await requeueFailed(input.group, tx, input.maxItems);
+    await audit(actor, "processing.requeue", input.group ? `failure:${input.group.slice(0, 80)}` : "failure:all", input.reason, null, result, { db: tx });
+    return result;
+  });
 }

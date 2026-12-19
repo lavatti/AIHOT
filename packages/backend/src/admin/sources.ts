@@ -7,7 +7,7 @@ import type { AdminSource, AdminSourceCreated, AdminSourceDetail, AdminSourcePre
 import { REPLACEABLE_SOURCE_KINDS } from "@aihot/contracts/admin";
 import { audit, auditHistory, Conflict } from "../audit.ts";
 import { groupingReset } from "../content/provenance.ts";
-import { sql, type Db } from "../db.ts";
+import { sql, withTx, type Db } from "../db.ts";
 import { enqueue, QUEUES } from "../jobs/queue.ts";
 import { republishKey, requestRepublish } from "../jobs/publication.ts";
 import { normalizeUrl } from "../lib/url.ts";
@@ -143,17 +143,19 @@ const EDITABLE = z
 /** What the installed modules do for a source kind they collect themselves (their server.ts sourceKinds). */
 const kindHooks = (kind: string) => serverModules().flatMap((m) => m.sourceKinds?.[kind] ?? []);
 
-export async function updateSource(id: string, input: { patch: unknown; version: string; reason?: string }, actor: string) {
+export async function updateSource(id: string, input: { patch: unknown; version: string; reason?: string }, actor: string, db: Db = sql) {
   const patch = EDITABLE.parse(input.patch);
-  const after = await saveSource(id, patch, input, actor);
-  if (!after || !patch.uses) return after;
-  // New uses may ask for a faster pace: from now, not from the next daily adaptation.
-  await applyUsePace(id);
-  return (await sql`SELECT * FROM sources WHERE id = ${id}`)[0];
+  return withTx(db, async (tx) => {
+    const after = await saveSource(id, patch, input, actor, tx);
+    if (!after || !patch.uses) return after;
+    // New uses may ask for a faster pace: from now, not from the next daily adaptation.
+    await applyUsePace(id, tx);
+    return (await tx`SELECT * FROM sources WHERE id = ${id}`)[0];
+  });
 }
 
-async function saveSource(id: string, patch: z.infer<typeof EDITABLE>, input: { version: string; reason?: string }, actor: string) {
-  return sql.begin(async (tx) => {
+async function saveSource(id: string, patch: z.infer<typeof EDITABLE>, input: { version: string; reason?: string }, actor: string, db: Db = sql) {
+  return withTx(db, async (tx) => {
     // Creation and address edits share the lock: checking then inserting must not race.
     if (patch.config) await tx`SELECT pg_advisory_xact_lock(hashtext('admin-source-identity'))`;
     const [before] = await tx`SELECT * FROM sources WHERE id = ${id} FOR UPDATE`;
@@ -252,6 +254,7 @@ const CreateSchema = z
     uses: SourceUses.default([]),
     site_fulltext: z.boolean().default(SOURCE_DEFAULTS.siteFulltext),
     syndicate_fulltext: z.boolean().default(false),
+    enabled: z.boolean().default(true),
   })
   .strict();
 
@@ -278,7 +281,7 @@ export async function findDuplicateSource(kind: string, config: Record<string, u
   return rows.find((r) => r.id !== exceptId && sourceIdentity(r.kind, r.config) === identity) ?? null;
 }
 
-export async function createSource(input: unknown, actor: string): Promise<BeforeJson<AdminSourceCreated>> {
+export async function createSource(input: unknown, actor: string, db: Db = sql): Promise<BeforeJson<AdminSourceCreated>> {
   const parsed = CreateSchema.parse(input);
   const paidListing = String(parsed.config.url ?? "").startsWith(JINA_PREFIX);
   const firstPartyFast = parsed.tier === "T1" && parsed.participation_mode === "editorial"
@@ -287,38 +290,40 @@ export async function createSource(input: unknown, actor: string): Promise<Befor
   const rawInterval = parsed.interval_minutes ?? (paidListing ? PAID_LISTING_FLOOR : firstPartyFast ? 10 : 30);
   const s = { ...parsed, interval_minutes: paidListing ? Math.max(PAID_LISTING_FLOOR, rawInterval) : rawInterval };
   assertSupportedConfig(s.kind, s.config);
-  const result = await sql.begin(async (tx) => {
+  return withTx(db, async (tx) => {
     await tx`SELECT pg_advisory_xact_lock(hashtext('admin-source-identity'))`;
     const dup = await findDuplicateSource(s.kind, s.config, undefined, tx);
     if (dup) return { created: false as const, duplicate: dup };
     const [row] = await tx<BeforeJson<AdminSource>[]>`
-    INSERT INTO sources (id, name, kind, config, tier, selection_class, participation_mode, owner_entity_id, uses, interval_minutes, tags, site_fulltext, syndicate_fulltext, next_fetch_at)
+    INSERT INTO sources (id, name, kind, config, tier, selection_class, participation_mode, owner_entity_id, uses, interval_minutes, tags, site_fulltext, syndicate_fulltext, enabled, next_fetch_at)
     VALUES (${s.id}, ${s.name}, ${s.kind}, ${tx.json(s.config as never)}, ${s.tier}, ${s.selection_class}, ${s.participation_mode}, ${s.owner_entity_id}, ${s.uses}, ${s.interval_minutes}, ${s.tags},
-            ${s.site_fulltext}, ${s.syndicate_fulltext}, now())
+            ${s.site_fulltext}, ${s.syndicate_fulltext}, ${s.enabled}, now())
     ON CONFLICT (id) DO NOTHING RETURNING *`;
     if (!row) throw new Conflict(`信源 ID ${s.id} 已存在`);
     await audit(actor, "source.create", `source:${s.id}`, null, null, s, { db: tx });
-    return { created: true as const, source: row };
+    if (!s.uses.length) return { created: true as const, source: row };
+    // Its uses may ask for a faster pace than the one it was created with.
+    await applyUsePace(s.id, tx);
+    const [source] = await tx<BeforeJson<AdminSource>[]>`SELECT * FROM sources WHERE id = ${s.id}`;
+    return { created: true as const, source: source! };
   });
-  if (!result.created || !s.uses.length) return result;
-  // Its uses may ask for a faster pace than the one it was created with.
-  await applyUsePace(s.id);
-  const [source] = await sql<BeforeJson<AdminSource>[]>`SELECT * FROM sources WHERE id = ${s.id}`;
-  return { created: true as const, source: source! };
 }
 
-export async function fetchNow(id: string, actor: string) {
-  const [s] = await sql<{ id: string; kind: string; config: Record<string, unknown> }[]>`SELECT id, kind, config FROM sources WHERE id = ${id}`;
-  if (!s) return null;
-  const own = kindHooks(s.kind).find((h) => h.fetchNow)?.fetchNow;
-  if (own) {
-    await audit(actor, "source.fetch", `source:${id}`, null, null, await own(s));
-    return { jobId: null };
-  }
-  const jobId =
-    s.kind === "mp_account"
-      ? await enqueue(QUEUES.mpCheck, { sourceId: id, reason: "manual" }, { singletonKey: `mp:${id}` })
-      : await enqueue(QUEUES.fetchSource, { sourceId: id, force: true }, { singletonKey: `manual:${id}` });
-  await audit(actor, "source.fetch", `source:${id}`, null, null, { jobId });
-  return { jobId };
+export async function fetchNow(id: string, actor: string, db: Db = sql) {
+  return withTx(db, async (tx) => {
+    const [s] = await tx<{ id: string; kind: string; config: Record<string, unknown> }[]>`SELECT id, kind, config FROM sources WHERE id = ${id}`;
+    if (!s) return null;
+    const own = kindHooks(s.kind).find((h) => h.fetchNow)?.fetchNow;
+    if (own) {
+      // kindHooks.fetchNow accepts only { id, config } (no tx param); audit still commits atomically with tx.
+      await audit(actor, "source.fetch", `source:${id}`, null, null, await own(s), { db: tx });
+      return { jobId: null };
+    }
+    const jobId =
+      s.kind === "mp_account"
+        ? await enqueue(QUEUES.mpCheck, { sourceId: id, reason: "manual" }, { singletonKey: `mp:${id}` }, tx)
+        : await enqueue(QUEUES.fetchSource, { sourceId: id, force: true }, { singletonKey: `manual:${id}` }, tx);
+    await audit(actor, "source.fetch", `source:${id}`, null, null, { jobId }, { db: tx });
+    return { jobId };
+  });
 }

@@ -704,12 +704,12 @@ export async function adaptIntervals(): Promise<{ updated: number }> {
  * read. A faster pace it already has stays, and a paid listing still waits its hour; the next daily adaptation
  * weighs its output as usual. Kinds read on another trigger (WeChat accounts, outside reports) keep theirs.
  */
-export async function applyUsePace(id: string): Promise<void> {
-  const [s] = await sql<{ uses: string[]; interval_minutes: number; paid_listing: boolean }[]>`
+export async function applyUsePace(id: string, db: Db = sql): Promise<void> {
+  const [s] = await db<{ uses: string[]; interval_minutes: number; paid_listing: boolean }[]>`
     SELECT uses, interval_minutes, ${paidListing} AS paid_listing FROM sources WHERE id = ${id} AND kind IN ('rss', 'web_list', 'json_list', 'x_search')`;
   if (!s) return;
   const capped = Math.min(s.interval_minutes, usePace(s.uses));
   const target = s.paid_listing ? Math.max(PAID_LISTING_FLOOR, capped) : capped;
-  await sql`UPDATE sources SET interval_minutes = ${target}, next_fetch_at = LEAST(coalesce(next_fetch_at, now()), now() + make_interval(mins => ${target}))
+  await db`UPDATE sources SET interval_minutes = ${target}, next_fetch_at = LEAST(coalesce(next_fetch_at, now()), now() + make_interval(mins => ${target}))
     WHERE id = ${id}`;
 }

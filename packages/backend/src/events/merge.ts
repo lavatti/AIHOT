@@ -1,7 +1,7 @@
 // Merging stories: facts and heat evidence move into the surviving story, and the old
 // public id keeps answering as an alias. Editors merge from the admin; grouping redirects emptied
 // stories and folds complete-link conflict-free delayed bridge facts.
-import { sql, type Tx } from "../db.ts";
+import { sql, withTx, type Db, type Tx } from "../db.ts";
 import { audit } from "../audit.ts";
 import { enqueue, QUEUES } from "../jobs/queue.ts";
 import { emit } from "../modules.ts";
@@ -38,9 +38,9 @@ async function mergeStoryTx(tx: Tx, fromId: number, intoId: number, actor: strin
 }
 
 /** Null when missing/already merged, or when grouping would change an editor-confirmed identity. */
-export async function mergeStoryInto(fromId: number, intoId: number, reason: string, actor: string): Promise<{ moved: number } | null> {
+export async function mergeStoryInto(fromId: number, intoId: number, reason: string, actor: string, db: Db = sql): Promise<{ moved: number } | null> {
   if (fromId === intoId) throw new Error("cannot merge a story into itself");
-  const result = await sql.begin(async (tx) => {
+  const result = await withTx(db, async (tx) => {
     // Locks in mergeFactInto's order, facts, then their reports, then the stories: corrections and
     // grouping take an article's row lock before its story's, a single publication before its fact's
     // seat, and each republication below holds its seat until commit. NO KEY UPDATE leaves the key
@@ -57,7 +57,7 @@ export async function mergeStoryInto(fromId: number, intoId: number, reason: str
     await emit("storyChanged", { publicIds, reason: `story merged: ${fromId}->${intoId}` }, tx);
     return { moved: articles.length };
   });
-  if (result) activeEditorialIndex.mergeStory(fromId, intoId);
+  if (db === sql && result) activeEditorialIndex.mergeStory(fromId, intoId);
   return result;
 }
 

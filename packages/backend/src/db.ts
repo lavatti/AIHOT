@@ -38,6 +38,12 @@ export type Sql = typeof sql;
 export type Tx = postgres.TransactionSql;
 export type Db = Sql | Tx;
 
+/** Runs `fn` inside a transaction if `db` is a top-level pool, or reuses `db` if it is already a transaction. */
+export async function withTx<T>(db: Db, fn: (tx: Tx) => Promise<T>): Promise<T> {
+  if ("begin" in db) return (await (db as Sql).begin(fn)) as T;
+  return fn(db as Tx);
+}
+
 export async function closeDb(): Promise<void> {
   await sql.end({ timeout: 5 });
 }

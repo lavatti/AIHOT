@@ -4,7 +4,7 @@
 // changed model only affects work done from then on (history is not re-judged).
 import { READER_WORDING } from "@aihot/industry/wording";
 import { DEFAULTS } from "@aihot/site/models";
-import { sql } from "../db.ts";
+import { sql, type Db } from "../db.ts";
 import { serverModules } from "../modules.ts";
 import { MODELS } from "../providers/llm.ts";
 
@@ -68,12 +68,13 @@ export async function stepsOnService(service: string, models?: ReadonlySet<strin
 let cache: { at: number; switches: Record<string, string> } | null = null;
 
 /** The name each admin switch holds, registered or not. */
-async function switches(): Promise<Record<string, string>> {
-  if (cache && Date.now() - cache.at < 60_000) return cache.switches;
-  const rows = await sql<{ key: string; value: { model?: string } }[]>`SELECT key, value FROM settings WHERE key LIKE 'models.%'`;
+async function switches(db: Db = sql): Promise<Record<string, string>> {
+  const isDefaultDb = db === sql;
+  if (isDefaultDb && cache && Date.now() - cache.at < 60_000) return cache.switches;
+  const rows = await db<{ key: string; value: { model?: string } }[]>`SELECT key, value FROM settings WHERE key LIKE 'models.%'`;
   const map: Record<string, string> = {};
   for (const r of rows) if (r.value?.model) map[r.key.slice("models.".length)] = r.value.model;
-  cache = { at: Date.now(), switches: map };
+  if (isDefaultDb) cache = { at: Date.now(), switches: map };
   return map;
 }
 
@@ -85,14 +86,14 @@ export function invalidateModelCache() {
  * Persists or clears the admin model override for one capability in settings (`models.<capability>`).
  * Cache invalidation is process-local; other processes refresh on their 1-minute cache TTL.
  */
-export async function setModelOverride(capability: string, model: string | null, actor: string): Promise<void> {
+export async function setModelOverride(capability: string, model: string | null, actor: string, db: Db = sql): Promise<void> {
   const key = `models.${capability}`;
-  if (model === null) await sql`DELETE FROM settings WHERE key = ${key}`;
+  if (model === null) await db`DELETE FROM settings WHERE key = ${key}`;
   else {
-    await sql`INSERT INTO settings (key, value, updated_by) VALUES (${key}, ${sql.json({ model })}, ${actor})
+    await db`INSERT INTO settings (key, value, updated_by) VALUES (${key}, ${db.json({ model })}, ${actor})
               ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()`;
   }
-  invalidateModelCache();
+  if (db === sql) invalidateModelCache();
 }
 
 /** Whether a registered model explicitly declares image input support. Unspecified means text-only. */
@@ -115,8 +116,8 @@ export async function modelFor(capability: CapabilityKey | (string & {})): Promi
 }
 
 /** Where the current choice comes from, for the admin page; `invalid` is an unregistered name passed over to reach it. */
-export async function modelSources(): Promise<Record<string, { model: string; source: "admin" | "env" | "default"; invalid?: string }>> {
-  const held = await switches();
+export async function modelSources(db: Db = sql): Promise<Record<string, { model: string; source: "admin" | "env" | "default"; invalid?: string }>> {
+  const held = await switches(db);
   const out: Record<string, { model: string; source: "admin" | "env" | "default"; invalid?: string }> = {};
   for (const [key, c] of Object.entries(capabilities())) {
     const pick = held[key];

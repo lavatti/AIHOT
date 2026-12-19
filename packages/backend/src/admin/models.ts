@@ -3,8 +3,8 @@
 // and the SelectBench runs that compare models on the same batch. A switch is audited and applies to
 // new work only.
 import type { AdminModels, BeforeJson } from "@aihot/contracts/admin";
-import { sql } from "../db.ts";
-import { capabilities, capabilityAcceptsModel, fallbackModelFor, modelSources, setModelOverride } from "../editorial/models.ts";
+import { sql, withTx, type Db } from "../db.ts";
+import { capabilities, capabilityAcceptsModel, fallbackModelFor, invalidateModelCache, modelSources, setModelOverride } from "../editorial/models.ts";
 import { MODELS } from "../providers/llm.ts";
 import { cachedTokensSql, estimatedCharge, freshTokens, priceFor } from "../providers/prices.ts";
 import { modelCircuits } from "../providers/circuit.ts";
@@ -110,7 +110,7 @@ export async function modelsOverview(days = 7): Promise<BeforeJson<AdminModels>>
 }
 
 /** Switches a capability to another registered model (or back to the environment/default when null). */
-export async function switchModel(capability: string, model: string | null, reason: string, actor: string) {
+export async function switchModel(capability: string, model: string | null, reason: string, actor: string, db: Db = sql) {
   const c = capabilities()[capability];
   if (!c) throw Object.assign(new Error("unknown capability"), { statusCode: 400 });
   if (!reason.trim()) throw Object.assign(new Error("a reason is required"), { statusCode: 400 });
@@ -119,9 +119,14 @@ export async function switchModel(capability: string, model: string | null, reas
     if (!spec) throw Object.assign(new Error("unknown model"), { statusCode: 400 });
     if (!capabilityAcceptsModel(c, spec)) throw Object.assign(new Error("this capability needs a vision model"), { statusCode: 400 });
   }
-  const before = (await modelSources())[capability];
-  await setModelOverride(capability, model, actor);
-  const after = (await modelSources())[capability];
-  await audit(actor, "models.switch", `capability:${capability}`, reason, before ?? null, after ?? null);
-  return { capability, before, after };
+  const isStandalone = db === sql;
+  const res = await withTx(db, async (tx) => {
+    const before = (await modelSources(tx))[capability];
+    await setModelOverride(capability, model, actor, tx);
+    const after = (await modelSources(tx))[capability];
+    await audit(actor, "models.switch", `capability:${capability}`, reason, before ?? null, after ?? null, { db: tx });
+    return { capability, before, after };
+  });
+  if (isStandalone) invalidateModelCache();
+  return res;
 }

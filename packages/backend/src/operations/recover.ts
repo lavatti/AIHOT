@@ -5,7 +5,7 @@
 // receipt lets its request call again, and an article that stopped on it goes back to processing.
 // A primary already handed to a backup is retained for billing; only the backup may need recovery.
 import { audit, Conflict } from "../audit.ts";
-import { sql } from "../db.ts";
+import { sql, withTx, type Db } from "../db.ts";
 import { invalidateEnglishIdleMark } from "../editorial/english.ts";
 import { resumeAfterRelease } from "../jobs/content.ts";
 import { sweepUngrouped } from "../jobs/events.ts";
@@ -29,15 +29,24 @@ async function release(id: number, error: string, actor: string, note: string, b
 }
 
 /** Record verified billing, or explicitly unknown billing for an authorized manual recovery. */
-export async function releaseReceipt(id: number, input: { billed: boolean | null; note: string }, actor: string) {
+export async function releaseReceipt(id: number, input: { billed: boolean | null; note: string }, actor: string, db: Db = sql) {
   if (!input.note?.trim()) throw new Error("note is required");
   if (input.billed !== null && typeof input.billed !== "boolean") throw new Error("billed must be true, false or null");
-  const [row] = await sql<{ status: string }[]>`SELECT status FROM receipts WHERE id = ${id}`;
-  if (!row) return null;
-  if (row.status !== "unknown") throw new Conflict("只有结果未知的回执需要人工核对");
-  const error = input.billed === null ? `人工放行：计费未知，按授权恢复。${input.note}`
-    : `人工核对：${input.billed ? "供应商已计费但结果未取回" : "供应商未计费"}。${input.note}`;
-  return release(id, error, actor, input.note, input.billed);
+  const isStandalone = db === sql;
+  const released = await withTx(db, async (tx) => {
+    const [row] = await tx<{ status: string }[]>`SELECT status FROM receipts WHERE id = ${id}`;
+    if (!row) return null;
+    if (row.status !== "unknown") throw new Conflict("只有结果未知的回执需要人工核对");
+    const error = input.billed === null ? `人工放行：计费未知，按授权恢复。${input.note}`
+      : `人工核对：${input.billed ? "供应商已计费但结果未取回" : "供应商未计费"}。${input.note}`;
+    const receipt = await releaseUnknownReceipt(tx, id, error, { autoReleased: false });
+    if (!receipt) return null;
+    const requeued = await resumeAfterRelease(receipt, tx);
+    await audit(actor, "receipt.release", `receipt:${id}`, input.note, { status: "unknown" }, { status: "failed", billed: input.billed, requeued }, { db: tx });
+    return { id, status: "failed", subject: receipt.subject, purpose: receipt.purpose, requeued };
+  });
+  if (isStandalone && released) invalidateEnglishIdleMark();
+  return released;
 }
 
 /**

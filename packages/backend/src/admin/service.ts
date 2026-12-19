@@ -16,13 +16,27 @@ import { TOPICS } from "../publication/topics.ts";
 import { SITE } from "@aihot/site";
 import { audit, auditRejected, listAudit, type AuditListFilter } from "../audit.ts";
 import { config } from "../config.ts";
-import { sql } from "../db.ts";
-import { detachFromFact, mergeStories } from "../events/corrections.ts";
+import { sql, type Db } from "../db.ts";
+import { invalidateEnglishIdleMark } from "../editorial/english.ts";
+import { invalidateModelCache } from "../editorial/models.ts";
+import { detachFromFact, invalidateDetach, mergeStories } from "../events/corrections.ts";
+import { computeHotRanking } from "../events/hot.ts";
+import { activeEditorialIndex } from "../events/index.ts";
 import { resolveDelivery } from "../notify/deliver.ts";
 import { releaseReceipt } from "../operations/recover.ts";
 import { awaitingRelease } from "../providers/receipts.ts";
-import { computeParamsHash, consumeApproval, createApprovalRequest, decideApproval, listApprovals, withIdempotency } from "./approvals.ts";
-import { contentChain, overrideFields, rerun, searchContent, setSeoIndexed, setVisibility } from "./content.ts";
+import { computeParamsHash, consumeApproval, createApprovalRequest, decideApproval, getIdempotentResponse, listApprovals, validateApproval, withIdempotency } from "./approvals.ts";
+import {
+  applyPresentationRefresh,
+  contentChain,
+  overrideFields,
+  preparePresentationRefresh,
+  rerun,
+  searchContent,
+  setSeoIndexed,
+  setVisibility,
+  type PreparedPresentationRefresh,
+} from "./content.ts";
 import { eraseFeedback, listFeedback, updateFeedback } from "./feedback.ts";
 import { modelsOverview, switchModel } from "./models.ts";
 import { assertHuman, assertScope, ForbiddenError, ValidationError } from "./principal.ts";
@@ -51,7 +65,9 @@ async function runL2<T>(
     targetIds: string[];
     payload: unknown;
     buildDiff: () => Promise<{ diff: ApprovalDiffEntry[]; warnings?: string[]; riskLevel?: string }>;
-    execute: () => Promise<T>;
+    preExecute?: () => Promise<{ shortCircuit: true; value: T } | { shortCircuit: false }>;
+    execute: (tx: Db) => Promise<T>;
+    afterCommit?: (res: T) => Promise<void> | void;
   },
 ): Promise<BeforeJson<DryRunResult> | T> {
   if (meta.dryRun) {
@@ -93,26 +109,48 @@ async function runL2<T>(
   }
 
   const paramsHash = computeParamsHash(spec.action, spec.subject, spec.targetIds, spec.payload);
-  return withIdempotency(principal.actor, spec.action, meta.idempotencyKey, paramsHash, async (tx) => {
+  if (spec.preExecute) {
+    const cached = await getIdempotentResponse<T>(principal.actor, spec.action, meta.idempotencyKey, paramsHash);
+    if (cached.hit) return cached.response;
     if (principal.actorType === "agent") {
-      await consumeApproval(meta.approvalId, principal, {
+      await validateApproval(meta.approvalId, principal, {
         action: spec.action,
         subject: spec.subject,
         targetIds: spec.targetIds,
         payload: spec.payload,
-      }, tx, meta.requestId);
+      }, meta.requestId);
     }
-    const res = await spec.execute();
-    if (principal.actorType === "agent" && meta.approvalId) {
-      await audit(principal.actor, `${spec.action}.confirmed`, spec.subject, meta.reason ?? "Executed approved L2 request", null, { approvalId: meta.approvalId }, {
-        db: tx,
-        actorType: principal.actorType,
-        approvalRef: meta.approvalId,
-        requestId: meta.requestId,
-      });
-    }
-    return res;
-  });
+    const pre = await spec.preExecute();
+    if (pre.shortCircuit) return pre.value;
+  }
+
+  return withIdempotency(
+    principal.actor,
+    spec.action,
+    meta.idempotencyKey,
+    paramsHash,
+    async (tx) => {
+      if (principal.actorType === "agent") {
+        await consumeApproval(meta.approvalId, principal, {
+          action: spec.action,
+          subject: spec.subject,
+          targetIds: spec.targetIds,
+          payload: spec.payload,
+        }, tx, meta.requestId);
+      }
+      const res = await spec.execute(tx);
+      if (principal.actorType === "agent" && meta.approvalId) {
+        await audit(principal.actor, `${spec.action}.confirmed`, spec.subject, meta.reason ?? "Executed approved L2 request", null, { approvalId: meta.approvalId }, {
+          db: tx,
+          actorType: principal.actorType,
+          approvalRef: meta.approvalId,
+          requestId: meta.requestId,
+        });
+      }
+      return res;
+    },
+    spec.afterCommit ? { afterCommit: spec.afterCommit } : undefined,
+  );
 }
 
 export const AdminService = {
@@ -234,29 +272,24 @@ export const AdminService = {
     if (principal.actorType === "agent") {
       assertScope(principal, "sources:draft");
       if (enabled === true) {
+        assertScope(principal, "sources:write");
+        const enabledPayload = { ...sourcePayload, enabled: true };
         return runL2(principal, { ...meta, reason: meta.reason ?? String(input.reason ?? "") }, {
           action: "sources.create",
           subject: `source:${String(input.id ?? "new")}`,
           targetIds: [String(input.id ?? "new")],
-          payload: sourcePayload,
+          payload: enabledPayload,
           buildDiff: async () => ({
-            diff: [{ path: "source", op: "add", before: null, after: sourcePayload }],
+            diff: [{ path: "source", op: "add", before: null, after: enabledPayload }],
             warnings: ["Creating an enabled source starts automatic collection immediately."],
           }),
-          execute: () => createSource(sourcePayload, principal.actor),
+          execute: (tx) => createSource(enabledPayload, principal.actor, tx),
         });
       }
-      const res = await createSource(sourcePayload, principal.actor);
-      if (res.created && res.source.enabled !== false) {
-        const [disabled] = await sql<Array<typeof res.source>>`
-          UPDATE sources SET enabled = false WHERE id = ${res.source.id} RETURNING *
-        `;
-        if (disabled) return { created: true as const, source: disabled };
-      }
-      return res;
+      return createSource({ ...sourcePayload, enabled: false }, principal.actor);
     }
     assertScope(principal, "sources:write");
-    return createSource(sourcePayload, principal.actor);
+    return createSource(enabled === undefined ? sourcePayload : { ...sourcePayload, enabled }, principal.actor);
   },
   async updateSource(principal: Principal, id: string, input: { patch: unknown; version: string; reason?: string }, meta: ExecMeta = {}) {
     assertScope(principal, "sources:write");
@@ -271,7 +304,7 @@ export const AdminService = {
           diff: [{ path: "patch", op: "replace", before: existing?.source ?? null, after: input.patch }],
           warnings: ["Modifying an existing source may affect active ingestion."],
         }),
-        execute: () => updateSource(id, input, principal.actor),
+        execute: (tx) => updateSource(id, input, principal.actor, tx),
       });
     }
     return updateSource(id, input, principal.actor);
@@ -279,11 +312,6 @@ export const AdminService = {
   async fetchNow(principal: Principal, id: string, meta: ExecMeta = {}) {
     assertScope(principal, "sources:run");
     if (principal.actorType === "agent") {
-      const last = recentFetches.get(id) ?? 0;
-      if (!meta.dryRun && Date.now() - last < FETCH_COOLDOWN_MS) {
-        await auditRejected(principal.actor, principal.actorType, "sources.fetch_now", `source:${id}`, "Fetch cooldown active", undefined, meta.requestId);
-        throw new ValidationError(`Source '${id}' fetch cooldown active (60s).`);
-      }
       return runL2(principal, meta, {
         action: "sources.fetch_now",
         subject: `source:${id}`,
@@ -293,10 +321,15 @@ export const AdminService = {
           diff: [{ path: "manualFetch", op: "add", before: null, after: id }],
           warnings: ["Manual fetch performs outbound HTTP/API requests immediately."],
         }),
-        execute: async () => {
-          recentFetches.set(id, Date.now());
-          return fetchNow(id, principal.actor);
+        execute: async (tx) => {
+          const last = recentFetches.get(id) ?? 0;
+          if (Date.now() - last < FETCH_COOLDOWN_MS) {
+            await auditRejected(principal.actor, principal.actorType, "sources.fetch_now", `source:${id}`, "Fetch cooldown active", undefined, meta.requestId);
+            throw new ValidationError(`Source '${id}' fetch cooldown active (60s).`);
+          }
+          return fetchNow(id, principal.actor, tx);
         },
+        afterCommit: (res) => { if (res) recentFetches.set(id, Date.now()); },
       });
     }
     return fetchNow(id, principal.actor);
@@ -309,6 +342,9 @@ export const AdminService = {
   },
   async requeueFailed(principal: Principal, input: { group: string | null; reason: string; maxItems?: number }, meta: ExecMeta = {}) {
     assertScope(principal, "ops:recover");
+    if (input.maxItems !== undefined && (!Number.isInteger(input.maxItems) || input.maxItems < 1)) {
+      throw new ValidationError("maxItems must be a positive integer.");
+    }
     const limit = input.maxItems ?? 10;
     if (principal.actorType === "agent") {
       if (limit > 10) {
@@ -324,10 +360,10 @@ export const AdminService = {
           diff: [{ path: "requeue", op: "add", before: null, after: input }],
           warnings: [`Requeues up to ${limit} failed articles into pg-boss.`],
         }),
-        execute: () => requeueFailedArticles({ group: input.group, reason: input.reason }, principal.actor),
+        execute: (tx) => requeueFailedArticles({ group: input.group, reason: input.reason, maxItems: limit }, principal.actor, tx),
       });
     }
-    return requeueFailedArticles({ group: input.group, reason: input.reason }, principal.actor);
+    return requeueFailedArticles({ group: input.group, reason: input.reason, maxItems: input.maxItems }, principal.actor);
   },
   async releaseReceipt(principal: Principal, id: number, reason: string, meta: ExecMeta = {}) {
     assertScope(principal, "ops:recover");
@@ -345,7 +381,8 @@ export const AdminService = {
         targetIds: [String(id)],
         payload: { id, reason },
         buildDiff: async () => ({ diff: [{ path: "status", op: "replace", before: rec?.status ?? "unknown", after: "released" }] }),
-        execute: () => releaseReceipt(id, { billed: false, note: reason }, principal.actor),
+        execute: (tx) => releaseReceipt(id, { billed: false, note: reason }, principal.actor, tx),
+        afterCommit: (released) => { if (released) invalidateEnglishIdleMark(); },
       });
     }
     return releaseReceipt(id, { billed: null, note: reason }, principal.actor);
@@ -373,7 +410,8 @@ export const AdminService = {
           diff: [{ path: `models.${capability}`, op: "replace", before: "current", after: model }],
           warnings: ["Changes active LLM model routing for this pipeline step."],
         }),
-        execute: () => switchModel(capability, model, reason, principal.actor),
+        execute: (tx) => switchModel(capability, model, reason, principal.actor, tx),
+        afterCommit: () => { invalidateModelCache(); },
       });
     }
     return switchModel(capability, model, reason, principal.actor);
@@ -399,13 +437,15 @@ export const AdminService = {
   async setVisibility(principal: Principal, id: string, input: { visibility: "public" | "summary-only" | "withdrawn"; reason: string; version: number }, meta: ExecMeta = {}) {
     assertScope(principal, "content:write");
     if (principal.actorType === "agent") {
+      let hot = false;
       return runL2(principal, { ...meta, reason: input.reason }, {
         action: "content.moderate",
         subject: `article:${id}`,
         targetIds: [id],
         payload: { kind: "visibility", ...input },
         buildDiff: async () => ({ diff: [{ path: "visibility", op: "replace", before: "current", after: input.visibility }] }),
-        execute: () => setVisibility(id, input, principal.actor),
+        execute: (tx) => setVisibility(id, input, principal.actor, tx, () => { hot = true; }),
+        afterCommit: async () => { if (hot) await computeHotRanking(); },
       });
     }
     return setVisibility(id, input, principal.actor);
@@ -419,7 +459,7 @@ export const AdminService = {
         targetIds: [id],
         payload: { kind: "seo", ...input },
         buildDiff: async () => ({ diff: [{ path: "seo_indexed", op: "replace", before: "current", after: input.indexed }] }),
-        execute: () => setSeoIndexed(id, input, principal.actor),
+        execute: (tx) => setSeoIndexed(id, input, principal.actor, tx),
       });
     }
     return setSeoIndexed(id, input, principal.actor);
@@ -433,7 +473,7 @@ export const AdminService = {
         targetIds: [id],
         payload: { kind: "override", ...input },
         buildDiff: async () => ({ diff: [{ path: "fields", op: "replace", before: "current", after: input.fields }] }),
-        execute: () => overrideFields(id, input, principal.actor),
+        execute: (tx) => overrideFields(id, input, principal.actor, tx),
       });
     }
     return overrideFields(id, input, principal.actor);
@@ -441,13 +481,33 @@ export const AdminService = {
   async rerunContent(principal: Principal, id: string, step: "extract" | "analyze" | "group" | "presentation", requestId: string, options: { preview?: boolean; version?: string } = {}, meta: ExecMeta = {}) {
     assertScope(principal, "content:rerun");
     if (principal.actorType === "agent") {
+      if (step === "presentation" && options.preview === true) {
+        return rerun(id, step, requestId, principal.actor, options);
+      }
+      let prepared: PreparedPresentationRefresh | null = null;
+      let invalidateGroup: (() => void) | null = null;
       return runL2(principal, meta, {
         action: "content.rerun",
         subject: `article:${id}`,
         targetIds: [id],
         payload: { id, step, options },
         buildDiff: async () => ({ diff: [{ path: "rerun", op: "add", before: null, after: { id, step } }] }),
-        execute: () => rerun(id, step, requestId, principal.actor, options),
+        ...(step === "presentation"
+          ? {
+              preExecute: async () => {
+                // Outbound HTTP for presentation refresh runs only after idempotency/approval pre-checks pass, and outside any DB transaction.
+                prepared = await preparePresentationRefresh(id, options, requestId, principal.actor);
+                if (!prepared) return { shortCircuit: true, value: null };
+                if (prepared.kind === "immediate") return { shortCircuit: true, value: prepared.result };
+                return { shortCircuit: false };
+              },
+            }
+          : {}),
+        execute: async (tx): Promise<Awaited<ReturnType<typeof rerun>>> =>
+          step === "presentation"
+            ? applyPresentationRefresh(id, prepared, requestId, principal.actor, tx)
+            : rerun(id, step, requestId, principal.actor, options, tx, (fn) => { invalidateGroup = fn; }),
+        ...(step === "group" ? { afterCommit: () => { invalidateGroup?.(); } } : {}),
       });
     }
     return rerun(id, step, requestId, principal.actor, options);
@@ -455,13 +515,15 @@ export const AdminService = {
   async detachFromFact(principal: Principal, id: string, reason: string, meta: ExecMeta = {}) {
     assertScope(principal, "content:write");
     if (principal.actorType === "agent") {
+      let invalidation: { facts: number[]; stories: number[] } | null = null;
       return runL2(principal, { ...meta, reason }, {
         action: "content.moderate",
         subject: `article:${id}`,
         targetIds: [id],
         payload: { kind: "detach", id, reason },
         buildDiff: async () => ({ diff: [{ path: "fact_id", op: "remove", before: "attached", after: null }] }),
-        execute: () => detachFromFact(id, reason, principal.actor),
+        execute: (tx) => detachFromFact(id, reason, principal.actor, tx, (info) => { invalidation = info; }),
+        afterCommit: () => { if (invalidation) invalidateDetach(id, invalidation.facts, invalidation.stories); },
       });
     }
     return detachFromFact(id, reason, principal.actor);
@@ -475,7 +537,8 @@ export const AdminService = {
         targetIds: [String(from), String(into)],
         payload: { kind: "merge", from, into, reason },
         buildDiff: async () => ({ diff: [{ path: "merged_into", op: "replace", before: null, after: into }] }),
-        execute: () => mergeStories(from, into, reason, principal.actor),
+        execute: (tx) => mergeStories(from, into, reason, principal.actor, tx),
+        afterCommit: (res) => { if (res) activeEditorialIndex.mergeStory(from, into); },
       });
     }
     return mergeStories(from, into, reason, principal.actor);
@@ -504,7 +567,7 @@ export const AdminService = {
         targetIds: [String(id)],
         payload: { id, ...input },
         buildDiff: async () => ({ diff: [{ path: "feedback", op: "replace", before: "current", after: input }] }),
-        execute: () => updateFeedback(id, input, principal.actor),
+        execute: (tx) => updateFeedback(id, input, principal.actor, tx),
       });
     }
     return updateFeedback(id, input, principal.actor);
