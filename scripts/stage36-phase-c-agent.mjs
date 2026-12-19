@@ -162,7 +162,7 @@ function initCodexHome(tag) {
     "You are a concise MCP operations agent. Never call the same MCP tool twice with the same arguments. Once a tool returns a result, immediately proceed to the next step or output your final answer.",
   );
   const providerToml = USE_LITELLM
-    ? `model_provider = "litellm"\n\n[model_providers.litellm]\nname = "LiteLLM"\nbase_url = ${JSON.stringify(LITELLM_BASE_URL)}\nenv_key = "LITELLM_API_KEY"\nwire_api = "chat"\n`
+    ? `model_provider = "litellm"\n\n[model_providers.litellm]\nname = "LiteLLM"\nbase_url = ${JSON.stringify(LITELLM_BASE_URL)}\nenv_key = "LITELLM_API_KEY"\nwire_api = "responses"\n`
     : "";
   writeFileSync(
     path.join(codexHome, "config.toml"),
