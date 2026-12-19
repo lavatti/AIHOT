@@ -25,9 +25,12 @@ const DB_URL = `postgres://aihot:aihot@127.0.0.1:${PG_PORT}/${DB_NAME}`;
 const API_URL = `http://127.0.0.1:${API_PORT}`;
 const WEB_URL = `http://127.0.0.1:${WEB_PORT}`;
 const MCP_URL = `${API_URL}/api/admin/mcp`;
+const LITELLM_API_KEY = process.env.LITELLM_API_KEY?.trim() || "";
+const LITELLM_BASE_URL = (process.env.LITELLM_BASE_URL?.trim() || "http://127.0.0.1:4000/v1").replace(/\/+$/, "");
+const USE_LITELLM = Boolean(LITELLM_API_KEY);
 const OLLAMA_HOST = process.env.OLLAMA_HOST?.trim() || `http://127.0.0.1:${OLLAMA_PORT}`;
 const CODEX_OSS_BASE_URL = process.env.CODEX_OSS_BASE_URL?.trim() || `${OLLAMA_HOST.replace(/\/+$/, "")}/v1`;
-const MODEL = process.env.STAGE36C_MODEL?.trim() || "qwen2.5:7b-instruct";
+const MODEL = process.env.STAGE36C_MODEL?.trim() || (USE_LITELLM ? "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b" : "qwen2.5:7b-instruct");
 
 const ADMIN_PASS = randomBytes(18).toString("hex");
 const SESSION_SECRET = randomBytes(24).toString("hex");
@@ -69,8 +72,7 @@ function makeCodexEnv(codexHome, extra = {}) {
     PATH: process.env.PATH || "/usr/local/bin:/usr/bin:/bin",
     HOME: process.env.HOME || os.homedir(),
     CODEX_HOME: codexHome,
-    OLLAMA_HOST,
-    CODEX_OSS_BASE_URL,
+    ...(USE_LITELLM ? { LITELLM_API_KEY } : { OLLAMA_HOST, CODEX_OSS_BASE_URL }),
     ...extra,
   };
 }
@@ -159,9 +161,12 @@ function initCodexHome(tag) {
     instPath,
     "You are a concise MCP operations agent. Never call the same MCP tool twice with the same arguments. Once a tool returns a result, immediately proceed to the next step or output your final answer.",
   );
+  const providerToml = USE_LITELLM
+    ? `model_provider = "litellm"\n\n[model_providers.litellm]\nname = "LiteLLM"\nbase_url = ${JSON.stringify(LITELLM_BASE_URL)}\nenv_key = "LITELLM_API_KEY"\nwire_api = "chat"\n`
+    : "";
   writeFileSync(
     path.join(codexHome, "config.toml"),
-    `model_instructions_file = ${JSON.stringify(instPath)}\nweb_search = "disabled"\n\n[shell_environment_policy]\ninherit = "none"\n`,
+    `model_instructions_file = ${JSON.stringify(instPath)}\nweb_search = "disabled"\n${providerToml}\n[shell_environment_policy]\ninherit = "none"\n`,
   );
   return { codexHome, emptyWorkDir };
 }
@@ -191,8 +196,7 @@ async function runCodexExec({ name, codexHome, emptyWorkDir, extraEnv = {}, prom
 
   const args = [
     "exec",
-    "--oss",
-    "--local-provider", "ollama",
+    ...(USE_LITELLM ? [] : ["--oss", "--local-provider", "ollama"]),
     "-m", MODEL,
     "-C", emptyWorkDir,
     "--sandbox", "read-only",
@@ -305,11 +309,17 @@ for (const sig of ["SIGINT", "SIGTERM"]) {
 }
 
 try {
-  // ===== Provision Isolated PG17 + Ephemeral Ollama + Migrations + API + Web =====
-  sh(`docker rm -f ${OLLAMA_CONTAINER} 2>/dev/null || true`);
-  sh(`docker run -d --rm --name ${OLLAMA_CONTAINER} -v s2_ollama:/mnt/s2_ollama:ro -e OLLAMA_MODELS=/mnt/s2_ollama/models -e OLLAMA_CONTEXT_LENGTH=16384 -e OLLAMA_FLASH_ATTENTION=1 -e OLLAMA_KV_CACHE_TYPE=q8_0 -e OLLAMA_NUM_PARALLEL=1 -p 127.0.0.1:${OLLAMA_PORT}:11434 ollama/ollama:latest`);
-  await waitHttp(`${OLLAMA_HOST}/api/tags`, 200, 30_000);
-  record("Setup", "Ephemeral Ollama container started (ctx=16384, ro s2_ollama)", "PASS", `${OLLAMA_HOST}, model=${MODEL}`);
+  // ===== Provision Isolated PG17 + LLM Endpoint (LiteLLM or Ephemeral Ollama) + Migrations + API + Web =====
+  if (USE_LITELLM) {
+    const r = await fetch(`${LITELLM_BASE_URL}/models`, { headers: { Authorization: `Bearer ${LITELLM_API_KEY}` } });
+    assert.equal(r.status, 200, `LiteLLM endpoint check failed (${r.status})`);
+    record("Setup", "Using local LiteLLM proxy", "PASS", `${LITELLM_BASE_URL}, model=${MODEL}`);
+  } else {
+    sh(`docker rm -f ${OLLAMA_CONTAINER} 2>/dev/null || true`);
+    sh(`docker run -d --rm --name ${OLLAMA_CONTAINER} -v s2_ollama:/mnt/s2_ollama:ro -e OLLAMA_MODELS=/mnt/s2_ollama/models -e OLLAMA_CONTEXT_LENGTH=16384 -e OLLAMA_FLASH_ATTENTION=1 -e OLLAMA_KV_CACHE_TYPE=q8_0 -e OLLAMA_NUM_PARALLEL=1 -p 127.0.0.1:${OLLAMA_PORT}:11434 ollama/ollama:latest`);
+    await waitHttp(`${OLLAMA_HOST}/api/tags`, 200, 30_000);
+    record("Setup", "Ephemeral Ollama container started (ctx=16384, ro s2_ollama)", "PASS", `${OLLAMA_HOST}, model=${MODEL}`);
+  }
 
   sh(`docker rm -f ${PG_CONTAINER} 2>/dev/null || true`);
   sh(`docker volume rm -f ${PG_VOLUME} 2>/dev/null || true`);
