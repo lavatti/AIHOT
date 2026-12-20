@@ -470,6 +470,8 @@ export const ALL_ADMIN_SCOPES = [
   "feedback:write",
   "feedback:erase",
   "config:read",
+  "config:draft",
+  "config:write",
   "audit:read",
   "approvals:read",
   "approvals:decide",
@@ -495,6 +497,8 @@ export const AGENT_ALLOWED_SCOPES: readonly AdminScope[] = [
   "feedback:read",
   "feedback:write",
   "config:read",
+  "config:draft",
+  "config:write",
   "audit:read",
   "approvals:read",
 ];
@@ -603,6 +607,79 @@ export interface AdminSystemOverview {
   recentAudit: AdminAuditRow[];
 }
 
+export interface ConfigCategoryEntry {
+  key: string;
+  label: string;
+  feedLabel?: string;
+  section: string;
+  guide: string;
+  tagColor: string;
+  commentary?: boolean;
+}
+
+export interface ConfigTopicsPayload {
+  groups: Array<{ key: string; name: string; blurb: string }>;
+  items: Array<{
+    slug: string;
+    name: string;
+    group: string;
+    definition: string;
+    entityId?: string;
+    tags?: string[];
+    aliases?: string[];
+  }>;
+}
+
+export interface ConfigPayload {
+  categories: ConfigCategoryEntry[];
+  tags: {
+    categoryTags: string[];
+    topicTags: string[];
+    entityTags: string[];
+    synonyms: Record<string, string>;
+    display: Record<string, string | null>;
+  };
+  selection: {
+    thresholds: Record<string, number>;
+    classes: Record<string, { label: string; threshold: number }>;
+    understandFloor: number;
+    browseFloor: number;
+  };
+  topics: ConfigTopicsPayload;
+}
+
+export interface ConfigValidationReport {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+  checkedAt: Timestamp;
+}
+
+export type ConfigVersionStatus = "draft" | "validated" | "published" | "archived";
+
+export interface ConfigSetRow {
+  id: string;
+  key: string;
+  name: string;
+  industry_slug: string;
+  active_version_id: string | null;
+  updated_at: Timestamp;
+}
+
+export interface ConfigVersionRow {
+  id: string;
+  config_set_id: string;
+  version_num: number;
+  status: ConfigVersionStatus;
+  payload: ConfigPayload;
+  validation_report: ConfigValidationReport | null;
+  created_by: string;
+  approved_by: string | null;
+  approval_id: string | null;
+  published_at: Timestamp | null;
+  created_at: Timestamp;
+}
+
 export interface AdminConfigSnapshot {
   site: {
     name: string;
@@ -616,4 +693,13 @@ export interface AdminConfigSnapshot {
   categories: Array<{ key: string; label: string }>;
   topics: Array<{ slug: string; name: string; group: string }>;
   selection: { thresholds: Record<string, number>; understandFloor: number; browseFloor: number };
+  registry?: {
+    source: "db" | "static";
+    configKey: string;
+    activeVersionId: string | null;
+    activeVersionNum: number | null;
+    sets: ConfigSetRow[];
+    versions: Array<Omit<ConfigVersionRow, "payload">>;
+    activePayload: ConfigPayload;
+  };
 }

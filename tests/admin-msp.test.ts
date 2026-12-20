@@ -6,6 +6,7 @@ import { buildApp } from "../apps/api/src/app.ts";
 import { computeParamsHash, consumeApproval, withIdempotency } from "../packages/backend/src/admin/approvals.ts";
 import { ApprovalRequiredError, ForbiddenError, ValidationError } from "../packages/backend/src/admin/principal.ts";
 import { AdminService } from "../packages/backend/src/admin/service.ts";
+import { getStaticConfigPayload, invalidateConfigCache, loadActiveConfig } from "../packages/backend/src/site/registry.ts";
 import { updateSource } from "../packages/backend/src/admin/sources.ts";
 import { verifyServiceToken } from "../packages/backend/src/admin/tokens.ts";
 import { audit, Conflict } from "../packages/backend/src/audit.ts";
@@ -1241,4 +1242,73 @@ test("L2 dry-run contract: all L2 actions attach non-empty resourceUrls and evid
       assert.ok(r.impactSummary.evidence.safetyChecks?.[0]?.detail.includes("L2 Evidence Article"), "detachFromFact must include real article title");
     }
   }
+});
+
+test("Stage 2C: Dynamic Config Registry L1 draft/validate, L2 approval-gated publish & rollback, and static fallback", async () => {
+  const agent: Principal = {
+    actor: "agent:config-bot",
+    actorType: "agent",
+    role: "agent",
+    scopes: ["config:read", "config:draft", "config:write"],
+    tenantScope: null,
+  };
+
+  invalidateConfigCache();
+  const initial = await loadActiveConfig("default");
+  assert.equal(initial.source, "static");
+
+  const payload1 = getStaticConfigPayload();
+  payload1.selection.thresholds.T1 = 62;
+  const v1 = await AdminService.createConfigDraft(agent, { payload: payload1, reason: "Create v1 draft" });
+  assert.equal(v1.status, "draft");
+
+  const validated1 = await AdminService.validateConfigVersion(agent, v1.id);
+  assert.deepEqual(validated1.validation_report?.errors, []);
+  assert.equal(validated1.status, "validated");
+  assert.equal(validated1.validation_report?.valid, true);
+
+  await assert.rejects(
+    () => AdminService.publishConfigVersion(agent, v1.id, { dryRun: false }),
+    ApprovalRequiredError,
+  );
+
+  const dryRun = await AdminService.publishConfigVersion(agent, v1.id, { dryRun: true, reason: "Publish v1" }) as {
+    dryRun: boolean;
+    approval?: { approvalId: string };
+  };
+  assert.equal(dryRun.dryRun, true);
+  assert.ok(dryRun.approval?.approvalId);
+
+  await AdminService.decideApproval(HUMAN, dryRun.approval!.approvalId, "approved", "Approved v1");
+  const published1 = await AdminService.publishConfigVersion(agent, v1.id, {
+    dryRun: false,
+    approvalId: dryRun.approval!.approvalId,
+    idempotencyKey: `pub-v1-${v1.id}`,
+    reason: "Publish v1",
+  }) as { status: string; version_num: number };
+  assert.equal(published1.status, "published");
+
+  invalidateConfigCache();
+  const active1 = await loadActiveConfig("default");
+  assert.equal(active1.source, "db");
+  assert.equal(active1.versionId, v1.id);
+  assert.equal(active1.payload.selection.thresholds.T1, 62);
+
+  // Create & publish v2 as human, then rollback to v1
+  const payload2 = getStaticConfigPayload();
+  payload2.selection.thresholds.T1 = 64;
+  const v2 = await AdminService.createConfigDraft(HUMAN, { payload: payload2, reason: "Create v2" });
+  await AdminService.validateConfigVersion(HUMAN, v2.id);
+  await AdminService.publishConfigVersion(HUMAN, v2.id, { reason: "Human publish v2" });
+
+  invalidateConfigCache();
+  const active2 = await loadActiveConfig("default");
+  assert.equal(active2.versionId, v2.id);
+  assert.equal(active2.payload.selection.thresholds.T1, 64);
+
+  await AdminService.rollbackConfigVersion(HUMAN, v1.id, { reason: "Rollback to v1" });
+  invalidateConfigCache();
+  const rolled = await loadActiveConfig("default");
+  assert.equal(rolled.versionId, v1.id);
+  assert.equal(rolled.payload.selection.thresholds.T1, 62);
 });

@@ -6,10 +6,25 @@ import type {
   AdminSystemOverview,
   ApprovalDiffEntry,
   BeforeJson,
+  ConfigPayload,
   DryRunResult,
   Principal,
 } from "@aihot/contracts/admin";
 import { buildSourceApprovalEvidence } from "./evidence.ts";
+import {
+  buildConfigDiff,
+  createConfigDraft,
+  getConfigVersion,
+  listConfigSetsAndVersions,
+  publishConfigVersion,
+  rollbackConfigVersion,
+  validateConfigVersion,
+} from "./config-registry.ts";
+import {
+  invalidateConfigCache,
+  loadActiveConfig,
+  parseConfigPayloadJson,
+} from "../site/registry.ts";
 import { ENGLISH } from "@aihot/contracts/english";
 import { resolveCommitSha } from "@aihot/contracts/release";
 import { categoryLabel } from "@aihot/contracts/taxonomy";
@@ -232,6 +247,176 @@ export const AdminService = {
         browseFloor: SELECTION.browseFloor,
       },
     };
+  },
+
+  async configRegistry(principal: Principal, configKey = "default"): Promise<AdminConfigSnapshot> {
+    assertScope(principal, "config:read");
+    const active = await loadActiveConfig(configKey);
+    const { sets, versions } = await listConfigSetsAndVersions(configKey);
+    return {
+      site: {
+        name: SITE.name,
+        subject: SITE.subject,
+        timezone: SITE.timezone,
+        interfaceVersion: SITE.interfaceVersion,
+        englishEnabled: ENGLISH !== null,
+        adminMcpEnabled: config.adminMcpEnabled,
+        auditHashChainEnabled: config.auditHashChainEnabled,
+      },
+      categories: active.payload.categories.map((c) => ({ key: c.key, label: c.label })),
+      topics: active.payload.topics.items.map((t) => ({ slug: t.slug, name: t.name, group: t.group })),
+      selection: {
+        thresholds: { ...active.payload.selection.thresholds },
+        understandFloor: active.payload.selection.understandFloor,
+        browseFloor: active.payload.selection.browseFloor,
+      },
+      registry: {
+        source: active.source,
+        configKey: active.configKey,
+        activeVersionId: active.versionId,
+        activeVersionNum: active.versionNum,
+        sets,
+        versions,
+        activePayload: active.payload,
+      },
+    };
+  },
+
+  async listConfigSets(principal: Principal, configKey = "default") {
+    assertScope(principal, "config:read");
+    const active = await loadActiveConfig(configKey);
+    const { sets, versions } = await listConfigSetsAndVersions(configKey);
+    return {
+      source: active.source,
+      configKey: active.configKey,
+      activeVersionId: active.versionId,
+      activeVersionNum: active.versionNum,
+      sets,
+      versions,
+    };
+  },
+
+  async getConfigVersion(principal: Principal, versionId: string) {
+    assertScope(principal, "config:read");
+    const version = await getConfigVersion(versionId);
+    if (!version) throw new Error(`Config version ${versionId} not found`);
+    return version;
+  },
+
+  async createConfigDraft(
+    principal: Principal,
+    input: { configKey?: string; payload?: ConfigPayload; payloadJson?: string; reason?: string },
+    meta: ExecMeta = {},
+  ) {
+    assertScope(principal, "config:draft");
+    const payload = input.payload ?? (input.payloadJson ? parseConfigPayloadJson(input.payloadJson) : undefined);
+    const draft = await createConfigDraft({
+      configKey: input.configKey ?? "default",
+      payload,
+      createdBy: principal.actor,
+    });
+    await audit(principal.actor, "config.create_draft", `config_version:${draft.id}`, input.reason ?? meta.reason ?? "Created config draft", null, { versionNum: draft.version_num, configSetId: draft.config_set_id }, {
+      actorType: principal.actorType,
+      requestId: meta.requestId,
+    });
+    return draft;
+  },
+
+  async validateConfigVersion(principal: Principal, versionId: string, meta: ExecMeta = {}) {
+    assertScope(principal, "config:draft");
+    const updated = await validateConfigVersion(versionId);
+    await audit(principal.actor, "config.validate", `config_version:${versionId}`, meta.reason ?? "Validated config version", null, { status: updated.status, report: updated.validation_report }, {
+      actorType: principal.actorType,
+      requestId: meta.requestId,
+    });
+    return updated;
+  },
+
+  async publishConfigVersion(principal: Principal, versionId: string, meta: ExecMeta = {}) {
+    assertScope(principal, "config:write");
+    const target = await getConfigVersion(versionId);
+    if (!target) throw new Error(`Config version ${versionId} not found`);
+    if (target.status !== "validated") {
+      throw new ValidationError(`Config version ${versionId} must be validated before publishing (status=${target.status})`);
+    }
+    return runL2(principal, meta, {
+      action: "config.publish",
+      subject: `config_version:${versionId}`,
+      targetIds: [versionId],
+      payload: { versionId },
+      buildDiff: async () => {
+        const active = await loadActiveConfig("default");
+        const { diff, warnings } = buildConfigDiff(active.payload, target.payload);
+        return {
+          diff,
+          warnings,
+          riskLevel: "l2_approval_required",
+          resourceUrls: [{ label: "Config Registry", url: "/admin/config" }],
+          evidence: {
+            safetyChecks: [
+              { label: "Validation status", ok: target.status === "validated", detail: `v${target.version_num} status=${target.status}` },
+              { label: "Categories count", ok: target.payload.categories.length > 0, detail: `${target.payload.categories.length} categories` },
+            ],
+          },
+        };
+      },
+      execute: async (tx) => {
+        const published = await publishConfigVersion(versionId, principal.actor, meta.approvalId ?? null, tx);
+        await audit(principal.actor, "config.publish", `config_version:${versionId}`, meta.reason ?? "Published config version", null, { versionNum: published.version_num }, {
+          db: tx,
+          actorType: principal.actorType,
+          approvalRef: meta.approvalId ?? null,
+          requestId: meta.requestId,
+        });
+        return published;
+      },
+      afterCommit: () => {
+        invalidateConfigCache();
+      },
+    });
+  },
+
+  async rollbackConfigVersion(principal: Principal, versionId: string, meta: ExecMeta = {}) {
+    assertScope(principal, "config:write");
+    const target = await getConfigVersion(versionId);
+    if (!target) throw new Error(`Config version ${versionId} not found`);
+    if (target.status !== "published") {
+      throw new ValidationError(`Rollback target ${versionId} must be an earlier published version (status=${target.status})`);
+    }
+    return runL2(principal, meta, {
+      action: "config.rollback",
+      subject: `config_version:${versionId}`,
+      targetIds: [versionId],
+      payload: { versionId },
+      buildDiff: async () => {
+        const active = await loadActiveConfig("default");
+        const { diff, warnings } = buildConfigDiff(active.payload, target.payload);
+        return {
+          diff,
+          warnings,
+          riskLevel: "l2_approval_required",
+          resourceUrls: [{ label: "Config Registry", url: "/admin/config" }],
+          evidence: {
+            safetyChecks: [
+              { label: "Published version", ok: target.status === "published", detail: `Rollback to v${target.version_num}` },
+            ],
+          },
+        };
+      },
+      execute: async (tx) => {
+        const rolledBack = await rollbackConfigVersion(versionId, tx);
+        await audit(principal.actor, "config.rollback", `config_version:${versionId}`, meta.reason ?? "Rolled back config version", null, { versionNum: rolledBack.version_num }, {
+          db: tx,
+          actorType: principal.actorType,
+          approvalRef: meta.approvalId ?? null,
+          requestId: meta.requestId,
+        });
+        return rolledBack;
+      },
+      afterCommit: () => {
+        invalidateConfigCache();
+      },
+    });
   },
 
   // ---- IAM & Tokens (L0 for agents, Human-Only) ----

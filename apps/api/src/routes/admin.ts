@@ -137,7 +137,52 @@ export function registerAdmin(app: FastifyInstance) {
   // Attention counts for the navigation, overview, config, tokens, approvals, and the audit trail.
   app.get("/api/admin/nav-counts", adminHandler(async () => navCounts()));
   app.get("/api/admin/overview", adminHandler(async (_req, _reply, admin) => AdminService.systemOverview(humanPrincipal(admin))));
-  app.get("/api/admin/config", adminHandler(async (_req, _reply, admin) => AdminService.readonlyConfig(humanPrincipal(admin))));
+  app.get("/api/admin/config", adminHandler(async (req, _reply, admin) => {
+    const configKey = q(req).key ? String(q(req).key) : "default";
+    return AdminService.configRegistry(humanPrincipal(admin), configKey);
+  }));
+  app.get("/api/admin/config/versions/:id", adminHandler(async (req, _reply, admin) => {
+    return AdminService.getConfigVersion(humanPrincipal(admin), param(req, "id"));
+  }));
+  app.get("/api/admin/config/versions/:id/export", adminHandler(async (req, reply, admin) => {
+    const v = await AdminService.getConfigVersion(humanPrincipal(admin), param(req, "id"));
+    reply.header("Content-Type", "application/json; charset=utf-8");
+    reply.header("Content-Disposition", `attachment; filename="config-v${v.version_num}.json"`);
+    return JSON.stringify(v.payload, null, 2);
+  }));
+  app.post("/api/admin/config/drafts", adminHandler(async (req, reply, admin) => {
+    const b = body<{ configKey?: string; payload?: unknown; payloadJson?: string; reason?: string }>(req);
+    const draft = await AdminService.createConfigDraft(
+      humanPrincipal(admin),
+      { configKey: b.configKey, payload: b.payload as never, payloadJson: b.payloadJson, reason: b.reason },
+      { requestId: req.id, reason: b.reason },
+    );
+    return reply.code(201).send(draft);
+  }));
+  app.post("/api/admin/config/versions/:id/validate", adminHandler(async (req, _reply, admin) => {
+    const b = body<{ reason?: string }>(req);
+    return AdminService.validateConfigVersion(humanPrincipal(admin), param(req, "id"), { requestId: req.id, reason: b.reason });
+  }));
+  app.post("/api/admin/config/versions/:id/publish", adminHandler(async (req, _reply, admin) => {
+    const b = body<{ dry_run?: boolean; approval_id?: string; idempotency_key?: string; reason?: string }>(req);
+    return AdminService.publishConfigVersion(humanPrincipal(admin), param(req, "id"), {
+      dryRun: b.dry_run,
+      approvalId: b.approval_id,
+      idempotencyKey: b.idempotency_key,
+      reason: b.reason,
+      requestId: req.id,
+    });
+  }));
+  app.post("/api/admin/config/versions/:id/rollback", adminHandler(async (req, _reply, admin) => {
+    const b = body<{ dry_run?: boolean; approval_id?: string; idempotency_key?: string; reason?: string }>(req);
+    return AdminService.rollbackConfigVersion(humanPrincipal(admin), param(req, "id"), {
+      dryRun: b.dry_run,
+      approvalId: b.approval_id,
+      idempotencyKey: b.idempotency_key,
+      reason: b.reason,
+      requestId: req.id,
+    });
+  }));
   app.get("/api/admin/tokens", adminHandler(async (_req, _reply, admin) => ({ rows: await AdminService.listTokens(humanPrincipal(admin)) })));
   app.post("/api/admin/tokens", adminHandler(async (req, reply, admin) => {
     const b = body<{ actorLabel: string; role?: string; scopes: string[]; tenantScope?: string | null; ttlDays?: number; reason?: string }>(req);

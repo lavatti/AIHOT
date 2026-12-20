@@ -214,10 +214,18 @@ function buildAdminMcpServer(): McpServer {
   }, async (_args, c) => AdminService.settingsOverview(c.principal));
 
   registerIfScoped(server, p, "config:read", "config.get", {
-    description: "[L1 Read] Read-only site, category, topic, and selection threshold snapshot.",
-    inputSchema: z.strictObject({}),
+    description: "[L1 Read] Active site, category, topic, selection threshold snapshot, or a specific config version by versionId.",
+    inputSchema: z.strictObject({ versionId: z.string().uuid().optional() }),
     readOnly: true,
-  }, async (_args, c) => AdminService.readonlyConfig(c.principal));
+  }, async (args, c) => args.versionId
+    ? AdminService.getConfigVersion(c.principal, args.versionId)
+    : AdminService.configRegistry(c.principal));
+
+  registerIfScoped(server, p, "config:read", "config.list", {
+    description: "[L1 Read] List config sets and version history.",
+    inputSchema: z.strictObject({ configKey: z.string().default("default") }),
+    readOnly: true,
+  }, async (args, c) => AdminService.listConfigSets(c.principal, args.configKey));
 
   registerIfScoped(server, p, "audit:read", "audit.list", {
     description: "[L1 Read] Query audit_log entries.",
@@ -424,6 +432,64 @@ function buildAdminMcpServer(): McpServer {
     note: args.note,
     version: args.version,
   }, {
+    dryRun: args.dry_run,
+    approvalId: args.approval_id,
+    idempotencyKey: args.idempotency_key,
+    requestId: c.requestId,
+    reason: args.reason,
+  }));
+
+  registerIfScoped(server, p, "config:draft", "config.create_draft", {
+    description: "[L1 Draft] Create a new draft config_version (cloned from active config unless payload is supplied).",
+    inputSchema: z.strictObject({
+      configKey: z.string().default("default"),
+      payload: z.record(z.string(), z.unknown()).optional(),
+      reason: z.string().optional(),
+    }),
+  }, async (args, c) => AdminService.createConfigDraft(c.principal, {
+    configKey: args.configKey,
+    payload: args.payload as never,
+    reason: args.reason,
+  }, { requestId: c.requestId, reason: args.reason }));
+
+  registerIfScoped(server, p, "config:draft", "config.validate", {
+    description: "[L1 Draft] Validate a draft config_version and transition it to 'validated' if valid.",
+    inputSchema: z.strictObject({
+      versionId: z.string().uuid(),
+      reason: z.string().optional(),
+    }),
+  }, async (args, c) => AdminService.validateConfigVersion(c.principal, args.versionId, {
+    requestId: c.requestId,
+    reason: args.reason,
+  }));
+
+  registerIfScoped(server, p, "config:write", "config.publish", {
+    description: "[L2 Approval Required] Publish a validated config_version as active. Call with dry_run=true first, wait for human approval, then retry with approval_id.",
+    inputSchema: z.strictObject({
+      versionId: z.string().uuid(),
+      reason: z.string().optional(),
+      dry_run: z.boolean().default(false),
+      approval_id: z.string().optional(),
+      idempotency_key: z.string().optional(),
+    }),
+  }, async (args, c) => AdminService.publishConfigVersion(c.principal, args.versionId, {
+    dryRun: args.dry_run,
+    approvalId: args.approval_id,
+    idempotencyKey: args.idempotency_key,
+    requestId: c.requestId,
+    reason: args.reason,
+  }));
+
+  registerIfScoped(server, p, "config:write", "config.rollback", {
+    description: "[L2 Approval Required] Roll back active config to an earlier published config_version. Call with dry_run=true first, wait for human approval, then retry with approval_id.",
+    inputSchema: z.strictObject({
+      versionId: z.string().uuid(),
+      reason: z.string().optional(),
+      dry_run: z.boolean().default(false),
+      approval_id: z.string().optional(),
+      idempotency_key: z.string().optional(),
+    }),
+  }, async (args, c) => AdminService.rollbackConfigVersion(c.principal, args.versionId, {
     dryRun: args.dry_run,
     approvalId: args.approval_id,
     idempotencyKey: args.idempotency_key,

@@ -1,0 +1,1 @@
+ALTER TABLE config_sets VALIDATE CONSTRAINT config_sets_active_version_fk;
