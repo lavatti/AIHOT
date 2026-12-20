@@ -8,6 +8,24 @@ test.beforeAll(async () => {
     if (url.pathname === "/api/site/timeline" || url.pathname === "/api/site/en/timeline") {
       return { cards: [], nextCursor: null, dayCounts: {}, hot: [], filters: { category: null, channel: null, tag: null } };
     }
+    if (url.pathname === "/api/site/changelog") {
+      return {
+        latestVersion: "2026-10-01T08:00",
+        releases: [{ date: "2026-10-01", time: "08:00", kind: "公告", title: "LabourLens Launch", body: ["LabourLens is live."] }],
+      };
+    }
+    if (url.pathname === "/api/site/hot") {
+      return { window: "7d", topics: [], events: [], updatedAt: "2026-10-01T08:00:00.000Z" };
+    }
+    if (url.pathname === "/api/site/topics") {
+      return { groups: [{ key: "company", name: "Institutions", blurb: "Institutions" }], topics: [{ slug: "ilo", name: "ILO", group: "company", definition: "ILO", count: 0, recent: [] }] };
+    }
+    if (url.pathname === "/api/site/pool") {
+      return { cards: [], page: 1, hasMore: false, total: 0, counts: { all: 0, selected: 0, reading: 0, digest: 0 } };
+    }
+    if (url.pathname === "/api/site/stats") {
+      return { sources: 11, articles: 0, selected: 0, stories: 0, updatedAt: "2026-10-01T08:00:00.000Z" };
+    }
     const reportMatch = /^\/api\/site\/reports\/(daily|weekly|monthly)\/latest-page$/.exec(url.pathname);
     if (reportMatch) {
       const kind = reportMatch[1] as "daily" | "weekly" | "monthly";
@@ -237,6 +255,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
       overflow: document.documentElement.scrollWidth > window.innerWidth,
     }));
     expect(check.overflow, `Horizontal overflow on ${publicPath}`).toBe(false);
+    expect(check.text, `Unexpected 404 on ${publicPath}`).not.toMatch(/Not found|404/i);
     expect(check.text, `Leaked Chinese on ${publicPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
     expect(check.title, `Chinese browser <title> on ${publicPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
     expect(check.text, `Leftover '(in Chinese)' on ${publicPath}`).not.toMatch(/in Chinese/i);

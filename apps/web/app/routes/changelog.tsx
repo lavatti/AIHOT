@@ -2,7 +2,7 @@ import { longDateEn } from "@aihot/contracts/time";
 import { useEffect, useState, type ComponentType } from "react";
 import type { ChangelogRelease, ChangelogResponse } from "@aihot/contracts/site";
 import { SITE } from "@aihot/site";
-import {apiIn, L, localeOf, useLocale, useT, metaT } from "../lib/i18n";
+import { apiIn, L, localeOf, useT, useUiLocale, metaT } from "../lib/i18n";
 import { useLoaderData, type MetaFunction } from "react-router";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
@@ -81,7 +81,7 @@ function ReleaseBody({ lines }: { lines: string[] }) {
 /** One date's releases in a card; `id` is the jump target of the month index. */
 function Day({ date, releases, id }: { date: string; releases: Release[]; id?: string }) {
   const t = useT();
-  const h = dateHeading(date, useLocale());
+  const h = dateHeading(date, useUiLocale());
   return (
     <section id={id} className="card scroll-mt-[calc(var(--bar-h)+1.5rem)] px-5 lg:px-7">
       <h2 className="flex items-baseline gap-3 border-b border-line-soft py-4">

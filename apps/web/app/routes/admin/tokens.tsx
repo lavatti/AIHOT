@@ -4,8 +4,7 @@ import type { Route } from "./+types/tokens";
 import { AGENT_ALLOWED_SCOPES, type AdminServiceToken, type AdminServiceTokenCreated } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
-import { bj } from "../../features/admin/format";
-import { AdminPage, Badge, Button, Card, DataTable, Field, Input } from "../../features/admin/ui";
+import { AdminPage, Badge, Button, Card, DataTable, Field, Input, ReasonDialog, Time } from "../../features/admin/ui";
 import { copyText } from "../../lib/clipboard";
 import { useT } from "../../lib/i18n";
 
@@ -25,12 +24,17 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
   const [issuedSecret, setIssuedSecret] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [confirmDismiss, setConfirmDismiss] = useState(false);
+
   const [editingToken, setEditingToken] = useState<AdminServiceToken | null>(null);
   const [editScopes, setEditScopes] = useState<string[]>([]);
-  const [editReason, setEditReason] = useState("");
+  const [revokingToken, setRevokingToken] = useState<AdminServiceToken | null>(null);
 
   function toggleScope(scope: string) {
     setSelectedScopes((prev) => (prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]));
+  }
+
+  function toggleEditScope(scope: string) {
+    setEditScopes((prev) => (prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]));
   }
 
   async function handleCreate(e: React.FormEvent) {
@@ -71,31 +75,9 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
     setConfirmDismiss(false);
   }
 
-  function startEditScopes(tok: AdminServiceToken) {
+  function openEditScopes(tok: AdminServiceToken) {
     setEditingToken(tok);
     setEditScopes([...tok.scopes]);
-    setEditReason("");
-  }
-
-  function toggleEditScope(scope: string) {
-    setEditScopes((prev) => (prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]));
-  }
-
-  async function handleSaveScopes(e: React.FormEvent) {
-    e.preventDefault();
-    if (!editingToken) return;
-    const res = await run("PATCH", `/api/admin/tokens/${editingToken.id}`, {
-      scopes: editScopes,
-      reason: editReason.trim() || "Updated scopes via Admin UI",
-    }, { label: `edit-scopes-${editingToken.id}` });
-    if (res) {
-      setEditingToken(null);
-      setEditReason("");
-    }
-  }
-
-  async function handleRevoke(id: number) {
-    await run("DELETE", `/api/admin/tokens/${id}`, { reason: "Revoked via Admin UI" }, { label: `revoke-${id}` });
   }
 
   return (
@@ -104,13 +86,15 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
       subtitle={t("为 AI Agent 签发受限令牌（仅显示一次明文），支持即时吊销。L0/L3 权限不可授予代理。", "Issue scoped tokens for AI agents (plaintext shown once) with immediate revocation. L0/L3 scopes cannot be granted to agents.")}
     >
       {issuedSecret && (
-        <Card title={t("新令牌明文（仅显示一次）", "New Token Secret (Shown Once)")} className="mb-6 border-accent/40 bg-accent-soft/30">
+        <Card title={t("新令牌明文（仅显示一次）", "New Token Secret (Shown Once)")} className="mb-6 ring-accent/40 bg-accent-soft/30">
           <p className="mb-2 text-ui-label text-ink-2">
             {t("请立即复制保存，关闭后无法再次查看（如需恢复必须重新签发）：", "Important: Copy and save this secret now. Once dismissed, it cannot be retrieved again and you will need to issue a new token:")}
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <code data-testid="issued-token-secret" className="select-all rounded bg-surface px-3 py-1.5 font-mono text-ui-caption-lg text-ink ring-1 ring-line">{issuedSecret}</code>
-            <Button size="sm" tone={copyStatus === "copied" ? "primary" : undefined} onClick={handleCopySecret}>
+            <code data-testid="issued-token-secret" className="select-all break-all rounded bg-surface px-3 py-1.5 font-mono text-ui-caption-lg text-ink ring-1 ring-line">
+              {issuedSecret}
+            </code>
+            <Button size="sm" tone={copyStatus === "copied" ? "primary" : "secondary"} onClick={handleCopySecret}>
               {copyStatus === "copied" ? t("已复制", "Copied ✓") : t("复制", "Copy")}
             </Button>
             <Button size="sm" tone={confirmDismiss ? "danger" : "ghost"} onClick={handleDismissSecret}>
@@ -118,43 +102,10 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
             </Button>
           </div>
           {copyStatus === "failed" && (
-            <p className="mt-2 text-ui-caption text-danger">
+            <p className="mt-2 text-ui-caption text-hot">
               {t("自动复制失败，请手动选中上方密钥复制。", "Automatic copy failed in this browser context. Please select the token above and copy it manually (Ctrl+C / Cmd+C).")}
             </p>
           )}
-        </Card>
-      )}
-
-      {editingToken && (
-        <Card title={`${t("编辑令牌权限", "Edit Scopes")}: ${editingToken.actor_label}`} className="mb-6 border-accent/40">
-          <form onSubmit={handleSaveScopes} className="space-y-4">
-            <div className="flex flex-wrap gap-2">
-              {AGENT_ALLOWED_SCOPES.map((s) => {
-                const active = editScopes.includes(s);
-                return (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => toggleEditScope(s)}
-                    className={`rounded-full px-2.5 py-1 font-mono text-ui-caption transition ${active ? "bg-accent text-white" : "bg-bg-sunk text-ink-3 ring-1 ring-line hover:text-ink"}`}
-                  >
-                    {s}
-                  </button>
-                );
-              })}
-            </div>
-            <Field label={t("修改原因", "Reason")}>
-              <Input value={editReason} onChange={(e) => setEditReason(e.target.value)} placeholder="Adjust scopes for Pilot v1" />
-            </Field>
-            <div className="flex gap-2">
-              <Button type="submit" tone="primary" disabled={pending === `edit-scopes-${editingToken.id}` || editScopes.length === 0}>
-                {t("保存权限", "Save Scopes")}
-              </Button>
-              <Button type="button" tone="ghost" onClick={() => setEditingToken(null)}>
-                {t("取消", "Cancel")}
-              </Button>
-            </div>
-          </form>
         </Card>
       )}
 
@@ -180,7 +131,7 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
                     key={s}
                     type="button"
                     onClick={() => toggleScope(s)}
-                    className={`rounded-full px-2.5 py-1 font-mono text-ui-caption transition ${active ? "bg-accent text-white" : "bg-bg-sunk text-ink-3 ring-1 ring-line hover:text-ink"}`}
+                    className={`rounded-full px-2.5 py-1 font-mono text-ui-caption transition ${active ? "bg-accent text-accent-contrast" : "bg-bg-sunk text-ink-3 ring-1 ring-line hover:text-ink"}`}
                   >
                     {s}
                   </button>
@@ -188,7 +139,7 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
               })}
             </div>
           </Field>
-          <Button type="submit" tone="primary" disabled={pending === "create-token" || !actorLabel.trim() || selectedScopes.length === 0}>
+          <Button type="submit" tone="primary" busy={pending === "create-token"} disabled={!actorLabel.trim() || selectedScopes.length === 0}>
             {t("创建令牌", "Create Token")}
           </Button>
         </form>
@@ -200,10 +151,39 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
           rowKey={(r) => r.id}
           empty={t("暂无服务令牌", "No service tokens")}
           columns={[
-            { key: "label", label: t("标识", "Label"), render: (r) => <span className="font-mono text-ink">{r.actor_label}</span> },
-            { key: "prefix", label: t("前缀", "Prefix"), render: (r) => <span className="font-mono text-ui-caption">{r.token_prefix}</span> },
-            { key: "scopes", label: "Scopes", render: (r) => <span className="font-mono text-ui-caption">{r.scopes.join(", ")}</span> },
-            { key: "exp", label: t("到期时间", "Expires"), render: (r) => <span className="num whitespace-nowrap">{bj(r.expires_at, true)}</span> },
+            {
+              key: "label",
+              label: t("标识", "Agent"),
+              render: (r) => (
+                <div className="min-w-[140px]">
+                  <div className="font-mono text-ui-label font-medium text-ink">{r.actor_label}</div>
+                  <div className="font-mono text-ui-caption-md text-ink-4">{r.token_prefix}</div>
+                </div>
+              ),
+            },
+            {
+              key: "scopes",
+              label: "Scopes",
+              render: (r) => (
+                <div className="flex max-w-[340px] flex-wrap gap-1">
+                  {r.scopes.map((s) => (
+                    <Badge key={s} tone="muted">
+                      <span className="font-mono">{s}</span>
+                    </Badge>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              key: "used",
+              label: t("最近使用", "Last Used"),
+              render: (r) => <Time at={r.last_used_at} />,
+            },
+            {
+              key: "exp",
+              label: t("到期时间", "Expires"),
+              render: (r) => <Time at={r.expires_at} />,
+            },
             {
               key: "status",
               label: t("状态", "Status"),
@@ -216,14 +196,15 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
             {
               key: "act",
               label: t("操作", "Action"),
+              align: "right",
               render: (r) => !r.revoked_at ? (
-                <div className="flex flex-wrap gap-2">
+                <div className="inline-flex shrink-0 items-center justify-end gap-1.5 whitespace-nowrap">
                   {new Date(r.expires_at).getTime() > Date.now() && (
-                    <Button size="sm" onClick={() => startEditScopes(r)}>
+                    <Button size="sm" tone="secondary" onClick={() => openEditScopes(r)}>
                       {t("编辑权限", "Edit Scopes")}
                     </Button>
                   )}
-                  <Button size="sm" tone="danger" disabled={pending === `revoke-${r.id}`} onClick={() => handleRevoke(r.id)}>
+                  <Button size="sm" tone="danger" busy={pending === `revoke-${r.id}`} onClick={() => setRevokingToken(r)}>
                     {t("吊销", "Revoke")}
                   </Button>
                 </div>
@@ -232,6 +213,54 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
           ]}
         />
       </Card>
+
+      <ReasonDialog
+        open={editingToken !== null}
+        title={editingToken ? `${t("编辑令牌权限", "Edit Scopes")}: ${editingToken.actor_label}` : ""}
+        description={t("更新后立即生效，L0/L3 权限不可授予代理。", "Changes apply immediately. L0/L3 scopes cannot be granted to agents.")}
+        confirmLabel={t("保存权限", "Save Scopes")}
+        busy={editingToken !== null && pending === `edit-scopes-${editingToken.id}`}
+        onClose={() => setEditingToken(null)}
+        onSubmit={async (editReason) => {
+          if (!editingToken || editScopes.length === 0) return false;
+          const res = await run("PATCH", `/api/admin/tokens/${editingToken.id}`, {
+            scopes: editScopes,
+            reason: editReason,
+          }, { label: `edit-scopes-${editingToken.id}`, success: t("权限已更新", "Scopes updated") });
+          return res !== null;
+        }}
+      >
+        <div className="flex flex-wrap gap-2">
+          {AGENT_ALLOWED_SCOPES.map((s) => {
+            const active = editScopes.includes(s);
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => toggleEditScope(s)}
+                className={`rounded-full px-2.5 py-1 font-mono text-ui-caption transition ${active ? "bg-accent text-white" : "bg-bg-sunk text-ink-3 ring-1 ring-line hover:text-ink"}`}
+              >
+                {s}
+              </button>
+            );
+          })}
+        </div>
+      </ReasonDialog>
+
+      <ReasonDialog
+        open={revokingToken !== null}
+        title={revokingToken ? `${t("吊销令牌", "Revoke Token")}: ${revokingToken.actor_label}` : ""}
+        description={t("吊销后该令牌将立即失效且无法恢复。", "Revoking immediately invalidates this token and cannot be undone.")}
+        danger
+        confirmLabel={t("吊销", "Revoke")}
+        busy={revokingToken !== null && pending === `revoke-${revokingToken.id}`}
+        onClose={() => setRevokingToken(null)}
+        onSubmit={async (revokeReason) => {
+          if (!revokingToken) return false;
+          const res = await run("DELETE", `/api/admin/tokens/${revokingToken.id}`, { reason: revokeReason }, { label: `revoke-${revokingToken.id}`, success: t("已吊销", "Revoked") });
+          return res !== null;
+        }}
+      />
     </AdminPage>
   );
 }

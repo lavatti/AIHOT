@@ -1,5 +1,6 @@
 import { SITE } from "@aihot/site";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import type { Route } from "./+types/source";
 import { REPLACEABLE_SOURCE_KINDS, type AdminSource, type AdminSourceDetail, type AdminSourcePreview, type AdminSourceUpdate } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
@@ -43,19 +44,17 @@ function draftOf(s: AdminSource): Draft {
 
 export default function SourceDetail({ loaderData }: Route.ComponentProps) {
   const t = useT();
+  const navigate = useNavigate();
   const { HEALTH_LABEL, KIND_LABEL, MODE_LABEL, SELECTION_CLASS_LABEL, TIER_LABEL, VISIBILITY_LABEL } = adminLabels(t);
   const { source: s, runs, items, stats, history, useLabels } = loaderData;
   const { run, pending } = useAdminAction();
   const [draft, setDraft] = useState<Draft>(() => draftOf(s));
-  const [draftFor, setDraftFor] = useState(s.updated_at);
   const [preview, setPreview] = useState<AdminSourcePreview | null>(null);
-  const [dialog, setDialog] = useState<null | "save" | "toggle">(null);
+  const [dialog, setDialog] = useState<null | "save" | "toggle" | "delete">(null);
   const [configError, setConfigError] = useState<string | null>(null);
-  if (draftFor !== s.updated_at) {
-    // The source changed (our own save or someone else's): start from the saved state.
+  useEffect(() => {
     setDraft(draftOf(s));
-    setDraftFor(s.updated_at);
-  }
+  }, [s.id, s.updated_at]);
   const base = `/api/admin/sources/${encodeURIComponent(s.id)}`;
 
   const patch = (): AdminSourceUpdate["patch"] | null => {
@@ -121,8 +120,16 @@ export default function SourceDetail({ loaderData }: Route.ComponentProps) {
           <Button busy={pending === "fetch"} onClick={() => run("POST", `${base}/fetch`, undefined, { label: "fetch", success: t("已加入采集队列", "Queued for fetch") })}>
             {t("立即采集", "Fetch now")}
           </Button>
-          <Button tone={s.enabled ? "danger" : "primary"} onClick={() => setDialog("toggle")}>
+          <Button tone={s.enabled ? "secondary" : "primary"} onClick={() => setDialog("toggle")}>
             {s.enabled ? t("暂停", "Pause") : t("恢复", "Resume")}
+          </Button>
+          <Button
+            tone="danger"
+            disabled={stats.total > 0}
+            title={stats.total > 0 ? t("已有采集内容，请先暂停而不要删除", "Cannot delete a source with collected articles; pause it instead") : undefined}
+            onClick={() => setDialog("delete")}
+          >
+            {t("删除", "Delete")}
           </Button>
         </>
       }
@@ -145,7 +152,7 @@ export default function SourceDetail({ loaderData }: Route.ComponentProps) {
       {s.last_error && s.health !== "ok" && <div className="mb-5 rounded-card bg-hot-soft px-4 py-3 text-ui-label text-hot ring-1 ring-hot/20">{s.last_error}</div>}
 
       {preview && (
-        <Card className="mb-5" title={t("预览：{count} 条（{ms}ms，未入库）", "Preview: {count} items ({ms}ms, not saved)", { count: preview.count, ms: preview.ms })} right={<button onClick={() => setPreview(null)}>{t("收起", "Collapse")}</button>}>
+        <Card className="mb-5" title={t("预览：{count} 条（{ms}ms，未入库）", "Preview: {count} items ({ms}ms, not saved)", { count: preview.count, ms: preview.ms })} right={<Button size="sm" tone="ghost" onClick={() => setPreview(null)}>{t("收起", "Collapse")}</Button>}>
           {preview.items.length ? (
             <ul className="space-y-2.5">
               {preview.items.map((i) => (
@@ -344,6 +351,23 @@ export default function SourceDetail({ loaderData }: Route.ComponentProps) {
         onSubmit={async (reason) => {
           const r = await run("PATCH", base, { patch: { enabled: !s.enabled }, version: new Date(s.updated_at).toISOString(), reason }, { label: "toggle", success: s.enabled ? t("已暂停", "Paused") : t("已恢复", "Resumed") });
           return r !== null;
+        }}
+      />
+      <ReasonDialog
+        open={dialog === "delete"}
+        title={t("删除这个信源", "Delete this source")}
+        description={t("仅可删除尚无采集内容的信源；删除后将移除其运行记录并写入审计日志。", "Only sources without collected articles can be deleted. Removes fetch runs and records an audit entry.")}
+        danger
+        confirmLabel={t("删除", "Delete")}
+        busy={pending === "delete"}
+        onClose={() => setDialog(null)}
+        onSubmit={async (reason) => {
+          const r = await run("DELETE", base, { reason }, { label: "delete", success: t("已删除", "Deleted"), revalidate: false });
+          if (r !== null) {
+            navigate("/admin/sources");
+            return true;
+          }
+          return false;
         }}
       />
     </AdminPage>

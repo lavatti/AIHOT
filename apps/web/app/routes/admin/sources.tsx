@@ -90,7 +90,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
               key: "mode",
               label: t("参与", "Participation"),
               render: (r) => (
-                <div className="flex gap-1">
+                <div className="flex flex-wrap gap-1">
                   <Badge tone={r.participation_mode === "editorial" ? "accent" : "muted"}>{MODE_LABEL[r.participation_mode] ?? r.participation_mode}</Badge>
                   {r.uses.map((u) => <Badge key={u} tone="info">{useLabels[u] ?? u}</Badge>)}
                   <Badge tone="info">{r.tier.replace("_", ".")}</Badge>

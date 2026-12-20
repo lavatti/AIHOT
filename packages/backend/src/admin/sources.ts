@@ -327,3 +327,21 @@ export async function fetchNow(id: string, actor: string, db: Db = sql) {
     return { jobId };
   });
 }
+
+export async function deleteSource(id: string, actor: string, reason = "Deleted by operator", requestId?: string, db: Db = sql) {
+  return withTx(db, async (tx) => {
+    const [before] = await tx<BeforeJson<AdminSource>[]>`SELECT * FROM sources WHERE id = ${id} FOR UPDATE`;
+    if (!before) return null;
+    const [refs] = await tx<Array<{ articles: number; discoveries: number }>>`
+      SELECT
+        (SELECT count(*)::int FROM articles WHERE source_id = ${id}) AS articles,
+        (SELECT count(*)::int FROM article_discoveries WHERE source_id = ${id}) AS discoveries
+    `;
+    if ((refs?.articles ?? 0) > 0 || (refs?.discoveries ?? 0) > 0) {
+      throw new Conflict("Cannot delete a source that already has collected articles; pause it instead");
+    }
+    await tx`DELETE FROM sources WHERE id = ${id}`;
+    await audit(actor, "source.delete", `source:${id}`, reason, before, null, { db: tx, requestId });
+    return { deleted: true as const, id };
+  });
+}

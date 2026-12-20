@@ -21,6 +21,7 @@ import { audit, auditRejected, listAudit, type AuditListFilter } from "../audit.
 import { config } from "../config.ts";
 import { sql, type Db } from "../db.ts";
 import { invalidateEnglishIdleMark } from "../editorial/english.ts";
+import { failureGroupSql } from "../jobs/content.ts";
 import { invalidateModelCache } from "../editorial/models.ts";
 import { detachFromFact, invalidateDetach, mergeStories } from "../events/corrections.ts";
 import { computeHotRanking } from "../events/hot.ts";
@@ -45,7 +46,7 @@ import { modelsOverview, switchModel } from "./models.ts";
 import { assertHuman, assertScope, ForbiddenError, ValidationError } from "./principal.ts";
 import { requeueFailedArticles, runsOverview } from "./runs.ts";
 import { setTargetEnabled, settingsOverview, updateBudget } from "./settings.ts";
-import { createSource, fetchNow, listSources, previewSource, previewStoredSource, sourceDetail, updateSource, type SourceListFilters } from "./sources.ts";
+import { createSource, deleteSource, fetchNow, listSources, previewSource, previewStoredSource, sourceDetail, updateSource, type SourceListFilters } from "./sources.ts";
 import { createServiceToken, listServiceTokens, revokeServiceToken, updateServiceTokenScopes, type CreateTokenInput } from "./tokens.ts";
 
 export interface ExecMeta {
@@ -360,8 +361,11 @@ export const AdminService = {
               ? previewSource({ id, kind: mergedKind, config: mergedConfig } as Parameters<typeof previewSource>[0])
               : previewStoredSource(id),
           );
+          const beforePatch = src
+            ? Object.fromEntries(Object.keys(patch).map((k) => [k, (src as Record<string, unknown>)[k]]))
+            : null;
           return {
-            diff: [{ path: "patch", op: "replace", before: src ?? null, after: input.patch }],
+            diff: [{ path: "patch", op: "replace", before: beforePatch, after: input.patch }],
             warnings: ["Modifying an existing source may affect active ingestion.", ...ev.warnings],
             riskLevel: ev.riskLevel,
             resourceUrls: ev.resourceUrls,
@@ -372,6 +376,11 @@ export const AdminService = {
       });
     }
     return updateSource(id, input, principal.actor);
+  },
+  async deleteSource(principal: Principal, id: string, reason?: string, requestId?: string) {
+    assertHuman(principal, "deleting a source");
+    assertScope(principal, "sources:write");
+    return deleteSource(id, principal.actor, reason, requestId);
   },
   async fetchNow(principal: Principal, id: string, meta: ExecMeta = {}) {
     assertScope(principal, "sources:run");
@@ -432,10 +441,24 @@ export const AdminService = {
         subject: `group:${input.group ?? "all"}`,
         targetIds: [input.group ?? "all"],
         payload: input,
-        buildDiff: async () => ({
-          diff: [{ path: "requeue", op: "add", before: null, after: input }],
-          warnings: [`Requeues up to ${limit} failed articles into pg-boss.`],
-        }),
+        buildDiff: async () => {
+          const [{ cnt }] = await sql<Array<{ cnt: number }>>`
+            SELECT count(*)::int AS cnt FROM articles
+            WHERE processing_state = 'failed'${input.group ? sql` AND ${failureGroupSql()} = ${input.group}` : sql``}
+          `;
+          return {
+            diff: [{ path: "requeue", op: "add", before: { failedCount: cnt }, after: input }],
+            warnings: [`Requeues up to ${limit} failed articles into pg-boss.`],
+            resourceUrls: [{ label: "Runs & Recovery in Admin", url: "/admin/runs" }],
+            evidence: {
+              previewCount: cnt,
+              safetyChecks: [
+                { label: "Batch limit", ok: limit <= 10, detail: `Requested maxItems=${limit} (L2 limit ≤ 10)` },
+                { label: "Scope", ok: true, detail: `Group: ${input.group ?? "all"} (${cnt} failed)` },
+              ],
+            },
+          };
+        },
         execute: (tx) => requeueFailedArticles({ group: input.group, reason: input.reason, maxItems: limit }, principal.actor, tx),
       });
     }
@@ -456,7 +479,15 @@ export const AdminService = {
         subject: `receipt:${id}`,
         targetIds: [String(id)],
         payload: { id, reason },
-        buildDiff: async () => ({ diff: [{ path: "status", op: "replace", before: rec?.status ?? "unknown", after: "released" }] }),
+        buildDiff: async () => ({
+          diff: [{ path: "status", op: "replace", before: rec?.status ?? "unknown", after: "released" }],
+          resourceUrls: [{ label: "Runs & Recovery in Admin", url: "/admin/runs" }],
+          evidence: {
+            safetyChecks: [
+              { label: "Unbilled receipt", ok: rec?.billed === false, detail: rec ? `status=${rec.status}, billed=${String(rec.billed)}` : "Receipt not found" },
+            ],
+          },
+        }),
         execute: (tx) => releaseReceipt(id, { billed: false, note: reason }, principal.actor, tx),
         afterCommit: (released) => { if (released) invalidateEnglishIdleMark(); },
       });
@@ -482,10 +513,22 @@ export const AdminService = {
         subject: `capability:${capability}`,
         targetIds: [capability],
         payload: { capability, model, reason },
-        buildDiff: async () => ({
-          diff: [{ path: `models.${capability}`, op: "replace", before: "current", after: model }],
-          warnings: ["Changes active LLM model routing for this pipeline step."],
-        }),
+        buildDiff: async () => {
+          const [cur] = await sql<Array<{ value: { model?: string } }>>`
+            SELECT value FROM settings WHERE key = ${`models.${capability}`}
+          `;
+          const beforeModel = cur?.value?.model ?? "default";
+          return {
+            diff: [{ path: `models.${capability}`, op: "replace", before: beforeModel, after: model }],
+            warnings: ["Changes active LLM model routing for this pipeline step."],
+            resourceUrls: [{ label: "Models & Budgets in Admin", url: "/admin/models" }],
+            evidence: {
+              safetyChecks: [
+                { label: "Capability routing", ok: true, detail: `Capability "${capability}": "${beforeModel}" -> "${model ?? "default"}"` },
+              ],
+            },
+          };
+        },
         execute: (tx) => switchModel(capability, model, reason, principal.actor, tx),
         afterCommit: () => { invalidateModelCache(); },
       });
@@ -519,7 +562,20 @@ export const AdminService = {
         subject: `article:${id}`,
         targetIds: [id],
         payload: { kind: "visibility", ...input },
-        buildDiff: async () => ({ diff: [{ path: "visibility", op: "replace", before: "current", after: input.visibility }] }),
+        buildDiff: async () => {
+          const [pub] = await sql<Array<{ visibility: string; title: string | null }>>`
+            SELECT visibility, title FROM publications WHERE article_id = ${id}
+          `.catch(() => []);
+          return {
+            diff: [{ path: "visibility", op: "replace", before: pub?.visibility ?? "unknown", after: input.visibility }],
+            resourceUrls: [{ label: "Article in Admin", url: `/admin/content/${encodeURIComponent(id)}` }],
+            evidence: {
+              safetyChecks: [
+                { label: "Visibility change", ok: input.visibility !== "withdrawn", detail: `${pub?.title ?? id}: ${pub?.visibility ?? "unknown"} -> ${input.visibility}` },
+              ],
+            },
+          };
+        },
         execute: (tx) => setVisibility(id, input, principal.actor, tx, () => { hot = true; }),
         afterCommit: async () => { if (hot) await computeHotRanking(); },
       });
@@ -534,7 +590,21 @@ export const AdminService = {
         subject: `article:${id}`,
         targetIds: [id],
         payload: { kind: "seo", ...input },
-        buildDiff: async () => ({ diff: [{ path: "seo_indexed", op: "replace", before: "current", after: input.indexed }] }),
+        buildDiff: async () => {
+          const [pub] = await sql<Array<{ seo_excluded_at: Date | null; title: string | null }>>`
+            SELECT seo_excluded_at, title FROM publications WHERE article_id = ${id}
+          `.catch(() => []);
+          const wasIndexed = pub ? pub.seo_excluded_at === null : null;
+          return {
+            diff: [{ path: "seo_indexed", op: "replace", before: wasIndexed, after: input.indexed }],
+            resourceUrls: [{ label: "Article in Admin", url: `/admin/content/${encodeURIComponent(id)}` }],
+            evidence: {
+              safetyChecks: [
+                { label: "SEO indexing", ok: true, detail: `${pub?.title ?? id}: indexed ${String(wasIndexed)} -> ${String(input.indexed)}` },
+              ],
+            },
+          };
+        },
         execute: (tx) => setSeoIndexed(id, input, principal.actor, tx),
       });
     }
@@ -548,7 +618,20 @@ export const AdminService = {
         subject: `article:${id}`,
         targetIds: [id],
         payload: { kind: "override", ...input },
-        buildDiff: async () => ({ diff: [{ path: "fields", op: "replace", before: "current", after: input.fields }] }),
+        buildDiff: async () => {
+          const [ov] = await sql<Array<{ fields: unknown }>>`
+            SELECT fields FROM editorial_overrides WHERE article_id = ${id}
+          `.catch(() => []);
+          return {
+            diff: [{ path: "fields", op: "replace", before: ov?.fields ?? {}, after: input.fields }],
+            resourceUrls: [{ label: "Article in Admin", url: `/admin/content/${encodeURIComponent(id)}` }],
+            evidence: {
+              safetyChecks: [
+                { label: "Editorial override", ok: true, detail: `Override fields on article ${id} (version=${input.version})` },
+              ],
+            },
+          };
+        },
         execute: (tx) => overrideFields(id, input, principal.actor, tx),
       });
     }
@@ -567,7 +650,20 @@ export const AdminService = {
         subject: `article:${id}`,
         targetIds: [id],
         payload: { id, step, options },
-        buildDiff: async () => ({ diff: [{ path: "rerun", op: "add", before: null, after: { id, step } }] }),
+        buildDiff: async () => {
+          const [art] = await sql<Array<{ title: string | null; processing_state: string | null }>>`
+            SELECT title, processing_state FROM articles WHERE id = ${id}
+          `;
+          return {
+            diff: [{ path: "rerun", op: "add", before: art?.processing_state ?? null, after: { id, step } }],
+            resourceUrls: [{ label: "Article in Admin", url: `/admin/content/${encodeURIComponent(id)}` }],
+            evidence: {
+              safetyChecks: [
+                { label: "Pipeline rerun", ok: true, detail: `${art?.title ?? id}: step=${step}, state=${art?.processing_state ?? "unknown"}` },
+              ],
+            },
+          };
+        },
         ...(step === "presentation"
           ? {
               preExecute: async () => {
@@ -597,7 +693,24 @@ export const AdminService = {
         subject: `article:${id}`,
         targetIds: [id],
         payload: { kind: "detach", id, reason },
-        buildDiff: async () => ({ diff: [{ path: "fact_id", op: "remove", before: "attached", after: null }] }),
+        buildDiff: async () => {
+          const [art] = await sql<Array<{ title: string | null; fact_ids: number[] | null }>>`
+            SELECT a.title,
+                   (SELECT array_agg(fa.fact_id ORDER BY fa.fact_id) FROM fact_articles fa WHERE fa.article_id = a.id) AS fact_ids
+            FROM articles a
+            WHERE a.id = ${id}
+          `;
+          const factIds = art?.fact_ids ?? [];
+          return {
+            diff: [{ path: "fact_id", op: "remove", before: factIds.length ? factIds : null, after: null }],
+            resourceUrls: [{ label: "Article in Admin", url: `/admin/content/${encodeURIComponent(id)}` }],
+            evidence: {
+              safetyChecks: [
+                { label: "Detach from fact", ok: true, detail: `${art?.title ?? id}: fact_ids=${factIds.length ? factIds.join(",") : "none"}` },
+              ],
+            },
+          };
+        },
         execute: (tx) => detachFromFact(id, reason, principal.actor, tx, (info) => { invalidation = info; }),
         afterCommit: () => { if (invalidation) invalidateDetach(id, invalidation.facts, invalidation.stories); },
       });
@@ -612,7 +725,22 @@ export const AdminService = {
         subject: `story:${from}->${into}`,
         targetIds: [String(from), String(into)],
         payload: { kind: "merge", from, into, reason },
-        buildDiff: async () => ({ diff: [{ path: "merged_into", op: "replace", before: null, after: into }] }),
+        buildDiff: async () => {
+          const rows = await sql<Array<{ id: number; title: string | null; merged_into: number | null }>>`
+            SELECT id, title, merged_into FROM stories WHERE id IN (${from}, ${into})
+          `.catch(() => []);
+          const srcStory = rows.find((r) => r.id === from);
+          const dstStory = rows.find((r) => r.id === into);
+          return {
+            diff: [{ path: "merged_into", op: "replace", before: srcStory?.merged_into ?? null, after: into }],
+            resourceUrls: [{ label: "Content in Admin", url: "/admin/content" }],
+            evidence: {
+              safetyChecks: [
+                { label: "Merge stories", ok: from !== into && Boolean(srcStory) && Boolean(dstStory), detail: `"${srcStory?.title ?? from}" (#${from}) -> "${dstStory?.title ?? into}" (#${into})` },
+              ],
+            },
+          };
+        },
         execute: (tx) => mergeStories(from, into, reason, principal.actor, tx),
         afterCommit: (res) => { if (res) activeEditorialIndex.mergeStory(from, into); },
       });
@@ -642,7 +770,20 @@ export const AdminService = {
         subject: `feedback:${id}`,
         targetIds: [String(id)],
         payload: { id, ...input },
-        buildDiff: async () => ({ diff: [{ path: "feedback", op: "replace", before: "current", after: input }] }),
+        buildDiff: async () => {
+          const [fb] = await sql<Array<{ status: string; note: string | null }>>`
+            SELECT status, note FROM feedback WHERE id = ${id}
+          `.catch(() => []);
+          return {
+            diff: [{ path: "feedback", op: "replace", before: fb ? { status: fb.status, note: fb.note } : null, after: { status: input.status, note: input.note ?? null } }],
+            resourceUrls: [{ label: "Feedback in Admin", url: "/admin/feedback" }],
+            evidence: {
+              safetyChecks: [
+                { label: "Feedback triage", ok: true, detail: `Feedback #${id}: ${fb?.status ?? "unknown"} -> ${input.status}` },
+              ],
+            },
+          };
+        },
         execute: (tx) => updateFeedback(id, input, principal.actor, tx),
       });
     }

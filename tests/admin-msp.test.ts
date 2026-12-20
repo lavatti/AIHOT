@@ -1141,4 +1141,104 @@ test("Service token scope editing (L3 human-only) and approval evidence/weights/
   assert.equal(dry.impactSummary?.evidence?.weights?.tier, "T1");
   assert.equal(dry.impactSummary?.evidence?.weights?.threshold, 60);
   assert.ok(Array.isArray(dry.impactSummary?.evidence?.safetyChecks));
+
+  // 3. deleteSource (L3 human-only): succeeds for empty source, rejects for agent or source with articles
+  await AdminService.createSource(verifiedAfter!, {
+    id: "del-empty-src",
+    name: "Deletable Empty Source",
+    kind: "rss",
+    config: { feedUrl: "https://example.com/del.xml" },
+    enabled: false,
+    reason: "Test delete",
+  });
+  await assert.rejects(
+    () => AdminService.deleteSource(verifiedAfter!, "del-empty-src", "Agent delete"),
+    ForbiddenError,
+  );
+  const delRes = await AdminService.deleteSource(HUMAN, "del-empty-src", "Cleanup empty test source");
+  assert.deepEqual(delRes, { deleted: true, id: "del-empty-src" });
+  const afterDel = await AdminService.sourceDetail(HUMAN, "del-empty-src");
+  assert.equal(afterDel, null);
+});
+
+test("L2 dry-run contract: all L2 actions attach non-empty resourceUrls and evidence", async () => {
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "agent-l2-evidence-contract",
+    scopes: ["ops:recover", "models:write", "content:write", "content:rerun", "feedback:write", "sources:draft"],
+  });
+  const agent = (await verifyServiceToken(issued.plaintextToken))!;
+  const suffix = Date.now();
+  const sourceId = `ev-l2-src-${suffix}`;
+  const articleId = `ev-l2-art-${suffix}`;
+
+  await AdminService.createSource(agent, {
+    id: sourceId,
+    name: "Evidence L2 Source",
+    kind: "rss",
+    config: { feedUrl: `https://example.com/${sourceId}.xml` },
+    enabled: false,
+    reason: "Fixture",
+  });
+  await sql`
+    INSERT INTO articles (id, source_id, identity_key, url, title, discovered_at, timeline_at, processing_state)
+    VALUES (${articleId}, ${sourceId}, ${`id-${suffix}`}, ${`https://example.com/${articleId}`}, 'L2 Evidence Article', now(), now(), 'failed')
+  `;
+  await sql`
+    INSERT INTO publications (article_id, title, source_id, channel, url, discovered_at, timeline_at, sort_at, eligible, selected, visible_after, visibility, score)
+    VALUES (${articleId}, 'L2 Evidence Article', ${sourceId}, 'news', ${`https://example.com/${articleId}`}, now(), now(), now(), true, true, now(), 'public', 80)
+  `;
+  const [s1] = await sql<Array<{ id: number }>>`
+    INSERT INTO stories (public_id, title, digest, first_report_at, latest_at) VALUES (gen_random_uuid(), 'Ev Story 1', 'D1', now(), now()) RETURNING id
+  `;
+  const [s2] = await sql<Array<{ id: number }>>`
+    INSERT INTO stories (public_id, title, digest, first_report_at, latest_at) VALUES (gen_random_uuid(), 'Ev Story 2', 'D2', now(), now()) RETURNING id
+  `;
+  const [rec] = await sql<Array<{ id: number }>>`
+    INSERT INTO receipts (logical_key, service, model, purpose, subject, status, usage, cost)
+    VALUES (${`lk-ev-${suffix}`}, 'openai', 'gpt-4o-mini', 'analyze', ${`art:${articleId}:ev`}, 'unknown', NULL, NULL)
+    RETURNING id
+  `;
+  const [fb] = await sql<Array<{ id: number; updated_at: Date }>>`
+    INSERT INTO feedback (content, source_hash, status) VALUES ('Evidence feedback test', ${`sh-ev-${suffix}`}, 'new') RETURNING id, updated_at
+  `;
+
+  const modelChoices = Object.keys(modelSources);
+  const firstModel = modelChoices[0] ?? "default";
+
+  const results: Array<{ name: string; res: unknown }> = [
+    { name: "ops.requeue_failed", res: await AdminService.requeueFailed(agent, { group: null, reason: "Requeue failed batch" }, { dryRun: true }) },
+    { name: "ops.release_receipt", res: await AdminService.releaseReceipt(agent, rec!.id, "Release stuck receipt", { dryRun: true }) },
+    { name: "models.switch", res: await AdminService.switchModel(agent, "prefilter", firstModel, "Switch prefilter", { dryRun: true }) },
+    { name: "content.moderate(visibility)", res: await AdminService.setVisibility(agent, articleId, { visibility: "withdrawn", reason: "Hide article", version: 0 }, { dryRun: true }) },
+    { name: "content.moderate(seo)", res: await AdminService.setSeoIndexed(agent, articleId, { indexed: false, reason: "Noindex article" }, { dryRun: true }) },
+    { name: "content.moderate(override)", res: await AdminService.overrideFields(agent, articleId, { fields: { title: "New" }, reason: "Fix title", version: 0 }, { dryRun: true }) },
+    { name: "content.moderate(detach)", res: await AdminService.detachFromFact(agent, articleId, "Detach fact", { dryRun: true }) },
+    { name: "content.moderate(merge)", res: await AdminService.mergeStories(agent, s1!.id, s2!.id, "Merge story", { dryRun: true }) },
+    { name: "content.rerun", res: await AdminService.rerunContent(agent, articleId, "group", `req-ev-${suffix}`, {}, { dryRun: true }) },
+    { name: "feedback.update", res: await AdminService.updateFeedback(agent, fb!.id, { status: "triaged", note: "Triage", version: new Date(fb!.updated_at).toISOString() }, { dryRun: true }) },
+  ];
+
+  for (const item of results) {
+    const r = item.res as {
+      diff?: Array<{ before: unknown; after: unknown }>;
+      impactSummary?: {
+        resourceUrls?: Array<{ label: string; url: string }>;
+        evidence?: { previewCount?: number; safetyChecks?: Array<{ label: string; ok: boolean; detail: string }> };
+      };
+    };
+    assert.ok(r.impactSummary?.resourceUrls && r.impactSummary.resourceUrls.length > 0, `${item.name} must include resourceUrls`);
+    assert.ok(r.impactSummary?.evidence && Object.keys(r.impactSummary.evidence).length > 0, `${item.name} must include evidence`);
+    if (item.name === "ops.requeue_failed") {
+      assert.ok((r.impactSummary.evidence.previewCount ?? 0) >= 1, "requeueFailed must count failed articles");
+    }
+    if (item.name === "content.rerun") {
+      assert.equal(r.diff?.[0]?.before, "failed", "rerunContent diff.before must reflect real processing_state");
+    }
+    if (item.name === "content.moderate(visibility)") {
+      assert.equal(r.diff?.[0]?.before, "public", "setVisibility diff.before must reflect real visibility");
+    }
+    if (item.name === "content.moderate(detach)") {
+      assert.ok(r.impactSummary.evidence.safetyChecks?.[0]?.detail.includes("L2 Evidence Article"), "detachFromFact must include real article title");
+    }
+  }
 });

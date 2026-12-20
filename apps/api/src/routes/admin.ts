@@ -45,6 +45,10 @@ export function registerAdmin(app: FastifyInstance) {
   }));
   app.post("/api/admin/sources/:id/preview", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.previewStoredSource(humanPrincipal(admin), param(req, "id")))));
   app.post("/api/admin/sources/:id/fetch", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.fetchNow(humanPrincipal(admin), param(req, "id")))));
+  app.delete("/api/admin/sources/:id", adminHandler(async (req, reply, admin) => {
+    const reason = String(body(req).reason ?? q(req).reason ?? "Deleted via Admin UI");
+    return orNotFound(req, reply, await AdminService.deleteSource(humanPrincipal(admin), param(req, "id"), reason, req.id));
+  }));
 
   // Content and events
   app.get("/api/admin/content", adminHandler(async (req, _reply, admin) => ({ rows: await AdminService.searchContent(humanPrincipal(admin), q(req).q ?? "") })));
