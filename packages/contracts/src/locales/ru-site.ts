@@ -27,4 +27,5 @@ export const RU_SITE: Readonly<Record<string, string>> = {
   "Available Endpoints": "Доступные эндпоинты",
   "Authentication": "Аутентификация",
   "Pass an active service token in the Authorization: Bearer <token> header.": "Передайте активный сервисный токен в заголовке Authorization: Bearer <token>.",
+  "All authenticated responses include X-RateLimit-* RPM and monthly quota headers; exceeding limits returns HTTP 429 with Retry-After.": "Все авторизованные ответы содержат заголовки X-RateLimit-* (RPM и месячная квота); при превышении возвращается HTTP 429 с Retry-After.",
 };

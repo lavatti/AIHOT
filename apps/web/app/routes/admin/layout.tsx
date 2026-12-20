@@ -54,6 +54,7 @@ const nav = (t: ReturnType<typeof useT>): Array<{ group: string; items: AdminNav
     items: [
       { to: "/admin/approvals", label: t("审批队列", "Approvals Queue"), count: "approvals", tone: "accent" },
       { to: "/admin/iam/tokens", label: t("服务令牌", "Service Tokens") },
+      { to: "/admin/data-api", label: "Data API" },
       { to: "/admin/runs", label: t("运行", "Runs"), count: "runs", tone: "bad" },
       { to: "/admin/models", label: t("模型与评测", "Models & Eval") },
       { to: "/admin/selectbench", label: "SelectBench" },

@@ -59,6 +59,7 @@ export default [
     route("admin/settings", "routes/admin/settings.tsx"),
     route("admin/approvals", "routes/admin/approvals.tsx"),
     route("admin/iam/tokens", "routes/admin/tokens.tsx"),
+    route("admin/data-api", "routes/admin/data-api.tsx"),
     route("admin/config", "routes/admin/config.tsx"),
     route("admin/audit", "routes/admin/audit.tsx"),
   ]),

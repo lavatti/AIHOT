@@ -477,6 +477,7 @@ export const ALL_ADMIN_SCOPES = [
   "config:read",
   "config:draft",
   "config:write",
+  "data:read",
   "audit:read",
   "approvals:read",
   "approvals:decide",
@@ -504,6 +505,7 @@ export const AGENT_ALLOWED_SCOPES: readonly AdminScope[] = [
   "config:read",
   "config:draft",
   "config:write",
+  "data:read",
   "audit:read",
   "approvals:read",
 ];
@@ -707,4 +709,34 @@ export interface AdminConfigSnapshot {
     versions: Array<Omit<ConfigVersionRow, "payload">>;
     activePayload: ConfigPayload;
   };
+}
+
+export interface AdminDataApiPlan {
+  slug: string;
+  name: string;
+  rate_limit_rpm: number;
+  monthly_quota: number;
+  allowed_endpoints: string[];
+}
+
+export interface AdminDataApiKeyRow {
+  token_id: number;
+  actor_label: string;
+  token_prefix: string;
+  plan_slug: string;
+  org_name: string;
+  enabled: boolean;
+  expires_at: Timestamp;
+  revoked_at: Timestamp | null;
+  last_used_at: Timestamp | null;
+  used_month: number;
+  errors_month: number;
+  updated_by: string;
+  updated_at: Timestamp;
+}
+
+export interface AdminDataApiOverview {
+  plans: AdminDataApiPlan[];
+  keys: AdminDataApiKeyRow[];
+  usageByEndpoint: Array<{ endpoint: string; requests_month: number; errors_month: number }>;
 }

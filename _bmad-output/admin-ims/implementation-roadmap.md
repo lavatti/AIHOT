@@ -118,3 +118,14 @@
 ## Proposed Future Backlog (Unapproved Research Output)
 
 - **BMAD Governance & Quality Enhancement (`khazix-skills` @ `d7d6b2b` Research):** Unapproved candidate backlog (`P0-1`, `P0-2`, `P1-1`..`P1-3`, `P2-1`..`P2-2`) covering Task 0 baseline verification, `STATES.md` boundary ledger, advisory second-model review lens in `bmad-review`, post-milestone doc sync, and optional skill hygiene/PDF helpers is documented in [khazix-skills-bmad-research.md](../khazix-skills-bmad-research.md). **Status:** Proposed only; requires explicit Platform Owner directive before any implementation.
+
+---
+
+## Stage 2D Status & Next-Wave Decision (Updated 2026-12-20)
+
+- **Completed Stage 2C (`OD-05`):** Dynamic DB taxonomy registry (`0299`–`0303`, `/admin/config`).
+- **Completed Stage 2D Phase 1–3 + Epic E2D-4:**
+  - `modules/labor-indices/` (`0304`–`0306`, `/indices`, MCP `get_labor_indices`).
+  - `modules/country-intelligence/` (`0307`–`0309`, `/countries`, MCP `get_country_brief`).
+  - `modules/data-api/` (`0310`–`0314`, `/developers`, `/admin/data-api`, `data:read` scope, atomic UTC monthly quota with `pg_advisory_xact_lock`, RPM sliding window, `429` + `Retry-After`, `error_count`, `GET /api/data/v1/usage`, full `audit_log`).
+- **Full Audit & Decision:** See [stage-2d-next-wave-audit-and-data-api.md](./stage-2d-next-wave-audit-and-data-api.md). Next wave after live staging verification: `modules/research-reports/` (Wave 3 foundation ready) or `modules/industry-intelligence/` (Wave 2). `modules/personal-intelligence/` remains blocked until Stage 2B (`users`/RBAC/tenancy).

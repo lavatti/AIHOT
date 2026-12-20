@@ -323,6 +323,32 @@ test.beforeAll(async () => {
       return { rows: [], total: 0, page: 1, pageSize: 50 };
     }
 
+    if (url.pathname === "/api/admin/data-api") {
+      return {
+        plans: [
+          { slug: "community", name: "Community / Research", rate_limit_rpm: 60, monthly_quota: 50000, allowed_endpoints: ["/api/data/v1/signals"] },
+        ],
+        keys: [
+          {
+            token_id: 1,
+            actor_label: "partner-1",
+            token_prefix: "aihot_adm_11112222",
+            plan_slug: "community",
+            org_name: "Acme HR",
+            enabled: true,
+            expires_at: "2027-01-20T06:00:00.000Z",
+            revoked_at: null,
+            last_used_at: "2026-12-20T06:00:00.000Z",
+            used_month: 120,
+            errors_month: 0,
+            updated_by: "admin:owner",
+            updated_at: "2026-12-20T06:00:00.000Z",
+          },
+        ],
+        usageByEndpoint: [{ endpoint: "/api/data/v1/signals", requests_month: 120, errors_month: 0 }],
+      };
+    }
+
     if (url.pathname === "/api/admin/approvals") {
       return { rows: approvalsState };
     }
@@ -616,6 +642,7 @@ test("All Admin routes fit desktop (1440px) and mobile (375px) without page or c
     "/admin/content",
     "/admin/approvals",
     "/admin/iam/tokens",
+    "/admin/data-api",
     "/admin/audit",
   ];
 

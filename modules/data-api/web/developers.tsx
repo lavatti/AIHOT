@@ -39,6 +39,9 @@ export default function DevelopersPage() {
         <p className="mt-2 text-ui-caption text-ink-2">
           {t("在请求头中携带有效的服务令牌：Authorization: Bearer <token>", "Pass an active service token in the Authorization: Bearer <token> header.")}
         </p>
+        <p className="mt-1 text-ui-caption text-ink-3">
+          {t("每个响应均包含 X-RateLimit-* 限流与月度配额头；超出配额将返回 HTTP 429 与 Retry-After。", "All authenticated responses include X-RateLimit-* RPM and monthly quota headers; exceeding limits returns HTTP 429 with Retry-After.")}
+        </p>
       </section>
 
       <section className="mb-6 rounded-card border border-line bg-surface-1 p-5">
@@ -47,6 +50,7 @@ export default function DevelopersPage() {
           <li>GET /api/data/v1/signals?limit=25&amp;category=ai-models</li>
           <li>GET /api/data/v1/indices</li>
           <li>GET /api/data/v1/countries</li>
+          <li>GET /api/data/v1/usage</li>
         </ul>
       </section>
 

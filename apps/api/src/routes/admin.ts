@@ -236,4 +236,35 @@ export function registerAdmin(app: FastifyInstance) {
       page: page(req),
     });
   }));
+
+  // Data API plans, keys, and usage quotas
+  app.get("/api/admin/data-api", adminHandler(async (_req, _reply, admin) => AdminService.dataApiOverview(humanPrincipal(admin))));
+  app.post("/api/admin/data-api/keys", adminHandler(async (req, reply, admin) => {
+    const b = body<{ actorLabel: string; orgName?: string; planSlug: string; ttlDays?: number; reason?: string }>(req);
+    const created = await AdminService.createDataApiKey(humanPrincipal(admin), b, req.id);
+    return reply.code(201).send(created);
+  }));
+  app.patch("/api/admin/data-api/keys/:tokenId", adminHandler(async (req, reply, admin) => {
+    const tokenId = Number(param(req, "tokenId"));
+    if (!Number.isInteger(tokenId) || tokenId <= 0) {
+      return sendProblem(req, reply, { status: 400, code: "validation_error", detail: "Token id must be a positive integer." });
+    }
+    const b = body<{ planSlug?: string; orgName?: string; enabled?: boolean; reason?: string }>(req);
+    return orNotFound(req, reply, await AdminService.updateDataApiKey(humanPrincipal(admin), tokenId, {
+      planSlug: b.planSlug,
+      orgName: b.orgName,
+      enabled: b.enabled,
+      reason: String(b.reason ?? "Updated Data API key"),
+    }, req.id));
+  }));
+  app.put("/api/admin/data-api/plans/:slug", adminHandler(async (req, reply, admin) => {
+    const b = body<{ name?: string; rate_limit_rpm?: number; monthly_quota?: number; allowed_endpoints?: string[]; reason?: string }>(req);
+    return orNotFound(req, reply, await AdminService.updateDataApiPlan(humanPrincipal(admin), param(req, "slug"), {
+      name: b.name,
+      rate_limit_rpm: b.rate_limit_rpm,
+      monthly_quota: b.monthly_quota,
+      allowed_endpoints: b.allowed_endpoints,
+      reason: String(b.reason ?? "Updated Data API plan"),
+    }, req.id));
+  }));
 }

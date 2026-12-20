@@ -60,6 +60,7 @@ import { eraseFeedback, listFeedback, updateFeedback } from "./feedback.ts";
 import { modelsOverview, switchModel } from "./models.ts";
 import { assertHuman, assertScope, ForbiddenError, ValidationError } from "./principal.ts";
 import { requeueFailedArticles, runsOverview } from "./runs.ts";
+import { createDataApiKey, listDataApiOverview, updateDataApiKey, updateDataApiPlan } from "./data-api.ts";
 import { setTargetEnabled, settingsOverview, updateBudget } from "./settings.ts";
 import { saveSiteAppearance, saveUiLocaleSettings, validateThemePalette } from "../site/ui-settings.ts";
 import type { SiteAppearance } from "@aihot/contracts/site";
@@ -993,5 +994,40 @@ export const AdminService = {
     assertHuman(principal, "erasing feedback PII");
     assertScope(principal, "feedback:erase");
     return eraseFeedback(id, reason, principal.actor);
+  },
+
+  // ---- Data API Plans, Keys & Quotas (L3 Human-Only for writes) ----
+  async dataApiOverview(principal: Principal) {
+    assertScope(principal, "settings:read");
+    return listDataApiOverview();
+  },
+  async createDataApiKey(
+    principal: Principal,
+    input: { actorLabel: string; orgName?: string; planSlug: string; ttlDays?: number; reason?: string },
+    requestId?: string,
+  ) {
+    assertHuman(principal, "creating Data API keys");
+    assertScope(principal, "iam:manage");
+    return createDataApiKey(input, principal, requestId);
+  },
+  async updateDataApiKey(
+    principal: Principal,
+    tokenId: number,
+    input: { planSlug?: string; orgName?: string; enabled?: boolean; reason: string },
+    requestId?: string,
+  ) {
+    assertHuman(principal, "updating Data API keys");
+    assertScope(principal, "iam:manage");
+    return updateDataApiKey(tokenId, input, principal, requestId);
+  },
+  async updateDataApiPlan(
+    principal: Principal,
+    slug: string,
+    input: { name?: string; rate_limit_rpm?: number; monthly_quota?: number; allowed_endpoints?: string[]; reason: string },
+    requestId?: string,
+  ) {
+    assertHuman(principal, "updating Data API plans");
+    assertScope(principal, "settings:write");
+    return updateDataApiPlan(slug, input, principal, requestId);
   },
 };
