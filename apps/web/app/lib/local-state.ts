@@ -6,6 +6,7 @@ import { beijingDate } from "@aihot/contracts/time";
 import { UI_LOCALE_KEY } from "@aihot/contracts/ui-locale";
 import { isLocalStorageEvent, readJson, readRaw, writeRaw } from "./browser-storage.ts";
 import { L, pagePath, type Phrase } from "./i18n.ts";
+import { watchMediaQuery } from "./media-query.ts";
 
 export const KEYS = {
   starred: "aihot-starred-items",
@@ -316,8 +317,7 @@ export function useAppearanceSync() {
       return;
     }
     const onChange = () => applyTheme(query.matches ? "dark" : "light", true);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    return watchMediaQuery(query, onChange);
   }, [pref]);
 }
 

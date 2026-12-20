@@ -23,6 +23,8 @@ import { apiGet, documentRead } from "./lib/api.server";
 import { DEFAULT_LIGHT_PALETTE, type SiteMeta } from "@aihot/contracts/site";
 import { UI_LOCALES } from "@aihot/contracts/ui-locale";
 import { setUiLocale, useUiLocale } from "./lib/ui-locale.ts";
+import { streamsLoaderScript, TEXT_ENCODER_STREAM_BOOT_SCRIPT } from "./lib/stream-compat";
+import streamsPonyfillUrl from "web-streams-polyfill/dist/ponyfill.js?url&no-inline";
 import { useHydrated, useHydratedFlag } from "./lib/hydration";
 import { titled } from "./lib/seo";
 import { webModules } from "./site-modules";
@@ -93,6 +95,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="theme-color" media="(prefers-color-scheme: light)" content={appearance?.mode === "custom" ? appearance.light.bg : THEME_COLOR.light} />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLOR.dark} />
         <meta name="apple-mobile-web-app-title" content={SITE.name} />
+        <script dangerouslySetInnerHTML={{ __html: streamsLoaderScript(streamsPonyfillUrl) }} />
+        <script dangerouslySetInnerHTML={{ __html: TEXT_ENCODER_STREAM_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: APPEARANCE_BOOT_SCRIPT }} />
         {customThemeCss && <style id="site-custom-theme" dangerouslySetInnerHTML={{ __html: customThemeCss }} />}
         {webModules().map((m) => m.root?.bootScript && <script key={m.name} dangerouslySetInnerHTML={{ __html: m.root.bootScript }} />)}

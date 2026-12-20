@@ -336,10 +336,14 @@ test("every environment variable the code reads is listed in a template, and eve
   ]);
   const siteSources = sources("site");
   const read = envReads([...production(), ...siteSources]);
+  const deployRequired = new Set(
+    DEPLOYMENT.flatMap((file) => matches(readFileSync(path.join(ROOT, file), "utf8"), SUBSTITUTED)),
+  );
   const readAnywhere = new Set([...read, ...envReads(sources("scripts")),
     ...[...production(), ...siteSources, ...sources("scripts")].flatMap(({ text }) => matches(text, NAMED)),
-    ...DEPLOYMENT.flatMap((file) => matches(readFileSync(path.join(ROOT, file), "utf8"), SUBSTITUTED))]);
+    ...deployRequired]);
   assert.deepEqual([...read].filter((name) => !listed.has(name) && !preset.has(name)), [], "list it in an environment template, or stop reading it");
+  assert.deepEqual([...deployRequired].filter((name) => !listed.has(name) && !preset.has(name)), [], "list deployment env var in an environment template");
   assert.deepEqual([...listed].filter((name) => !readAnywhere.has(name)), [], "no code reads it: remove it from the template");
 });
 

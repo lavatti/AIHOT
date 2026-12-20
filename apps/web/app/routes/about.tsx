@@ -16,7 +16,8 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import type { Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
 import { useSwapped } from "../lib/motion";
-import {apiIn, L, localeOf, useLocale, useT, type Text, type Translate, metaT } from "../lib/i18n";
+import { apiIn, L, localeOf, useLocale, useT, type Text, type Translate, metaT } from "../lib/i18n";
+import { failedBeforeHydration } from "../lib/hydration";
 
 export const handle: Screen = { tab: "me", name: L("关于", "About") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -143,7 +144,7 @@ function MakerFace({ src }: { src: string }) {
   const t = useT();
   const [failed, setFailed] = useState(false);
   if (failed) return null;
-  return <img src={src} alt={t(`${ABOUT.maker?.name ?? ""}的头像`, `${EN?.maker?.name ?? ABOUT.maker?.name ?? ""}'s photo`)} width={48} height={48} onError={() => setFailed(true)} className="size-11 shrink-0 rounded-full bg-bg-sunk object-cover ring-1 ring-line xl:size-12" />;
+  return <img src={src} alt={t(`${ABOUT.maker?.name ?? ""}的头像`, `${EN?.maker?.name ?? ABOUT.maker?.name ?? ""}'s photo`)} width={48} height={48} ref={failedBeforeHydration(() => setFailed(true))} onError={() => setFailed(true)} className="size-11 shrink-0 rounded-full bg-bg-sunk object-cover ring-1 ring-line xl:size-12" />;
 }
 
 function QrCard({ src, kind, title, note }: { src: string; kind: string; title: string; note: string }) {

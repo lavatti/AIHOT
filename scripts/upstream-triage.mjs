@@ -51,11 +51,16 @@ const commits = lines.map((line) => {
   return { sha: sha.slice(0, 7), fullSha: sha, subject, risks: [...risks], files };
 });
 
+const decisionsFile = ".aihot-upstream-decisions.json";
+const decisions = existsSync(decisionsFile) ? JSON.parse(readFileSync(decisionsFile, "utf8")) : { adopted: [], deferred: [], skipped: [] };
+
 const summary = {
   baseSha: baseSha.slice(0, 7),
   upstreamRef: remoteRef,
   upstreamSha: remoteSha.slice(0, 7),
   aheadCount: commits.length,
+  deferredCount: Array.isArray(decisions.deferred) ? decisions.deferred.length : 0,
+  deferred: decisions.deferred ?? [],
   byRisk: {
     adminConflict: commits.filter((c) => c.risks.includes("admin-conflict")).length,
     industrySite: commits.filter((c) => c.risks.includes("industry-site")).length,

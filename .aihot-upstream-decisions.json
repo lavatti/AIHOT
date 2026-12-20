@@ -1,0 +1,22 @@
+{
+  "upstreamBase": "4d5010305c3b7c62aaaf4a15c7b27ac7fd4f15aa",
+  "updatedAt": "2026-12-20",
+  "adopted": [
+    { "sha": "58bc37f", "summary": "Firefox 100-101 ReadableStream/TransformStream streaming compat (stream-compat.ts)" },
+    { "sha": "9577f42", "summary": "Lockfile entry for web-streams-polyfill@4.5.1" },
+    { "sha": "842f1ef", "summary": "Pre-hydration broken-image fallback (failedBeforeHydration) and llms.ts topicsTitle fix" },
+    { "sha": "d92458f", "summary": "Narrow-screen (<360px) PhoneBar/Sidebar/TabBar/Tabs/Filters layout fixes" },
+    { "sha": "4d50103", "summary": "Safari 13 MediaQueryList.addListener fallback (media-query.ts)" },
+    { "sha": "c2a92eb", "summary": "Caddyfile header_up X-Real-IP {client_ip} + .env.example SITE_DOMAIN/PORT parity" }
+  ],
+  "deferred": [
+    { "sha": "bac8245", "reason": "Single-process Web SSR + API merge; requires adapting /admin and modules/* mounts before adopting" },
+    { "sha": "f1f8f7f", "reason": "l0-snapshots.ts depends on single-process web topology" },
+    { "sha": "785c432", "reason": "apps/api/src/http/web.ts depends on single-process web topology" }
+  ],
+  "skipped": [
+    { "sha": "721fba8", "reason": "Upstream removed /admin UI and ADMIN_PASSWORD; LabourLens retains Admin MSP" },
+    { "sha": "d5b3c40", "reason": "Upstream removed /admin UI and ADMIN_PASSWORD; LabourLens retains Admin MSP" },
+    { "sha": "b62184c", "reason": "Upstream Chinese AIHOT editorial/taxonomy/site content must not overwrite LabourLens" }
+  ]
+}
