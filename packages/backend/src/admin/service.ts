@@ -1,5 +1,7 @@
 // Shared AdminService facade used by Admin UI, REST /api/admin/*, and Admin MCP (/api/admin/mcp).
 import type {
+  AdminApprovalEvidence,
+  AdminApprovalResourceUrl,
   AdminConfigSnapshot,
   AdminSystemOverview,
   ApprovalDiffEntry,
@@ -7,6 +9,7 @@ import type {
   DryRunResult,
   Principal,
 } from "@aihot/contracts/admin";
+import { buildSourceApprovalEvidence } from "./evidence.ts";
 import { ENGLISH } from "@aihot/contracts/english";
 import { resolveCommitSha } from "@aihot/contracts/release";
 import { categoryLabel } from "@aihot/contracts/taxonomy";
@@ -43,7 +46,7 @@ import { assertHuman, assertScope, ForbiddenError, ValidationError } from "./pri
 import { requeueFailedArticles, runsOverview } from "./runs.ts";
 import { setTargetEnabled, settingsOverview, updateBudget } from "./settings.ts";
 import { createSource, fetchNow, listSources, previewSource, previewStoredSource, sourceDetail, updateSource, type SourceListFilters } from "./sources.ts";
-import { createServiceToken, listServiceTokens, revokeServiceToken, type CreateTokenInput } from "./tokens.ts";
+import { createServiceToken, listServiceTokens, revokeServiceToken, updateServiceTokenScopes, type CreateTokenInput } from "./tokens.ts";
 
 export interface ExecMeta {
   dryRun?: boolean;
@@ -64,15 +67,27 @@ async function runL2<T>(
     subject: string;
     targetIds: string[];
     payload: unknown;
-    buildDiff: () => Promise<{ diff: ApprovalDiffEntry[]; warnings?: string[]; riskLevel?: string }>;
+    buildDiff: () => Promise<{
+      diff: ApprovalDiffEntry[];
+      warnings?: string[];
+      riskLevel?: string;
+      resourceUrls?: AdminApprovalResourceUrl[];
+      evidence?: AdminApprovalEvidence;
+    }>;
     preExecute?: () => Promise<{ shortCircuit: true; value: T } | { shortCircuit: false }>;
     execute: (tx: Db) => Promise<T>;
     afterCommit?: (res: T) => Promise<void> | void;
   },
 ): Promise<BeforeJson<DryRunResult> | T> {
   if (meta.dryRun) {
-    const { diff, warnings = [], riskLevel = "l2_approval_required" } = await spec.buildDiff();
-    const impactSummary = { affectedCount: Math.max(spec.targetIds.length, 1), riskLevel, warnings };
+    const { diff, warnings = [], riskLevel = "l2_approval_required", resourceUrls, evidence } = await spec.buildDiff();
+    const impactSummary = {
+      affectedCount: Math.max(spec.targetIds.length, 1),
+      riskLevel,
+      warnings,
+      ...(resourceUrls?.length ? { resourceUrls } : {}),
+      ...(evidence ? { evidence } : {}),
+    };
     if (principal.actorType === "agent") {
       const { approvalId, expiresAt } = await createApprovalRequest(principal, {
         action: spec.action,
@@ -233,6 +248,12 @@ export const AdminService = {
   async revokeToken(principal: Principal, id: number, reason?: string, requestId?: string) {
     return revokeServiceToken(id, principal, reason, requestId);
   },
+  async updateTokenScopes(principal: Principal, id: number, scopes: string[], reason?: string, requestId?: string) {
+    if (principal.actorType !== "human") {
+      await auditRejected(principal.actor, principal.actorType, "iam.token_update_scopes", `token:${id}`, "L0 token scope update forbidden for agents", { scopes }, requestId);
+    }
+    return updateServiceTokenScopes(id, scopes, principal, reason, requestId);
+  },
 
   // ---- Approvals (L1 read, L3 human decide) ----
   async listApprovals(principal: Principal, status?: string) {
@@ -279,10 +300,30 @@ export const AdminService = {
           subject: `source:${String(input.id ?? "new")}`,
           targetIds: [String(input.id ?? "new")],
           payload: enabledPayload,
-          buildDiff: async () => ({
-            diff: [{ path: "source", op: "add", before: null, after: enabledPayload }],
-            warnings: ["Creating an enabled source starts automatic collection immediately."],
-          }),
+          buildDiff: async () => {
+            const ev = await buildSourceApprovalEvidence(
+              {
+                id: String(input.id ?? "new"),
+                kind: String(sourcePayload.kind ?? "rss"),
+                config: sourcePayload.config,
+                tier: typeof sourcePayload.tier === "string" ? sourcePayload.tier : "T2",
+                participation_mode: typeof sourcePayload.participation_mode === "string" ? sourcePayload.participation_mode : "editorial",
+              },
+              false,
+              () => previewSource({
+                id: String(input.id ?? "new"),
+                kind: (sourcePayload.kind ?? "rss") as "rss" | "web_list" | "json_list",
+                config: (sourcePayload.config ?? {}) as Record<string, unknown>,
+              } as Parameters<typeof previewSource>[0]),
+            );
+            return {
+              diff: [{ path: "source", op: "add", before: null, after: enabledPayload }],
+              warnings: ["Creating an enabled source starts automatic collection immediately.", ...ev.warnings],
+              riskLevel: ev.riskLevel,
+              resourceUrls: ev.resourceUrls,
+              evidence: ev.evidence,
+            };
+          },
           execute: (tx) => createSource(enabledPayload, principal.actor, tx),
         });
       }
@@ -300,10 +341,33 @@ export const AdminService = {
         subject: `source:${id}`,
         targetIds: [id],
         payload: input,
-        buildDiff: async () => ({
-          diff: [{ path: "patch", op: "replace", before: existing?.source ?? null, after: input.patch }],
-          warnings: ["Modifying an existing source may affect active ingestion."],
-        }),
+        buildDiff: async () => {
+          const src = existing?.source;
+          const patch = (input.patch ?? {}) as Record<string, unknown>;
+          const mergedKind = String(patch.kind ?? src?.kind ?? "rss") as "rss" | "web_list" | "json_list";
+          const mergedConfig = (patch.config ?? src?.config ?? {}) as Record<string, unknown>;
+          const ev = await buildSourceApprovalEvidence(
+            {
+              id,
+              kind: mergedKind,
+              config: mergedConfig,
+              tier: String(patch.tier ?? src?.tier ?? "T2"),
+              selection_class: (patch.selection_class as string | null | undefined) ?? src?.selection_class,
+              participation_mode: String(patch.participation_mode ?? src?.participation_mode ?? "editorial"),
+            },
+            Boolean(src),
+            () => (patch.config || patch.kind)
+              ? previewSource({ id, kind: mergedKind, config: mergedConfig } as Parameters<typeof previewSource>[0])
+              : previewStoredSource(id),
+          );
+          return {
+            diff: [{ path: "patch", op: "replace", before: src ?? null, after: input.patch }],
+            warnings: ["Modifying an existing source may affect active ingestion.", ...ev.warnings],
+            riskLevel: ev.riskLevel,
+            resourceUrls: ev.resourceUrls,
+            evidence: ev.evidence,
+          };
+        },
         execute: (tx) => updateSource(id, input, principal.actor, tx),
       });
     }
@@ -317,10 +381,22 @@ export const AdminService = {
         subject: `source:${id}`,
         targetIds: [id],
         payload: { id },
-        buildDiff: async () => ({
-          diff: [{ path: "manualFetch", op: "add", before: null, after: id }],
-          warnings: ["Manual fetch performs outbound HTTP/API requests immediately."],
-        }),
+        buildDiff: async () => {
+          const existing = await sourceDetail(id);
+          const src = existing?.source;
+          const ev = await buildSourceApprovalEvidence(
+            { id, kind: src?.kind, config: src?.config, tier: src?.tier, selection_class: src?.selection_class, participation_mode: src?.participation_mode },
+            Boolean(src),
+            () => previewStoredSource(id),
+          );
+          return {
+            diff: [{ path: "manualFetch", op: "add", before: null, after: id }],
+            warnings: ["Manual fetch performs outbound HTTP/API requests immediately.", ...ev.warnings],
+            riskLevel: ev.riskLevel,
+            resourceUrls: ev.resourceUrls,
+            evidence: ev.evidence,
+          };
+        },
         execute: async (tx) => {
           const last = recentFetches.get(id) ?? 0;
           if (Date.now() - last < FETCH_COOLDOWN_MS) {

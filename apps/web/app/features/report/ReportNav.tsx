@@ -6,7 +6,7 @@ import { REPORT_NAMES, type ReportNavigationEntry, type ReportNavigationResponse
 import { PillTabs } from "../../components/ui/Tabs";
 import { IconChevronRight } from "../../components/icons";
 import { KINDS, KIND_PATH, archiveMark, kindName, recentIssues, reportPath, type ArchiveGroup } from "./format";
-import { apiIn, localizePath, useContentT, useLocale, useT } from "../../lib/i18n";
+import { apiIn, localizePath, useT, useUiLocale } from "../../lib/i18n";
 import { jumpTo } from "../../lib/motion";
 import { foldTo } from "../../lib/disclosure";
 
@@ -15,7 +15,7 @@ import { foldTo } from "../../lib/disclosure";
  * (opening at the top). Every place keeps its own layoutId: all of them stay mounted, hidden by width.
  */
 export function KindSwitch({ kind, phone = false, layoutId = phone ? "report-kind-phone" : "report-kind" }: { kind: ReportKind; phone?: boolean; layoutId?: string }) {
-  const locale = useLocale();
+  const locale = useUiLocale();
   const t = useT();
   return (
     <PillTabs
@@ -32,10 +32,10 @@ export function KindSwitch({ kind, phone = false, layoutId = phone ? "report-kin
 
 /** Wide desktop archive column: every issue of this kind, grouped, the current one highlighted. */
 export function ReportArchive({ kind, groups, current }: { kind: ReportKind; groups: ArchiveGroup[]; current: string | null }) {
-  const locale = useLocale();
+  const locale = useUiLocale();
   const t = useT();
   // The letter-spacing class follows the content's language, so the archive heading keeps its typography.
-  const tc = useContentT();
+  const tc = useT();
   const openId = groups.find((g) => g.entries.some((e) => e.key === current))?.id ?? groups[0]?.id;
   return (
     <aside className="sticky top-0 hidden h-dvh w-[280px] shrink-0 flex-col border-r border-line bg-[color-mix(in_srgb,var(--sidebar)_50%,var(--surface))] pl-5 pr-3 side:flex dark:bg-[color-mix(in_srgb,var(--sidebar)_50%,var(--bg))]">
@@ -61,7 +61,7 @@ export function ReportArchive({ kind, groups, current }: { kind: ReportKind; gro
 function ArchiveSection({ g, kind, current, initiallyOpen }: {
   g: ArchiveGroup; kind: ReportKind; current: string | null; initiallyOpen: boolean;
 }) {
-  const locale = useLocale();
+  const locale = useUiLocale();
   const t = useT();
   const [open, setOpen] = useState(initiallyOpen);
   const fold = useRef<HTMLDetailsElement>(null);
@@ -82,7 +82,7 @@ function ArchiveSection({ g, kind, current, initiallyOpen }: {
     if (!open || loaded || kind !== "daily" || !g.entries.some((e) => e.title === undefined)) return;
     setFailed(false);
     const controller = new AbortController();
-    fetch(apiIn(`/reports/daily/months/${g.id}`, locale), { signal: controller.signal })
+    fetch(apiIn(`/reports/daily/months/${g.id}`, locale === "zh" ? "zh" : "en"), { signal: controller.signal })
       .then((r) => r.ok ? r.json() : null)
       .then((data: ReportNavigationResponse | null) => {
         if (controller.signal.aborted) return;
@@ -131,14 +131,14 @@ function ArchiveSection({ g, kind, current, initiallyOpen }: {
           );
         })}
       </ul>}
-      {kind === "daily" && !open && <noscript><a href={localizePath("/daily/archive", locale)}>{t("查看完整日报归档", "See the full daily archive")}</a></noscript>}
+      {kind === "daily" && !open && <noscript><a href={localizePath("/daily/archive", locale === "zh" ? "zh" : "en")}>{t("查看完整日报归档", "See the full daily archive")}</a></noscript>}
     </details>
   );
 }
 
 /** Phones under the bar, narrow desktops above the paper: the three latest issues and a way further back. */
 export function ReportPhoneNav({ kind, groups, current, today }: { kind: ReportKind; groups: ArchiveGroup[]; current: string | null; today: string }) {
-  const locale = useLocale();
+  const locale = useUiLocale();
   const t = useT();
   const recent = recentIssues(kind, groups, today, locale);
   const earlier = kind === "daily" ? "/daily/archive" : "#report-history";

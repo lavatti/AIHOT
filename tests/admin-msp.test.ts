@@ -1085,3 +1085,60 @@ test("L2 withTx + rollback coverage: detachFromFact, releaseReceipt, mergeStorie
   assert.equal(ovRow?.fields?.title, "Overridden Title");
   assert.equal(ovRow?.version, 1);
 });
+
+test("Service token scope editing (L3 human-only) and approval evidence/weights/urls", async () => {
+  // 1. Create token, update its scopes as human, verify immediate effect & L0 rejection for agent
+  const issued = await AdminService.createToken(HUMAN, {
+    actorLabel: "scope-edit-bot",
+    scopes: ["ops:read"],
+  });
+  const agent = await verifyServiceToken(issued.plaintextToken);
+  assert.ok(agent);
+  assert.deepEqual(agent.scopes, ["ops:read"]);
+
+  // Agent cannot edit token scopes
+  await assert.rejects(
+    () => AdminService.updateTokenScopes(agent, issued.token.id, ["ops:read", "sources:read"], "Self-grant"),
+    ForbiddenError,
+  );
+
+  // Empty scopes or L0/L3 scope escalation must fail with ValidationError
+  await assert.rejects(
+    () => AdminService.updateTokenScopes(HUMAN, issued.token.id, [], "Empty"),
+    ValidationError,
+  );
+  await assert.rejects(
+    () => AdminService.updateTokenScopes(HUMAN, issued.token.id, ["iam:manage"], "L0 escalation"),
+    ValidationError,
+  );
+
+  // Human updates scopes -> immediately reflected on verifyServiceToken
+  const updated = await AdminService.updateTokenScopes(HUMAN, issued.token.id, ["ops:read", "sources:read", "sources:draft", "sources:write"], "Add source draft & write");
+  assert.deepEqual(updated?.scopes, ["ops:read", "sources:read", "sources:draft", "sources:write"]);
+  const verifiedAfter = await verifyServiceToken(issued.plaintextToken);
+  assert.deepEqual(verifiedAfter?.scopes, ["ops:read", "sources:read", "sources:draft", "sources:write"]);
+
+  // Revoked token cannot have scopes edited
+  await AdminService.revokeToken(HUMAN, issued.token.id, "Cleanup");
+  await assert.rejects(
+    () => AdminService.updateTokenScopes(HUMAN, issued.token.id, ["ops:read"], "After revoke"),
+    Conflict,
+  );
+
+  // 2. Approval dry-run attaches resourceUrls, weights, and safetyChecks
+  const dry = await AdminService.createSource(verifiedAfter!, {
+    id: "ev-check-source",
+    name: "Evidence Check Feed",
+    kind: "rss",
+    config: { feedUrl: "https://example.com/labour-feed.xml" },
+    tier: "T1",
+    participation_mode: "editorial",
+    enabled: true,
+    reason: "Check evidence attachment",
+  }, { dryRun: true }) as { impactSummary?: { resourceUrls?: Array<{ url: string }>; evidence?: { weights?: { tier?: string; threshold?: number }; safetyChecks?: unknown[] } } };
+
+  assert.ok(dry.impactSummary?.resourceUrls?.some((u) => u.url === "https://example.com/labour-feed.xml"));
+  assert.equal(dry.impactSummary?.evidence?.weights?.tier, "T1");
+  assert.equal(dry.impactSummary?.evidence?.weights?.threshold, 60);
+  assert.ok(Array.isArray(dry.impactSummary?.evidence?.safetyChecks));
+});

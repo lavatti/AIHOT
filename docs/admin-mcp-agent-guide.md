@@ -2,6 +2,25 @@
 
 Use this short playbook as the system prompt or skill instruction when connecting any AI agent (Codex, Claude, Cursor, Hermes, or small 7B/nano models) to `POST /api/admin/mcp` or `scripts/admin-mcp-bridge.ts`.
 
+## Operator Setup (One-Time Token & Env Setup)
+
+1. **Create a scoped token in Admin UI** (`/admin/iam/tokens`):
+   - Recommended scopes for Pilot / Source management: `ops:read`, `sources:read`, `sources:draft`, `sources:write`, `sources:run`, `approvals:read`, `audit:read`, `content:read`.
+   - Copy the one-time secret (never paste secrets into git or chat logs).
+2. **Save token securely to `~/.config/aihot-admin-mcp.env`** (`chmod 600`):
+   ```bash
+   mkdir -p ~/.config && umask 077 && read -rsp "ADMIN_MCP_TOKEN: " TOK && echo && cat > ~/.config/aihot-admin-mcp.env <<EOF
+   ADMIN_MCP_URL=http://192.168.222.177:3080/api/admin/mcp
+   ADMIN_MCP_TOKEN=$TOK
+   EOF
+   unset TOK
+   ```
+3. **Verify connection** (reads `~/.config/aihot-admin-mcp.env`, does not print the token):
+   ```bash
+   bash -c 'set -a && . ~/.config/aihot-admin-mcp.env && set +a && curl -sS -X POST "$ADMIN_MCP_URL" -H "Authorization: Bearer $ADMIN_MCP_TOKEN" -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}" | head -c 300'
+   ```
+4. **Session reload:** `scripts/admin-mcp-bridge.ts` and shell commands reading `~/.config/aihot-admin-mcp.env` pick up the token immediately without restarting the agent session. Only external MCP clients with static startup config (e.g. Claude/Cursor/Codex `mcp_servers` config) need a client/session reload after changing MCP config.
+
 ## Mandatory 4-Step Loop
 
 1. **DISCOVER & PRE-CHECK (Before any change)**

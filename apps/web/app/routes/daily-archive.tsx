@@ -13,7 +13,7 @@ import { Rows, SectionPage } from "../features/report/ReportPaper";
 import { Nameplate } from "../features/report/Nameplate";
 import type { Screen } from "../components/shell/screens";
 import { formatCount } from "../lib/format";
-import {apiIn, L, localeOf, useLocale, useContentT, metaT } from "../lib/i18n";
+import { apiIn, L, localeOf, useT, useUiLocale, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "daily", name: L("合订本", "Archive") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -48,8 +48,8 @@ export function meta({ loaderData, location }: { loaderData?: { index: ReportInd
 
 export default function DailyArchive() {
   const { index, today } = useLoaderData<typeof loader>();
-  const locale = useLocale();
-  const t = useContentT();
+  const locale = useUiLocale();
+  const t = useT();
   const months = archiveGroups("daily", index, locale);
   const issues = index[0]?.issueNumber ?? 0;
   return (

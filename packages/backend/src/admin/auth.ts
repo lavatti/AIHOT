@@ -69,13 +69,13 @@ const PASSWORD_ADMIN = "admin@local";
 /** Password sign-in: a constant-time comparison of digests, so the length leaks nothing either. */
 export async function passwordLogin(password: string, returnTo: string, userAgent: string | undefined) {
   const expected = config.adminPassword;
-  if (!expected || expected.length < 12) throw new LoginRejected("还没有设置管理员密码（环境变量 ADMIN_PASSWORD，至少 12 位）");
+  if (!expected || expected.length < 12) throw new LoginRejected("Admin password is not configured (set ADMIN_PASSWORD env var, at least 12 characters)");
   const given = createHmac("sha256", "admin-password").update(password).digest();
   const wanted = createHmac("sha256", "admin-password").update(expected).digest();
-  if (!timingSafeEqual(given, wanted)) throw new LoginRejected("密码不对");
+  if (!timingSafeEqual(given, wanted)) throw new LoginRejected("Invalid password");
   const binding = sessionBinding(expected, secret());
   const [user] = await sql<{ id: number }[]>`
-    INSERT INTO admin_users (email, display_name, last_login_at) VALUES (${PASSWORD_ADMIN}, '管理员', now())
+    INSERT INTO admin_users (email, display_name, last_login_at) VALUES (${PASSWORD_ADMIN}, 'Admin', now())
     ON CONFLICT (email) DO UPDATE SET last_login_at = now() RETURNING id`;
   const token = await createSession(user!.id, userAgent, binding);
   await audit(`admin:${user!.id}`, "auth.login", null, null, null, { method: "password" });

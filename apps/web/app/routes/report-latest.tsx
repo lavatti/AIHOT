@@ -12,7 +12,7 @@ import { ReportLayout } from "../features/report/ReportLayout";
 import { ReportPaper, reportOutline } from "../features/report/ReportPaper";
 import { KIND_PATH, archiveGroups, feedLink, kindFromPath } from "../features/report/format";
 import type { Screen } from "../components/shell/screens";
-import {apiIn, L, localeOf, useLocale, useT, metaT } from "../lib/i18n";
+import { apiIn, L, localeOf, useT, useUiLocale, metaT } from "../lib/i18n";
 
 // One module serves 日报, 周报 and 月报: a back button names the one it leads to.
 export const handle: Screen = { tab: "daily", name: (path) => L(REPORT_NAMES[kindFromPath(path)], REPORT_NAMES_EN[kindFromPath(path)]) };
@@ -64,7 +64,7 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 
 export default function ReportLatestPage() {
   const { kind, report, index, today } = useLoaderData<typeof loader>();
-  const locale = useLocale();
+  const locale = useUiLocale();
   const t = useT();
   return (
     // Another kind is another paper: a fresh layout, so an opened month, the titles it fetched and the outline

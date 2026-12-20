@@ -8,11 +8,13 @@ export { hasEnglish, localizePath } from "@aihot/contracts/reader-pages";
 export { readingApi as apiIn } from "@aihot/contracts/english";
 import { ENGLISH } from "@aihot/contracts/english";
 import { inLanguage, localeOf, pagePath, translator, type Locale, type Translate } from "@aihot/contracts/i18n";
-import { uiTranslator } from "@aihot/contracts/ui-locale";
+import { uiTranslator, type UiLocale } from "@aihot/contracts/ui-locale";
 import { currentUiLocale, useUiLocale } from "./ui-locale.ts";
 
 export { isPhrase, L, localeOf, pagePath, shownIn, translator, zh } from "@aihot/contracts/i18n";
 export type { Locale, Phrase, Text, Translate } from "@aihot/contracts/i18n";
+export { uiTranslator, useUiLocale };
+export type { UiLocale };
 
 export function useLocale(): Locale {
   return localeOf(useLocation().pathname);

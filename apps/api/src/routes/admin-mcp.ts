@@ -267,7 +267,7 @@ function buildAdminMcpServer(): McpServer {
     inputSchema: z.strictObject({
       id: z.string().min(1),
       patch: z.record(z.string(), z.unknown()),
-      version: z.string().min(1),
+      version: z.string().min(1).describe("Exact updated_at ISO timestamp from sources.get (NOT '1')."),
       reason: z.string().min(3),
       dry_run: z.boolean().optional(),
       approval_id: z.string().optional(),
@@ -413,7 +413,7 @@ function buildAdminMcpServer(): McpServer {
       id: z.number().int().min(1),
       status: z.string().optional(),
       note: z.string().nullable().optional(),
-      version: z.string().min(1),
+      version: z.string().min(1).describe("Exact updated_at ISO timestamp from sources.get (NOT '1')."),
       reason: z.string().min(3),
       dry_run: z.boolean().optional(),
       approval_id: z.string().optional(),

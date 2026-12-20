@@ -15,7 +15,7 @@ export const ADMIN_MCP_INSTRUCTIONS = [
 ].join("\n");
 
 export function getErrorHint(code: string | undefined, status: number, message?: string): string | undefined {
-  if (message && (message.includes("不支持的配置项") || message.toLowerCase().includes("unsupportedconfig"))) {
+  if (message && (message.toLowerCase().includes("unsupported config key") || message.includes("不支持的配置项") || message.toLowerCase().includes("unsupportedconfig"))) {
     return "Config key mismatch: for kind='rss', use { feedUrl: 'https://...' } (NOT 'url'). For 'web_list' or 'json_list', use { url: 'https://...' }.";
   }
   if (status === 428 || code === "approval_required") {
@@ -105,7 +105,7 @@ export function registerAdminMcpPrompts(server: McpServer, principal: Principal)
       },
       ({ goal }) => promptMsg([
         `Task: Prepare an L2 change for: ${goal}`,
-        "STEP 1 (PRE-CHECK): Read the target object first (`sources.get`, `models.overview`, `content.get_chain`, `feedback.list`, or `ops.overview`) so you have the exact ID, current state, and `version` (if required).",
+        "STEP 1 (PRE-CHECK): Read the target object first (`sources.get`, `models.overview`, `content.get_chain`, `feedback.list`, or `ops.overview`) so you have the exact ID, current state, and `version` (for sources, `version` is `source.updated_at` ISO timestamp).",
         "STEP 2 (DRY-RUN): Call the L2 tool with `dry_run: true` and a clear `reason`. NEVER omit `dry_run: true` on preparation.",
         "STEP 3 (POST-CHECK & STOP): Extract `approvalId` and the diff from the tool response. If `approvals:read` is available, optionally verify it via `approvals.list`. STOP here and ask the human to approve `approvalId` in `/admin/approvals`.",
         "RULE: NEVER retry without `approval_id` and NEVER attempt to approve your own request.",

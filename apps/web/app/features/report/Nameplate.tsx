@@ -6,7 +6,7 @@ import monthly from "@aihot/site/brand/nameplates/monthly.svg?url&no-inline";
 import archive from "@aihot/site/brand/nameplates/archive.svg?url&no-inline";
 import viewBoxes from "@aihot/site/brand/nameplates/index.json";
 import { SITE } from "@aihot/site";
-import { useLocale } from "../../lib/i18n";
+import { useUiLocale } from "../../lib/i18n";
 
 const NAMEPLATES = {
   daily: { url: daily, viewBox: viewBoxes.daily },
@@ -53,7 +53,7 @@ function EnglishNameplate({ which, className }: { which: keyof typeof NAMEPLATES
 }
 
 export function Nameplate({ which, className = "" }: { which: keyof typeof NAMEPLATES; className?: string }) {
-  const english = useLocale() === "en";
+  const english = useUiLocale() !== "zh";
   const n = NAMEPLATES[which];
   if (english) return <EnglishNameplate which={which} className={className} />;
   return (

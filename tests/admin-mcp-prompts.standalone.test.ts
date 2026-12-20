@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import { McpServer } from "@modelcontextprotocol/server";
 import type { Principal } from "@aihot/contracts/admin";
@@ -77,5 +79,23 @@ test("registerAdminMcpPrompts registers only prompts matching principal scopes",
     const out = captured[name]({ name: "Test", url: "https://example.com", goal: "Enable", approval_id: "apr_1", tool_name: "sources.update" });
     const text = out.messages[0].content.text;
     assert.ok(!text.includes("limit:"), `Prompt ${name} must not reference unsupported 'limit:' parameter`);
+  }
+});
+
+test("Admin/source validation & auth backend modules contain zero CJK strings", () => {
+  const repoRoot = path.resolve(import.meta.dirname, "..");
+  const files = [
+    "packages/backend/src/admin/sources.ts",
+    "packages/backend/src/admin/auth.ts",
+    "packages/backend/src/admin/settings.ts",
+    "packages/backend/src/sources/config-keys.ts",
+    "packages/backend/src/sources/uses.ts",
+  ];
+  for (const rel of files) {
+    const content = readFileSync(path.join(repoRoot, rel), "utf8");
+    const nonComments = content
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\/\/.*$/gm, "");
+    assert.equal(/[\u4e00-\u9fff]/.test(nonComments), false, `Unexpected CJK text in ${rel}`);
   }
 });

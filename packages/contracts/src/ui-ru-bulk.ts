@@ -477,4 +477,13 @@ export const RU_UI_BULK: Readonly<Record<string, string>> = {
   "Revoked": "Отозван",
   "Expired": "Истёк",
   "Revoke": "Отозвать",
+  "Important: Copy and save this secret now. Once dismissed, it cannot be retrieved again and you will need to issue a new token:": "Важно: скопируйте и сохраните секрет сейчас. После закрытия его невозможно получить повторно — придётся выпускать новый токен:",
+  "Copied ✓": "Скопировано ✓",
+  "Confirm Dismiss Without Copying": "Закрыть без копирования?",
+  "Automatic copy failed in this browser context. Please select the token above and copy it manually (Ctrl+C / Cmd+C).": "Автокопирование недоступно в этом браузере. Выделите токен выше и скопируйте вручную (Ctrl+C / Cmd+C).",
+  "Save Scopes": "Сохранить права",
+  "Edit Scopes": "Изменить права",
+  "Weight": "Вес",
+  "Preview error": "Ошибка предпросмотра",
+  "Evidence & Diff": "Доказательства и изменения",
 };

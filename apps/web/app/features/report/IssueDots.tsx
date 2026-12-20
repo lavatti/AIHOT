@@ -9,15 +9,15 @@ import { watchAppearance } from "../../lib/local-state";
 import { MOTION, easeOutBack, reducedMotion } from "../../lib/motion";
 import { KIND_PATH, periodGrid } from "./format";
 import { useNavigate } from "../../lib/link";
-import { useLocale, useContentT } from "../../lib/i18n";
+import { useT, useUiLocale } from "../../lib/i18n";
 
 const ROW = 20;
 const TAU = Math.PI * 2;
 const INTRO_MS = 700;
 
 export function IssueDots({ kind, reportKey, issueNumber, index, className = "" }: { kind: ReportKind; reportKey: string; issueNumber: number; index: ReportNavigationEntry[]; className?: string }) {
-  const locale = useLocale();
-  const t = useContentT();
+  const locale = useUiLocale();
+  const t = useT();
   const grid = useMemo(() => periodGrid(kind, reportKey, index, issueNumber, locale), [kind, reportKey, index, issueNumber, locale]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const navigate = useNavigate();

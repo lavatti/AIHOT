@@ -196,8 +196,10 @@ for (const [kind, label, date] of [["daily", "日报", "10月4日"], ["weekly", 
     assert.equal(latest("title").text(), `${expectedLatestTitle} · ${SITE.name}`);
     assert.ok(latest("title").text().includes(enDate));
     assert.equal(latest("meta[name=description]").attr("content"), description);
-    // The heading says what the page is searched by, as its title does, with the issue's full date.
-    assert.equal(latest("h1#report-start .sr-only").text(), SEO_TITLES.latestReport(kind, dateLine(kind, r.key)));
+    // The heading says what the page is searched by, as its title does, with the issue's full UI-locale date.
+    const expectedH1 = ENGLISH?.seoTitles.latestReport(kind, dateLine(kind, r.key, "en"))
+      ?? SEO_TITLES.latestReport(kind, dateLine(kind, r.key, "en"));
+    assert.equal(latest("h1#report-start .sr-only").text(), expectedH1);
   });
 }
 

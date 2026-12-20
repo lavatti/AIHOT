@@ -7,7 +7,7 @@ import {
   type BeforeJson,
   type Principal,
 } from "@aihot/contracts/admin";
-import { audit, auditRejected } from "../audit.ts";
+import { audit, auditRejected, Conflict } from "../audit.ts";
 import { sql } from "../db.ts";
 import { agentPrincipal, assertHuman, assertScope, ValidationError } from "./principal.ts";
 
@@ -158,6 +158,53 @@ export async function revokeServiceToken(
       RETURNING id, actor_label, actor_type, role, scopes, tenant_scope, token_prefix, created_by, expires_at, revoked_at, revoked_by, last_used_at, created_at
     `;
     await audit(actor.actor, "iam.token_revoke", `token:${id}`, reason, before, after, {
+      db: tx,
+      actorType: actor.actorType,
+      requestId,
+    });
+    return after!;
+  });
+}
+
+export async function updateServiceTokenScopes(
+  id: number,
+  scopes: string[],
+  actor: Principal,
+  reason = "Updated token scopes",
+  requestId?: string,
+): Promise<BeforeJson<AdminServiceToken> | null> {
+  assertHuman(actor, "service token scope update");
+  assertScope(actor, "iam:manage");
+
+  const uniqueScopes = [...new Set(scopes.map((s) => s.trim()).filter(Boolean))];
+  if (!uniqueScopes.length) {
+    throw new ValidationError("At least one scope is required; revoke the token instead");
+  }
+  for (const s of uniqueScopes) {
+    if (!ALLOWED_SET.has(s)) {
+      throw new ValidationError(`Scope '${s}' is forbidden for agent tokens (L0/L3 cannot be granted)`);
+    }
+  }
+
+  return sql.begin(async (tx) => {
+    const [before] = await tx<BeforeJson<AdminServiceToken>[]>`
+      SELECT id, actor_label, actor_type, role, scopes, tenant_scope, token_prefix, created_by, expires_at, revoked_at, revoked_by, last_used_at, created_at
+      FROM service_tokens WHERE id = ${id} FOR UPDATE
+    `;
+    if (!before) return null;
+    if (before.revoked_at) {
+      throw new Conflict("Cannot edit scopes of a revoked token");
+    }
+    if (new Date(before.expires_at).getTime() <= Date.now()) {
+      throw new Conflict("Cannot edit scopes of an expired token");
+    }
+    const [after] = await tx<BeforeJson<AdminServiceToken>[]>`
+      UPDATE service_tokens
+      SET scopes = ${uniqueScopes}
+      WHERE id = ${id}
+      RETURNING id, actor_label, actor_type, role, scopes, tenant_scope, token_prefix, created_by, expires_at, revoked_at, revoked_by, last_used_at, created_at
+    `;
+    await audit(actor.actor, "iam.token_update_scopes", `token:${id}`, reason, before, after, {
       db: tx,
       actorType: actor.actorType,
       requestId,

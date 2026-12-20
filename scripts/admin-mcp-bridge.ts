@@ -1,11 +1,34 @@
 // Thin local stdio-bridge for MCP clients without native Streamable HTTP Bearer auth.
 // Strictly HTTP-only: never imports @aihot/backend/db or reads DATABASE_URL / pg-boss.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import readline from "node:readline";
 
-const endpoint = process.env.ADMIN_MCP_URL?.trim() || "http://127.0.0.1:13001/api/admin/mcp";
-const token = process.env.ADMIN_MCP_TOKEN?.trim();
+function loadFallbackEnv(): Record<string, string> {
+  const envFile = process.env.ADMIN_MCP_ENV_FILE?.trim() || path.join(os.homedir(), ".config", "aihot-admin-mcp.env");
+  const out: Record<string, string> = {};
+  try {
+    if (!fs.existsSync(envFile)) return out;
+    for (const raw of fs.readFileSync(envFile, "utf8").split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith("#")) continue;
+      const eq = line.indexOf("=");
+      if (eq <= 0) continue;
+      const k = line.slice(0, eq).trim().replace(/^export\s+/, "");
+      let v = line.slice(eq + 1).trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+      if (k) out[k] = v;
+    }
+  } catch {}
+  return out;
+}
+
+const fallback = !process.env.ADMIN_MCP_TOKEN?.trim() ? loadFallbackEnv() : {};
+const endpoint = process.env.ADMIN_MCP_URL?.trim() || fallback.ADMIN_MCP_URL || "http://127.0.0.1:13001/api/admin/mcp";
+const token = process.env.ADMIN_MCP_TOKEN?.trim() || fallback.ADMIN_MCP_TOKEN;
 if (!token) {
-  console.error("ADMIN_MCP_TOKEN is required");
+  console.error("ADMIN_MCP_TOKEN is required (env or ~/.config/aihot-admin-mcp.env)");
   process.exit(1);
 }
 

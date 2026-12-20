@@ -1,6 +1,6 @@
 // Canonical L2 approval & idempotency layer: dry_run -> admin_approvals (approval_id) -> human approval -> retry with approval_id.
 import { createHash, randomUUID } from "node:crypto";
-import type { AdminApproval, ApprovalDiffEntry, BeforeJson, Principal } from "@aihot/contracts/admin";
+import type { AdminApproval, AdminApprovalEvidence, AdminApprovalResourceUrl, ApprovalDiffEntry, BeforeJson, Principal } from "@aihot/contracts/admin";
 import { audit, auditRejected, Conflict } from "../audit.ts";
 import { sql, type Db } from "../db.ts";
 import { ApprovalRequiredError, assertHuman, assertScope, ForbiddenError, ValidationError } from "./principal.ts";
@@ -27,7 +27,13 @@ export interface CreateApprovalInput {
   targetIds: string[];
   payload: unknown;
   diff: ApprovalDiffEntry[];
-  impactSummary: { affectedCount: number; riskLevel: string; warnings: string[] };
+  impactSummary: {
+    affectedCount: number;
+    riskLevel: string;
+    warnings: string[];
+    resourceUrls?: AdminApprovalResourceUrl[];
+    evidence?: AdminApprovalEvidence;
+  };
   reason?: string | null;
 }
 

@@ -140,6 +140,16 @@ export function registerAdmin(app: FastifyInstance) {
     const created = await AdminService.createToken(humanPrincipal(admin), b, req.id);
     return reply.code(201).send(created);
   }));
+  app.patch("/api/admin/tokens/:id", adminHandler(async (req, reply, admin) => {
+    const id = Number(param(req, "id"));
+    if (!Number.isInteger(id) || id <= 0) {
+      return sendProblem(req, reply, { status: 400, code: "validation_error", detail: "Token id must be a positive integer." });
+    }
+    const b = body<{ scopes: string[]; reason?: string }>(req);
+    const scopes = Array.isArray(b.scopes) ? b.scopes.map(String) : [];
+    const reason = b.reason ? String(b.reason) : "Updated scopes via Admin UI";
+    return orNotFound(req, reply, await AdminService.updateTokenScopes(humanPrincipal(admin), id, scopes, reason, req.id));
+  }));
   app.delete("/api/admin/tokens/:id", adminHandler(async (req, reply, admin) => {
     const reason = String(body(req).reason ?? q(req).reason ?? "Revoked by operator");
     return orNotFound(req, reply, await AdminService.revokeToken(humanPrincipal(admin), Number(param(req, "id")), reason, req.id));

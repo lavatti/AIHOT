@@ -536,6 +536,21 @@ export interface ApprovalDiffEntry {
   after: unknown;
 }
 
+export interface AdminApprovalResourceUrl {
+  label: string;
+  url: string;
+  external?: boolean;
+}
+
+export interface AdminApprovalEvidence {
+  previewCount?: number;
+  previewError?: string;
+  sample?: Array<{ title: string; url: string; publishedAt?: string | null }>;
+  safetyChecks?: Array<{ label: string; ok: boolean; detail: string }>;
+  weights?: { tier?: string; threshold?: number; selectionClass?: string; participationMode?: string };
+  relevance?: { matchedTopics: string[]; matchedItems: number; totalPreview: number; scorePercent: number };
+}
+
 export interface AdminApproval {
   id: string;
   requester_actor: string;
@@ -545,7 +560,13 @@ export interface AdminApproval {
   target_ids: string[];
   params_hash: string;
   diff: ApprovalDiffEntry[];
-  impact_summary: { affectedCount?: number; riskLevel?: string; warnings?: string[] };
+  impact_summary: {
+    affectedCount?: number;
+    riskLevel?: string;
+    warnings?: string[];
+    resourceUrls?: AdminApprovalResourceUrl[];
+    evidence?: AdminApprovalEvidence;
+  };
   status: "pending_human" | "approved" | "rejected" | "expired";
   reason: string | null;
   approved_by: string | null;

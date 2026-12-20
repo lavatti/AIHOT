@@ -8,6 +8,34 @@ test.beforeAll(async () => {
     if (url.pathname === "/api/site/timeline" || url.pathname === "/api/site/en/timeline") {
       return { cards: [], nextCursor: null, dayCounts: {}, hot: [], filters: { category: null, channel: null, tag: null } };
     }
+    const reportMatch = /^\/api\/site\/reports\/(daily|weekly|monthly)\/latest-page$/.exec(url.pathname);
+    if (reportMatch) {
+      const kind = reportMatch[1] as "daily" | "weekly" | "monthly";
+      const key = kind === "daily" ? "2026-10-01" : kind === "weekly" ? "2026-W40" : "2026-10";
+      return {
+        report: {
+          kind,
+          key,
+          issueNumber: 12,
+          title: `LabourLens ${kind} briefing`,
+          summary: "Workforce and hiring highlights.",
+          lead: null,
+          overview: null,
+          readingMinutes: 3,
+          sections: [],
+          flashes: [],
+          mentions: [],
+          metrics: { totalEvents: 5, sourcesCount: 3, selectedCount: 5 },
+          generatedAt: "2026-10-01T08:00:00.000Z",
+          windowStart: "2026-09-30T08:00:00.000Z",
+          windowEnd: "2026-10-01T08:00:00.000Z",
+          previousKey: null,
+          nextKey: null,
+        },
+        index: [{ key, issueNumber: 12, totalEvents: 5, selectedCount: 5, generatedAt: "2026-10-01T08:00:00.000Z" }],
+        today: "2026-10-01",
+      };
+    }
     if (url.pathname === "/api/admin/me") {
       if (!req.headers.cookie?.includes("aihot_admin=1")) {
         res.statusCode = 401;
