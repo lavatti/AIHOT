@@ -9,6 +9,7 @@ import { config } from "../config.ts";
 import { sql } from "../db.ts";
 import { sha256 } from "../lib/ids.ts";
 import { loadContact, saveContact, type ContactSettings } from "../site/contact.ts";
+import { loadEnabledUiLocales, loadSiteThemePreset } from "../site/ui-settings.ts";
 import { audit } from "../audit.ts";
 import { pushEnabled } from "../notify/deliver.ts";
 
@@ -32,10 +33,22 @@ export async function replaceContactQr(input: { slot: keyof ContactSettings; dat
   return next;
 }
 
-/** The settings page: contact QR codes, content push targets and paid-service budgets. */
+/** The settings page: contact QR codes, content push targets, paid-service budgets, UI locales, and site appearance. */
 export async function settingsOverview(): Promise<BeforeJson<AdminSettings>> {
-  const [contact, targets, budgets] = await Promise.all([loadContact(), listTargets(), listBudgets()]);
-  return { contact, targets, budgets };
+  const [contact, targets, budgets, enabledLocales, themePreset] = await Promise.all([
+    loadContact(),
+    listTargets(),
+    listBudgets(),
+    loadEnabledUiLocales(),
+    loadSiteThemePreset(),
+  ]);
+  return {
+    contact,
+    targets,
+    budgets,
+    uiLocales: { enabled: enabledLocales },
+    appearance: { themePreset },
+  };
 }
 
 export async function listTargets(): Promise<BeforeJson<AdminNotifyTarget>[]> {

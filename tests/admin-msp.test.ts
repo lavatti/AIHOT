@@ -7,6 +7,7 @@ import { computeParamsHash, consumeApproval, withIdempotency } from "../packages
 import { ApprovalRequiredError, ForbiddenError, ValidationError } from "../packages/backend/src/admin/principal.ts";
 import { AdminService } from "../packages/backend/src/admin/service.ts";
 import { getStaticConfigPayload, invalidateConfigCache, loadActiveConfig } from "../packages/backend/src/site/registry.ts";
+import { siteMeta } from "../packages/backend/src/site/meta.ts";
 import { updateSource } from "../packages/backend/src/admin/sources.ts";
 import { verifyServiceToken } from "../packages/backend/src/admin/tokens.ts";
 import { audit, Conflict } from "../packages/backend/src/audit.ts";
@@ -1311,4 +1312,23 @@ test("Stage 2C: Dynamic Config Registry L1 draft/validate, L2 approval-gated pub
   const rolled = await loadActiveConfig("default");
   assert.equal(rolled.versionId, v1.id);
   assert.equal(rolled.payload.selection.thresholds.T1, 62);
+});
+
+test("Site UI locales & brand theme preset: en cannot be disabled, presets persist in siteMeta()", async () => {
+  const onlyRu = await AdminService.updateUiLocales(HUMAN, ["ru"], "Disable zh");
+  assert.deepEqual(onlyRu.enabled, ["en", "ru"]);
+
+  const onlyEn = await AdminService.updateUiLocales(HUMAN, [], "Disable ru and zh");
+  assert.deepEqual(onlyEn.enabled, ["en"]);
+
+  const ivory = await AdminService.updateSiteAppearance(HUMAN, "ivory", "Apply Artanovskaya ivory preset");
+  assert.equal(ivory.themePreset, "ivory");
+
+  const meta = await siteMeta();
+  assert.deepEqual(meta.enabledUiLocales, ["en"]);
+  assert.equal(meta.themePreset, "ivory");
+
+  // Restore defaults
+  await AdminService.updateUiLocales(HUMAN, ["en", "ru", "zh"], "Restore all locales");
+  await AdminService.updateSiteAppearance(HUMAN, "default", "Restore default preset");
 });

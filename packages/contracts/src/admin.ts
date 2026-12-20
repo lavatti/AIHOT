@@ -379,10 +379,15 @@ export interface AdminBudget {
   used_hour: number;
 }
 
+import type { BrandThemePreset } from "./site.ts";
+import type { UiLocale } from "./ui-locale.ts";
+
 export interface AdminSettings {
   contact: { wechatQr: string | null; feishuQr: string | null };
   targets: AdminNotifyTarget[];
   budgets: AdminBudget[];
+  uiLocales?: { enabled: UiLocale[] };
+  appearance?: { themePreset: BrandThemePreset };
 }
 
 // Models and evaluation

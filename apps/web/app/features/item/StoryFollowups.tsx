@@ -2,7 +2,7 @@ import type { StoryFollowup, StoryFollowupsResponse, StoryRef } from "@aihot/con
 import { MoreLink } from "../../components/ui/Page";
 import { relativeTime } from "../../lib/format";
 import { Link } from "../../lib/link";
-import { useLocale, useT } from "../../lib/i18n";
+import { useT, useUiLocale } from "../../lib/i18n";
 
 // Touch screens: 查看完整事件 gets a 44px hit area reaching up into the section's top padding, clear of the list below.
 const MORE_HIT = "relative touch:before:absolute touch:before:inset-x-0 touch:before:-top-5 touch:before:h-11 touch:before:content-['']";
@@ -33,7 +33,7 @@ export function StoryFollowups({ followups, story, currentId }: { followups: Sto
 
 function Followups({items, more, story}: {items: StoryFollowup[]; more: boolean; story: StoryRef}) {
   const t = useT();
-  const locale = useLocale();
+  const uiLocale = useUiLocale();
   return (
     <section className="mt-10 border-t border-line pt-5">
       <div className="mb-2 flex items-center justify-between">
@@ -48,7 +48,7 @@ function Followups({items, more, story}: {items: StoryFollowup[]; more: boolean;
             <Link viewTransition to={`/items/${d.representative.id}`} className="group flex flex-col gap-0.5 py-2.5 sm:flex-row sm:items-baseline sm:gap-3">
               <span className="min-w-0 flex-1 text-ui-label-lg leading-snug text-ink-2 group-hover:text-accent sm:truncate">{d.representative.title}</span>
               <span className="shrink-0 text-ui-caption text-ink-4" suppressHydrationWarning>
-                {d.representative.source.name} · {relativeTime(d.representative.timelineAt, undefined, locale)}
+                {d.representative.source.name} · {relativeTime(d.representative.timelineAt, undefined, uiLocale)}
               </span>
             </Link>
           </li>

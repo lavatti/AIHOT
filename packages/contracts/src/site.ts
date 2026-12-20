@@ -358,9 +358,16 @@ export interface StoryDetail {
   mentions: MentionTarget[];
 }
 
-/** Site-wide facts for the web shell: the changelog red-dot anchor. */
+import type { UiLocale } from "./ui-locale.ts";
+
+export const BRAND_THEME_PRESETS = ["default", "ivory", "parchment"] as const;
+export type BrandThemePreset = typeof BRAND_THEME_PRESETS[number];
+
+/** Site-wide facts for the web shell: the changelog red-dot anchor, enabled UI languages, and brand background preset. */
 export interface SiteMeta {
   changelogVersion: string;
+  enabledUiLocales?: UiLocale[];
+  themePreset?: BrandThemePreset;
 }
 
 /** One entry of the site's changelog (site/changelog.json), newest first. */

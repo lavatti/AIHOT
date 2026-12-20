@@ -781,6 +781,30 @@ test("every module workspace in modules/*/package.json is synced in package-lock
   assert.deepEqual(missing, [], missing.join("\n"));
 });
 
+test("UI formatters in web routes/features receive uiLocale, never content useLocale()", () => {
+  const formatterCall = /\b(relativeTime|timeAgo|monthDay|monthDayTime|weekdayShort|weekdayLong)\s*\(([^)]*)\)/g;
+  const contentVarRe = /\bconst\s+([a-zA-Z_$][\w$]*)\s*=\s*useLocale\s*\(\s*\)/g;
+  const violations: string[] = [];
+
+  for (const dir of ["apps/web/app/routes", "apps/web/app/features"]) {
+    for (const { file, text } of sources(dir)) {
+      const clean = stripComments(text);
+      const contentVars = [...clean.matchAll(contentVarRe)].map((m) => m[1]);
+      if (contentVars.length === 0) continue;
+      for (const match of clean.matchAll(formatterCall)) {
+        const args = match[2];
+        for (const v of contentVars) {
+          if (new RegExp(`(?:^|,)\\s*${v}\\s*$`).test(args)) {
+            violations.push(`${file}: ${match[1]}(..., ${v}) uses content useLocale() instead of useUiLocale()`);
+          }
+        }
+      }
+    }
+  }
+
+  assert.deepEqual(violations, [], violations.join("\n"));
+});
+
 test("shared UI primitives in components/ui do not depend on features, routes, or modules", () => {
   const found = violations(sources("apps/web/app/components/ui"), (file, spec) => {
     const target = workspaceImportPath(file, spec);
@@ -840,4 +864,28 @@ test("every module workspace in modules/*/package.json is synced in package-lock
   }
 
   assert.deepEqual(missing, [], missing.join("\n"));
+});
+
+test("UI formatters in web routes/features receive uiLocale, never content useLocale()", () => {
+  const formatterCall = /\b(relativeTime|timeAgo|monthDay|monthDayTime|weekdayShort|weekdayLong)\s*\(([^)]*)\)/g;
+  const contentVarRe = /\bconst\s+([a-zA-Z_$][\w$]*)\s*=\s*useLocale\s*\(\s*\)/g;
+  const violations: string[] = [];
+
+  for (const dir of ["apps/web/app/routes", "apps/web/app/features"]) {
+    for (const { file, text } of sources(dir)) {
+      const clean = stripComments(text);
+      const contentVars = [...clean.matchAll(contentVarRe)].map((m) => m[1]);
+      if (contentVars.length === 0) continue;
+      for (const match of clean.matchAll(formatterCall)) {
+        const args = match[2];
+        for (const v of contentVars) {
+          if (new RegExp(`(?:^|,)\\s*${v}\\s*$`).test(args)) {
+            violations.push(`${file}: ${match[1]}(..., ${v}) uses content useLocale() instead of useUiLocale()`);
+          }
+        }
+      }
+    }
+  }
+
+  assert.deepEqual(violations, [], violations.join("\n"));
 });

@@ -51,8 +51,17 @@ export function relativeTime(iso: string, now = Date.now(), locale: UiLocale = "
 
 /** "3 天前" / "3d ago" while that is under a month, else null: beside a full time, the date it would fall back to says nothing new. */
 export function timeAgo(iso: string, now = Date.now(), locale: UiLocale = "zh"): string | null {
-  const t = uiTranslator(locale);
   const s = Math.max(0, Math.round((now - Date.parse(iso)) / 1000));
+  if (locale === "ru") {
+    if (s < 60) return "только что";
+    const m = Math.round(s / 60);
+    if (m < 60) return `${m} мин. назад`;
+    const h = Math.round(m / 60);
+    if (h < 24) return `${h} ч. назад`;
+    const d = Math.round(h / 24);
+    return d < 30 ? `${d} дн. назад` : null;
+  }
+  const t = uiTranslator(locale);
   if (s < 60) return t("刚刚", "just now");
   const m = Math.round(s / 60);
   if (m < 60) return t(`${m} 分钟前`, `${m}m ago`);

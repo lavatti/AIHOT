@@ -3,7 +3,8 @@ import type { HeatPoint } from "@aihot/contracts/site";
 import { BEIJING_OFFSET_MS, beijingDate, beijingTime } from "@aihot/contracts/time";
 import { formatCount, monthDay, monthDayTime } from "../../lib/format";
 import { useEntrance } from "../../lib/hydration";
-import { L, useLocale, useT, type Locale } from "../../lib/i18n";
+import { L, useT, useUiLocale } from "../../lib/i18n";
+import type { UiLocale } from "@aihot/contracts/ui-locale";
 import { PillTabs } from "../../components/ui/Tabs";
 import { areaPath, curvePath, type Pt } from "../hot/curve";
 import { useSwapped } from "../../lib/motion";
@@ -53,7 +54,7 @@ function distinctRanges(points: HeatPoint[]) {
  * Time labels on whole Beijing hours: the finest step that leaves at most six; midnight reads as the
  * date. Beyond four, a phone shows every other one (`wide`: only from sm up).
  */
-function timeTicks(t0: number, t1: number, locale: Locale): Array<{ t: number; label: string; wide: boolean }> {
+function timeTicks(t0: number, t1: number, locale: UiLocale): Array<{ t: number; label: string; wide: boolean }> {
   const span = (t1 - t0) / HOUR;
   const step = ([1, 2, 3, 6, 12, 24, 48].find((s) => span / s <= 6) ?? 72) * HOUR;
   const out: Array<{ t: number; label: string; wide: boolean }> = [];
@@ -76,7 +77,7 @@ function Stat({ label, children }: { label: string; children: ReactNode }) {
 
 export function HeatChart({ points: all }: { points: HeatPoint[] }) {
   const t = useT();
-  const locale = useLocale();
+  const locale = useUiLocale();
   const wash = `heat${useId().replace(/[^\w-]/g, "")}`;
   const [active, setActive] = useState<number | null>(null);
   const ranges = useMemo(() => distinctRanges(all), [all]);

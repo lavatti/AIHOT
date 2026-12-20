@@ -27,7 +27,7 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import { hotInNav, navUp } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
-import {apiIn, L, localeOf, localizePath, useContentT, useLocale, useT, metaT } from "../lib/i18n";
+import {apiIn, L, localeOf, localizePath, useT, useUiLocale, metaT } from "../lib/i18n";
 
 // Stories are reached from the hot board, as long as the site shows it.
 const UP = navUp("/hot");
@@ -172,8 +172,7 @@ const viewCache = sessionCache<{ savedAt: number; filter: Filter; order: Order }
 
 export default function StoryPage() {
   const t = useT();
-  const tc = useContentT();
-  const locale = useLocale();
+  const uiLocale = useUiLocale();
   const { story } = useLoaderData<typeof loader>();
   const entry = useLocation().key;
   const [filter, setFilter] = useState<Filter>(() => viewCache.peek(entry)?.filter ?? "all");
@@ -262,16 +261,16 @@ export default function StoryPage() {
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-ui-caption-lg text-ink-3">
           <span className="inline-flex items-center gap-1.5">
             <IconDoc size={15} className="text-ink-4" />
-            <b className="num font-semibold text-ink">{story.reportCount}</b>{tc(" 篇报道", story.reportCount === 1 ? " report" : " reports")}
+            <b className="num font-semibold text-ink">{story.reportCount}</b>{t(" 篇报道", story.reportCount === 1 ? " report" : " reports")}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <IconUsers size={15} className="text-ink-4" />
-            <b className="num font-semibold text-ink">{story.sourceCount}</b>{tc(" 个报道来源", story.sourceCount === 1 ? " source" : " sources")}
+            <b className="num font-semibold text-ink">{story.sourceCount}</b>{t(" 个报道来源", story.sourceCount === 1 ? " source" : " sources")}
           </span>
           {story.firstReportAt && (
             <span className="inline-flex items-center gap-1.5">
               <IconCalendar size={15} className="text-ink-4" />
-              {tc(
+              {t(
                 <>
                   <b className="num font-semibold text-ink">
                     <time dateTime={story.firstReportAt}>{monthDay(beijingDate(story.firstReportAt))}</time>
@@ -281,7 +280,7 @@ export default function StoryPage() {
                 <>
                   First reported
                   <b className="num font-semibold text-ink">
-                    <time dateTime={story.firstReportAt}>{monthDay(beijingDate(story.firstReportAt), undefined, "en")}</time>
+                    <time dateTime={story.firstReportAt}>{monthDay(beijingDate(story.firstReportAt), undefined, uiLocale)}</time>
                   </b>
                 </>,
               )}
@@ -290,7 +289,7 @@ export default function StoryPage() {
           {story.latestAt && (
             <span className="inline-flex items-center gap-1.5" suppressHydrationWarning>
               <IconClock size={15} className="text-ink-4" />
-              {tc(<>{relativeTime(story.latestAt)}更新</>, <>Updated {relativeTime(story.latestAt, undefined, "en")}</>)}
+              {t(<>{relativeTime(story.latestAt, undefined, uiLocale)}更新</>, <>Updated {relativeTime(story.latestAt, undefined, uiLocale)}</>)}
             </span>
           )}
         </div>
@@ -331,7 +330,7 @@ export default function StoryPage() {
               <div className="-mx-5 mt-5 border-t border-line-soft px-5 pt-4 lg:-mx-6 lg:px-6">
                 <div className="flex items-center gap-2.5 text-ui-caption">
                   <span className="font-semibold text-ink">{t("最新进展", "Latest update")}</span>
-                  {story.latestAt && <span className="num text-ink-4">{monthDayTime(story.latestAt, locale)}</span>}
+                  {story.latestAt && <span className="num text-ink-4">{monthDayTime(story.latestAt, uiLocale)}</span>}
                 </div>
                 {newest ? (
                   <Link viewTransition to={`/items/${newest.id}`} className="group mt-1.5 inline text-ui-body-sm leading-[1.7] text-ink-2 transition-colors hover:text-accent">
@@ -357,7 +356,7 @@ export default function StoryPage() {
                   <li key={d.factId} className="relative">
                     <span className={`absolute -left-5 top-[7px] size-[7px] rounded-full ring-4 ring-surface ${d.factId === story.developments[0]?.factId ? "bg-accent" : "bg-line-strong"}`} aria-hidden="true" />
                     <div className="num text-ui-caption text-ink-4">
-                      {monthDayTime(d.firstReportAt, locale)} · {d.reportCount}{t(" 篇报道", d.reportCount === 1 ? " report" : " reports")}
+                      {monthDayTime(d.firstReportAt, uiLocale)} · {d.reportCount}{t(" 篇报道", d.reportCount === 1 ? " report" : " reports")}
                     </div>
                     <Link viewTransition to={`/items/${d.representative.id}`} className="mt-0.5 block text-ui-body font-semibold leading-snug text-ink transition-colors hover:text-accent">
                       {d.title}
@@ -400,7 +399,7 @@ export default function StoryPage() {
             ) : (
               days.map(({ day, entries: rows }) => (
                 <div key={day}>
-                  <div className="pb-0.5 pt-5 text-ui-body-sm font-semibold text-ink">{monthDay(day, undefined, locale)}</div>
+                  <div className="pb-0.5 pt-5 text-ui-body-sm font-semibold text-ink">{monthDay(day, undefined, uiLocale)}</div>
                   <ol>
                     {rows.map((r) => (
                       <TimelineRow key={r.id} r={r} />
@@ -503,9 +502,9 @@ export default function StoryPage() {
             <dl className="space-y-2 text-ui-caption-lg">
               {story.firstReportAt && (
                 <div className="flex justify-between gap-3">
-                  <dt className="text-ink-4">{tc("最早报道", "First reported")}</dt>
+                  <dt className="text-ink-4">{t("最早报道", "First reported")}</dt>
                   <dd className="num text-ink-2">
-                    <time dateTime={story.firstReportAt}>{monthDayTime(story.firstReportAt, locale)}</time>
+                    <time dateTime={story.firstReportAt}>{monthDayTime(story.firstReportAt, uiLocale)}</time>
                   </dd>
                 </div>
               )}
@@ -513,7 +512,7 @@ export default function StoryPage() {
                 <div className="flex justify-between gap-3">
                   <dt className="text-ink-4">{t("最近更新", "Last updated")}</dt>
                   <dd className="num text-ink-2">
-                    <time dateTime={story.latestAt}>{monthDayTime(story.latestAt, locale)}</time>
+                    <time dateTime={story.latestAt}>{monthDayTime(story.latestAt, uiLocale)}</time>
                   </dd>
                 </div>
               )}

@@ -14,7 +14,7 @@ import { isReload } from "../../lib/restore";
 import { listPath, filterParams } from "../../lib/seo";
 import { sessionCache } from "../../lib/session-cache";
 import { Link } from "../../lib/link";
-import { apiIn, useLocale, useT, type Locale, type Translate } from "../../lib/i18n";
+import { apiIn, useLocale, useT, useUiLocale, type Locale, type Translate } from "../../lib/i18n";
 
 /** The reports of the card's fact and of the event's facts folded with it. */
 const reportsUrl = (group: GroupInfo, filters: TimelineFilters | undefined, locale: Locale) =>
@@ -278,12 +278,12 @@ export function GroupButton({ group, developments, filters, parentId }: { group?
 
 function SheetRow({ report, read }: { report: GroupReport; read: boolean }) {
   const t = useT();
-  const locale = useLocale();
+  const uiLocale = useUiLocale();
   return (
     <li className="anim-fade-in flex items-start gap-2 py-3">
       <Link viewTransition to={`/items/${report.id}`} className="min-w-0 flex-1 active:opacity-60">
         <span className="block text-ui-caption-lg text-ink-4">
-          {report.source.name} · <span className="num">{monthDayTime(report.timelineAt, locale)}</span>
+          {report.source.name} · <span className="num">{monthDayTime(report.timelineAt, uiLocale)}</span>
         </span>
         <span className={`mt-0.5 line-clamp-2 text-ui-body leading-[1.5] ${readTone(read, "text-ink-2")}`}>{report.title}</span>
       </Link>

@@ -106,6 +106,14 @@ export function registerAdmin(app: FastifyInstance) {
 
   // Settings
   app.get("/api/admin/settings", adminHandler(async (_req, _reply, admin) => AdminService.settingsOverview(humanPrincipal(admin))));
+  app.put("/api/admin/settings/ui-locales", adminHandler(async (req, _reply, admin) => {
+    const b = body<{ enabled?: string[]; reason?: string }>(req);
+    return AdminService.updateUiLocales(humanPrincipal(admin), Array.isArray(b.enabled) ? b.enabled.map(String) : [], String(b.reason ?? ""));
+  }));
+  app.put("/api/admin/settings/appearance", adminHandler(async (req, _reply, admin) => {
+    const b = body<{ themePreset?: string; reason?: string }>(req);
+    return AdminService.updateSiteAppearance(humanPrincipal(admin), String(b.themePreset ?? "default"), String(b.reason ?? ""));
+  }));
   app.post("/api/admin/settings/contact-qr", adminHandler(async (req, _reply, admin) => {
     const b = body<{ slot: "wechatQr" | "feishuQr"; image: string }>(req);
     return replaceContactQr({ slot: b.slot, data: decodeImage(b.image) }, actorOf(admin));

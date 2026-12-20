@@ -1,9 +1,9 @@
-import { useLocation } from "react-router";
+import { useLocation, useRouteLoaderData } from "react-router";
 import { SITE } from "@aihot/site";
 import { ENGLISH } from "@aihot/contracts/english";
 import { counterpart, useLocale, useT, zh, type Locale } from "../../lib/i18n";
 import { dismissEnglishHint } from "./EnglishHint";
-import type { UiLocale } from "@aihot/contracts/ui-locale";
+import { UI_LOCALES, type UiLocale } from "@aihot/contracts/ui-locale";
 import { setUiLocale, useUiLocale } from "../../lib/ui-locale.ts";
 
 /** Each language named in itself. */
@@ -66,21 +66,33 @@ const UI_OPTIONS: Array<{ key: UiLocale; label: string; lang: string }> = [
 ];
 
 /**
- * The reader's interface language (更多 menu, always shown). It changes the words of the interface only: the address,
+ * The reader's interface language (更多 menu). It changes the words of the interface only: the address,
  * the articles, the feeds and every request stay as they are. Its choice is saved in this browser (aihot-ui-locale).
+ * Disabled languages (configured in Admin Settings) are hidden on public pages; English is always enabled.
  */
+export function useVisibleUiOptions() {
+  const { pathname } = useLocation();
+  const root = useRouteLoaderData("root") as { enabledUiLocales?: UiLocale[] } | undefined;
+  const enabled = pathname.startsWith("/admin") ? [...UI_LOCALES] : (root?.enabledUiLocales ?? [...UI_LOCALES]);
+  return UI_OPTIONS.filter((o) => o.key === "en" || enabled.includes(o.key));
+}
+
 export function UiLanguageSwitch({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   const t = useT();
   const ui = useUiLocale();
-  const index = Math.max(0, UI_OPTIONS.findIndex((o) => o.key === ui));
+  const options = useVisibleUiOptions();
+  if (options.length <= 1) return null;
+  const index = Math.max(0, options.findIndex((o) => o.key === ui));
+  const colsClass = options.length === 2 ? "grid-cols-2" : "grid-cols-3";
+  const thumbWidth = options.length === 2 ? "w-[calc((100%-6px)/2)]" : "w-[calc((100%-6px)/3)]";
   return (
-    <div role="group" aria-label={t("语言", "Language")} className={`relative grid ${compact ? "h-7" : "h-[34px]"} grid-cols-3 rounded-full border border-line bg-bg-sunk p-[3px] ${className}`}>
+    <div role="group" aria-label={t("语言", "Language")} className={`relative grid ${compact ? "h-7" : "h-[34px]"} ${colsClass} rounded-full border border-line bg-bg-sunk p-[3px] ${className}`}>
       <span
         aria-hidden="true"
-        className="absolute inset-y-[3px] left-[3px] w-[calc((100%-6px)/3)] rounded-full border border-line bg-surface shadow-[var(--shadow-card)]"
+        className={`absolute inset-y-[3px] left-[3px] ${thumbWidth} rounded-full border border-line bg-surface shadow-[var(--shadow-card)]`}
         style={{ transform: `translateX(${index * 100}%)` }}
       />
-      {UI_OPTIONS.map((o) => (
+      {options.map((o) => (
         <button
           key={o.key}
           type="button"

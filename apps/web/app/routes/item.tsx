@@ -39,7 +39,7 @@ import { BackLink } from "../components/shell/BackLink";
 import { BarButton, PhoneBar } from "../components/shell/PhoneBar";
 import { isPhone, type Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
-import {L, localeOf, localizePath, translator, useContentT, useLocale, useT, type Locale, metaT } from "../lib/i18n";
+import {L, localeOf, localizePath, translator, useContentT, useLocale, useT, useUiLocale, type Locale, metaT } from "../lib/i18n";
 
 export const handle: Screen = { home: "featured", toolbar: true };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -211,6 +211,7 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
   // The article's own versions (its Chinese text and its original) are named in the content's language.
   const tc = useContentT();
   const locale = useLocale();
+  const uiLocale = useUiLocale();
   const hasTranslation = item.hasTranslation;
   const lang = item.bodyLanguage;
   const [posterRequested, setPosterRequested] = useState(false);
@@ -257,7 +258,7 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
   const shownAt = item.publishedDay ?? item.publishedAt ?? item.discoveredAt;
   const shownDate = item.publishedDay ?? fullDateTime(shownAt);
   const hydrated = useHydrated();
-  const relative = hydrated && !item.publishedDay ? timeAgo(shownAt, undefined, locale) : null;
+  const relative = hydrated && !item.publishedDay ? timeAgo(shownAt, undefined, uiLocale) : null;
   const timeLabel = item.publishedAt ? t("发布时间", "Published") : t("收录时间", "Added");
   const summaryOnly = item.readingMode === "summary-only";
   const showOutline = item.outline.length >= 3;

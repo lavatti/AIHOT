@@ -39,7 +39,18 @@ test.beforeAll(async () => {
       return { window: "7d", topics: [], events: [], updatedAt: "2026-10-01T08:00:00.000Z" };
     }
     if (url.pathname === "/api/site/topics") {
-      return { groups: [{ key: "company", name: "Institutions", blurb: "Institutions" }], topics: [{ slug: "ilo", name: "ILO", group: "company", definition: "ILO", count: 0, recent: [] }] };
+      return {
+        groups: [{ key: "company", name: "Institutions", blurb: "Institutions" }],
+        topics: [{
+          slug: "ilo",
+          name: "ILO",
+          group: "company",
+          definition: "ILO",
+          count: 3,
+          recent: 3,
+          latest: { id: "art-labour-1", title: "Global hiring slowdown in Q4", at: new Date(Date.now() - 2 * 86_400_000).toISOString() },
+        }],
+      };
     }
     if (url.pathname === "/api/site/pool") {
       return {

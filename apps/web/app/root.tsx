@@ -19,13 +19,15 @@ import { BackToTop, NavigationProgress, refreshAsked } from "./components/shell/
 import { EnglishHint } from "./components/shell/EnglishHint";
 import { buttonClass } from "./components/ui/Controls";
 import { rememberPage, APPEARANCE_BOOT_SCRIPT, THEME_COLOR, useAppearanceSync } from "./lib/local-state";
-import { documentRead } from "./lib/api.server";
+import { apiGet, documentRead } from "./lib/api.server";
+import type { SiteMeta } from "@aihot/contracts/site";
+import { UI_LOCALES } from "@aihot/contracts/ui-locale";
+import { setUiLocale, useUiLocale } from "./lib/ui-locale.ts";
 import { useHydrated, useHydratedFlag } from "./lib/hydration";
 import { titled } from "./lib/seo";
 import { webModules } from "./site-modules";
 import { Link } from "./lib/link";
 import { feedPath, localeOf, metaT, useContentT, useLocale, useT } from "./lib/i18n";
-import { useUiLocale } from "./lib/ui-locale.ts";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", sizes: "any" },
@@ -41,8 +43,11 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     if (headers) context.set(documentRead, { ...context.get(documentRead), ...headers });
   }
   const sha = resolveCommitSha();
+  const meta = await apiGet<SiteMeta>("/api/site/meta").catch(() => null);
   return {
     changelogVersion: latestVersion,
+    enabledUiLocales: meta?.enabledUiLocales ?? [...UI_LOCALES],
+    themePreset: meta?.themePreset ?? "default",
     release: process.env.AIHOT_RELEASE ?? null,
     commit: sha !== "unknown" ? sha.slice(0, 7) : null,
     update: await checkAvailableUpdate(sha),
@@ -53,15 +58,28 @@ export const shouldRevalidate: ShouldRevalidateFunction = () => false;
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const site = useRouteLoaderData<typeof loader>("root");
+  const { pathname } = useLocation();
   const [documentRelease] = useState(site?.release ?? null);
   const locale = useLocale();
   const uiLocale = useUiLocale();
+  const enabledUiLocales = site?.enabledUiLocales ?? [...UI_LOCALES];
+  const themePreset = site?.themePreset ?? "default";
   // The feed's title names the site's content, so it follows the address, not the interface language.
   const t = useContentT();
+  // On public pages, if the stored UI locale was disabled by an admin, fall back to English.
+  useEffect(() => {
+    if (!pathname.startsWith("/admin") && !enabledUiLocales.includes(uiLocale)) {
+      setUiLocale("en");
+    }
+  }, [pathname, enabledUiLocales, uiLocale]);
   // The interface language is a separate attribute from the content's: fonts read it (app.css), <html lang> does not.
   useEffect(() => { document.documentElement.setAttribute("data-ui-locale", uiLocale); }, [uiLocale]);
   return (
-    <html lang={locale === "en" ? "en" : SITE.locale} suppressHydrationWarning>
+    <html
+      lang={locale === "en" ? "en" : SITE.locale}
+      data-bg-preset={themePreset !== "default" ? themePreset : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         {documentRelease && <meta name="aihot-release" content={documentRelease} />}

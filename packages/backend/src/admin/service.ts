@@ -61,6 +61,7 @@ import { modelsOverview, switchModel } from "./models.ts";
 import { assertHuman, assertScope, ForbiddenError, ValidationError } from "./principal.ts";
 import { requeueFailedArticles, runsOverview } from "./runs.ts";
 import { setTargetEnabled, settingsOverview, updateBudget } from "./settings.ts";
+import { saveEnabledUiLocales, saveSiteThemePreset } from "../site/ui-settings.ts";
 import { createSource, deleteSource, fetchNow, listSources, previewSource, previewStoredSource, sourceDetail, updateSource, type SourceListFilters } from "./sources.ts";
 import { createServiceToken, listServiceTokens, revokeServiceToken, updateServiceTokenScopes, type CreateTokenInput } from "./tokens.ts";
 
@@ -934,6 +935,18 @@ export const AdminService = {
   async settingsOverview(principal: Principal) {
     assertScope(principal, "settings:read");
     return settingsOverview();
+  },
+  async updateUiLocales(principal: Principal, enabled: string[], reason: string) {
+    assertHuman(principal, "updating enabled UI locales");
+    assertScope(principal, "settings:write");
+    if (!reason?.trim()) throw new ValidationError("reason is required");
+    return saveEnabledUiLocales(enabled, reason, principal.actor);
+  },
+  async updateSiteAppearance(principal: Principal, themePreset: string, reason: string) {
+    assertHuman(principal, "updating site appearance preset");
+    assertScope(principal, "settings:write");
+    if (!reason?.trim()) throw new ValidationError("reason is required");
+    return saveSiteThemePreset(themePreset, reason, principal.actor);
   },
   async setTargetEnabled(principal: Principal, key: string, enabled: boolean, reason: string) {
     assertHuman(principal, "toggling external notification targets");

@@ -16,7 +16,7 @@ import { BrandMark } from "../components/BrandMark";
 import { PhoneBar } from "../components/shell/PhoneBar";
 import { navUp } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
-import {apiIn, L, localeOf, localizePath, useLocale, useT, type Locale, metaT } from "../lib/i18n";
+import {apiIn, L, localeOf, localizePath, useLocale, useT, useUiLocale, type Locale, metaT } from "../lib/i18n";
 
 export const handle: Screen = { home: navUp("/topics").tab, name: L("主题", "Topics") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -80,6 +80,7 @@ const BACK = { to: "/more", label: L("我的", "Me") };
 function TopicCard({ topic }: { topic: TopicSummary }) {
   const t = useT();
   const locale = useLocale();
+  const uiLocale = useUiLocale();
   return (
     <IntentLink
       viewTransition
@@ -104,7 +105,7 @@ function TopicCard({ topic }: { topic: TopicSummary }) {
           {topic.latest?.title ?? topicDefinition(topic.slug, topic.definition, locale)}
         </span>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-ui-caption-md text-ink-4 lg:mt-3 lg:justify-between">
-          {topic.latest && <time dateTime={topic.latest.at} suppressHydrationWarning>{relativeTime(topic.latest.at, Date.now(), locale)}</time>}
+          {topic.latest && <time dateTime={topic.latest.at} suppressHydrationWarning>{relativeTime(topic.latest.at, Date.now(), uiLocale)}</time>}
           <span>
             {topic.recent > 0 ? (
               t(

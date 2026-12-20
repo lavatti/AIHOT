@@ -6,7 +6,9 @@ import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
 import { bj, num } from "../../features/admin/format";
 import { adminLabels } from "../../features/admin/labels";
-import { AdminPage, Badge, Button, Card, DataTable, Input, ReasonDialog } from "../../features/admin/ui";
+import type { BrandThemePreset } from "@aihot/contracts/site";
+import type { UiLocale } from "@aihot/contracts/ui-locale";
+import { AdminPage, Badge, Button, Card, DataTable, Input, ReasonDialog, Select } from "../../features/admin/ui";
 import { toast } from "../../features/admin/toast";
 import { useT } from "../../lib/i18n";
 
@@ -119,12 +121,119 @@ function TargetToggle({ target, label }: { target: AdminSettings["targets"][numb
   );
 }
 
+function InterfaceAndThemeCard({
+  initialLocales,
+  initialPreset,
+}: {
+  initialLocales: UiLocale[];
+  initialPreset: BrandThemePreset;
+}) {
+  const { run, pending } = useAdminAction();
+  const t = useT();
+  const [ruOn, setRuOn] = useState(initialLocales.includes("ru"));
+  const [zhOn, setZhOn] = useState(initialLocales.includes("zh"));
+  const [preset, setPreset] = useState<BrandThemePreset>(initialPreset);
+  const [confirmMode, setConfirmMode] = useState<"locales" | "appearance" | null>(null);
+
+  const nextLocales: UiLocale[] = ["en", ...(ruOn ? ["ru" as const] : []), ...(zhOn ? ["zh" as const] : [])];
+  const localesChanged = ruOn !== initialLocales.includes("ru") || zhOn !== initialLocales.includes("zh");
+  const presetChanged = preset !== initialPreset;
+
+  return (
+    <Card title={t("界面语言与品牌主题", "Interface Languages & Brand Theme")} className="mb-5">
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div>
+          <div className="text-ui-body-sm font-medium text-ink">{t("主站可选界面语言", "Public UI Languages")}</div>
+          <p className="mt-1 text-ui-caption text-ink-3">
+            {t("English 为默认语言且不可停用；停用俄语或中文后，主站将隐藏对应切换按钮。", "English is the required default and cannot be disabled. Disabling Russian or Chinese hides its switcher on the public site.")}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-ui-label">
+            <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+              <Badge tone="ok">English (en) · {t("默认必选", "Default")}</Badge>
+            </span>
+            <label className="inline-flex cursor-pointer items-center gap-2">
+              <input type="checkbox" checked={ruOn} onChange={(e) => setRuOn(e.target.checked)} className="size-4 accent-accent" />
+              <span>Русский (ru)</span>
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-2">
+              <input type="checkbox" checked={zhOn} onChange={(e) => setZhOn(e.target.checked)} className="size-4 accent-accent" />
+              <span>{t("中文 (zh)", "Chinese (zh)")}</span>
+            </label>
+          </div>
+          <Button
+            className="mt-3"
+            size="sm"
+            disabled={!localesChanged}
+            busy={pending === "ui-locales"}
+            onClick={() => setConfirmMode("locales")}
+          >
+            {t("保存语言设置", "Save Languages")}
+          </Button>
+        </div>
+
+        <div>
+          <div className="text-ui-body-sm font-medium text-ink">{t("品牌背景预设", "Brand Background Preset")}</div>
+          <p className="mt-1 text-ui-caption text-ink-3">
+            {t("按 Artanovskaya 品牌手册预设切换站点背景与强调色。", "Switch site surface background and gold accent preset from the Artanovskaya brandbook.")}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <Select value={preset} onChange={(e) => setPreset(e.target.value as BrandThemePreset)} aria-label={t("品牌背景预设", "Brand Background Preset")}>
+              <option value="default">{t("默认纸张 (Paper)", "Default Paper (#FAF9F6)")}</option>
+              <option value="ivory">{t("Artanovskaya 暖象牙 (Warm Ivory + Gold)", "Artanovskaya Warm Ivory (#F8F7F4 + Gold)")}</option>
+              <option value="parchment">{t("Artanovskaya 羊皮纸 (Parchment + Amber)", "Artanovskaya Parchment (#F0EEE8 + Amber)")}</option>
+            </Select>
+            <Button
+              size="sm"
+              disabled={!presetChanged}
+              busy={pending === "site-appearance"}
+              onClick={() => setConfirmMode("appearance")}
+            >
+              {t("应用主题", "Apply Theme")}
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <ReasonDialog
+        open={confirmMode !== null}
+        title={confirmMode === "locales" ? t("确认更新界面语言", "Confirm UI Language Update") : t("确认更新品牌背景预设", "Confirm Brand Theme Update")}
+        description={
+          confirmMode === "locales"
+            ? t("将立即更新主站显示的界面语言选项。", "Updates which UI language buttons are visible on the public site.")
+            : t("将切换全站背景与品牌强调色预设。", "Switches the site-wide background and brand accent preset.")
+        }
+        confirmLabel={t("确认保存", "Confirm Save")}
+        busy={pending === "ui-locales" || pending === "site-appearance"}
+        onClose={() => setConfirmMode(null)}
+        onSubmit={async (reason) => {
+          if (confirmMode === "locales") {
+            const res = await run("PUT", "/api/admin/settings/ui-locales", { enabled: nextLocales, reason }, {
+              label: "ui-locales",
+              success: t("界面语言设置已更新", "UI language settings updated"),
+            });
+            return res !== null;
+          }
+          const res = await run("PUT", "/api/admin/settings/appearance", { themePreset: preset, reason }, {
+            label: "site-appearance",
+            success: t("品牌主题预设已更新", "Brand theme preset updated"),
+          });
+          return res !== null;
+        }}
+      />
+    </Card>
+  );
+}
+
 export default function SettingsAdmin({ loaderData: s }: Route.ComponentProps) {
   const t = useT();
   const { NOTIFY_TARGET_LABEL } = adminLabels(t);
   const targetLabel = (target: AdminSettings["targets"][number]) => NOTIFY_TARGET_LABEL[target.key] ?? target.note ?? target.key;
   return (
     <AdminPage title={t("设置", "Settings")} subtitle={t("不改代码即可替换的运营设置。每次修改都写入审计记录。", "Operational settings configurable without code changes. Every change is recorded in the audit log.")}>
+      <InterfaceAndThemeCard
+        initialLocales={s.uiLocales?.enabled ?? ["en", "ru", "zh"]}
+        initialPreset={s.appearance?.themePreset ?? "default"}
+      />
       <div className="grid gap-5 xl:grid-cols-2">
         <Card title={t("关于页二维码", "About page QR codes")}>
           <div className="space-y-5">
