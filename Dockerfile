@@ -17,6 +17,9 @@ COPY packages/backend/package.json packages/backend/
 COPY packages/contracts/package.json packages/contracts/
 COPY industry/package.json industry/
 COPY site/package.json site/
+COPY modules/labor-indices/package.json modules/labor-indices/
+COPY modules/country-intelligence/package.json modules/country-intelligence/
+COPY modules/data-api/package.json modules/data-api/
 RUN npm ci --no-audit --no-fund ${NPM_REGISTRY:+--registry=$NPM_REGISTRY}
 COPY . .
 ARG AIHOT_COMMIT_SHA=unknown

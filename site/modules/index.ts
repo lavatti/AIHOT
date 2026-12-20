@@ -2,5 +2,8 @@
 // it has an entry for: here for its addresses (module.ts), in server.ts for its backend, in web.ts for its
 // pages' parts. Each list keeps the order its entries appear in on the site.
 import type { ModuleDeclaration } from "@aihot/contracts/modules";
+import laborIndices from "../../modules/labor-indices/module.ts";
+import countryIntelligence from "../../modules/country-intelligence/module.ts";
+import dataApi from "../../modules/data-api/module.ts";
 
-export const MODULES: readonly ModuleDeclaration[] = [];
+export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi];
