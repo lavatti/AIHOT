@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { useLoaderData, useLocation, type LoaderFunctionArgs } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
 import { copyText } from "@aihot/web/lib/clipboard";
-import { L, ogPath, translator, useLocale, useT } from "@aihot/web/lib/i18n";
+import { L, metaT, ogPath, useT, useUiLocale } from "@aihot/web/lib/i18n";
 import { Link } from "@aihot/web/lib/link";
 import { breadcrumbLd, datasetLd, pageMeta, siteUrl } from "@aihot/web/lib/seo";
 
@@ -52,24 +52,23 @@ export async function loader({ params }: LoaderFunctionArgs) {
 }
 
 export function meta({ data, location }: { data?: ReportDetailData; location: { pathname: string } }) {
-  const locale = location.pathname.startsWith("/en") ? "en" : "zh";
-  const mt = translator(locale);
+  const mt = metaT(location.pathname.startsWith("/en") ? "en" : "zh");
   const r = data?.report;
   const slug = r?.slug ?? "";
-  const title = r ? (locale === "en" ? r.title_en : r.title_zh) : mt(L("深度研报", "Research Report"));
-  const description = r ? (locale === "en" ? r.summary_en : r.summary_zh) : "";
+  const title = r ? r.title_en : mt(L("深度研报", "Research Report"));
+  const description = r ? r.summary_en : "";
   const path = `/reports/${slug}`;
   return pageMeta({
-    locale,
+    locale: "en",
     title,
     description,
     path,
     type: "article",
-    image: ogPath(`/research/${slug}.png`, locale),
+    image: ogPath(`/research/${slug}.png`, "en"),
     jsonLd: r
       ? [
           datasetLd({
-            locale,
+            locale: "en",
             path,
             name: title,
             description,
@@ -78,7 +77,7 @@ export function meta({ data, location }: { data?: ReportDetailData; location: { 
           breadcrumbLd([
             { name: L("深度研报", "Research Reports"), path: "/reports" },
             { name: title, path },
-          ], locale),
+          ], "en"),
         ]
       : undefined,
   });
@@ -104,16 +103,17 @@ function renderWithCitations(text: string) {
 
 export default function ResearchReportDetailPage() {
   const t = useT();
-  const locale = useLocale();
+  const uiLocale = useUiLocale();
+  const location = useLocation();
   const { report, citations } = useLoaderData<typeof loader>();
   const [copied, setCopied] = useState(false);
 
-  const isEn = locale === "en";
-  const title = isEn ? report.title_en : report.title_zh;
-  const summary = isEn ? report.summary_en : report.summary_zh;
-  const body = isEn ? report.body_en : report.body_zh;
-  const linkedinPost = isEn ? report.linkedin_post_en : report.linkedin_post_zh;
-  const canonicalUrl = `${siteUrl()}${isEn ? `/en/reports/${report.slug}` : `/reports/${report.slug}`}`;
+  const isZh = uiLocale === "zh";
+  const title = isZh ? report.title_zh : report.title_en;
+  const summary = isZh ? report.summary_zh : report.summary_en;
+  const body = isZh ? report.body_zh : report.body_en;
+  const linkedinPost = isZh ? report.linkedin_post_zh : report.linkedin_post_en;
+  const canonicalUrl = `${siteUrl()}${location.pathname.startsWith("/en/") ? `/en/reports/${report.slug}` : `/reports/${report.slug}`}`;
   const shareTextWithUrl = `${linkedinPost}\n${canonicalUrl}`;
   const linkedinShareHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`;
 

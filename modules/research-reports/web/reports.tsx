@@ -1,6 +1,6 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
-import { L, ogPath, translator, useLocale, useT } from "@aihot/web/lib/i18n";
+import { L, metaT, ogPath, useT, useUiLocale } from "@aihot/web/lib/i18n";
 import { Link } from "@aihot/web/lib/link";
 import { pageMeta } from "@aihot/web/lib/seo";
 
@@ -26,25 +26,24 @@ export async function loader(_args: LoaderFunctionArgs) {
 }
 
 export function meta({ location }: { location: { pathname: string } }) {
-  const locale = location.pathname.startsWith("/en") ? "en" : "zh";
-  const mt = translator(locale);
+  const mt = metaT(location.pathname.startsWith("/en") ? "en" : "zh");
   return pageMeta({
-    locale,
+    locale: "en",
     title: mt(L("深度研报", "Research Reports")),
     description: mt(L(
       "基于核验引文与劳动力市场指数的深度研究报告。",
       "Evidence-backed labour market research reports with verified citations and LinkedIn-ready takeaways.",
     )),
     path: "/reports",
-    image: ogPath("/pages/site.png", locale),
+    image: ogPath("/pages/site.png", "en"),
   });
 }
 
 export default function ResearchReportsPage() {
   const t = useT();
-  const locale = useLocale();
+  const uiLocale = useUiLocale();
   const { reports } = useLoaderData<typeof loader>();
-  const isEn = locale === "en";
+  const isZh = uiLocale === "zh";
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
@@ -70,9 +69,9 @@ export default function ResearchReportsPage() {
       ) : (
         <div className="space-y-4">
           {reports.map((report) => {
-            const title = isEn ? report.title_en : report.title_zh;
-            const summary = isEn ? report.summary_en : report.summary_zh;
-            const kpis = (isEn ? report.body_en : report.body_zh).kpis.slice(0, 3);
+            const title = isZh ? report.title_zh : report.title_en;
+            const summary = isZh ? report.summary_zh : report.summary_en;
+            const kpis = (isZh ? report.body_zh : report.body_en).kpis.slice(0, 3);
             return (
               <Link
                 key={report.slug}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SITE } from "@aihot/site";
 import type { ServerModule } from "@aihot/backend/modules";
 import { sessionPrincipal } from "@aihot/backend/admin/auth";
 import { audit } from "@aihot/backend/audit";
@@ -80,7 +81,7 @@ export const researchReportsServer: ServerModule = {
         .send(png);
     };
 
-    app.get<{ Params: { file: string } }>("/og/research/:file", (req, reply) => handleOg(req.params.file, false, req, reply));
+    app.get<{ Params: { file: string } }>("/og/research/:file", (req, reply) => handleOg(req.params.file, SITE.locale === "en", req, reply));
     app.get<{ Params: { file: string } }>("/og/en/research/:file", (req, reply) => handleOg(req.params.file, true, req, reply));
 
     app.post<{ Body: { periodStart?: string; periodEnd?: string; reportKind?: "weekly" | "thematic" } }>(

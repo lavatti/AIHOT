@@ -107,8 +107,9 @@ export async function collectEvidenceWindow(periodStart: string, periodEnd: stri
     LEFT JOIN sources s ON s.id = p.source_id
     WHERE NOT p.suppress_original
       AND p.visibility = 'public'
+      AND (p.selected OR p.eligible)
       AND p.timeline_at::date BETWEEN ${periodStart}::date AND ${periodEnd}::date
-    ORDER BY p.score DESC, p.timeline_at DESC
+    ORDER BY p.selected DESC, p.score DESC, p.timeline_at DESC
     LIMIT 25
   `;
 

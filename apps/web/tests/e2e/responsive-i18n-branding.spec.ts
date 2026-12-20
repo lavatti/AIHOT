@@ -76,6 +76,82 @@ test.beforeAll(async () => {
     if (url.pathname === "/api/site/stats") {
       return { sources: 11, articles: 0, selected: 0, stories: 0, updatedAt: "2026-10-01T08:00:00.000Z" };
     }
+    if (url.pathname === "/api/indices") {
+      return { indices: [{ slug: "hiring-momentum", name: "Hiring Momentum Index", description: "Hiring velocity", methodology: "Rolling 7d", latest: { value: 52.4, delta_7d: 1.5, sample_size: 40 } }] };
+    }
+    if (url.pathname === "/api/countries") {
+      return { countries: [{ code: "US", name: "United States", region: "North America", currency: "USD", article_count: 14 }] };
+    }
+    if (url.pathname === "/api/data/v1/plans") {
+      return { plans: [{ slug: "free", name: "Free", rate_limit_rpm: 30, monthly_quota: 5000, allowed_endpoints: ["/api/data/v1/signals"] }] };
+    }
+    if (url.pathname === "/api/research-reports") {
+      return {
+        reports: [
+          {
+            id: 1,
+            slug: "2026-12-20-weekly-pulse-test",
+            period_start: "2026-12-14",
+            period_end: "2026-12-20",
+            report_kind: "weekly",
+            status: "published",
+            title_en: "Global Labour Market Pulse: 2026-12-14 to 2026-12-20",
+            title_zh: "全球劳动力市场研报：2026-12-14 至 2026-12-20",
+            summary_en: "Hiring Momentum Index stands at 52.4/100.",
+            summary_zh: "招聘动能指数当前为 52.4/100。",
+            body_en: { kpis: [{ label: "Hiring Momentum Index", value: "52.4/100", delta: "+1.5 (7d)" }], key_takeaways: [], sections: [], methodology: "", limitations: "" },
+            body_zh: { kpis: [{ label: "招聘动能指数", value: "52.4/100", delta: "+1.5 (7天)" }], key_takeaways: [], sections: [], methodology: "", limitations: "" },
+            generation_mode: "deterministic",
+            published_at: "2026-12-20T08:00:00.000Z",
+            citation_count: 2,
+          },
+        ],
+      };
+    }
+    if (url.pathname === "/api/research-reports/2026-12-20-weekly-pulse-test") {
+      return {
+        report: {
+          id: 1,
+          slug: "2026-12-20-weekly-pulse-test",
+          period_start: "2026-12-14",
+          period_end: "2026-12-20",
+          report_kind: "weekly",
+          status: "published",
+          title_en: "Global Labour Market Pulse: 2026-12-14 to 2026-12-20",
+          title_zh: "全球劳动力市场研报：2026-12-14 至 2026-12-20",
+          summary_en: "Hiring Momentum Index stands at 52.4/100.",
+          summary_zh: "招聘动能指数当前为 52.4/100。",
+          body_en: {
+            kpis: [{ label: "Hiring Momentum Index", value: "52.4/100", delta: "+1.5 (7d)" }],
+            key_takeaways: [{ text: "Hiring Momentum Index stands at 52.4/100 [C1].", citation_keys: ["C1"] }],
+            sections: [{ heading: "Market Indices Snapshot", paragraphs: ["Hiring Momentum Index recorded 52.4/100 [C1]."] }],
+            methodology: "Aggregated from verified publications and indices.",
+            limitations: "Media-signal indices are directional indicators.",
+          },
+          body_zh: {
+            kpis: [{ label: "招聘动能指数", value: "52.4/100", delta: "+1.5 (7天)" }],
+            key_takeaways: [{ text: "招聘动能指数当前为 52.4/100 [C1]。", citation_keys: ["C1"] }],
+            sections: [{ heading: "市场指数概览", paragraphs: ["招聘动能指数录得 52.4/100 [C1]。"] }],
+            methodology: "基于核验报道聚合生成。",
+            limitations: "媒体信号指数用于趋势研判。",
+          },
+          linkedin_post_en: "Labour Market Pulse (2026-12-14 – 2026-12-20)\n\n• Hiring Momentum Index stands at 52.4/100.\n\n#LabourMarket",
+          linkedin_post_zh: "劳动力市场周报\n\n• 招聘动能指数当前为 52.4/100。\n\n#劳动力市场",
+          inputs_hash: "abc123",
+          generation_mode: "deterministic",
+          published_at: "2026-12-20T08:00:00.000Z",
+        },
+        citations: [
+          { citation_key: "C1", source_type: "labor_index", source_ref: "hiring-momentum", title: "Hiring Momentum Index: 52.4/100", source_name: "LabourLens Market Indices", url: "/indices/hiring-momentum", published_at: null, excerpt: "Sample size: 40 signals" },
+        ],
+      };
+    }
+    if (url.pathname === "/api/admin/research-reports") {
+      return { reports: [] };
+    }
+    if (url.pathname === "/api/admin/data-api") {
+      return { plans: [], keys: [], usageByEndpoint: [] };
+    }
     const reportMatch = /^\/api\/site\/reports\/(daily|weekly|monthly)\/latest-page$/.exec(url.pathname);
     if (reportMatch) {
       const kind = reportMatch[1] as "daily" | "weekly" | "monthly";
@@ -243,6 +319,7 @@ test("English UI has no leaked Chinese characters and shows Powered by Artanovsk
 });
 
 test("Russian UI locale applies uniformly to desktop categories, mobile FilterSheet, and admin", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto(web.origin, { waitUntil: "networkidle" });
   await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "ru"));
 
@@ -273,7 +350,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await page.keyboard.press("Escape");
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  for (const adminPath of ["/admin", "/admin/iam/tokens", "/admin/approvals", "/admin/audit", "/admin/config", "/admin/sources", "/admin/settings", "/admin/models"]) {
+  for (const adminPath of ["/admin", "/admin/iam/tokens", "/admin/approvals", "/admin/audit", "/admin/config", "/admin/sources", "/admin/settings", "/admin/models", "/admin/data-api", "/admin/research-reports"]) {
     await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
     if (adminPath === "/admin/sources") {
       await expect(page.getByTestId("build-commit")).toBeVisible();
@@ -309,7 +386,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
       expect(allText).toContain("Найм");
       expect(allText).toContain("#Найм и сокращения");
     }
-    for (const publicPath of ["/", "/hot", "/all", "/about", "/agent", "/topics", "/daily", "/weekly", "/monthly", "/more", "/feedback", "/privacy", "/terms", "/changelog"]) {
+    for (const publicPath of ["/", "/hot", "/all", "/about", "/agent", "/topics", "/daily", "/weekly", "/monthly", "/more", "/feedback", "/privacy", "/terms", "/changelog", "/indices", "/countries", "/developers", "/reports", "/reports/2026-12-20-weekly-pulse-test"]) {
       await page.goto(`${web.origin}${publicPath}`, { waitUntil: "networkidle" });
       const check = await page.evaluate(() => ({
         text: document.body.innerText.replace(/中文/g, ""),
