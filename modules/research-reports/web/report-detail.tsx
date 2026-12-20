@@ -26,6 +26,7 @@ interface ReportBody {
 }
 
 interface ReportDetailData {
+  publicOrigin?: string | null;
   report: {
     id: number;
     slug: string;
@@ -48,7 +49,9 @@ interface ReportDetailData {
 }
 
 export async function loader({ params }: LoaderFunctionArgs) {
-  return loadOr404<ReportDetailData>(`/api/research-reports/${encodeURIComponent(params.slug ?? "")}`);
+  const data = await loadOr404<ReportDetailData>(`/api/research-reports/${encodeURIComponent(params.slug ?? "")}`);
+  const publicOrigin = typeof process !== "undefined" ? (process.env.SITE_URL ?? "").replace(/\/+$/, "") || null : null;
+  return { ...data, publicOrigin };
 }
 
 export function meta({ data, location }: { data?: ReportDetailData; location: { pathname: string } }) {
@@ -105,7 +108,7 @@ export default function ResearchReportDetailPage() {
   const t = useT();
   const uiLocale = useUiLocale();
   const location = useLocation();
-  const { report, citations } = useLoaderData<typeof loader>();
+  const { report, citations, publicOrigin } = useLoaderData<typeof loader>();
   const [copied, setCopied] = useState(false);
 
   const isZh = uiLocale === "zh";
@@ -113,7 +116,7 @@ export default function ResearchReportDetailPage() {
   const summary = isZh ? report.summary_zh : report.summary_en;
   const body = isZh ? report.body_zh : report.body_en;
   const linkedinPost = isZh ? report.linkedin_post_zh : report.linkedin_post_en;
-  const canonicalUrl = `${siteUrl()}${location.pathname.startsWith("/en/") ? `/en/reports/${report.slug}` : `/reports/${report.slug}`}`;
+  const canonicalUrl = `${publicOrigin || siteUrl()}${location.pathname.startsWith("/en/") ? `/en/reports/${report.slug}` : `/reports/${report.slug}`}`;
   const shareTextWithUrl = `${linkedinPost}\n${canonicalUrl}`;
   const linkedinShareHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`;
 
