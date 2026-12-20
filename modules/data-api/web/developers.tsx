@@ -1,18 +1,23 @@
 import { useLoaderData } from "react-router";
-import { SITE } from "@aihot/site";
-import { apiGet } from "@aihot/web/lib/api.server";
+import { loadOr404 } from "@aihot/web/lib/api.server";
 import { useT } from "@aihot/web/lib/i18n";
+import { pageMeta } from "@aihot/web/lib/seo";
 
 interface PlansResponse {
   plans: Array<{ slug: string; name: string; rate_limit_rpm: number; monthly_quota: number; allowed_endpoints: string[] }>;
 }
 
 export async function loader() {
-  return apiGet<PlansResponse>("/api/data/v1/plans");
+  return loadOr404<PlansResponse>("/api/data/v1/plans");
 }
 
 export function meta() {
-  return [{ title: `Data API · ${SITE.name}` }];
+  return pageMeta({
+    locale: "en",
+    title: "Data API",
+    description: "Normalized labour-market signals, indices, and country intelligence over authenticated JSON endpoints.",
+    path: "/developers",
+  });
 }
 
 export default function DevelopersPage() {
@@ -29,14 +34,14 @@ export default function DevelopersPage() {
         </p>
       </header>
 
-      <section className="mb-6 rounded-xl border border-line bg-surface-1 p-5">
+      <section className="mb-6 rounded-card border border-line bg-surface-1 p-5">
         <h2 className="text-base font-semibold text-ink-1">{t("认证方式", "Authentication")}</h2>
         <p className="mt-2 text-ui-caption text-ink-2">
           {t("在请求头中携带有效的服务令牌：Authorization: Bearer <token>", "Pass an active service token in the Authorization: Bearer <token> header.")}
         </p>
       </section>
 
-      <section className="mb-6 rounded-xl border border-line bg-surface-1 p-5">
+      <section className="mb-6 rounded-card border border-line bg-surface-1 p-5">
         <h2 className="mb-3 text-base font-semibold text-ink-1">{t("可用端点", "Available Endpoints")}</h2>
         <ul className="space-y-2 font-mono text-ui-caption text-ink-2">
           <li>GET /api/data/v1/signals?limit=25&amp;category=ai-models</li>
@@ -47,7 +52,7 @@ export default function DevelopersPage() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         {plans.map((p) => (
-          <div key={p.slug} className="rounded-xl border border-line bg-surface-1 p-5">
+          <div key={p.slug} className="rounded-card border border-line bg-surface-1 p-5">
             <h3 className="text-base font-semibold text-ink-1">{p.name}</h3>
             <div className="mt-2 text-ui-caption text-ink-3">
               {p.rate_limit_rpm} req/min · {p.monthly_quota.toLocaleString()} req/mo

@@ -761,6 +761,26 @@ test("public routes never expose /api/v2, trust request Host headers, or emit Se
   assert.deepEqual(violationsFound, [], violationsFound.join("\n"));
 });
 
+test("every module workspace in modules/*/package.json is synced in package-lock.json and Dockerfile", () => {
+  const lock = JSON.parse(readFileSync("package-lock.json", "utf8")) as { packages?: Record<string, unknown> };
+  const dockerfile = readFileSync("Dockerfile", "utf8");
+  const missing: string[] = [];
+
+  for (const entry of readdirSync("modules", { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const pkgPath = `modules/${entry.name}/package.json`;
+    if (!existsSync(pkgPath)) continue;
+    if (!lock.packages?.[ `modules/${entry.name}` ]) {
+      missing.push(`${pkgPath} is missing from package-lock.json (run: npm install --package-lock-only)`);
+    }
+    if (!dockerfile.includes(`COPY ${pkgPath} modules/${entry.name}/`)) {
+      missing.push(`${pkgPath} is missing COPY line in Dockerfile`);
+    }
+  }
+
+  assert.deepEqual(missing, [], missing.join("\n"));
+});
+
 test("shared UI primitives in components/ui do not depend on features, routes, or modules", () => {
   const found = violations(sources("apps/web/app/components/ui"), (file, spec) => {
     const target = workspaceImportPath(file, spec);
@@ -800,4 +820,24 @@ test("English-primary industry prompts, taxonomy, and site config contain zero C
   }
 
   assert.deepEqual(violationsFound, [], violationsFound.join("\n"));
+});
+
+test("every module workspace in modules/*/package.json is synced in package-lock.json and Dockerfile", () => {
+  const lock = JSON.parse(readFileSync("package-lock.json", "utf8")) as { packages?: Record<string, unknown> };
+  const dockerfile = readFileSync("Dockerfile", "utf8");
+  const missing: string[] = [];
+
+  for (const entry of readdirSync("modules", { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const pkgPath = `modules/${entry.name}/package.json`;
+    if (!existsSync(pkgPath)) continue;
+    if (!lock.packages?.[ `modules/${entry.name}` ]) {
+      missing.push(`${pkgPath} is missing from package-lock.json (run: npm install --package-lock-only)`);
+    }
+    if (!dockerfile.includes(`COPY ${pkgPath} modules/${entry.name}/`)) {
+      missing.push(`${pkgPath} is missing COPY line in Dockerfile`);
+    }
+  }
+
+  assert.deepEqual(missing, [], missing.join("\n"));
 });

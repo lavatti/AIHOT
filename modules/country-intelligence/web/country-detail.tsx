@@ -1,7 +1,8 @@
-import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { SITE } from "@aihot/site";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
 import { useT } from "@aihot/web/lib/i18n";
+import { Link } from "@aihot/web/lib/link";
+import { pageMeta } from "@aihot/web/lib/seo";
 
 interface CountryDossierResponse {
   country: { code: string; name: string; region: string; currency: string };
@@ -21,7 +22,13 @@ export async function loader({ params }: LoaderFunctionArgs) {
 }
 
 export function meta({ data }: { data?: CountryDossierResponse }) {
-  return [{ title: `${data?.country.name ?? "Country"} · ${SITE.name}` }];
+  const code = data?.country.code ?? "";
+  return pageMeta({
+    locale: "en",
+    title: data?.country.name ?? "Country Intelligence",
+    description: data?.country.region ? `${data.country.name} (${data.country.region}) labour-market signals.` : "Country labour-market intelligence.",
+    path: `/countries/${code}`,
+  });
 }
 
 export default function CountryDetailPage() {
@@ -35,7 +42,7 @@ export default function CountryDetailPage() {
           ← {t("返回国家目录", "Back to Countries")}
         </Link>
       </div>
-      <header className="mb-6 rounded-xl border border-line bg-surface-1 p-6">
+      <header className="mb-6 rounded-card border border-line bg-surface-1 p-6">
         <div className="flex items-baseline justify-between gap-4">
           <h1 className="text-2xl font-semibold text-ink-1">{country.name}</h1>
           <span className="font-mono text-sm font-semibold text-accent">{country.code} · {country.currency}</span>
@@ -46,7 +53,7 @@ export default function CountryDetailPage() {
       <section className="space-y-3">
         <h2 className="text-base font-semibold text-ink-1">{t("近期国家信号", "Recent Country Signals")}</h2>
         {articles.length === 0 ? (
-          <p className="rounded-xl border border-line bg-surface-1 p-5 text-ui-caption text-ink-3">
+          <p className="rounded-card border border-line bg-surface-1 p-5 text-ui-caption text-ink-3">
             {t("该国家/地区暂无已归类信号。", "No tagged publications for this country yet.")}
           </p>
         ) : (
@@ -54,7 +61,7 @@ export default function CountryDetailPage() {
             <Link
               key={a.article_id}
               to={`/item/${a.article_id}`}
-              className="block rounded-xl border border-line bg-surface-1 p-4 transition hover:border-accent/50"
+              className="block rounded-card border border-line bg-surface-1 p-4 transition hover:border-accent/50"
             >
               <div className="flex items-center justify-between gap-3 text-ui-caption text-ink-3">
                 <span className="font-mono">{a.timeline_at.slice(0, 10)}</span>

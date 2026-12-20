@@ -137,7 +137,7 @@ export default function ConfigPage({ loaderData }: Route.ComponentProps) {
           className="mb-6"
           right={
             <div className="flex items-center gap-2">
-              <label className="cursor-pointer rounded border border-line px-2.5 py-1 text-ui-caption hover:bg-bg-sunk">
+              <label className="cursor-pointer rounded-control border border-line px-2.5 py-1 text-ui-caption hover:bg-bg-sunk">
                 {t("导入 JSON", "Import JSON")}
                 <input type="file" accept="application/json,.json" className="hidden" onChange={handleImportFile} />
               </label>
@@ -152,7 +152,7 @@ export default function ConfigPage({ loaderData }: Route.ComponentProps) {
         >
           <Field label={t("配置载荷 (categories, tags, selection, topics)", "Config Payload (categories, tags, selection, topics)")}>
             <textarea
-              className="h-64 w-full rounded border border-line bg-bg-base p-3 font-mono text-ui-caption text-ink-1 focus:border-accent focus:outline-none"
+              className="h-64 w-full rounded-control border border-line bg-bg-base p-3 font-mono text-ui-caption text-ink-1 focus:border-accent focus:outline-none"
               value={draftJson}
               onChange={(e) => setDraftJson(e.target.value)}
             />
@@ -184,7 +184,7 @@ export default function ConfigPage({ loaderData }: Route.ComponentProps) {
           }
         >
           {diffPreview.warnings.length > 0 ? (
-            <div className="mb-3 rounded border border-amber/40 bg-amber/10 p-3 text-ui-caption text-amber">
+            <div className="mb-3 rounded-control border border-amber/40 bg-amber/10 p-3 text-ui-caption text-amber">
               {diffPreview.warnings.map((w, i) => <div key={i}>{w}</div>)}
             </div>
           ) : null}
@@ -201,7 +201,7 @@ export default function ConfigPage({ loaderData }: Route.ComponentProps) {
             reg.activeVersionId ? (
               <a
                 href={`/api/admin/config/versions/${reg.activeVersionId}/export`}
-                className="rounded border border-line px-2.5 py-1 text-ui-caption text-ink-2 hover:bg-bg-sunk"
+                className="rounded-control border border-line px-2.5 py-1 text-ui-caption text-ink-2 hover:bg-bg-sunk"
               >
                 {t("导出当前 JSON", "Export Active JSON")}
               </a>
@@ -267,7 +267,7 @@ export default function ConfigPage({ loaderData }: Route.ComponentProps) {
                       ) : null}
                       <a
                         href={`/api/admin/config/versions/${v.id}/export`}
-                        className="inline-flex items-center rounded border border-line px-2 py-1 text-ui-caption text-ink-2 hover:bg-bg-sunk"
+                        className="inline-flex items-center rounded-control border border-line px-2 py-1 text-ui-caption text-ink-2 hover:bg-bg-sunk"
                       >
                         JSON
                       </a>

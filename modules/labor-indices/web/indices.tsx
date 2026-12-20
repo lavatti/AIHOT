@@ -1,19 +1,37 @@
-import { Link, useLoaderData } from "react-router";
-import { SITE } from "@aihot/site";
-import { apiGet } from "@aihot/web/lib/api.server";
+import { useLoaderData } from "react-router";
+import { loadOr404 } from "@aihot/web/lib/api.server";
 import { useT } from "@aihot/web/lib/i18n";
-import type { LaborIndexDefinition, LaborIndexPoint } from "../backend/compute.ts";
+import { Link } from "@aihot/web/lib/link";
+import { pageMeta } from "@aihot/web/lib/seo";
+
+interface LaborIndexPoint {
+  index_slug: string;
+  period_date: string;
+  value: number;
+  delta_7d: number;
+  sample_size: number;
+}
 
 interface IndicesResponse {
-  indices: Array<LaborIndexDefinition & { latest: LaborIndexPoint | null }>;
+  indices: Array<{
+    slug: string;
+    name: string;
+    description: string;
+    latest: LaborIndexPoint | null;
+  }>;
 }
 
 export async function loader() {
-  return apiGet<IndicesResponse>("/api/indices");
+  return loadOr404<IndicesResponse>("/api/indices");
 }
 
 export function meta() {
-  return [{ title: `Labour Market Indices · ${SITE.name}` }];
+  return pageMeta({
+    locale: "en",
+    title: "Labour Market Indices",
+    description: "Deterministic 0-100 rolling indices computed from verified labour-market publications and fact signals.",
+    path: "/indices",
+  });
 }
 
 export default function LaborIndicesPage() {
@@ -38,7 +56,7 @@ export default function LaborIndicesPage() {
             <Link
               key={idx.slug}
               to={`/indices/${idx.slug}`}
-              className="group rounded-xl border border-line bg-surface-1 p-5 transition hover:border-accent/50 hover:bg-surface-2"
+              className="group rounded-card border border-line bg-surface-1 p-5 transition hover:border-accent/50 hover:bg-surface-2"
             >
               <div className="flex items-start justify-between gap-3">
                 <h2 className="text-base font-semibold text-ink-1 group-hover:text-accent">{idx.name}</h2>

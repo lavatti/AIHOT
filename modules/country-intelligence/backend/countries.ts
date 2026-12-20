@@ -124,7 +124,7 @@ export async function getCountryDossier(code: string) {
     FROM country_article_tags cat
     JOIN publications p ON p.article_id = cat.article_id
     WHERE cat.country_code = ${upper} AND p.visibility = 'public'
-    ORDER BY p.timeline_at DESC
+    ORDER BY p.timeline_at DESC, cat.extracted_at DESC
     LIMIT 30
   `;
   return { country, articles };

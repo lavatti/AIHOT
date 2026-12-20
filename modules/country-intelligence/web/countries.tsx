@@ -1,18 +1,24 @@
-import { Link, useLoaderData } from "react-router";
-import { SITE } from "@aihot/site";
-import { apiGet } from "@aihot/web/lib/api.server";
+import { useLoaderData } from "react-router";
+import { loadOr404 } from "@aihot/web/lib/api.server";
 import { useT } from "@aihot/web/lib/i18n";
+import { Link } from "@aihot/web/lib/link";
+import { pageMeta } from "@aihot/web/lib/seo";
 
 interface CountriesResponse {
   countries: Array<{ code: string; name: string; region: string; currency: string; article_count: number }>;
 }
 
 export async function loader() {
-  return apiGet<CountriesResponse>("/api/countries");
+  return loadOr404<CountriesResponse>("/api/countries");
 }
 
 export function meta() {
-  return [{ title: `Country Intelligence · ${SITE.name}` }];
+  return pageMeta({
+    locale: "en",
+    title: "Country Intelligence",
+    description: "Hiring, compensation, labour policy, and layoff signals grouped by country and region.",
+    path: "/countries",
+  });
 }
 
 export default function CountriesPage() {
@@ -34,7 +40,7 @@ export default function CountriesPage() {
           <Link
             key={c.code}
             to={`/countries/${c.code}`}
-            className="group rounded-xl border border-line bg-surface-1 p-5 transition hover:border-accent/50 hover:bg-surface-2"
+            className="group rounded-card border border-line bg-surface-1 p-5 transition hover:border-accent/50 hover:bg-surface-2"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-semibold text-accent">{c.code}</span>

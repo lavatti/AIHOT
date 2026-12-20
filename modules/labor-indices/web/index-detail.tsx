@@ -1,12 +1,18 @@
-import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { SITE } from "@aihot/site";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
 import { useT } from "@aihot/web/lib/i18n";
-import type { LaborIndexDefinition, LaborIndexPoint } from "../backend/compute.ts";
+import { Link } from "@aihot/web/lib/link";
+import { pageMeta } from "@aihot/web/lib/seo";
 
 interface IndexDetailResponse {
-  definition: LaborIndexDefinition;
-  series: LaborIndexPoint[];
+  definition: { slug: string; name: string; description: string; methodology: string };
+  series: Array<{
+    index_slug: string;
+    period_date: string;
+    value: number;
+    delta_7d: number;
+    sample_size: number;
+  }>;
 }
 
 export async function loader({ params }: LoaderFunctionArgs) {
@@ -14,7 +20,13 @@ export async function loader({ params }: LoaderFunctionArgs) {
 }
 
 export function meta({ data }: { data?: IndexDetailResponse }) {
-  return [{ title: `${data?.definition.name ?? "Index"} · ${SITE.name}` }];
+  const slug = data?.definition.slug ?? "";
+  return pageMeta({
+    locale: "en",
+    title: data?.definition.name ?? "Labour Index",
+    description: data?.definition.description ?? "Labour market index series.",
+    path: `/indices/${slug}`,
+  });
 }
 
 export default function LaborIndexDetailPage() {
@@ -29,7 +41,7 @@ export default function LaborIndexDetailPage() {
           ← {t("返回劳动力指数", "Back to Market Indices")}
         </Link>
       </div>
-      <header className="mb-6 rounded-xl border border-line bg-surface-1 p-6">
+      <header className="mb-6 rounded-card border border-line bg-surface-1 p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <h1 className="text-2xl font-semibold text-ink-1">{definition.name}</h1>
           <span className="font-mono text-3xl font-bold text-ink-1">
@@ -42,7 +54,7 @@ export default function LaborIndexDetailPage() {
         </p>
       </header>
 
-      <section className="rounded-xl border border-line bg-surface-1 p-5">
+      <section className="rounded-card border border-line bg-surface-1 p-5">
         <h2 className="mb-4 text-base font-semibold text-ink-1">{t("历史序列", "Historical Series")}</h2>
         {series.length === 0 ? (
           <p className="text-ui-caption text-ink-3">{t("暂无历史快照数据。", "No historical snapshots recorded yet.")}</p>

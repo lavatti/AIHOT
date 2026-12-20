@@ -1,5 +1,6 @@
 import "../../../tests/setup.ts";
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { after, test } from "node:test";
 import { closeDb, sql } from "@aihot/backend/db";
 import { createServiceToken } from "@aihot/backend/admin/tokens";
@@ -23,7 +24,7 @@ test("data-api: plans seed, queries return structured data, and usage meters per
   assert.ok(plans.some((p) => p.slug === "community"));
 
   const created = await createServiceToken({
-    actorLabel: `data-client-${Date.now()}`,
+    actorLabel: `data-client-${randomUUID().slice(0, 8)}`,
     scopes: ["config:read"],
   }, HUMAN);
 
