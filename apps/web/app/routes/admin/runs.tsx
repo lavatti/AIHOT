@@ -98,6 +98,7 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
         </Card>
         <Card title={t("定时任务", "Scheduled jobs")} pad={false} scrollable>
           <DataTable
+            minWidth={false}
             dense
             rows={r.jobs}
             rowKey={(j) => j.job}

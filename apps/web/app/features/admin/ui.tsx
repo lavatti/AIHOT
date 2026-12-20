@@ -31,10 +31,10 @@ export function Card({ title, right, children, className = "", pad = true, scrol
       {(title || right) && (
         <div className={`flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 ${scrollable ? "shrink-0" : ""}`}>
           <h2 className="text-ui-body-sm font-semibold text-ink">{title}</h2>
-          {right && <div className="flex items-center gap-2 text-ui-caption-lg text-ink-3">{right}</div>}
+          {right && <div className="flex min-w-0 flex-wrap items-center gap-2 text-ui-caption-lg text-ink-3">{right}</div>}
         </div>
       )}
-      <div className={`${pad ? "p-4" : ""} ${scrollable ? "flex min-h-0 flex-1 flex-col" : ""}`}>
+      <div className={`min-w-0 ${pad ? "p-4" : ""} ${scrollable ? "flex min-h-0 flex-1 flex-col" : ""}`}>
         <InScrollCard.Provider value={scrollable}>{children}</InScrollCard.Provider>
       </div>
     </section>
@@ -98,13 +98,14 @@ export interface Column<T> {
   align?: "right";
 }
 
-export function DataTable<T>({ rows, columns, rowKey, empty, onRowClick, dense }: { rows: T[]; columns: Column<T>[]; rowKey: (r: T) => string | number; empty?: ReactNode; onRowClick?: (r: T) => void; dense?: boolean }) {
+export function DataTable<T>({ rows, columns, rowKey, empty, onRowClick, dense, minWidth = "min-w-[640px]" }: { rows: T[]; columns: Column<T>[]; rowKey: (r: T) => string | number; empty?: ReactNode; onRowClick?: (r: T) => void; dense?: boolean; minWidth?: string | false }) {
   const t = useT();
   const scrollable = useContext(InScrollCard);
   if (!rows.length) return <Empty>{empty ?? t("暂无数据", "No data")}</Empty>;
+  const widthClass = minWidth === false ? "min-w-0" : minWidth;
   return (
-    <div className={scrollable ? "min-h-0 flex-1 overflow-auto" : "overflow-x-auto"} tabIndex={scrollable ? 0 : undefined}>
-      <table className="w-full min-w-[640px] border-collapse text-left text-ui-label">
+    <div className={scrollable ? "min-h-0 min-w-0 flex-1 overflow-auto" : "min-w-0 overflow-x-auto"} tabIndex={scrollable ? 0 : undefined}>
+      <table className={`w-full ${widthClass} border-collapse text-left text-ui-label`}>
         <thead>
           <tr className="border-b border-line text-ui-caption text-ink-3">
             {columns.map((c) => (

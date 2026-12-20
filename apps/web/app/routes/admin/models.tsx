@@ -129,6 +129,7 @@ export default function ModelsAdmin({ loaderData: m }: Route.ComponentProps) {
         <Card title={t("切换记录", "Switch history")} pad={false}>
           {m.history.length ? (
             <DataTable
+              minWidth={false}
               dense
               rows={m.history}
               rowKey={(h) => String(h.id)}
@@ -147,6 +148,7 @@ export default function ModelsAdmin({ loaderData: m }: Route.ComponentProps) {
         <Card title={t("同批样本对比（SelectBench）", "SelectBench comparison")} right={<Link to="/admin/selectbench" className="text-accent">{t("全部运行", "All runs")}</Link>} pad={false}>
           {m.benches.length ? (
             <DataTable
+              minWidth={false}
               dense
               rows={m.benches}
               rowKey={(b) => b.id}

@@ -58,7 +58,7 @@ function FeedbackCard({ f }: { f: AdminFeedbackRow }) {
       {f.screenshot === "feishu" && <p className="mt-2 text-ui-caption-lg text-ink-4">{t("截图已随反馈转到内部飞书群。", "Screenshot forwarded to the internal Feishu group with feedback.")}</p>}
       {f.screenshot === "gone" && <p className="mt-2 text-ui-caption-lg text-ink-4">{t("截图未能转到飞书，已删除。", "Screenshot failed to forward to Feishu and was deleted.")}</p>}
       <div className="mt-3 grid gap-2 sm:grid-cols-[180px_1fr_auto] sm:items-start">
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <Select
             aria-label={t("处理状态", "Status")}
             value={f.status}
@@ -77,7 +77,7 @@ function FeedbackCard({ f }: { f: AdminFeedbackRow }) {
             {Object.entries(FEEDBACK_KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </Select>
         </div>
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <Textarea rows={1} className="!min-h-[38px]" placeholder={t("处理备注（仅内部可见）", "Internal note (staff only)")} value={note} onChange={(e) => setNote(e.target.value)} />
           {f.kind === "suggestion" && (
             <Input list={IDEAS_LIST} aria-label={t("归入的建议", "Grouped suggestion")} placeholder={t("归入的建议（同一需求用同一个名字）", "Group under suggestion (use one name per idea)")} value={idea} onChange={(e) => setIdea(e.target.value)} />

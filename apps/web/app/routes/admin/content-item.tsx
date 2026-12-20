@@ -274,7 +274,7 @@ export default function ContentItem({ loaderData }: Route.ComponentProps) {
           </ol>
         </Card>
 
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <Card title={t("原始信息", "Original metadata")}>
             <KV
               items={[

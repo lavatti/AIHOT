@@ -369,18 +369,17 @@ export default function SettingsAdmin({ loaderData: s }: Route.ComponentProps) {
           </div>
         </Card>
         <Card title={t("通知目的地", "Notification destinations")} className="xl:col-span-2" pad={false}>
-          <div className="overflow-x-auto">
-            <DataTable
-              rows={s.targets}
-              rowKey={(target) => target.key}
-              columns={[
-                { key: "k", label: t("目的地", "Destination"), render: (target) => <div><div className="font-medium text-ink">{targetLabel(target)}</div><div className="break-all font-mono text-ui-caption-md text-ink-4">{target.key} · {target.config_ref}</div></div> },
-                { key: "e", label: t("状态", "Status"), render: (target) => (target.enabled ? <Badge tone="ok">{t("启用于 {time}", "Enabled at {time}", { time: bj(target.enabled_at) })}</Badge> : <Badge>{t("停用", "Disabled")}</Badge>) },
-                { key: "d", label: t("7 天投递", "7d Deliveries"), align: "right", render: (target) => num(target.deliveries_7d) },
-                { key: "a", label: "", align: "right", render: (target) => <TargetToggle target={target} label={targetLabel(target)} /> },
-              ]}
-            />
-          </div>
+          <DataTable
+            minWidth={false}
+            rows={s.targets}
+            rowKey={(target) => target.key}
+            columns={[
+              { key: "k", label: t("目的地", "Destination"), render: (target) => <div><div className="font-medium text-ink">{targetLabel(target)}</div><div className="break-all font-mono text-ui-caption-md text-ink-4">{target.key} · {target.config_ref}</div></div> },
+              { key: "e", label: t("状态", "Status"), render: (target) => (target.enabled ? <Badge tone="ok">{t("启用于 {time}", "Enabled at {time}", { time: bj(target.enabled_at) })}</Badge> : <Badge>{t("停用", "Disabled")}</Badge>) },
+              { key: "d", label: t("7 天投递", "7d Deliveries"), align: "right", render: (target) => num(target.deliveries_7d) },
+              { key: "a", label: "", align: "right", render: (target) => <TargetToggle target={target} label={targetLabel(target)} /> },
+            ]}
+          />
         </Card>
       </div>
       <Card className="mt-5" title={t("付费请求上限", "Paid request limits")} right={<span>{t("已用：近 1 小时 / 近 24 小时", "Used: last 1h / last 24h")}</span>} pad={false}>

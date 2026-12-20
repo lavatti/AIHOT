@@ -262,6 +262,67 @@ test.beforeAll(async () => {
       };
     }
 
+    if (url.pathname === "/api/admin/overview") {
+      return {
+        health: { dbOk: true, release: null, commit: "7c6a65b", adminMcpEnabled: true },
+        sources: { total: 1, enabled: 1, failing: 0, degraded: 0 },
+        runs: { stuckReceipts: 0, unknownDeliveries: 0, failedArticles: 0 },
+        approvals: { pending: 1 },
+        tokens: { active: 1 },
+        recentAudit: [],
+      };
+    }
+
+    if (url.pathname === "/api/admin/config") {
+      return {
+        site: { name: "LabourLens", subject: "labour-lens", timezone: "UTC", interfaceVersion: "2.0", englishEnabled: true, adminMcpEnabled: true, auditHashChainEnabled: true },
+        categories: [
+          { key: "ai-models", label: "Hiring" },
+          { key: "ai-products", label: "Compensation" },
+          { key: "industry", label: "Policy" },
+        ],
+        topics: [
+          { slug: "ilo", name: "ILO", group: "company" },
+          { slug: "bls", name: "BLS", group: "company" },
+        ],
+        selection: { thresholds: { T1: 60, T1_5: 65, T2: 76 }, understandFloor: 50, browseFloor: 40 },
+        registry: {
+          source: "static",
+          configKey: "default",
+          activeVersionId: null,
+          activeVersionNum: null,
+          sets: [],
+          versions: [],
+          activePayload: { categories: [], tags: { categoryTags: [], topicTags: [], entityTags: [], synonyms: {}, display: {} }, selection: { thresholds: { T1: 60 }, classes: {}, understandFloor: 50, browseFloor: 40 }, topics: { groups: [], items: [] } },
+        },
+      };
+    }
+
+    if (url.pathname === "/api/admin/runs") {
+      return { queues: [], jobs: [], failedJobs: [], receipts: [], deliveries: [], laggingSources: [], failures: [], timeline: [], externalIngest: [] };
+    }
+
+    if (url.pathname === "/api/admin/models") {
+      return {
+        steps: [],
+        usage: [],
+        history: [{ id: 1, at: "2026-12-20T06:00:00.000Z", subject: "prefilter", before: { model: "m1" }, after: { model: "m2" }, reason: "Test", actor: "admin:owner" }],
+        benches: [{ id: "run-1", label: "Bench 1", models: ["m1", "m2"], sample_size: 20, created_at: "2026-12-20T06:00:00.000Z" }],
+      };
+    }
+
+    if (url.pathname === "/api/admin/feedback") {
+      return { rows: [], total: 0, page: 1, pageSize: 20, bans: [] };
+    }
+
+    if (url.pathname === "/api/admin/content") {
+      return { rows: [], total: 0, page: 1, pageSize: 20 };
+    }
+
+    if (url.pathname === "/api/admin/audit") {
+      return { rows: [], total: 0, page: 1, pageSize: 50 };
+    }
+
     if (url.pathname === "/api/admin/approvals") {
       return { rows: approvalsState };
     }
@@ -540,4 +601,43 @@ test("Admin /admin/settings: split UI locales, Default/Custom 4 hex colors, and 
   await page.getByRole("button", { name: "Custom" }).click();
   await page.getByRole("button", { name: "Fill Artanovskaya Brandbook" }).click();
   await expect(page.getByRole("button", { name: "Apply Colors" })).toBeEnabled();
+});
+
+test("All Admin routes fit desktop (1440px) and mobile (375px) without page or compact-table horizontal overflow", async ({ page }) => {
+  const routes = [
+    "/admin",
+    "/admin/config",
+    "/admin/settings",
+    "/admin/sources",
+    "/admin/sources/rss-empty-source",
+    "/admin/runs",
+    "/admin/models",
+    "/admin/feedback",
+    "/admin/content",
+    "/admin/approvals",
+    "/admin/iam/tokens",
+    "/admin/audit",
+  ];
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const r of routes) {
+    await page.goto(`${web.origin}${r}`, { waitUntil: "networkidle" });
+    const check = await page.evaluate(() => {
+      const docOverflow = document.documentElement.scrollWidth > window.innerWidth;
+      const badTables = Array.from(document.querySelectorAll(".overflow-x-auto"))
+        .filter((el) => !el.querySelector("table.min-w-\\[900px\\], table.min-w-\\[760px\\]"))
+        .filter((el) => el.scrollWidth > el.clientWidth + 2)
+        .map((el) => el.textContent?.slice(0, 40) ?? "table");
+      return { docOverflow, badTables };
+    });
+    expect(check.docOverflow, `Desktop doc overflow on ${r}`).toBe(false);
+    expect(check.badTables, `Desktop table overflow on ${r}: ${check.badTables.join(", ")}`).toEqual([]);
+  }
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const r of routes) {
+    await page.goto(`${web.origin}${r}`, { waitUntil: "networkidle" });
+    const docOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(docOverflow, `Mobile doc overflow on ${r}`).toBe(false);
+  }
 });

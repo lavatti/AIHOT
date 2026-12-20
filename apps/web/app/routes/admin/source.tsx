@@ -169,7 +169,7 @@ export default function SourceDetail({ loaderData }: Route.ComponentProps) {
       )}
 
       <div className="grid gap-5 xl:grid-cols-[1fr_380px]">
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <Card title={t("设置", "Settings")} right={<span>{t("版本", "Version")} {bj(s.updated_at, true)}</span>}>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label={t("名称", "Name")}>
@@ -272,7 +272,7 @@ export default function SourceDetail({ loaderData }: Route.ComponentProps) {
           </Card>
         </div>
 
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <Card title={t("状态", "Status")}>
             <KV
               items={[
@@ -286,6 +286,7 @@ export default function SourceDetail({ loaderData }: Route.ComponentProps) {
           </Card>
           <Card title={t("采集记录", "Fetch runs")} pad={false}>
             <DataTable
+              minWidth={false}
               dense
               rows={runs}
               rowKey={(r) => r.id}

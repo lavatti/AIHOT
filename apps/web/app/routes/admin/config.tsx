@@ -306,6 +306,7 @@ export default function ConfigPage({ loaderData }: Route.ComponentProps) {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title={t("分类", "Categories")} pad={false}>
           <DataTable
+            minWidth={false}
             rows={c.categories}
             rowKey={(r) => r.key}
             columns={[
@@ -316,6 +317,7 @@ export default function ConfigPage({ loaderData }: Route.ComponentProps) {
         </Card>
         <Card title={t("主题", "Topics")} pad={false}>
           <DataTable
+            minWidth={false}
             rows={c.topics}
             rowKey={(r) => r.slug}
             columns={[
