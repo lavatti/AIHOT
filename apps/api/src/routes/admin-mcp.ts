@@ -480,6 +480,27 @@ function buildAdminMcpServer(): McpServer {
     reason: args.reason,
   }));
 
+  registerIfScoped(server, p, "content:read", "research_reports.list", {
+    description: "List draft, published, and archived research reports.",
+    inputSchema: z.strictObject({}),
+  }, async (_args, c) => AdminService.researchReportsOverview(c.principal));
+
+  registerIfScoped(server, p, "content:write", "research_reports.publish", {
+    description: "[L2 Approval Required] Publish a draft research report to /reports/:slug. Call with dry_run=true first, wait for human approval, then retry with approval_id.",
+    inputSchema: z.strictObject({
+      id: z.number().int().positive(),
+      reason: z.string().min(3),
+      dry_run: z.boolean().default(false),
+      approval_id: z.string().optional(),
+      idempotency_key: z.string().optional(),
+    }),
+  }, async (args, c) => AdminService.publishResearchReport(c.principal, args.id, args.reason, {
+    dryRun: args.dry_run,
+    approvalId: args.approval_id,
+    idempotencyKey: args.idempotency_key,
+    requestId: c.requestId,
+  }));
+
   registerIfScoped(server, p, "config:write", "config.rollback", {
     description: "[L2 Approval Required] Roll back active config to an earlier published config_version. Call with dry_run=true first, wait for human approval, then retry with approval_id.",
     inputSchema: z.strictObject({

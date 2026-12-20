@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS research_reports (
+  id bigserial PRIMARY KEY,
+  slug text NOT NULL UNIQUE,
+  period_start date NOT NULL,
+  period_end date NOT NULL,
+  report_kind text NOT NULL DEFAULT 'weekly',
+  status text NOT NULL DEFAULT 'draft',
+  title_en text NOT NULL,
+  title_zh text NOT NULL,
+  summary_en text NOT NULL,
+  summary_zh text NOT NULL,
+  body_en jsonb NOT NULL,
+  body_zh jsonb NOT NULL,
+  linkedin_post_en text NOT NULL,
+  linkedin_post_zh text NOT NULL,
+  inputs_hash text NOT NULL,
+  generation_mode text NOT NULL DEFAULT 'deterministic',
+  published_at timestamptz,
+  published_by text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);

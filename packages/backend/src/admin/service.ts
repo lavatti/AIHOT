@@ -57,6 +57,12 @@ import {
   type PreparedPresentationRefresh,
 } from "./content.ts";
 import { eraseFeedback, listFeedback, updateFeedback } from "./feedback.ts";
+import {
+  applyArchiveResearchReport,
+  applyPublishResearchReport,
+  getAdminResearchReport,
+  listAdminResearchReports,
+} from "./research-reports.ts";
 import { modelsOverview, switchModel } from "./models.ts";
 import { assertHuman, assertScope, ForbiddenError, ValidationError } from "./principal.ts";
 import { requeueFailedArticles, runsOverview } from "./runs.ts";
@@ -1029,5 +1035,70 @@ export const AdminService = {
     assertHuman(principal, "updating Data API plans");
     assertScope(principal, "settings:write");
     return updateDataApiPlan(slug, input, principal, requestId);
+  },
+
+  // ---- Research Reports (L1 list, L2 publish/archive) ----
+  async researchReportsOverview(principal: Principal) {
+    assertScope(principal, "content:read");
+    return listAdminResearchReports();
+  },
+  async publishResearchReport(principal: Principal, id: number, reason: string, meta: ExecMeta = {}) {
+    assertScope(principal, "content:write");
+    const existing = await getAdminResearchReport(id);
+    if (!existing) return null;
+    if (principal.actorType === "agent") {
+      return runL2(principal, { ...meta, reason }, {
+        action: "research_report.publish",
+        subject: `research_report:${id}`,
+        targetIds: [String(id)],
+        payload: { id, slug: existing.slug, action: "publish", reason },
+        buildDiff: async () => ({
+          diff: [{ path: `research_reports.${existing.slug}.status`, op: "replace", before: existing.status, after: "published" }],
+          warnings: [`Publishes research report "${existing.title_en}" (${existing.citation_count} verified citations) publicly at /reports/${existing.slug}.`],
+          resourceUrls: [
+            { label: "Research Reports Admin", url: "/admin/research-reports" },
+            { label: "Report Public Preview", url: `/reports/${existing.slug}` },
+          ],
+          evidence: {
+            safetyChecks: [
+              { label: "Verified citations", ok: existing.citation_count > 0, detail: `${existing.citation_count} citations (${existing.generation_mode})` },
+            ],
+          },
+        }),
+        execute: (tx) => applyPublishResearchReport(tx, id, principal.actor),
+      });
+    }
+    return sql.begin(async (tx) => {
+      const updated = await applyPublishResearchReport(tx, id, principal.actor);
+      await audit(
+        principal.actor,
+        "research_report.publish",
+        `research_report:${id}`,
+        reason,
+        { status: existing.status },
+        { status: "published", slug: existing.slug },
+        { db: tx, requestId: meta.requestId },
+      );
+      return updated;
+    });
+  },
+  async archiveResearchReport(principal: Principal, id: number, reason: string, requestId?: string) {
+    assertHuman(principal, "archiving research reports");
+    assertScope(principal, "content:write");
+    const existing = await getAdminResearchReport(id);
+    if (!existing) return null;
+    return sql.begin(async (tx) => {
+      const updated = await applyArchiveResearchReport(tx, id);
+      await audit(
+        principal.actor,
+        "research_report.archive",
+        `research_report:${id}`,
+        reason,
+        { status: existing.status },
+        { status: "archived", slug: existing.slug },
+        { db: tx, requestId },
+      );
+      return updated;
+    });
   },
 };

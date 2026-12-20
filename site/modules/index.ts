@@ -5,5 +5,6 @@ import type { ModuleDeclaration } from "@aihot/contracts/modules";
 import laborIndices from "../../modules/labor-indices/module.ts";
 import countryIntelligence from "../../modules/country-intelligence/module.ts";
 import dataApi from "../../modules/data-api/module.ts";
+import researchReports from "../../modules/research-reports/module.ts";
 
-export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi];
+export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi, researchReports];

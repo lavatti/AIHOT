@@ -740,3 +740,27 @@ export interface AdminDataApiOverview {
   keys: AdminDataApiKeyRow[];
   usageByEndpoint: Array<{ endpoint: string; requests_month: number; errors_month: number }>;
 }
+
+export interface AdminResearchReportRow {
+  id: number;
+  slug: string;
+  period_start: string;
+  period_end: string;
+  report_kind: string;
+  status: string;
+  title_en: string;
+  title_zh: string;
+  summary_en: string;
+  summary_zh: string;
+  inputs_hash: string;
+  generation_mode: string;
+  citation_count: number;
+  published_at: Timestamp | null;
+  published_by: string | null;
+  created_at: Timestamp;
+  updated_at: Timestamp;
+}
+
+export interface AdminResearchReportsOverview {
+  reports: AdminResearchReportRow[];
+}

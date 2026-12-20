@@ -267,4 +267,28 @@ export function registerAdmin(app: FastifyInstance) {
       reason: String(b.reason ?? "Updated Data API plan"),
     }, req.id));
   }));
+
+  app.get("/api/admin/research-reports", adminHandler(async (_req, _reply, admin) => AdminService.researchReportsOverview(humanPrincipal(admin))));
+  app.post("/api/admin/research-reports/:id/publish", adminHandler(async (req, reply, admin) => {
+    const b = body<{ reason?: string }>(req);
+    const id = Number(param(req, "id"));
+    if (!Number.isInteger(id) || id <= 0) return notFound(req, reply);
+    return orNotFound(req, reply, await AdminService.publishResearchReport(
+      humanPrincipal(admin),
+      id,
+      String(b.reason ?? "Published research report"),
+      { requestId: req.id },
+    ));
+  }));
+  app.post("/api/admin/research-reports/:id/archive", adminHandler(async (req, reply, admin) => {
+    const b = body<{ reason?: string }>(req);
+    const id = Number(param(req, "id"));
+    if (!Number.isInteger(id) || id <= 0) return notFound(req, reply);
+    return orNotFound(req, reply, await AdminService.archiveResearchReport(
+      humanPrincipal(admin),
+      id,
+      String(b.reason ?? "Archived research report"),
+      req.id,
+    ));
+  }));
 }

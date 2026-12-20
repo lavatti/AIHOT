@@ -128,4 +128,5 @@
   - `modules/labor-indices/` (`0304`–`0306`, `/indices`, MCP `get_labor_indices`).
   - `modules/country-intelligence/` (`0307`–`0309`, `/countries`, MCP `get_country_brief`).
   - `modules/data-api/` (`0310`–`0314`, `/developers`, `/admin/data-api`, `data:read` scope, atomic UTC monthly quota with `pg_advisory_xact_lock`, RPM sliding window, `429` + `Retry-After`, `error_count`, `GET /api/data/v1/usage`, full `audit_log`).
-- **Full Audit & Decision:** See [stage-2d-next-wave-audit-and-data-api.md](./stage-2d-next-wave-audit-and-data-api.md). Next wave after live staging verification: `modules/research-reports/` (Wave 3 foundation ready) or `modules/industry-intelligence/` (Wave 2). `modules/personal-intelligence/` remains blocked until Stage 2B (`users`/RBAC/tenancy).
+  - `modules/research-reports/` (`0315`–`0318`, `/reports`, `/reports/:slug`, `/en/reports*`, `/og/(en/)?research/:slug.png`, `/admin/research-reports`, grounded synthesis with `[C#]` validation & deterministic fallback, LinkedIn Share Kit, L2 `research_reports.publish`).
+- **Full Audit & Decision:** See [stage-2d-next-wave-audit-and-data-api.md](./stage-2d-next-wave-audit-and-data-api.md). Next wave after live staging verification: `modules/industry-intelligence/` (Wave 2). `modules/personal-intelligence/` remains blocked until Stage 2B (`users`/RBAC/tenancy).

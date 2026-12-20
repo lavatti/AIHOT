@@ -3,5 +3,6 @@ import type { ServerModule } from "@aihot/backend/modules";
 import laborIndicesServer from "../../modules/labor-indices/server.ts";
 import countryIntelligenceServer from "../../modules/country-intelligence/server.ts";
 import dataApiServer from "../../modules/data-api/server.ts";
+import researchReportsServer from "../../modules/research-reports/server.ts";
 
-export const SERVER_MODULES: readonly ServerModule[] = [laborIndicesServer, countryIntelligenceServer, dataApiServer];
+export const SERVER_MODULES: readonly ServerModule[] = [laborIndicesServer, countryIntelligenceServer, dataApiServer, researchReportsServer];
