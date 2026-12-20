@@ -188,7 +188,7 @@ export function grounded(text: string, corpus: string): boolean {
 /** The leading whole sentences of a text that fit in `max` characters; null when not even the first does. */
 export function fitted(text: string, max: number): string | null {
   let out = "";
-  for (const sentence of text.trim().match(/[^。！？]+(?:[。！？]+[」”’）]*|$)/g) ?? []) {
+  for (const sentence of text.trim().match(/(?:[^.。！？]|\.(?!\s|$))+(?:[。！？]+[」”’）]*|\.(?=\s|$)|$)/g) ?? []) {
     if ([...out + sentence].length > max) break;
     out += sentence;
   }

@@ -1,4 +1,5 @@
 import { beijingDate } from "@aihot/contracts/time";
+import { SITE } from "@aihot/site";
 import { describePublicationTime } from "../sources/dates.ts";
 // The writing side of the analysis: the prefilter's and the content understanding's inputs, the
 // title/summary prompts for everything else, the output parsing and the deterministic guards. The
@@ -256,10 +257,17 @@ export function enforceIdentity(input: TranslateInput, copy: { titleZh: string; 
 
 // Answer-first summary length
 
-export function compactAnswerFirstSummary(summary: string, maxChars = 190): string {
+const isEnSite = () => SITE.locale.toLowerCase().startsWith("en");
+
+function splitSentences(text: string, en: boolean): string[] {
+  if (!en) return text.match(/[^。！？!?]+[。！？!?]?/gu) ?? [text];
+  return text.match(/(?:[^.。！？!?]|\.(?!\s|$))+(?:[。！？!?]|\.(?=\s|$))?/gu) ?? [text];
+}
+
+export function compactAnswerFirstSummary(summary: string, maxChars = 190, en = isEnSite()): string {
   const text = summary.trim().replace(/\s*\n+\s*/g, " ");
   if (text.length <= maxChars) return text;
-  const sentences = text.match(/[^。！？!?]+[。！？!?]?/gu) ?? [text];
+  const sentences = splitSentences(text, en);
   let result = "";
   for (const sentence of sentences) {
     if ((result + sentence).length > maxChars) break;
@@ -275,13 +283,15 @@ export function compactAnswerFirstSummary(summary: string, maxChars = 190): stri
     result += clause;
     if (result.length >= 80) break;
   }
-  return result.length >= 50 ? `${result.replace(/[，；,;]$/u, "")}。` : text;
+  const period = en ? "." : "。";
+  return result.length >= 50 ? `${result.replace(/[，；,;]$/u, "")}${period}` : text;
 }
 
-function answerFirstSummaryLengthOk(summary: string, input: TranslateInput): boolean {
+function answerFirstSummaryLengthOk(summary: string, input: TranslateInput, en = isEnSite()): boolean {
   const trimmed = summary.trim();
   const sourceLength = (input.sourceKind === "x_search" ? input.text : cleanArticleTextForLLM(input.text)).trim().length;
-  const sentences = trimmed.split(/[。！？!?]+/u).map((p) => p.trim()).filter(Boolean).length;
+  const boundary = en ? /(?:\.(?=\s|$)|[。！？!?])+/u : /[。！？!?]+/u;
+  const sentences = trimmed.split(boundary).map((p) => p.trim()).filter(Boolean).length;
   const rich = sourceLength >= 500;
   return trimmed.length <= 200 && trimmed.length >= (rich ? 80 : 50) && sentences <= 3 && (!rich || sentences >= 2);
 }
