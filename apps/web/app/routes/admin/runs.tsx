@@ -7,7 +7,7 @@ import type { Route } from "./+types/runs";
 import type { AdminDeliveryIssue, AdminReceiptIssue, AdminRuns } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
-import { ago, bj, duration, num } from "../../features/admin/format";
+import { ago, bj, duration, num, resolveSubjectUrl } from "../../features/admin/format";
 import { AdminPage, Badge, Button, Card, DataTable, Dot, Empty, Field, Json, ReasonDialog, Select, Stat, Time } from "../../features/admin/ui";
 import { Link } from "../../lib/link";
 
@@ -139,7 +139,14 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
               { key: "id", label: t("回执", "Receipt"), render: (x) => <span className="num">#{x.id}</span> },
               { key: "s", label: t("状态", "Status"), render: (x) => <Badge tone={x.status === "unknown" ? "bad" : "warn"}>{x.status}</Badge> },
               { key: "w", label: t("服务", "Service"), render: (x) => <span className="whitespace-nowrap">{x.service}{x.model ? ` · ${x.model}` : ""}</span> },
-              { key: "p", label: t("用途", "Purpose"), render: (x) => (x.subject && /^[\w-]{10,}$/.test(x.subject) && x.purpose.includes("analy") ? <Link className="text-accent" to={`/admin/content/${x.subject}`}>{x.purpose}</Link> : x.purpose) },
+              {
+                key: "p",
+                label: t("用途", "Purpose"),
+                render: (x) => {
+                  const href = resolveSubjectUrl(x.subject) ?? (x.subject && /^[\w-]{10,}$/.test(x.subject) && x.purpose.includes("analy") ? `/admin/content/${x.subject}` : null);
+                  return href ? <Link className="text-accent hover:underline" to={href}>{x.purpose}</Link> : x.purpose;
+                },
+              },
               { key: "e", label: t("错误", "Error"), render: (x) => <span className="line-clamp-2 text-ui-caption text-ink-3" title={x.error ?? ""}>{x.error}</span> },
               { key: "a", label: "", render: (x) => (x.status === "unknown" ? <Button size="sm" onClick={() => setReceipt(x)}>{t("核对", "Review")}</Button> : null) },
             ]}
@@ -152,7 +159,7 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
             rowKey={(d) => d.id}
             empty={t("没有待核实的投递", "No pending deliveries")}
             columns={[
-              { key: "t", label: t("目标", "Target"), render: (d) => d.target_key },
+              { key: "t", label: t("目标", "Target"), render: (d) => <Link className="text-accent hover:underline" to="/admin/settings">{d.target_key}</Link> },
               { key: "s", label: t("状态", "Status"), render: (d) => <Badge tone={d.status === "unknown" ? "bad" : "warn"}>{d.status}</Badge> },
               { key: "sub", label: t("内容", "Subject"), render: (d) => (d.subject_kind === "selected" ? <Link className="text-accent" to={`/admin/content/${d.subject_id}`}>{d.subject_id}</Link> : `${d.subject_kind} ${d.subject_id}`) },
               { key: "at", label: t("时间", "Time"), render: (d) => <Time at={d.updated_at} /> },
@@ -181,7 +188,7 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
         <Card
           title={t("处理失败（30 天，按错误归类）", "Processing failures (30d, by error)")}
           right={
-            <span className="flex items-center gap-3">
+            <span className="flex flex-wrap items-center gap-3">
               {r.retrying.count > 0 && <span>{t("等待重试 {n} 条", "Retrying {n}", { n: num(r.retrying.count) })} · {t("下一次", "Next")} <Time at={r.retrying.next} /></span>}
               {r.errors.length > 0 && <Button size="sm" onClick={() => setRequeue("")}>{t("全部重新处理", "Requeue all")}</Button>}
             </span>

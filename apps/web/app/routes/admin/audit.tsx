@@ -3,7 +3,7 @@ import { Form, useSearchParams } from "react-router";
 import type { Route } from "./+types/audit";
 import type { AdminAudit } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
-import { bj } from "../../features/admin/format";
+import { bj, resolveSubjectUrl } from "../../features/admin/format";
 import { AdminPage, Badge, Button, Card, DataTable, Input, Json, Pager, Select } from "../../features/admin/ui";
 import { Link } from "../../lib/link";
 import { useT } from "../../lib/i18n";
@@ -16,9 +16,8 @@ export const meta: Route.MetaFunction = () => [{ title: `Audit Log · ${SITE.nam
 
 function subjectLink(subject: string | null) {
   if (!subject) return null;
-  const [kind, id] = [subject.slice(0, subject.indexOf(":")), subject.slice(subject.indexOf(":") + 1)];
-  if (kind === "content") return <Link className="text-accent" to={`/admin/content/${id}`}>{subject}</Link>;
-  if (kind === "source") return <Link className="text-accent" to={`/admin/sources/${encodeURIComponent(id)}`}>{subject}</Link>;
+  const href = resolveSubjectUrl(subject);
+  if (href) return <Link className="font-mono text-ui-caption text-accent hover:underline" to={href}>{subject}</Link>;
   return <span className="font-mono text-ui-caption">{subject}</span>;
 }
 

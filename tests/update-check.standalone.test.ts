@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { checkAvailableUpdate, parseGithubRepo, resetUpdateCheckCache } from "../apps/web/app/lib/update-check.server.ts";
+import { checkAvailableUpdate, checkUpstreamUpdate, parseGithubRepo, resetUpdateCheckCache, resolveUpstreamBaseSha } from "../apps/web/app/lib/update-check.server.ts";
 
 beforeEach(() => {
   resetUpdateCheckCache();
@@ -77,4 +77,54 @@ test("checkAvailableUpdate reads AIHOT_UPDATE_REPO when SITE.github is null", as
     if (prevBranch === undefined) delete process.env.AIHOT_UPDATE_BRANCH;
     else process.env.AIHOT_UPDATE_BRANCH = prevBranch;
   }
+});
+
+test("resolveUpstreamBaseSha reads .aihot-upstream-base and checkUpstreamUpdate detects latest vs new upstream commits", async () => {
+  const base = resolveUpstreamBaseSha();
+  assert.ok(base && /^[0-9a-f]{7,40}$/.test(base), "expected valid SHA in .aihot-upstream-base");
+
+  resetUpdateCheckCache();
+  let calls = 0;
+  const same = await checkUpstreamUpdate({
+    baseSha: "dd225a9",
+    repo: "KKKKhazix/AIHOT",
+    branch: "main",
+    enabled: true,
+    now: 3_000_000,
+    fetchImpl: async () => {
+      calls++;
+      return new Response("dd225a97ad00a3d687c8f1fce740428504f5a562\n", { status: 200 });
+    },
+  });
+  assert.deepEqual(same, { status: "latest", sha: "dd225a9" });
+  assert.equal(calls, 1);
+
+  const cachedSame = await checkUpstreamUpdate({
+    baseSha: "dd225a9",
+    repo: "KKKKhazix/AIHOT",
+    branch: "main",
+    enabled: true,
+    now: 3_100_000,
+    fetchImpl: async () => {
+      calls++;
+      return new Response("fffffff0000000", { status: 200 });
+    },
+  });
+  assert.deepEqual(cachedSame, { status: "latest", sha: "dd225a9" });
+  assert.equal(calls, 1);
+
+  resetUpdateCheckCache();
+  const ahead = await checkUpstreamUpdate({
+    baseSha: "dd225a9",
+    repo: "KKKKhazix/AIHOT",
+    branch: "main",
+    enabled: true,
+    now: 4_000_000,
+    fetchImpl: async () => new Response("abcdef1234567890", { status: 200 }),
+  });
+  assert.deepEqual(ahead, {
+    status: "update-available",
+    sha: "abcdef1",
+    url: "https://github.com/KKKKhazix/AIHOT/commit/abcdef1234567890",
+  });
 });

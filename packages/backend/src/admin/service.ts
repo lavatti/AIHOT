@@ -22,7 +22,7 @@ import { config } from "../config.ts";
 import { sql, type Db } from "../db.ts";
 import { invalidateEnglishIdleMark } from "../editorial/english.ts";
 import { failureGroupSql } from "../jobs/content.ts";
-import { invalidateModelCache } from "../editorial/models.ts";
+import { getModelOverride, invalidateModelCache } from "../editorial/models.ts";
 import { detachFromFact, invalidateDetach, mergeStories } from "../events/corrections.ts";
 import { computeHotRanking } from "../events/hot.ts";
 import { activeEditorialIndex } from "../events/index.ts";
@@ -514,10 +514,7 @@ export const AdminService = {
         targetIds: [capability],
         payload: { capability, model, reason },
         buildDiff: async () => {
-          const [cur] = await sql<Array<{ value: { model?: string } }>>`
-            SELECT value FROM settings WHERE key = ${`models.${capability}`}
-          `;
-          const beforeModel = cur?.value?.model ?? "default";
+          const beforeModel = (await getModelOverride(capability)) ?? "default";
           return {
             diff: [{ path: `models.${capability}`, op: "replace", before: beforeModel, after: model }],
             warnings: ["Changes active LLM model routing for this pipeline step."],

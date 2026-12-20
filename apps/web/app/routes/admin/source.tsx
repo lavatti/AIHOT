@@ -1,6 +1,5 @@
 import { SITE } from "@aihot/site";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 import type { Route } from "./+types/source";
 import { REPLACEABLE_SOURCE_KINDS, type AdminSource, type AdminSourceDetail, type AdminSourcePreview, type AdminSourceUpdate } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
@@ -8,7 +7,7 @@ import { useAdminAction } from "../../features/admin/action";
 import { bj, duration, num } from "../../features/admin/format";
 import { adminLabels } from "../../features/admin/labels";
 import { AdminPage, Badge, Button, Card, DataTable, Dot, Empty, Field, healthTone, Input, Json, KV, ReasonDialog, Select, Stat, Textarea, Time } from "../../features/admin/ui";
-import { Link } from "../../lib/link";
+import { Link, useNavigate } from "../../lib/link";
 import { useT } from "../../lib/i18n";
 
 
@@ -266,7 +265,7 @@ export default function SourceDetail({ loaderData }: Route.ComponentProps) {
                     <Link to={`/admin/content/${r.id}`} className="line-clamp-2 min-w-[260px] text-ink hover:text-accent">{r.title_zh || r.title}</Link>
                   ),
                 },
-                { key: "s", label: t("状态", "Status"), render: (r) => <span className="flex gap-1">{r.selected && <Badge tone="accent">{t("精选", "Top Pick")}</Badge>}{r.visibility && r.visibility !== "public" && <Badge tone="warn">{VISIBILITY_LABEL[r.visibility]}</Badge>}<Badge>{r.processing_state}</Badge></span> },
+                { key: "s", label: t("状态", "Status"), render: (r) => <span className="flex flex-wrap gap-1">{r.selected && <Badge tone="accent">{t("精选", "Top Pick")}</Badge>}{r.visibility && r.visibility !== "public" && <Badge tone="warn">{VISIBILITY_LABEL[r.visibility]}</Badge>}<Badge>{r.processing_state}</Badge></span> },
                 { key: "d", label: t("发现", "Discovered"), render: (r) => <Time at={r.discovered_at} /> },
               ]}
             />
@@ -297,7 +296,7 @@ export default function SourceDetail({ loaderData }: Route.ComponentProps) {
                   key: "st",
                   label: t("结果", "Result"),
                   render: (r) => (
-                    <span className="inline-flex gap-1">
+                    <span className="inline-flex flex-wrap gap-1">
                       <Badge tone={r.status === "ok" ? "ok" : r.status === "failed" ? "bad" : "muted"} title={r.error ?? undefined}>{r.status}</Badge>
                       {!!r.detail?.dropped && <Badge tone="bad" title={t("有一段更早的帖子没能读完，其中的内容可能漏采", "An earlier stretch of posts could not be read; some items may have been missed")}>{t("可能漏采", "May miss items")}</Badge>}
                       {!r.detail?.dropped && !!r.detail?.backlog && <Badge tone="warn" title={t("帖子多于一轮能读的页数，余下的在后面几轮接着读", "More posts than one run can read; the rest continues in subsequent runs")}>{t("续读 {n} 段", "Backlog {n}", { n: r.detail.backlog })}</Badge>}

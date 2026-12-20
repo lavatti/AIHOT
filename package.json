@@ -28,7 +28,10 @@
     "test:i18n": "node --test tests/i18n.test.ts tests/i18n-mutation.test.ts tests/i18n-collect.test.ts",
     "test:fast": "npm run typecheck && npm run test:i18n && npm run test:standalone",
     "test:affected": "node scripts/test-affected.mjs",
-    "test:e2e": "npx playwright test"
+    "test:e2e": "npx playwright test",
+    "upstream:triage": "node scripts/upstream-triage.mjs",
+    "i18n:sync": "node scripts/i18n-sync.mjs",
+    "verify:local": "bash scripts/verify-local.sh"
   },
   "devDependencies": {
     "@babel/parser": "7.29.9",

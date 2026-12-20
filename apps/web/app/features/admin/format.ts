@@ -52,3 +52,27 @@ export function duration(from: string | null, to: string | null): string {
 export function pct(v: number | null | undefined, digits = 1): string {
   return v === undefined || v === null || !Number.isFinite(v) ? "—" : `${(v * 100).toFixed(digits)}%`;
 }
+
+/** Resolves an audit/approval/run subject (`kind:id`) into an Admin route when one exists. */
+export function resolveSubjectUrl(subject: string | null | undefined): string | null {
+  if (!subject) return null;
+  const idx = subject.indexOf(":");
+  if (idx <= 0) return null;
+  const prefix = subject.slice(0, idx);
+  const id = subject.slice(idx + 1);
+  if (!id) return null;
+  switch (prefix) {
+    case "source": return `/admin/sources/${encodeURIComponent(id)}`;
+    case "article":
+    case "content": return `/admin/content/${encodeURIComponent(id)}`;
+    case "capability": return "/admin/models";
+    case "group":
+    case "receipt": return "/admin/runs";
+    case "feedback": return "/admin/feedback";
+    case "story": return "/admin/content";
+    case "token": return "/admin/iam/tokens";
+    case "budget":
+    case "notify_target": return "/admin/settings";
+    default: return null;
+  }
+}

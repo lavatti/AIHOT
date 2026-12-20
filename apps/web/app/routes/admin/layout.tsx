@@ -10,6 +10,7 @@ import { AdminArea } from "../../features/admin/area";
 import type { AdminMe, AdminNavCounts } from "@aihot/contracts/admin";
 import { Toaster } from "../../features/admin/toast";
 import { adminGet } from "../../lib/admin.server";
+import { Button } from "../../features/admin/ui";
 import { NavLink } from "../../lib/link";
 import { useT } from "../../lib/i18n";
 import { adminLabels } from "../../features/admin/labels";
@@ -132,7 +133,7 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
             {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">{t("开发", "Dev")}</span>}
           </div>
           <form method="post" action="/api/auth/logout">
-            <button type="submit" className="text-ink-4 hover:text-ink-2">{t("退出登录", "Sign out")}</button>
+            <Button type="submit" tone="ghost" size="sm">{t("退出登录", "Sign out")}</Button>
           </form>
           <div className="pt-1">
             <VersionStamp showUpdate />

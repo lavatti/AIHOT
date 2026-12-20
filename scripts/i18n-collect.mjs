@@ -118,5 +118,6 @@ if (process.argv.includes("--check")) {
   if (s.hardcodedCjk > base.hardcodedCjk) bad.push(`hardcodedCjk ${s.hardcodedCjk} > baseline ${base.hardcodedCjk}`);
   if (s.ruMissing > base.ruMissing) bad.push(`ruMissing ${s.ruMissing} > baseline ${base.ruMissing}`);
   if (s.dynamicCalls > base.dynamicCalls) bad.push(`dynamicCalls ${s.dynamicCalls} > baseline ${base.dynamicCalls}`);
+  if (base.fragmentCalls !== undefined && s.fragmentCalls > base.fragmentCalls) bad.push(`fragmentCalls ${s.fragmentCalls} > baseline ${base.fragmentCalls}`);
   if (bad.length) { console.error("i18n ratchet failed:\n  " + bad.join("\n  ")); process.exit(1); }
 }

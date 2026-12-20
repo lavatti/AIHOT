@@ -82,6 +82,12 @@ export function invalidateModelCache() {
   cache = null;
 }
 
+/** Reads the configured admin model override for one capability, or null when using default. */
+export async function getModelOverride(capability: string, db: Db = sql): Promise<string | null> {
+  const map = await switches(db);
+  return map[capability] ?? null;
+}
+
 /**
  * Persists or clears the admin model override for one capability in settings (`models.<capability>`).
  * Cache invalidation is process-local; other processes refresh on their 1-minute cache TTL.

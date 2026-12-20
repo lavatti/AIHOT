@@ -21,6 +21,7 @@ function QrSlot({ slot, label, src }: { slot: "wechatQr" | "feishuQr"; label: st
   const { run, pending } = useAdminAction();
   const t = useT();
   const input = useRef<HTMLInputElement>(null);
+  const [pendingImage, setPendingImage] = useState<string | null>(null);
   return (
     <div className="flex items-center gap-4">
       {src ? <img src={src} alt={label} className="size-28 rounded-card bg-white object-contain p-1.5 ring-1 ring-line" /> : <div className="flex size-28 shrink-0 items-center justify-center rounded-card bg-surface text-sm text-ink-4 ring-1 ring-line">{t("未设置", "Not set")}</div>}
@@ -43,10 +44,23 @@ function QrSlot({ slot, label, src }: { slot: "wechatQr" | "feishuQr"; label: st
               reader.onerror = reject;
               reader.readAsDataURL(file);
             });
-            await run("POST", "/api/admin/settings/contact-qr", { slot, image }, { label: `qr-${slot}`, success: t("{label}已更换，关于页 5 分钟内更新", "{label} updated; About page refreshes within 5 minutes", { label }) });
+            setPendingImage(image);
           }}
         />
         <Button className="mt-2" size="sm" busy={pending === `qr-${slot}`} onClick={() => input.current?.click()}>{t("更换图片", "Replace image")}</Button>
+        <ReasonDialog
+          open={pendingImage !== null}
+          title={`${t("更换图片", "Replace image")}: ${label}`}
+          description={t("确认更新关于页展示的联系二维码。", "Confirm updating the contact QR image shown on the About page.")}
+          confirmLabel={t("确认更换", "Confirm replace")}
+          busy={pending === `qr-${slot}`}
+          onClose={() => setPendingImage(null)}
+          onSubmit={async (reason) => {
+            if (!pendingImage) return false;
+            const r = await run("POST", "/api/admin/settings/contact-qr", { slot, image: pendingImage, reason }, { label: `qr-${slot}`, success: t("{label}已更换，关于页 5 分钟内更新", "{label} updated; About page refreshes within 5 minutes", { label }) });
+            return r !== null;
+          }}
+        />
       </div>
     </div>
   );

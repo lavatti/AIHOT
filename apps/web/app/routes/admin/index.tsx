@@ -2,12 +2,17 @@ import { SITE } from "@aihot/site";
 import type { Route } from "./+types/index";
 import type { AdminSystemOverview } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
+import { checkUpstreamUpdate } from "../../lib/update-check.server";
 import { bj } from "../../features/admin/format";
 import { AdminPage, Badge, ButtonLink, Card, DataTable, Stat } from "../../features/admin/ui";
 import { useT } from "../../lib/i18n";
 
 export async function loader({ request }: Route.LoaderArgs) {
-  return adminGet<AdminSystemOverview>(request, "/api/admin/overview");
+  const [overview, upstreamUpdate] = await Promise.all([
+    adminGet<AdminSystemOverview>(request, "/api/admin/overview"),
+    checkUpstreamUpdate().catch(() => null),
+  ]);
+  return { ...overview, upstreamUpdate };
 }
 
 export const meta: Route.MetaFunction = () => [{ title: `Overview · ${SITE.name} Admin` }];
@@ -33,7 +38,20 @@ export default function AdminOverviewPage({ loaderData }: Route.ComponentProps) 
           label={t("数据库与 MCP", "DB & Admin MCP")}
           value={d.health.dbOk ? "OK" : "ERR"}
           tone={d.health.dbOk ? "ok" : "bad"}
-          hint={`${d.health.commit.slice(0, 7)} · MCP ${d.health.adminMcpEnabled ? "ON" : "OFF"}`}
+          hint={
+            <span className="inline-flex flex-wrap items-center gap-1.5" data-testid="upstream-status">
+              <span>{`${d.health.commit.slice(0, 7)} · MCP ${d.health.adminMcpEnabled ? "ON" : "OFF"}`}</span>
+              {d.upstreamUpdate && (
+                d.upstreamUpdate.status === "latest" ? (
+                  <span>· {t("上游内核", "Upstream")}: {t("最新", "latest")} ({d.upstreamUpdate.sha})</span>
+                ) : (
+                  <a href={d.upstreamUpdate.url} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:opacity-80">
+                    · {t("上游有更新", "Upstream update")} ({d.upstreamUpdate.sha})
+                  </a>
+                )
+              )}
+            </span>
+          }
         />
         <Stat
           label={t("信源状态", "Sources")}

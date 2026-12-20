@@ -91,7 +91,7 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
             {t("请立即复制保存，关闭后无法再次查看（如需恢复必须重新签发）：", "Important: Copy and save this secret now. Once dismissed, it cannot be retrieved again and you will need to issue a new token:")}
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <code data-testid="issued-token-secret" className="select-all break-all rounded bg-surface px-3 py-1.5 font-mono text-ui-caption-lg text-ink ring-1 ring-line">
+            <code data-testid="issued-token-secret" className="select-all break-all rounded-control bg-surface px-3 py-1.5 font-mono text-ui-caption-lg text-ink ring-1 ring-line">
               {issuedSecret}
             </code>
             <Button size="sm" tone={copyStatus === "copied" ? "primary" : "secondary"} onClick={handleCopySecret}>
@@ -130,8 +130,9 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
                   <button
                     key={s}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => toggleScope(s)}
-                    className={`rounded-full px-2.5 py-1 font-mono text-ui-caption transition ${active ? "bg-accent text-accent-contrast" : "bg-bg-sunk text-ink-3 ring-1 ring-line hover:text-ink"}`}
+                    className={`rounded-full px-2.5 py-1 font-mono text-ui-caption transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${active ? "bg-accent text-accent-contrast" : "bg-bg-sunk text-ink-3 ring-1 ring-line hover:text-ink"}`}
                   >
                     {s}
                   </button>
@@ -237,8 +238,9 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
               <button
                 key={s}
                 type="button"
+                aria-pressed={active}
                 onClick={() => toggleEditScope(s)}
-                className={`rounded-full px-2.5 py-1 font-mono text-ui-caption transition ${active ? "bg-accent text-white" : "bg-bg-sunk text-ink-3 ring-1 ring-line hover:text-ink"}`}
+                className={`rounded-full px-2.5 py-1 font-mono text-ui-caption transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${active ? "bg-accent text-accent-contrast" : "bg-bg-sunk text-ink-3 ring-1 ring-line hover:text-ink"}`}
               >
                 {s}
               </button>

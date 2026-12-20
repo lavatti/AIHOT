@@ -125,10 +125,11 @@ function FeedbackCard({ f }: { f: AdminFeedbackRow }) {
 
 export default function FeedbackAdmin({ loaderData }: Route.ComponentProps) {
   const t = useT();
+  const { run, pending } = useAdminAction();
   const { FEEDBACK_KIND, FEEDBACK_STATUS } = adminLabels(t);
   const { rows, counts, kinds, ideas, bans, page } = loaderData;
   const [sp] = useSearchParams();
-  const { run } = useAdminAction();
+  const [unbanTarget, setUnbanTarget] = useState<string | null>(null);
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   return (
     <AdminPage title={t("反馈", "Feedback")} subtitle={ADMIN?.feedbackNote}>
@@ -168,12 +169,25 @@ export default function FeedbackAdmin({ loaderData }: Route.ComponentProps) {
                   {b.source_hash.startsWith("email:") ? t("邮箱", "Email") : t("来源", "Source")} · <span className="break-all font-mono text-ui-caption text-ink-3">{b.source_hash}</span> · {b.reason} · {b.created_by} · {bj(b.created_at, true)}
                   {b.expires_at && <span> · {t("{time} 自动解除", "Auto-expires {time}", { time: bj(b.expires_at, true) })}</span>}
                 </span>
-                <Button size="sm" tone="ghost" onClick={() => run("DELETE", `/api/admin/feedback-bans/${encodeURIComponent(b.source_hash)}`, undefined, { label: `unban-${b.source_hash}`, success: t("已解除封禁", "Unbanned") })}>
+                <Button size="sm" tone="ghost" busy={pending === `unban-${b.source_hash}`} onClick={() => setUnbanTarget(b.source_hash)}>
                   {t("解除", "Unban")}
                 </Button>
               </li>
             ))}
           </ul>
+          <ReasonDialog
+            open={unbanTarget !== null}
+            title={t("解除反馈封禁", "Lift feedback ban")}
+            description={unbanTarget ? <span className="break-all font-mono text-ui-caption">{unbanTarget}</span> : undefined}
+            confirmLabel={t("解除", "Unban")}
+            busy={unbanTarget !== null && pending === `unban-${unbanTarget}`}
+            onClose={() => setUnbanTarget(null)}
+            onSubmit={async (reason) => {
+              if (!unbanTarget) return false;
+              const r = await run("DELETE", `/api/admin/feedback-bans/${encodeURIComponent(unbanTarget)}`, { reason }, { label: `unban-${unbanTarget}`, success: t("已解除封禁", "Unbanned") });
+              return r !== null;
+            }}
+          />
         </Card>
       )}
     </AdminPage>

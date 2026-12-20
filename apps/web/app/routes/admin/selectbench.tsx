@@ -1,12 +1,12 @@
 import { SITE } from "@aihot/site";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useT } from "../../lib/i18n";
 import type { Route } from "./+types/selectbench";
 import type { AdminSelectBenchRuns } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
 import { bj, num, pct } from "../../features/admin/format";
-import { AdminPage, Badge, Button, Card, Empty } from "../../features/admin/ui";
+import { AdminPage, Badge, Button, Card, Empty, ReasonDialog } from "../../features/admin/ui";
 import { toast } from "../../features/admin/toast";
 import { Link } from "../../lib/link";
 
@@ -21,6 +21,7 @@ export default function SelectBench({ loaderData }: Route.ComponentProps) {
   const t = useT();
   const { run, pending } = useAdminAction();
   const file = useRef<HTMLInputElement>(null);
+  const [pendingImport, setPendingImport] = useState<{ label: string; report: unknown } | null>(null);
   return (
     <AdminPage
       title="SelectBench"
@@ -38,13 +39,26 @@ export default function SelectBench({ loaderData }: Route.ComponentProps) {
               if (!f) return;
               try {
                 const report = JSON.parse(await f.text());
-                await run("POST", "/api/admin/selectbench/import", { label: f.name.replace(/\.json$/, ""), report }, { label: "import", success: t("已导入", "Imported") });
+                setPendingImport({ label: f.name.replace(/\.json$/, ""), report });
               } catch {
                 toast(t("文件不是合法的报告 JSON", "File is not a valid report JSON"), "error");
               }
             }}
           />
           <Button busy={pending === "import"} onClick={() => file.current?.click()}>{t("导入报告", "Import report")}</Button>
+          <ReasonDialog
+            open={pendingImport !== null}
+            title={t("导入 SelectBench 报告", "Import SelectBench report")}
+            description={pendingImport ? <span className="font-mono text-ui-caption">{pendingImport.label}</span> : undefined}
+            confirmLabel={t("导入", "Import")}
+            busy={pending === "import"}
+            onClose={() => setPendingImport(null)}
+            onSubmit={async (reason) => {
+              if (!pendingImport) return false;
+              const r = await run("POST", "/api/admin/selectbench/import", { ...pendingImport, reason }, { label: "import", success: t("已导入", "Imported") });
+              return r !== null;
+            }}
+          />
         </>
       }
     >

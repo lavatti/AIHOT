@@ -122,7 +122,11 @@ export default function ContentItem({ loaderData }: Route.ComponentProps) {
                   <li key={i} className="flex gap-2">
                     <span className="num text-ink-4">{bj(d.discovered_at, true)}</span>
                     <span>{d.via}</span>
-                    {d.source_id !== a.source_id && <span className="text-ink-3">{t("经 {id}", "via {id}", { id: d.source_id })}</span>}
+                    {d.source_id !== a.source_id && (
+                      <Link className="text-accent hover:underline" to={`/admin/sources/${encodeURIComponent(d.source_id)}`}>
+                        {t("经 {id}", "via {id}", { id: d.source_id })}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

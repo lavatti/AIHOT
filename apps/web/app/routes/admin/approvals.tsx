@@ -4,7 +4,7 @@ import type { Route } from "./+types/approvals";
 import type { AdminApproval, ApprovalDiffEntry } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
-import { bj } from "../../features/admin/format";
+import { bj, resolveSubjectUrl } from "../../features/admin/format";
 import { AdminPage, Badge, Button, Card, Empty, Json, ReasonDialog, Time } from "../../features/admin/ui";
 import { useT } from "../../lib/i18n";
 import { Link } from "../../lib/link";
@@ -14,24 +14,6 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export const meta: Route.MetaFunction = () => [{ title: `Approvals · ${SITE.name} Admin` }];
-
-function resolveSubjectUrl(subject: string): string | null {
-  const idx = subject.indexOf(":");
-  if (idx <= 0) return null;
-  const prefix = subject.slice(0, idx);
-  const id = subject.slice(idx + 1);
-  if (!id) return null;
-  switch (prefix) {
-    case "source": return `/admin/sources/${encodeURIComponent(id)}`;
-    case "article": return `/admin/content/${encodeURIComponent(id)}`;
-    case "capability": return "/admin/models";
-    case "group":
-    case "receipt": return "/admin/runs";
-    case "feedback": return "/admin/feedback";
-    case "story": return "/admin/content";
-    default: return null;
-  }
-}
 
 interface FieldChange {
   field: string;
@@ -179,9 +161,9 @@ function ApprovalCard({
                   <div key={`${c.field}-${idx}`} className="flex flex-wrap items-baseline gap-1.5">
                     <dt className="font-mono font-medium text-ink">{c.field}:</dt>
                     <dd className="flex flex-wrap items-center gap-1.5">
-                      <span className="break-all rounded bg-hot-soft px-1.5 py-0.5 font-mono text-hot line-through">{formatScalar(c.before)}</span>
+                      <span className="break-all rounded-mark bg-hot-soft px-1.5 py-0.5 font-mono text-hot line-through">{formatScalar(c.before)}</span>
                       <span className="text-ink-4">→</span>
-                      <span className="break-all rounded bg-ok/10 px-1.5 py-0.5 font-mono text-ok">{formatScalar(c.after)}</span>
+                      <span className="break-all rounded-mark bg-ok/10 px-1.5 py-0.5 font-mono text-ok">{formatScalar(c.after)}</span>
                     </dd>
                   </div>
                 ))}

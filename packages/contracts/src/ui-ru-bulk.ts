@@ -510,4 +510,12 @@ export const RU_UI_BULK: Readonly<Record<string, string>> = {
   "Reject Change": "Отклонить изменение",
   "Pending Human": "Ожидает проверки",
   "used": "использовано",
+  "Lift feedback ban": "Снять блокировку отзывов",
+  "Upstream": "Апстрим",
+  "latest": "актуально",
+  "Upstream update": "Обновление апстрима",
+  "Import SelectBench report": "Импортировать отчёт SelectBench",
+  "Import": "Импортировать",
+  "Confirm updating the contact QR image shown on the About page.": "Подтвердите обновление контактного QR-кода, отображаемого на странице «О проекте».",
+  "Confirm replace": "Подтвердить замену",
 };

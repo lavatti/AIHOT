@@ -29,7 +29,7 @@ export function Card({ title, right, children, className = "", pad = true, scrol
   return (
     <section className={`min-w-0 rounded-panel bg-surface ring-1 ring-line ${scrollable ? "flex max-h-120 min-h-0 flex-col" : ""} ${className}`}>
       {(title || right) && (
-        <div className={`flex items-center justify-between gap-3 border-b border-line px-4 py-3 ${scrollable ? "shrink-0" : ""}`}>
+        <div className={`flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 ${scrollable ? "shrink-0" : ""}`}>
           <h2 className="text-ui-body-sm font-semibold text-ink">{title}</h2>
           {right && <div className="flex items-center gap-2 text-ui-caption-lg text-ink-3">{right}</div>}
         </div>

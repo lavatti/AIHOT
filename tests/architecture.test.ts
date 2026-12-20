@@ -115,7 +115,7 @@ test("backend directories keep decoupled boundaries and shutdownSignal has one s
 
 // Public routes read through the public read faces; the rest are the reader's own writes (feedback) and
 // the image proxy. Admin and ingest routes may call any backend use case.
-const PRIVATE_ROUTES = new Set(["admin.ts", "admin-auth.ts", "ingest.ts"]);
+const PRIVATE_ROUTES = new Set(["admin.ts", "admin-auth.ts", "admin-mcp.ts", "admin-mcp-prompts.ts", "ingest.ts"]);
 const PUBLIC_READS = [
   /^publication\//, /^site\//, /^lib\//, /^config\.ts$/, /^operations\/feedback\.ts$/, /^media\//, /^jobs\/queue\.ts$/, /^modules\.ts$/,
 ];

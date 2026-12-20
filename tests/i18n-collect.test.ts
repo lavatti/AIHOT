@@ -40,4 +40,15 @@ test("RU_SOURCES has zero conflicting duplicate keys and RU_ALL covers every cat
     .filter((p: any) => /\p{L}/u.test(p.en) && !/[[\]@]|^\/|^[a-z]{2}-[A-Z]{2}$/.test(p.en) && !Object.hasOwn(RU_ALL, p.en))
     .map((p: any) => p.en);
   assert.deepEqual(missingFromRuntime, [], "Catalog keys missing from RU_ALL");
+
+  const ph = (s: string) => [...s.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map((m) => m[1]).sort();
+  const placeholderMismatch: string[] = [];
+  for (const [en, ru] of Object.entries(RU_ALL)) {
+    const expected = ph(en);
+    const actual = ph(ru);
+    if (JSON.stringify(expected) !== JSON.stringify(actual)) {
+      placeholderMismatch.push(`${en}: expected {${expected.join(",")}}, got {${actual.join(",")}} in "${ru}"`);
+    }
+  }
+  assert.deepEqual(placeholderMismatch, [], "Placeholder mismatch in RU_ALL:\n" + placeholderMismatch.join("\n"));
 });
