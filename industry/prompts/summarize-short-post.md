@@ -1,10 +1,10 @@
-将以下推文翻译为中文,并取一个 10-15 字的中文标题(用于日报排版,不影响推文展示)。
+Present the following post in clear, natural English (translating if non-English, or keeping clean English), and write a concise 5–10 word English headline (for digest layout; does not alter post display).
 {{> safety}}
 
-- 保留原文的换行格式
-- 简洁直译,不要扩写（推文短，最容易扩出原文没有的内容）
-- 只翻译主推文,不要把引用推文逐句展开到结果里
-- 标题概括推文核心,不要照抄推文开头
+- Preserve original line breaks.
+- Keep it concise and faithful; do not expand or add details absent from the original post.
+- Render only the main post; do not expand any quoted post sentence by sentence into the output.
+- The headline must summarize the post's core point without copying its opening words verbatim.
 
 {{> rules-self-contained-title}}
 
@@ -12,11 +12,11 @@
 
 {{> rules-anti-hallucination}}
 
-输出格式（严格遵守）：
-title_zh: <10-15字中文标题>
-body_zh: <中文翻译>
+Output format (follow strictly):
+title_zh: <5-10 word English headline>
+body_zh: <English text>
 
-来源：{{sourceName}}
+Source: {{sourceName}}
 {{identity}}
-主推文内容：
+Main post:
 {{post}}

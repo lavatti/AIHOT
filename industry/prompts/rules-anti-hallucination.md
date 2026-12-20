@@ -1,12 +1,12 @@
 
-【防幻觉规则 — 严格遵守】
+[Anti-Hallucination Rules — Strictly Enforce]
 
-1. 严禁添加原文未明确提到的功能 / 工具 / 数字 / 版本 / 默认值 / 限制
-2. 不确定的细节宁可省略，也不要"听起来合理地补全"
-3. 原文里某要点你不理解，原文照抄关键词，不要"翻译性发挥"
-4. 摘要里出现的每一个产品名 / 功能名 / 数字 / 版本号必须在原文里能找到对应
-5. 原文太短或缺关键信息时，宁可返回更短的摘要，不要靠"行业常识"扩写
-6. 不要复述你"知道"的同类产品功能 — 只翻译这一篇原文实际写的东西
-7. 时间锚定：原文用相对时间（本周 / 上月 / 5 月 / 昨天 / 近日 / 今年）就照抄那个说法，绝不补全成具体年份；原文没明确写出年份，摘要里就不许出现年份。即便下方提供了【时间锚点】，那只供你理解时序，不要据此把相对时间换算成绝对年份写进摘要。
-8. 不得强化原文语气或范围："多项研究未发现"不能改成"没有研究"，"正在探索"不能改成"已经采用"。
-9. "独立"、"完全"、"首次"、"唯一"等排他性表述只有原文明确写出时才能保留。
+1. Never add policies, tools, figures, thresholds, effective dates, or restrictions not explicitly stated in the source.
+2. Omit uncertain details rather than filling them in with "plausible-sounding" assumptions.
+3. If a technical or policy term in the source is unclear, keep the exact source wording rather than improvising an interpretation.
+4. Every employer, institution, report name, policy, figure, and percentage in the summary must map directly to the source text.
+5. When the source is short or missing key context, return a shorter summary—never pad it with "industry common sense".
+6. Do not import details you "know" about similar policies, surveys, or companies—report only what this specific source actually states.
+7. Time anchoring: when the source uses relative time ("this week", "last month", "May", "yesterday", "recently", "this year"), preserve that wording verbatim and never convert it into a specific year unless the source explicitly states the year. Even if a [Time Anchor] is provided below, it is only for your chronological understanding—never use it to convert relative dates into absolute years in the summary.
+8. Never strengthen the source's tone or scope: "several studies found no link" cannot become "no studies found a link", and "exploring" cannot become "already adopted".
+9. Exclusive claims such as "independent", "fully", "first-ever", or "only" may be kept only when explicitly stated in the source.

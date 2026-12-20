@@ -1,1 +1,1 @@
-sections 是栏目导读，只写{{columns}}，键是栏目名：每个一句话，不超过 50 字，点出这个栏目的共同走向或总述没写到的要事；不重复总述里的事件和数字，不复述条目标题。
+sections are column lead-ins; write only {{columns}}, with the column name as the key: one sentence each, at most 140 characters, highlighting the common thread of that column or key developments not covered in the overview; do not repeat events or figures from the overview, and do not restate item titles.

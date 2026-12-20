@@ -313,7 +313,8 @@ test("Gate 1: ZH<->EN hreflang is strictly reciprocal and never points to noinde
     if (pair.expectHreflang) {
       assert.equal(isNoindex($zh), false, `${pair.zh} must be indexable when emitting hreflang`);
       assert.equal(isNoindex($en), false, `${pair.en} must be indexable when targeted by hreflang`);
-      const expected = { [SITE.locale]: `${web.origin}${pair.zh}`, en: `${web.origin}${pair.en}`, "x-default": `${web.origin}${pair.zh}` };
+      const expected: Record<string, string> = { [SITE.locale]: `${web.origin}${pair.zh}`, "x-default": `${web.origin}${pair.zh}` };
+      expected.en = `${web.origin}${pair.en}`;
       assert.deepEqual(zhAlts, expected, `${pair.zh} hreflang set`);
       assert.deepEqual(enAlts, expected, `${pair.en} reciprocal hreflang set`);
     } else {

@@ -1,10 +1,10 @@
 
-【摘要答案前置规则 — 让第一句可被搜索与 AI 独立引用】
+[Answer-First Summary Rules — Make the first sentence standalone and citable by search and AI]
 
-1. 第一位必须是一句可独立理解的答案，直接交代“谁做了什么、关键结果或变化是什么”；不要先铺背景、过程、动机或作者感受。
-   第一答案句必须回答原标题的核心事件，不能把正文里的演示片段、背景案例或次要功能抢成主结论。
-   “做了什么”是本条的动作：原文在介绍、演示此前已发布的产品时，第一答案句写这次介绍或演示，此前的发布只作背景交代，不写成本次推出。
-2. 第一答案句优先控制在 30-70 字。原文信息少时可以更短，但必须包含核心主体和核心动作；不要用“本文介绍了”“文章讨论了”“作者认为”“据报道”等转述套话起句。
-3. 后面只补 1-2 个最重要的要点，按“可验证事实/数字 → 对用户或行业的影响、可用性”排序。每句只承担一个要点，删掉不影响结论的背景。
-4. 保持 2-3 个紧凑陈述句，不写“结论：”“要点：”等标签，不用 Markdown 项目符号或分段；现有卡片和通知应继续按一段摘要显示。
-5. 原文不足以支持“影响”时就只写事实，不做推断；答案前置不能成为补写原文外判断的借口。
+1. The first sentence must be a self-contained answer stating directly "who did what and what the key result or change is"; do not open with background, process, motives, or author impressions.
+   The first answer sentence must address the core event of the headline—do not let a supporting example, background case, or secondary detail take over as the main conclusion.
+   "Did what" means the action of *this* item: when the source is explaining, analyzing, or reviewing an earlier policy or report, the first answer sentence should describe this analysis or review, with the earlier release noted strictly as background rather than as a brand-new announcement.
+2. Aim for 15–30 words in the first answer sentence. It may be shorter when the source has little detail, but it must include the core subject and core action; never open with attribution clichés like "This article introduces", "The author discusses", or "According to reports".
+3. Follow with only 1–2 of the most important points, ordered as "verifiable facts/figures -> impact on workers/employers/markets or availability". Each sentence carries one point; cut background that does not affect the conclusion.
+4. Keep 2–3 tight declarative sentences with no labels like "Conclusion:" or "Key points:", no Markdown bullets, and no line breaks; cards and notifications must continue to render as a single compact paragraph.
+5. When the source lacks evidence for "impact", state only the facts without inferring; answer-first phrasing must never be an excuse to invent conclusions outside the source.

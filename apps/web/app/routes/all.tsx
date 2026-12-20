@@ -2,7 +2,9 @@ import { useEffect } from "react";
 import { redirect, useLoaderData, useNavigation, useSearchParams } from "react-router";
 import type { Route } from "./+types/all";
 import type { PoolResponse } from "@aihot/contracts/site";
-import { displayTagIn } from "@aihot/contracts/taxonomy";
+import { displayTagUi } from "@aihot/contracts/taxonomy";
+import { RU_TAXONOMY } from "@aihot/contracts/locales/ru-taxonomy";
+import { useUiLocale } from "../lib/ui-locale";
 import { SEO_TITLES, SITE, subjectAfter } from "@aihot/site";
 import { ENGLISH } from "@aihot/contracts/english";
 import { beijingTime } from "@aihot/contracts/time";
@@ -89,7 +91,7 @@ export default function AllPage() {
   // A new search from here keeps the list's filter and, for a search, the chosen order (as the phone search does).
   const keep = { channel, category, tab: f.q && params.get("tab") === "relevance" ? "relevance" : null };
   const searchTabHref = (tab: "time" | "relevance") => feedListPath("/all", params, { tab: tab === "relevance" ? tab : null });
-  const shownTag = f.tag ? displayTagIn(f.tag, locale) : null;
+  const shownTag = f.tag ? displayTagUi(f.tag, useUiLocale(), RU_TAXONOMY) : null;
   const filtered = f.channel !== "all" || !!f.category || !!f.tag;
   const clearFilters = feedListPath("/all", params, { category: null, channel: null, tag: null });
   const title = f.q ? t(`搜索“${f.q}”`, `Search: “${f.q}”`) : f.tag ? (shownTag ? `#${shownTag}` : t("标签筛选", "Tag filter")) : null;

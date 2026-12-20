@@ -6,7 +6,8 @@ import { memo } from "react";
 import { shortAddresses } from "@aihot/contracts/addresses";
 import { IntentLink } from "../../components/ui/IntentLink";
 import type { GroupInfo, GroupReport, FeedItemSummary, TimelineFilters } from "@aihot/contracts/site";
-import { categoryLabel, displayTagIn } from "@aihot/contracts/taxonomy";
+import { categoryLabelUi, displayTagUi } from "@aihot/contracts/taxonomy";
+import { RU_TAXONOMY } from "@aihot/contracts/locales/ru-taxonomy";
 import { ITEM_COPY } from "@aihot/site";
 import { ENGLISH } from "@aihot/contracts/english";
 import { SameEventBadge, SelectedBadge } from "../../components/ui/Badge";
@@ -17,7 +18,8 @@ import { GroupButton, GroupSources, showsSources } from "./ReadingGroup";
 import { QuotedLine } from "../item/QuotedPost";
 import { rememberPreview } from "../item/preview";
 import { Link } from "../../lib/link";
-import { useLocale, useT } from "../../lib/i18n";
+import { useT } from "../../lib/i18n";
+import { useUiLocale } from "../../lib/ui-locale";
 
 export interface FeedItemProps {
   item: FeedItemSummary;
@@ -39,7 +41,7 @@ export interface FeedItemProps {
 
 export const FeedItem = memo(function FeedItem({ item, group, developments, filters, read = false, onOpen, showTags = false, tagTopics, currentTopicSlug, at }: FeedItemProps) {
   const t = useT();
-  const locale = useLocale();
+  const uiLocale = useUiLocale();
   const isX = item.channel === "x" && !!item.x;
   const open = () => {
     rememberPreview(item);
@@ -50,7 +52,7 @@ export const FeedItem = memo(function FeedItem({ item, group, developments, filt
     ? item.tags
         .flatMap((tag) => {
           if (currentTopicSlug && tagTopics?.[tag] === currentTopicSlug) return [];
-          const label = displayTagIn(tag, locale);
+          const label = displayTagUi(tag, uiLocale, RU_TAXONOMY);
           if (!label) return [];
           const slug = tagTopics?.[tag];
           return [{ tag, label, to: slug ? `/topics/${slug}` : `/all?tag=${encodeURIComponent(tag)}`, nofollow: !slug }];
@@ -110,7 +112,7 @@ export const FeedItem = memo(function FeedItem({ item, group, developments, filt
         <div className="relative z-10 mt-2 hidden flex-wrap gap-x-2.5 gap-y-1 text-ui-caption text-ink-4 lg:flex">
           {showTags && item.category && (
             <Link to={`/all?category=${item.category}`} rel="nofollow" className="hover:text-accent">
-              {categoryLabel(item.category, locale)}
+              {categoryLabelUi(item.category, uiLocale, RU_TAXONOMY)}
             </Link>
           )}
           {tags.map(({ tag, label, to, nofollow }) => (

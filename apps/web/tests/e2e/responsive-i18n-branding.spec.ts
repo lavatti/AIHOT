@@ -1,12 +1,33 @@
 import { test, expect } from "@playwright/test";
-import { fakeApi, startWebServer, type WebServer } from "../web-server.ts";
+import { FIXTURE_AT, feedItem, fakeApi, startWebServer, type WebServer } from "../web-server.ts";
 
 let web: WebServer;
 
 test.beforeAll(async () => {
   const api = fakeApi((url, res, req) => {
     if (url.pathname === "/api/site/timeline" || url.pathname === "/api/site/en/timeline") {
-      return { cards: [], nextCursor: null, dayCounts: {}, hot: [], filters: { category: null, channel: null, tag: null } };
+      return {
+        cards: [
+          {
+            key: "art-labour-1",
+            anchorAt: FIXTURE_AT,
+            item: feedItem({
+              id: "art-labour-1",
+              title: "Global hiring slowdown in Q4",
+              summary: "Employers slowed white-collar hiring across North America and Europe.",
+              reason: "Signals broader labour market cooling.",
+              category: "ai-models",
+              tags: ["Hiring & Layoffs"],
+              source: { name: "HR Dive" },
+            }),
+            group: null,
+          },
+        ],
+        nextCursor: null,
+        dayCounts: {},
+        hot: [],
+        filters: { category: null, channel: null, tag: null },
+      };
     }
     if (url.pathname === "/api/site/changelog") {
       return {
@@ -21,7 +42,25 @@ test.beforeAll(async () => {
       return { groups: [{ key: "company", name: "Institutions", blurb: "Institutions" }], topics: [{ slug: "ilo", name: "ILO", group: "company", definition: "ILO", count: 0, recent: [] }] };
     }
     if (url.pathname === "/api/site/pool") {
-      return { cards: [], page: 1, hasMore: false, total: 0, counts: { all: 0, selected: 0, reading: 0, digest: 0 } };
+      return {
+        items: [
+          feedItem({
+            id: "art-pool-1",
+            title: "Global hiring slowdown in Q4",
+            summary: "Employers slowed white-collar hiring across North America and Europe.",
+            reason: "Signals broader labour market cooling.",
+            category: "ai-models",
+            tags: ["Hiring & Layoffs"],
+            source: { name: "HR Dive" },
+          }),
+        ],
+        page: 1,
+        hasMore: false,
+        total: 1,
+        counts: { all: 1, selected: 1, reading: 0, digest: 0 },
+        filters: { category: null, channel: null, tag: null, q: null, tab: "time" },
+        freshness: FIXTURE_AT,
+      };
     }
     if (url.pathname === "/api/site/stats") {
       return { sources: 11, articles: 0, selected: 0, stories: 0, updatedAt: "2026-10-01T08:00:00.000Z" };
@@ -246,18 +285,31 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
     expect(check.title, `Chinese browser <title> on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
   }
 
-  // All public pages have no Chinese leaks, "(in Chinese)" leftovers, or Chinese <title>
-  for (const publicPath of ["/", "/hot", "/all", "/about", "/agent", "/topics", "/daily", "/weekly", "/monthly", "/more", "/feedback", "/privacy", "/terms", "/changelog"]) {
-    await page.goto(`${web.origin}${publicPath}`, { waitUntil: "networkidle" });
-    const check = await page.evaluate(() => ({
-      text: document.body.innerText.replace(/中文/g, ""),
-      title: document.title,
-      overflow: document.documentElement.scrollWidth > window.innerWidth,
-    }));
-    expect(check.overflow, `Horizontal overflow on ${publicPath}`).toBe(false);
-    expect(check.text, `Unexpected 404 on ${publicPath}`).not.toMatch(/Not found|404/i);
-    expect(check.text, `Leaked Chinese on ${publicPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
-    expect(check.title, `Chinese browser <title> on ${publicPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
-    expect(check.text, `Leftover '(in Chinese)' on ${publicPath}`).not.toMatch(/in Chinese/i);
+  // All public pages have no Chinese leaks, "(in Chinese)" leftovers, or Chinese <title> under EN & RU
+  for (const uiLocale of ["en", "ru"] as const) {
+    await page.evaluate((loc) => localStorage.setItem("aihot-ui-locale", loc), uiLocale);
+    await page.goto(`${web.origin}/all`, { waitUntil: "networkidle" });
+    const allText = await page.evaluate(() => document.body.innerText);
+    if (uiLocale === "en") {
+      expect(allText).toContain("Hiring");
+      expect(allText).toContain("#Hiring & Layoffs");
+      expect(allText).not.toContain("模型");
+    } else {
+      expect(allText).toContain("Найм");
+      expect(allText).toContain("#Найм и сокращения");
+    }
+    for (const publicPath of ["/", "/hot", "/all", "/about", "/agent", "/topics", "/daily", "/weekly", "/monthly", "/more", "/feedback", "/privacy", "/terms", "/changelog"]) {
+      await page.goto(`${web.origin}${publicPath}`, { waitUntil: "networkidle" });
+      const check = await page.evaluate(() => ({
+        text: document.body.innerText.replace(/中文/g, ""),
+        title: document.title,
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+      }));
+      expect(check.overflow, `Horizontal overflow on ${publicPath} (${uiLocale})`).toBe(false);
+      expect(check.text, `Unexpected 404 on ${publicPath} (${uiLocale})`).not.toMatch(/Not found|404/i);
+      expect(check.text, `Leaked Chinese on ${publicPath} (${uiLocale})`).not.toMatch(/[\u4e00-\u9fff]/);
+      expect(check.title, `Chinese browser <title> on ${publicPath} (${uiLocale})`).not.toMatch(/[\u4e00-\u9fff]/);
+      expect(check.text, `Leftover '(in Chinese)' on ${publicPath} (${uiLocale})`).not.toMatch(/in Chinese/i);
+    }
   }
 });

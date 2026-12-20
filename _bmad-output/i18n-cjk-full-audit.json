@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-20T02:02:12.369Z",
+  "generatedAt": "2026-12-20T05:00:30.184Z",
   "totalFilesScanned": 205,
-  "filesWithCjkCount": 104,
-  "totalCjkLines": 1626,
+  "filesWithCjkCount": 100,
+  "totalCjkLines": 1519,
   "byCategory": {
     "t-call": 1418,
-    "site-config": 3,
-    "industry-pack": 106,
+    "site-config": 2,
+    "industry-pack": 0,
     "admin-hardcoded": 6,
     "public-hardcoded": 75,
     "contracts": 18
@@ -1490,13 +1490,13 @@
     },
     {
       "file": "apps/web/app/features/feed/FeedItem.tsx",
-      "line": 94,
+      "line": 96,
       "category": "t-call",
       "snippet": "</p> : <IntentLink viewTransition to={`/items/${item.id}`} onClick={open} aria-label={t(`查看 ${item.x!.authorName} 的帖子`, `View ${item.x!.auth"
     },
     {
       "file": "apps/web/app/features/feed/FeedItem.tsx",
-      "line": 126,
+      "line": 128,
       "category": "t-call",
       "snippet": "{t(\"同一件事，精选收录的是\", \"Same story in Top Picks: \")}"
     },
@@ -1556,55 +1556,55 @@
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 158,
+      "line": 157,
       "category": "t-call",
       "snippet": "<Link to={clearFilter} rel={clearFilter.includes(\"?\") ? \"nofollow\" : undefined} aria-label={t(`取消筛选：${label}`, `Clear filter: ${label}`)} cl"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 159,
+      "line": 158,
       "category": "t-call",
       "snippet": "{t(<>只看{label}</>, <>{label} only</>)}"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 164,
+      "line": 163,
       "category": "t-call",
       "snippet": "<Link to={clearTag} rel={clearTag.includes(\"?\") ? \"nofollow\" : undefined} aria-label={shownTag ? t(`取消标签：${shownTag}`, `Clear tag: ${shownTa"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 165,
+      "line": 164,
       "category": "t-call",
       "snippet": "<span className=\"truncate\">{shownTag ? `#${shownTag}` : t(\"标签筛选\", \"Tag filter\")}</span>"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 180,
+      "line": 179,
       "category": "t-call",
       "snippet": "<Link to={to} rel={to.includes(\"?\") ? \"nofollow\" : undefined} aria-label={shown ? t(`取消标签：${shown}`, `Clear tag: ${shown}`) : t(\"取消标签筛选\", \"C"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 190,
+      "line": 189,
       "category": "t-call",
       "snippet": "<BarButton label={t(\"搜索\", \"Search\")} onClick={(event) => openSearch(\"\", event.currentTarget)}>"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 239,
+      "line": 238,
       "category": "t-call",
       "snippet": "{t(\"搜索标题和摘要\", \"Search titles and summaries\")}"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 248,
+      "line": 247,
       "category": "t-call",
       "snippet": "placeholder={t(\"搜索标题、摘要…\", \"Search titles, summaries…\")}"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
-      "line": 258,
+      "line": 257,
       "category": "t-call",
       "snippet": "aria-label={t(\"清空\", \"Clear\")}"
     },
@@ -7052,85 +7052,85 @@
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 25,
+      "line": 27,
       "category": "t-call",
       "snippet": "export const handle: Screen = { tab: \"featured\", name: L(\"全部\", \"All\") };"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 29,
+      "line": 31,
       "category": "t-call",
       "snippet": "const ALL_TITLE = L(subjectAfter(\"全部\", \"动态\"), `All ${SITE.subject} News`);"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 57,
+      "line": 59,
       "category": "t-call",
       "snippet": "const title = `${q ? t(`搜索：${q}`, `Search: ${q}`) : filtered ? t(ALL_TITLE) : t(SEO_TITLES.all, ENGLISH?.seoTitles.all ?? SEO_TITLES.all)}${"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 65,
+      "line": 67,
       "category": "public-hardcoded",
       "snippet": "`${SITE.name} 收录的${subjectAfter(\"全部\", \"相关动态\")}，可按频道、类别与标签筛选，支持中英文搜索。`,"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 74,
+      "line": 76,
       "category": "t-call",
       "snippet": "const ALL_BACK = L(\"全部\", \"All\");"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 95,
+      "line": 97,
       "category": "t-call",
       "snippet": "const title = f.q ? t(`搜索“${f.q}”`, `Search: “${f.q}”`) : f.tag ? (shownTag ? `#${shownTag}` : t(\"标签筛选\", \"Tag filter\")) : null;"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 141,
+      "line": 143,
       "category": "t-call",
       "snippet": "label={t(\"搜索排序\", \"Sort results\")}"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 145,
+      "line": 147,
       "category": "t-call",
       "snippet": "label: tab === \"time\" ? t(\"按时间（搜标题和摘要）\", \"Newest (titles and summaries)\") : t(\"按相关度（含正文）\", \"Most relevant (with full text)\"),"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 151,
+      "line": 153,
       "category": "public-hardcoded",
       "snippet": "<>找到 <span className=\"num\">{found}</span> 条 · 更新于 <span className=\"num\">{updated}</span></>,"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 162,
+      "line": 164,
       "category": "t-call",
       "snippet": "title={t(\"没有找到相关内容\", \"Nothing found\")}"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 168,
+      "line": 170,
       "category": "t-call",
       "snippet": "{t(\"试试“按相关度”，连正文一起搜\", \"Try “Most relevant” to search the full text too\")}"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 174,
+      "line": 176,
       "category": "t-call",
       "snippet": "{t(\"去掉筛选\", \"Clear filters\")}"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 181,
+      "line": 183,
       "category": "t-call",
       "snippet": "{f.q ? t(\"换个说法，或者去掉筛选再试。\", \"Try different keywords, or clear the filters.\") : t(\"这个筛选下暂时没有内容。\", \"Nothing here with these filters yet.\")}"
     },
     {
       "file": "apps/web/app/routes/all.tsx",
-      "line": 189,
+      "line": 191,
       "category": "t-call",
       "snippet": "{data.page >= 50 && <p className=\"mt-4 text-center text-ui-caption text-ink-4\">{t(\"最多提供 50 页，更早的内容请使用搜索或主题页。\", \"Only the first 50 pages are "
     },
@@ -7538,19 +7538,19 @@
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 16,
+      "line": 18,
       "category": "t-call",
       "snippet": "export const handle: Screen = { tab: \"featured\", name: L(\"精选\", \"Top Picks\") };"
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 38,
+      "line": 40,
       "category": "t-call",
       "snippet": "const jsonLd = path === \"/\" ? [...siteLd(locale), itemListLd(\"/\", t(\"精选\", \"Top Picks\"), titles, locale)] : undefined;"
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 64,
+      "line": 65,
       "category": "t-call",
       "snippet": "{shownTag ? `#${shownTag}` : t(\"精选\", \"Top Picks\")}"
     },
@@ -9007,12 +9007,6 @@
       "snippet": "<span className=\"num\">{visible.length}</span> 个主题，挑关心的方向看最新动态。"
     },
     {
-      "file": "site/changelog.json",
-      "line": 7,
-      "category": "site-config",
-      "snippet": "\"kind\": \"公告\","
-    },
-    {
       "file": "site/public/openapi-v1.json",
       "line": 3197,
       "category": "site-config",
@@ -9023,642 +9017,6 @@
       "line": 3509,
       "category": "site-config",
       "snippet": "\"description\": \"Reader-facing recommendation reason, the same text shown as 推荐理由 on the website. Always present on /api/v1/items; null when "
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 15,
-      "category": "industry-pack",
-      "snippet": "产品更新: \"Product updates\", 模型发布: \"Model releases\", \"论文/研究\": \"Research\", 论文: \"Papers\", \"开源/仓库\": \"Open source\", 开源: \"Open source\","
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 16,
-      "category": "industry-pack",
-      "snippet": "\"教程/实践\": \"Tutorials\", 教程: \"Tutorials\", \"现象/趋势\": \"Trends\", 趋势: \"Trends\", 大佬观点: \"Opinion\", \"评测/基准\": \"Benchmarks\", 评测: \"Benchmarks\","
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 17,
-      "category": "industry-pack",
-      "snippet": "\"安全/对齐\": \"Safety\", 安全: \"Safety\", 行业动态: \"Industry\", \"政策/监管\": \"Policy\", 政策: \"Policy\", \"非AI/通用工具\": \"General tools\", 其他: \"Other\","
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 18,
-      "category": "industry-pack",
-      "snippet": "Agent: \"Agents\", 编码: \"Coding\", 推理: \"Reasoning\", 多模态: \"Multimodal\", 语音: \"Voice\", 视频: \"Video\", 图像生成: \"Image generation\", RAG: \"RAG\","
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 19,
-      "category": "industry-pack",
-      "snippet": "端侧: \"On-device\", \"数据/训练\": \"Data & training\", 数据与训练: \"Data & training\", 搜索: \"Search\", \"部署/工程\": \"Engineering\", 工程部署: \"Engineering\","
-    },
-    {
-      "file": "industry/english.ts",
-      "line": 20,
-      "category": "industry-pack",
-      "snippet": "开源生态: \"Open source\", 具身智能: \"Embodied AI\", \"MCP/工具调用\": \"MCP & tool use\", \"MCP 与工具调用\": \"MCP & tool use\","
-    },
-    {
-      "file": "industry/selection.ts",
-      "line": 22,
-      "category": "industry-pack",
-      "snippet": "ecosystem: { label: \"生态与基础设施\", threshold: 70 },"
-    },
-    {
-      "file": "industry/selection.ts",
-      "line": 23,
-      "category": "industry-pack",
-      "snippet": "leaderboard: { label: \"评测榜单\", threshold: 76 },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 15,
-      "category": "industry-pack",
-      "snippet": "{ key: \"ai-models\", tagColor: \"indigo\", label: \"模型\", feedLabel: \"AI 模型\", section: \"模型发布/更新\", guide: \"模型本身的发布、版本、权重开放、能力或价格变化，以及既有榜单上的模型成绩。公布"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 16,
-      "category": "industry-pack",
-      "snippet": "{ key: \"ai-products\", tagColor: \"turquoise\", label: \"产品\", feedLabel: \"AI 产品\", section: \"产品发布/更新\", guide: \"可使用的 AI 产品、功能、应用、工具、API、平台和工程组件的发布"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 17,
-      "category": "industry-pack",
-      "snippet": "{ key: \"industry\", tagColor: \"orange\", label: \"行业\", feedLabel: \"行业动态\", section: \"行业动态\", guide: \"已发生的公司经营、融资并购、人事、合作、诉讼、政策、真实安全事故及调查进展。新闻由当事人"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 18,
-      "category": "industry-pack",
-      "snippet": "{ key: \"paper\", tagColor: \"violet\", label: \"论文\", feedLabel: \"论文\", section: \"论文研究\", guide: \"以新研究方法、实验设计与发现为核心的论文、技术报告、新基准或研究数据集。系统性红队实验属于研究；既"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 19,
-      "category": "industry-pack",
-      "snippet": "{ key: \"tip\", tagColor: \"green\", label: \"教程\", section: \"技巧与观点\", guide: \"读者可以照着使用的方法、提示词、工具用法、工程实践复盘与技术讲解。重点是可复用的做法；单纯发布工具归产品，只有态度和预测而无做法归观点。"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 20,
-      "category": "industry-pack",
-      "snippet": "{ key: \"opinion\", tagColor: \"purple\", label: \"观点\", section: \"技巧与观点\", guide: \"重点是作者的解释、判断、主张、预测、评论或访谈观点。讨论市场不自动归行业，作者是名人不自动归观点。\", commentary:"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 28,
-      "category": "industry-pack",
-      "snippet": "export const RELEASE: { category: string; tag: string; unit: string } | null = { category: \"ai-models\", tag: \"模型发布\", unit: \"个新模型\" };"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 43,
-      "category": "industry-pack",
-      "snippet": "\"产品更新\", \"模型发布\", \"论文/研究\", \"开源/仓库\", \"教程/实践\", \"现象/趋势\", \"大佬观点\", \"评测/基准\", \"安全/对齐\", \"行业动态\", \"政策/监管\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 44,
-      "category": "industry-pack",
-      "snippet": "\"非AI/通用工具\", \"其他\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 49,
-      "category": "industry-pack",
-      "snippet": "\"Agent\", \"编码\", \"推理\", \"多模态\", \"语音\", \"视频\", \"图像生成\", \"RAG\", \"端侧\", \"数据/训练\", \"搜索\", \"部署/工程\", \"开源生态\", \"具身智能\", \"MCP/工具调用\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 57,
-      "category": "industry-pack",
-      "snippet": "\"教程/玩法\": \"教程/实践\", \"技巧/最佳实践\": \"教程/实践\", \"合作/生态\": \"行业动态\", \"融资/收购\": \"行业动态\", \"公司动态\": \"行业动态\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 58,
-      "category": "industry-pack",
-      "snippet": "合作: \"行业动态\", 生态: \"行业动态\", 融资: \"行业动态\", 收购: \"行业动态\", 投资: \"行业动态\", 并购: \"行业动态\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 59,
-      "category": "industry-pack",
-      "snippet": "政策: \"政策/监管\", 监管: \"政策/监管\", 法规: \"政策/监管\", 安全: \"安全/对齐\", 对齐: \"安全/对齐\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 60,
-      "category": "industry-pack",
-      "snippet": "论文: \"论文/研究\", 研究: \"论文/研究\", paper: \"论文/研究\", papers: \"论文/研究\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 61,
-      "category": "industry-pack",
-      "snippet": "\"open-source\": \"开源/仓库\", 开源: \"开源/仓库\", 仓库: \"开源/仓库\", repo: \"开源/仓库\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 62,
-      "category": "industry-pack",
-      "snippet": "教程: \"教程/实践\", 玩法: \"教程/实践\", 指南: \"教程/实践\", 技巧: \"教程/实践\", 最佳实践: \"教程/实践\", 实践: \"教程/实践\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 63,
-      "category": "industry-pack",
-      "snippet": "产品: \"产品更新\", 更新: \"产品更新\", 发布: \"模型发布\", 模型: \"模型发布\", 趋势: \"现象/趋势\", 现象: \"现象/趋势\", 观点: \"大佬观点\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 64,
-      "category": "industry-pack",
-      "snippet": "视频生成: \"视频\", 非ai: \"非AI/通用工具\", \"non-ai\": \"非AI/通用工具\", 通用工具: \"非AI/通用工具\", 工程工具: \"非AI/通用工具\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 65,
-      "category": "industry-pack",
-      "snippet": "安全扫描: \"非AI/通用工具\", devops: \"非AI/通用工具\", 行业: \"行业动态\", 动态: \"行业动态\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 70,
-      "category": "industry-pack",
-      "snippet": "\"论文/研究\": \"论文\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 71,
-      "category": "industry-pack",
-      "snippet": "\"开源/仓库\": \"开源\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 72,
-      "category": "industry-pack",
-      "snippet": "\"教程/实践\": \"教程\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 73,
-      "category": "industry-pack",
-      "snippet": "\"现象/趋势\": \"趋势\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 74,
-      "category": "industry-pack",
-      "snippet": "\"评测/基准\": \"评测\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 75,
-      "category": "industry-pack",
-      "snippet": "\"安全/对齐\": \"安全\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 76,
-      "category": "industry-pack",
-      "snippet": "\"政策/监管\": \"政策\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 77,
-      "category": "industry-pack",
-      "snippet": "\"数据/训练\": \"数据与训练\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 78,
-      "category": "industry-pack",
-      "snippet": "\"部署/工程\": \"工程部署\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 79,
-      "category": "industry-pack",
-      "snippet": "\"MCP/工具调用\": \"MCP 与工具调用\","
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 80,
-      "category": "industry-pack",
-      "snippet": "\"非AI/通用工具\": null,"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 98,
-      "category": "industry-pack",
-      "snippet": "google: { name: \"Google\", displayTag: \"Google\", aliases: [\"Google\", \"DeepMind\", \"Gemini\", \"谷歌\"], orgNames: [\"Google DeepMind\", \"Google Resea"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 99,
-      "category": "industry-pack",
-      "snippet": "deepseek: { name: \"DeepSeek\", displayTag: \"DeepSeek\", aliases: [\"DeepSeek\", \"深度求索\"], orgNames: [\"DeepSeek\", \"深度求索\"] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 100,
-      "category": "industry-pack",
-      "snippet": "qwen: { name: \"千问 Qwen\", displayTag: null, aliases: [\"Qwen\", \"通义\", \"阿里\"], orgNames: [\"通义千问\", \"通义实验室\", \"阿里巴巴\", \"阿里云\", \"阿里\", \"Qwen Team\", \"Qwe"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 101,
-      "category": "industry-pack",
-      "snippet": "kimi: { name: \"月之暗面 / Kimi\", displayTag: null, aliases: [\"Kimi\", \"月之暗面\", \"Moonshot\", \"Kimi / 月之暗面\"], orgNames: [\"Moonshot AI\", \"月之暗面\", \"Kimi"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 102,
-      "category": "industry-pack",
-      "snippet": "minimax: { name: \"MiniMax\", displayTag: null, aliases: [\"MiniMax\", \"海螺\"], orgNames: [\"MiniMax\", \"稀宇科技\"], otherNames: [\"Hailuo_AI\", \"MiniMax "
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 103,
-      "category": "industry-pack",
-      "snippet": "zhipu: { name: \"智谱 GLM\", displayTag: null, aliases: [\"智谱\", \"GLM\", \"Z.ai\"], orgNames: [\"智谱AI\", \"智谱\", \"Zhipu AI\", \"Z.ai\"], otherNames: [\"Zhipu"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 106,
-      "category": "industry-pack",
-      "snippet": "microsoft: { name: \"Microsoft\", displayTag: \"Microsoft\", aliases: [\"Microsoft\", \"微软\", \"Copilot\"], orgNames: [\"Microsoft Research\", \"Microsof"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 107,
-      "category": "industry-pack",
-      "snippet": "nvidia: { name: \"NVIDIA\", displayTag: null, aliases: [\"NVIDIA\", \"英伟达\"], orgNames: [\"NVIDIA\", \"英伟达\"] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 111,
-      "category": "industry-pack",
-      "snippet": "\"ant-group\": { name: \"蚂蚁集团 / 百灵\", displayTag: null, ownerOnly: true, aliases: [\"蚂蚁集团\", \"蚂蚁百灵\", \"Ant Ling\", \"inclusionAI\"], orgNames: [\"蚂蚁集团\""
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 112,
-      "category": "industry-pack",
-      "snippet": "tencent: { name: \"腾讯混元\", displayTag: null, ownerOnly: true, aliases: [\"腾讯\", \"腾讯混元\", \"Tencent\", \"Hunyuan\"], orgNames: [\"腾讯\", \"腾讯混元\", \"腾讯混元团队\""
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 113,
-      "category": "industry-pack",
-      "snippet": "bytedance: { name: \"字节跳动 / 豆包\", displayTag: null, ownerOnly: true, aliases: [\"字节跳动\", \"豆包\", \"ByteDance\", \"Doubao\"], orgNames: [\"字节跳动\", \"ByteD"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 114,
-      "category": "industry-pack",
-      "snippet": "baidu: { name: \"百度文心\", displayTag: null, ownerOnly: true, aliases: [\"百度\", \"文心\", \"Baidu\", \"ERNIE\"], orgNames: [\"百度\", \"百度集团\", \"Baidu\", \"Baidu "
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 115,
-      "category": "industry-pack",
-      "snippet": "stepfun: { name: \"阶跃星辰\", displayTag: null, ownerOnly: true, aliases: [\"阶跃星辰\", \"StepFun\"], orgNames: [\"阶跃星辰\", \"StepFun\"], otherNames: [\"阶跃星辰 "
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 116,
-      "category": "industry-pack",
-      "snippet": "openbmb: { name: \"面壁智能\", displayTag: null, ownerOnly: true, aliases: [\"面壁智能\", \"OpenBMB\", \"MiniCPM\"], orgNames: [\"面壁智能\", \"OpenBMB\", \"北京面壁智能科技"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 117,
-      "category": "industry-pack",
-      "snippet": "xiaomi: { name: \"小米 MiMo\", displayTag: null, ownerOnly: true, aliases: [\"小米\", \"Xiaomi\", \"MiMo\"], orgNames: [\"小米\", \"Xiaomi\", \"Xiaomi MiMo\", \""
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 118,
-      "category": "industry-pack",
-      "snippet": "kling: { name: \"可灵 Kling\", displayTag: null, ownerOnly: true, aliases: [\"可灵\", \"Kling AI\", \"快手\"], orgNames: [\"可灵AI\", \"可灵\", \"Kling AI\", \"Kling"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 119,
-      "category": "industry-pack",
-      "snippet": "meituan: { name: \"美团 LongCat\", displayTag: null, ownerOnly: true, aliases: [\"美团\", \"Meituan\", \"LongCat\"], orgNames: [\"美团\", \"Meituan\", \"Meitua"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 120,
-      "category": "industry-pack",
-      "snippet": "sensetime: { name: \"商汤 SenseTime\", displayTag: null, ownerOnly: true, aliases: [\"商汤\", \"商汤科技\", \"SenseTime\"], orgNames: [\"商汤科技\", \"商汤\", \"SenseT"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 121,
-      "category": "industry-pack",
-      "snippet": "shengshu: { name: \"生数科技 / Vidu\", displayTag: null, ownerOnly: true, aliases: [\"生数科技\", \"Vidu\", \"Shengshu\"], orgNames: [\"生数科技\", \"Shengshu\"] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 122,
-      "category": "industry-pack",
-      "snippet": "kunlun: { name: \"昆仑万维\", displayTag: null, ownerOnly: true, aliases: [\"昆仑万维\", \"Kunlun\", \"Skywork\"], orgNames: [\"昆仑万维\", \"Kunlun\", \"天工\"], other"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 123,
-      "category": "industry-pack",
-      "snippet": "xiaohongshu: { name: \"小红书技术\", displayTag: null, ownerOnly: true, aliases: [\"小红书\", \"REDtech\", \"Xiaohongshu\"], orgNames: [\"小红书\", \"小红书技术团队\", \"R"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 124,
-      "category": "industry-pack",
-      "snippet": "jingdong: { name: \"京东 JoyAI\", displayTag: null, ownerOnly: true, aliases: [\"京东\", \"JoyAI\"], orgNames: [\"京东\", \"京东科技\", \"JD.com\", \"JoyAI\"] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 137,
-      "category": "industry-pack",
-      "snippet": "unitree: { name: \"宇树 Unitree\", displayTag: null, ownerOnly: true, aliases: [\"宇树\", \"宇树科技\", \"Unitree\"], orgNames: [\"宇树科技\", \"宇树\", \"Unitree\", \"U"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 140,
-      "category": "industry-pack",
-      "snippet": "amazon: { name: \"Amazon / AWS\", displayTag: null, ownerOnly: true, aliases: [\"Amazon\", \"AWS\", \"亚马逊\"], orgNames: [\"Amazon\", \"AWS\", \"Amazon We"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 141,
-      "category": "industry-pack",
-      "snippet": "apple: { name: \"Apple\", displayTag: null, ownerOnly: true, aliases: [\"Apple\", \"苹果\"], orgNames: [\"Apple\", \"苹果\"] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 152,
-      "category": "industry-pack",
-      "snippet": "{ id: \"deepseek\", name: \"DeepSeek\", patterns: [/deepseek|深度求索/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 155,
-      "category": "industry-pack",
-      "snippet": "{ id: \"microsoft\", name: \"Microsoft / Copilot\", patterns: [/microsoft|copilot|微软/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 156,
-      "category": "industry-pack",
-      "snippet": "{ id: \"nvidia\", name: \"NVIDIA\", patterns: [/nvidia|英伟达|\\bnemotron\\b|\\bnemo\\b|\\bblackwell\\b|\\brubin(?:\\s+ultra)?\\b|\\bcuda\\b/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 157,
-      "category": "industry-pack",
-      "snippet": "{ id: \"qwen\", name: \"千问 Qwen\", patterns: [/\\bqwen|通义|千问/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 160,
-      "category": "industry-pack",
-      "snippet": "{ id: \"kimi\", name: \"月之暗面 / Kimi\", patterns: [/\\bkimi\\b|月之暗面|\\bmoonshot\\s?ai\\b/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 163,
-      "category": "industry-pack",
-      "snippet": "{ id: \"zhipu\", name: \"智谱 GLM\", patterns: [/智谱|\\bglm-?[4-9]/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 164,
-      "category": "industry-pack",
-      "snippet": "{ id: \"hunyuan\", name: \"腾讯混元\", patterns: [/混元|hunyuan/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 165,
-      "category": "industry-pack",
-      "snippet": "{ id: \"doubao\", name: \"字节豆包\", patterns: [/豆包|doubao|字节跳动|bytedance/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 178,
-      "category": "industry-pack",
-      "snippet": "{ id: \"apple\", name: \"Apple AI\", patterns: [/\\bapple\\s?(intelligence|silicon|ai)\\b|苹果(智能|\\s?AI)/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 179,
-      "category": "industry-pack",
-      "snippet": "{ id: \"amazon\", name: \"Amazon / AWS\", patterns: [/amazon|\\baws\\b|亚马逊/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 180,
-      "category": "industry-pack",
-      "snippet": "{ id: \"baidu\", name: \"百度文心\", patterns: [/百度|baidu|文心|\\bernie\\s?bot\\b/i] },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 210,
-      "category": "industry-pack",
-      "snippet": "{ id: \"openai\", pattern: /openai|chatgpt|\\bgpt[- ]?[o\\d]|\\bsora\\b|\\bcodex\\b|\\baltman\\b|奥尔?特曼|\\bastra\\b|\\bsol\\b(?![-_](?:h\\d|pi|exec|bench)|\\"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 211,
-      "category": "industry-pack",
-      "snippet": "{ id: \"anthropic\", pattern: /anthropic|\\bclaude\\b|\\b(?:opus|sonnet|haiku)\\s*\\d|\\bfable\\b|\\bmythos\\b|\\bamodei\\b|阿莫迪/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 212,
-      "category": "industry-pack",
-      "snippet": "{ id: \"google\", pattern: /google|deepmind|\\bgemini\\b|谷歌|notebooklm|\\bveo\\s?\\d|alphafold|nano\\s*banana|antigravity|\\bargon\\b|\\bneon\\b|\\bcarbo"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 213,
-      "category": "industry-pack",
-      "snippet": "{ id: \"deepseek\", pattern: /deepseek|深度求索/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 214,
-      "category": "industry-pack",
-      "snippet": "{ id: \"qwen\", pattern: /\\bqwen|通义|千问|alibaba|阿里云|阿里巴巴|阿里/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 215,
-      "category": "industry-pack",
-      "snippet": "{ id: \"kimi\", pattern: /\\bkimi\\b|月之暗面|\\bmoonshot\\b/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 216,
-      "category": "industry-pack",
-      "snippet": "{ id: \"minimax\", pattern: /minimax|海螺|hailuo|稀宇科技/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 217,
-      "category": "industry-pack",
-      "snippet": "{ id: \"zhipu\", pattern: /智谱|\\bglm[- ]?[3-9]|\\bz\\.ai\\b|zhipu/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 219,
-      "category": "industry-pack",
-      "snippet": "{ id: \"meta\", pattern: /\\bmeta\\b|\\bllama\\b|扎克伯格|zuckerberg|\\bmuse\\b/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 220,
-      "category": "industry-pack",
-      "snippet": "{ id: \"microsoft\", pattern: /microsoft|copilot|微软/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 221,
-      "category": "industry-pack",
-      "snippet": "{ id: \"nvidia\", pattern: /nvidia|英伟达|nemotron|blackwell|rubin|\\bcuda\\b|黄仁勋|jensen\\s+huang/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 225,
-      "category": "industry-pack",
-      "snippet": "{ id: \"ant-group\", pattern: /蚂蚁|inclusionai|百灵|ant\\s*(?:group|ling)/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 226,
-      "category": "industry-pack",
-      "snippet": "{ id: \"tencent\", pattern: /腾讯|tencent|混元|hunyuan|元宝|workbuddy/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 227,
-      "category": "industry-pack",
-      "snippet": "{ id: \"bytedance\", pattern: /字节跳动|豆包|bytedance|doubao|火山引擎|volcengine|\\btrae\\b|seedance/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 228,
-      "category": "industry-pack",
-      "snippet": "{ id: \"baidu\", pattern: /百度|baidu|文心|\\bernie\\b/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 229,
-      "category": "industry-pack",
-      "snippet": "{ id: \"stepfun\", pattern: /阶跃星辰|stepfun|\\bstep[- ]?[2-9]\\b/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 230,
-      "category": "industry-pack",
-      "snippet": "{ id: \"openbmb\", pattern: /面壁智能|openbmb|minicpm/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 231,
-      "category": "industry-pack",
-      "snippet": "{ id: \"xiaomi\", pattern: /小米|xiaomi|\\bmimo\\b/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 232,
-      "category": "industry-pack",
-      "snippet": "{ id: \"kling\", pattern: /可灵|\\bkling\\b|快手|kuaishou/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 233,
-      "category": "industry-pack",
-      "snippet": "{ id: \"meituan\", pattern: /美团|meituan|longcat|龙猫/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 236,
-      "category": "industry-pack",
-      "snippet": "{ id: \"apple\", pattern: /\\bapple\\b|苹果/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 237,
-      "category": "industry-pack",
-      "snippet": "{ id: \"amazon\", pattern: /\\bamazon\\b|\\baws\\b|亚马逊/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 238,
-      "category": "industry-pack",
-      "snippet": "{ id: \"huawei\", pattern: /华为|huawei|昇腾|ascend/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 240,
-      "category": "industry-pack",
-      "snippet": "{ id: \"tesla\", pattern: /\\btesla\\b|特斯拉/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 241,
-      "category": "industry-pack",
-      "snippet": "{ id: \"spacex\", pattern: /\\bspacex\\b|马斯克|musk/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 244,
-      "category": "industry-pack",
-      "snippet": "{ id: \"unitree\", pattern: /宇树|unitree/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 251,
-      "category": "industry-pack",
-      "snippet": "{ id: \"nsa\", pattern: /\\bnsa\\b|国家安全局/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 269,
-      "category": "industry-pack",
-      "snippet": "{ id: \"sensetime\", pattern: /\\bsensetime\\b|商汤|sensenova/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 332,
-      "category": "industry-pack",
-      "snippet": "{ id: \"image-edit-arena\", pattern: /image\\s*edit(?:ing)?\\s*arena|单图编辑|图像编辑榜/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 333,
-      "category": "industry-pack",
-      "snippet": "{ id: \"text-to-image-arena\", pattern: /text[- ]to[- ]image\\s*arena|文生图榜/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 336,
-      "category": "industry-pack",
-      "snippet": "{ id: \"aa-intelligence-index\", pattern: /intelligence\\s*index|智能指数/i },"
-    },
-    {
-      "file": "industry/taxonomy.ts",
-      "line": 344,
-      "category": "industry-pack",
-      "snippet": "researchOrgs: [\"idc\", \"counterpoint\", \"gartner\", \"canalys\", \"omdia\", \"forrester\", \"trendforce\", \"信通院\", \"caict\"],"
     },
     {
       "file": "packages/contracts/src/mentions.ts",

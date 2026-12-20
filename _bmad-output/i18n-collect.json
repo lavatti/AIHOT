@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T02:02:10.493Z",
+  "generatedAt": "2026-12-20T05:01:01.176Z",
   "summary": {
     "uniquePairs": 1095,
     "ruCovered": 1095,
@@ -8,10 +8,9 @@
     "ruCoveragePercent": 100,
     "fragmentCalls": 61,
     "dynamicCalls": 275,
-    "hardcodedCjk": 314,
+    "hardcodedCjk": 56,
     "hardcodedBySurface": {
       "public": 20,
-      "industry-pack": 258,
       "contracts": 36
     }
   },
@@ -254,9 +253,9 @@
         "apps/web/app/features/feed/Filters.tsx:77",
         "apps/web/app/features/item/ItemChrome.tsx:109",
         "apps/web/app/features/item/ItemChrome.tsx:165",
-        "apps/web/app/routes/home.tsx:16",
-        "apps/web/app/routes/home.tsx:38",
-        "apps/web/app/routes/home.tsx:64",
+        "apps/web/app/routes/home.tsx:18",
+        "apps/web/app/routes/home.tsx:40",
+        "apps/web/app/routes/home.tsx:65",
         "apps/web/app/routes/item.tsx:104",
         "apps/web/app/routes/item.tsx:410",
         "apps/web/app/routes/search-busy.tsx:49"
@@ -446,8 +445,8 @@
         "apps/web/app/routes/admin/feedback.tsx:140",
         "apps/web/app/routes/admin/selectbench-run.tsx:77",
         "apps/web/app/routes/admin/sources.tsx:53",
-        "apps/web/app/routes/all.tsx:25",
-        "apps/web/app/routes/all.tsx:74",
+        "apps/web/app/routes/all.tsx:27",
+        "apps/web/app/routes/all.tsx:76",
         "apps/web/app/routes/changelog.tsx:172",
         "apps/web/app/routes/item.tsx:410",
         "apps/web/app/routes/search-busy.tsx:49"
@@ -501,7 +500,7 @@
       ],
       "sites": [
         "apps/web/app/components/ui/FilterSearch.tsx:22",
-        "apps/web/app/features/feed/Filters.tsx:258",
+        "apps/web/app/features/feed/Filters.tsx:257",
         "apps/web/app/features/search/SearchOverlay.tsx:173",
         "apps/web/app/features/search/SearchOverlay.tsx:199"
       ]
@@ -2525,7 +2524,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/FeedItem.tsx:126",
+        "apps/web/app/features/feed/FeedItem.tsx:128",
         "apps/web/app/routes/item.tsx:490"
       ]
     },
@@ -2585,8 +2584,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/Filters.tsx:164",
-        "apps/web/app/features/feed/Filters.tsx:180"
+        "apps/web/app/features/feed/Filters.tsx:163",
+        "apps/web/app/features/feed/Filters.tsx:179"
       ]
     },
     {
@@ -2597,8 +2596,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/Filters.tsx:165",
-        "apps/web/app/routes/all.tsx:95"
+        "apps/web/app/features/feed/Filters.tsx:164",
+        "apps/web/app/routes/all.tsx:97"
       ]
     },
     {
@@ -2609,7 +2608,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/Filters.tsx:180"
+        "apps/web/app/features/feed/Filters.tsx:179"
       ]
     },
     {
@@ -2620,7 +2619,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/Filters.tsx:190",
+        "apps/web/app/features/feed/Filters.tsx:189",
         "apps/web/app/features/search/SearchOverlay.tsx:135"
       ]
     },
@@ -2632,7 +2631,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/Filters.tsx:239",
+        "apps/web/app/features/feed/Filters.tsx:238",
         "apps/web/app/features/search/SearchOverlay.tsx:156"
       ]
     },
@@ -2644,7 +2643,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/Filters.tsx:248",
+        "apps/web/app/features/feed/Filters.tsx:247",
         "apps/web/app/features/search/SearchOverlay.tsx:164"
       ]
     },
@@ -10856,7 +10855,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:97"
+        "apps/web/app/routes/all.tsx:99"
       ]
     },
     {
@@ -10867,7 +10866,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:141"
+        "apps/web/app/routes/all.tsx:143"
       ]
     },
     {
@@ -10878,7 +10877,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:145"
+        "apps/web/app/routes/all.tsx:147"
       ]
     },
     {
@@ -10889,7 +10888,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:145"
+        "apps/web/app/routes/all.tsx:147"
       ]
     },
     {
@@ -10900,7 +10899,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:162"
+        "apps/web/app/routes/all.tsx:164"
       ]
     },
     {
@@ -10911,7 +10910,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:168"
+        "apps/web/app/routes/all.tsx:170"
       ]
     },
     {
@@ -10922,7 +10921,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:174"
+        "apps/web/app/routes/all.tsx:176"
       ]
     },
     {
@@ -10933,7 +10932,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:181"
+        "apps/web/app/routes/all.tsx:183"
       ]
     },
     {
@@ -10944,7 +10943,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:181"
+        "apps/web/app/routes/all.tsx:183"
       ]
     },
     {
@@ -10955,7 +10954,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/all.tsx:189"
+        "apps/web/app/routes/all.tsx:191"
       ]
     },
     {
@@ -12562,7 +12561,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/Filters.tsx:159",
+      "at": "apps/web/app/features/feed/Filters.tsx:158",
       "zh": "<>只看{label}</>",
       "en": "<>{label} only</>",
       "surface": "public"
@@ -12682,7 +12681,7 @@
       "surface": "admin"
     },
     {
-      "at": "apps/web/app/routes/all.tsx:150",
+      "at": "apps/web/app/routes/all.tsx:152",
       "zh": "<>找到 <span className=\"num\">{found}</span> 条 · 更新于 <span className=\"num\">{updated",
       "en": "<><span className=\"num\">{found}</span> {data.total === 1 ? \"result\" : \"results\"}",
       "surface": "public"
@@ -13142,17 +13141,17 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/FeedItem.tsx:94",
+      "at": "apps/web/app/features/feed/FeedItem.tsx:96",
       "code": "t(`查看 ${item.x!.authorName} 的帖子`, `View ${item.x!.authorName}'s post`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/FeedItem.tsx:128",
+      "at": "apps/web/app/features/feed/FeedItem.tsx:130",
       "code": "t(`《${item.sameEvent.title}》`, `“${item.sameEvent.title}”`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/FeedItem.tsx:140",
+      "at": "apps/web/app/features/feed/FeedItem.tsx:142",
       "code": "t(`${ITEM_COPY.reasonLabel}：`, `${ENGLISH?.reasonLabel ?? ITEM_COPY.reasonLabel}: `)",
       "surface": "public"
     },
@@ -13162,17 +13161,17 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/Filters.tsx:158",
+      "at": "apps/web/app/features/feed/Filters.tsx:157",
       "code": "t(`取消筛选：${label}`, `Clear filter: ${label}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/Filters.tsx:164",
+      "at": "apps/web/app/features/feed/Filters.tsx:163",
       "code": "t(`取消标签：${shownTag}`, `Clear tag: ${shownTag}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/Filters.tsx:180",
+      "at": "apps/web/app/features/feed/Filters.tsx:179",
       "code": "t(`取消标签：${shown}`, `Clear tag: ${shown}`)",
       "surface": "public"
     },
@@ -13832,32 +13831,32 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/all.tsx:29",
+      "at": "apps/web/app/routes/all.tsx:31",
       "code": "L(subjectAfter(\"全部\", \"动态\"), `All ${SITE.subject} News`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/all.tsx:57",
+      "at": "apps/web/app/routes/all.tsx:59",
       "code": "t(`搜索：${q}`, `Search: ${q}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/all.tsx:57",
+      "at": "apps/web/app/routes/all.tsx:59",
       "code": "t(SEO_TITLES.all, ENGLISH?.seoTitles.all ?? SEO_TITLES.all)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/all.tsx:57",
+      "at": "apps/web/app/routes/all.tsx:59",
       "code": "t(` · 第 ${page} 页`, ` · Page ${page}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/all.tsx:64",
+      "at": "apps/web/app/routes/all.tsx:66",
       "code": "t(\n      `${SITE.name} 收录的${subjectAfter(\"全部\", \"相关动态\")}，可按频道、类别与标签筛选，支持中英文搜索。`,\n      `Every ${SITE.",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/all.tsx:95",
+      "at": "apps/web/app/routes/all.tsx:97",
       "code": "t(`搜索“${f.q}”`, `Search: “${f.q}”`)",
       "surface": "public"
     },
@@ -14357,1296 +14356,6 @@
       "at": "apps/web/app/routes/terms.tsx:38",
       "text": "生效日期",
       "surface": "public"
-    },
-    {
-      "at": "industry/english.ts:15",
-      "text": "论文/研究",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:15",
-      "text": "开源/仓库",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:16",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:16",
-      "text": "现象/趋势",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:16",
-      "text": "评测/基准",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:17",
-      "text": "安全/对齐",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:17",
-      "text": "政策/监管",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:17",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:19",
-      "text": "数据/训练",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:19",
-      "text": "部署/工程",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:20",
-      "text": "MCP/工具调用",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/english.ts:20",
-      "text": "MCP 与工具调用",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/selection.ts:22",
-      "text": "生态与基础设施",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/selection.ts:23",
-      "text": "评测榜单",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:15",
-      "text": "模型",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:15",
-      "text": "AI 模型",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:15",
-      "text": "模型发布/更新",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:15",
-      "text": "模型本身的发布、版本、权重开放、能力或价格变化，以及既有榜单上的模型成绩。公布一次跑分不是发布新基准，也不是教程。",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:16",
-      "text": "产品",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:16",
-      "text": "AI 产品",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:16",
-      "text": "产品发布/更新",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:16",
-      "text": "可使用的 AI 产品、功能、应用、工具、API、平台和工程组件的发布更新。模型厂商发布的推理框架、算子库、硬件适配组件仍是产品，不能因为厂商名归成模型。",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:17",
-      "text": "行业",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:17",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:17",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:17",
-      "text": "已发生的公司经营、融资并购、人事、合作、诉讼、政策、真实安全事故及调查进展。新闻由当事人发帖、带有态度，也不因此变成观点。",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:18",
-      "text": "论文",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:18",
-      "text": "论文",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:18",
-      "text": "论文研究",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:18",
-      "text": "以新研究方法、实验设计与发现为核心的论文、技术报告、新基准或研究数据集。系统性红队实验属于研究；既有榜单成绩归模型，真实事故的新闻调查归行业。",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:19",
-      "text": "教程",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:19",
-      "text": "技巧与观点",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:19",
-      "text": "读者可以照着使用的方法、提示词、工具用法、工程实践复盘与技术讲解。重点是可复用的做法；单纯发布工具归产品，只有态度和预测而无做法归观点。",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:20",
-      "text": "观点",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:20",
-      "text": "技巧与观点",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:20",
-      "text": "重点是作者的解释、判断、主张、预测、评论或访谈观点。讨论市场不自动归行业，作者是名人不自动归观点。",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:28",
-      "text": "模型发布",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:28",
-      "text": "个新模型",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "产品更新",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "模型发布",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "论文/研究",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "开源/仓库",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "现象/趋势",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "大佬观点",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "评测/基准",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "安全/对齐",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:43",
-      "text": "政策/监管",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:44",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:44",
-      "text": "其他",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "编码",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "推理",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "多模态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "语音",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "视频",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "图像生成",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "端侧",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "数据/训练",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "搜索",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "部署/工程",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "开源生态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "具身智能",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:49",
-      "text": "MCP/工具调用",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "教程/玩法",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "技巧/最佳实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "合作/生态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "融资/收购",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "公司动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:57",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:58",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:58",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:58",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:58",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:58",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:58",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:59",
-      "text": "政策/监管",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:59",
-      "text": "政策/监管",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:59",
-      "text": "政策/监管",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:59",
-      "text": "安全/对齐",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:59",
-      "text": "安全/对齐",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:60",
-      "text": "论文/研究",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:60",
-      "text": "论文/研究",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:60",
-      "text": "论文/研究",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:60",
-      "text": "论文/研究",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:61",
-      "text": "开源/仓库",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:61",
-      "text": "开源/仓库",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:61",
-      "text": "开源/仓库",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:61",
-      "text": "开源/仓库",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:62",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:62",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:62",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:62",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:62",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:62",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:63",
-      "text": "产品更新",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:63",
-      "text": "产品更新",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:63",
-      "text": "模型发布",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:63",
-      "text": "模型发布",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:63",
-      "text": "现象/趋势",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:63",
-      "text": "现象/趋势",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:63",
-      "text": "大佬观点",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:64",
-      "text": "视频",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:64",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:64",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:64",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:64",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:65",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:65",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:65",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:65",
-      "text": "行业动态",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:70",
-      "text": "论文/研究",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:70",
-      "text": "论文",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:71",
-      "text": "开源/仓库",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:71",
-      "text": "开源",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:72",
-      "text": "教程/实践",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:72",
-      "text": "教程",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:73",
-      "text": "现象/趋势",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:73",
-      "text": "趋势",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:74",
-      "text": "评测/基准",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:74",
-      "text": "评测",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:75",
-      "text": "安全/对齐",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:75",
-      "text": "安全",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:76",
-      "text": "政策/监管",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:76",
-      "text": "政策",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:77",
-      "text": "数据/训练",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:77",
-      "text": "数据与训练",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:78",
-      "text": "部署/工程",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:78",
-      "text": "工程部署",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:79",
-      "text": "MCP/工具调用",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:79",
-      "text": "MCP 与工具调用",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:80",
-      "text": "非AI/通用工具",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:98",
-      "text": "谷歌",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:98",
-      "text": "谷歌",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:98",
-      "text": "谷歌 DeepMind",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:99",
-      "text": "深度求索",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:99",
-      "text": "深度求索",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "千问 Qwen",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "通义",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "阿里",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "通义千问",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "通义实验室",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "阿里巴巴",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "阿里云",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "阿里",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "千问",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "千问APP",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "千问APP（阿里）",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "千问创作",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:100",
-      "text": "通义万相",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:101",
-      "text": "月之暗面 / Kimi",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:101",
-      "text": "月之暗面",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:101",
-      "text": "Kimi / 月之暗面",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:101",
-      "text": "月之暗面",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:102",
-      "text": "海螺",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:102",
-      "text": "稀宇科技",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:102",
-      "text": "海螺AI",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:103",
-      "text": "智谱 GLM",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:103",
-      "text": "智谱",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:103",
-      "text": "智谱AI",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:103",
-      "text": "智谱",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:106",
-      "text": "微软",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:106",
-      "text": "微软",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:107",
-      "text": "英伟达",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:107",
-      "text": "英伟达",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:111",
-      "text": "蚂蚁集团 / 百灵",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:111",
-      "text": "蚂蚁集团",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:111",
-      "text": "蚂蚁百灵",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:111",
-      "text": "蚂蚁集团",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:111",
-      "text": "蚂蚁百灵",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:111",
-      "text": "百灵大模型",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:111",
-      "text": "Ant Ling (蚂蚁百灵)",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:111",
-      "text": "蚂蚁灵波",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:112",
-      "text": "腾讯混元",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:112",
-      "text": "腾讯",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:112",
-      "text": "腾讯混元",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:112",
-      "text": "腾讯",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:112",
-      "text": "腾讯混元",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:112",
-      "text": "腾讯混元团队",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:112",
-      "text": "腾讯元宝",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:113",
-      "text": "字节跳动 / 豆包",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:113",
-      "text": "字节跳动",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:113",
-      "text": "豆包",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:113",
-      "text": "字节跳动",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:113",
-      "text": "字节 Seed",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:113",
-      "text": "豆包工作",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:113",
-      "text": "火山引擎",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:114",
-      "text": "百度文心",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:114",
-      "text": "百度",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:114",
-      "text": "文心",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:114",
-      "text": "百度",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:114",
-      "text": "百度集团",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:114",
-      "text": "百度智能云",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:114",
-      "text": "文心一言",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:115",
-      "text": "阶跃星辰",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:115",
-      "text": "阶跃星辰",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:115",
-      "text": "阶跃星辰",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:115",
-      "text": "阶跃星辰 (StepFun)",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:116",
-      "text": "面壁智能",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:116",
-      "text": "面壁智能",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:116",
-      "text": "面壁智能",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:116",
-      "text": "北京面壁智能科技股份有限公司",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:117",
-      "text": "小米 MiMo",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:117",
-      "text": "小米",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:117",
-      "text": "小米",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:117",
-      "text": "小米 MiMo",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:118",
-      "text": "可灵 Kling",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:118",
-      "text": "可灵",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:118",
-      "text": "快手",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:118",
-      "text": "可灵AI",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:118",
-      "text": "可灵",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:118",
-      "text": "快手",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:119",
-      "text": "美团 LongCat",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:119",
-      "text": "美团",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:119",
-      "text": "美团",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:119",
-      "text": "美团 LongCat",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:119",
-      "text": "龙猫LongCat（美团）",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:119",
-      "text": "龙猫 LongCat",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:120",
-      "text": "商汤 SenseTime",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:120",
-      "text": "商汤",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:120",
-      "text": "商汤科技",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:120",
-      "text": "商汤科技",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:120",
-      "text": "商汤",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:121",
-      "text": "生数科技 / Vidu",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:121",
-      "text": "生数科技",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:121",
-      "text": "生数科技",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:122",
-      "text": "昆仑万维",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:122",
-      "text": "昆仑万维",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:122",
-      "text": "昆仑万维",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:122",
-      "text": "天工",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:123",
-      "text": "小红书技术",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:123",
-      "text": "小红书",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:123",
-      "text": "小红书",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:123",
-      "text": "小红书技术团队",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:124",
-      "text": "京东 JoyAI",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:124",
-      "text": "京东",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:124",
-      "text": "京东",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:124",
-      "text": "京东科技",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:137",
-      "text": "宇树 Unitree",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:137",
-      "text": "宇树",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:137",
-      "text": "宇树科技",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:137",
-      "text": "宇树科技",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:137",
-      "text": "宇树",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:140",
-      "text": "亚马逊",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:140",
-      "text": "亚马逊",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:141",
-      "text": "苹果",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:141",
-      "text": "苹果",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:157",
-      "text": "千问 Qwen",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:160",
-      "text": "月之暗面 / Kimi",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:163",
-      "text": "智谱 GLM",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:164",
-      "text": "腾讯混元",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:165",
-      "text": "字节豆包",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:180",
-      "text": "百度文心",
-      "surface": "industry-pack"
-    },
-    {
-      "at": "industry/taxonomy.ts:344",
-      "text": "信通院",
-      "surface": "industry-pack"
     },
     {
       "at": "packages/contracts/src/mentions.ts:192",

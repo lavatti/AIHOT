@@ -2,7 +2,8 @@ import { redirect, useLoaderData } from "react-router";
 import { SITE } from "@aihot/site";
 import type { Route } from "./+types/home";
 import type { TimelineResponse } from "@aihot/contracts/site";
-import { displayTagIn } from "@aihot/contracts/taxonomy";
+import { displayTagUi } from "@aihot/contracts/taxonomy";
+import { RU_TAXONOMY } from "@aihot/contracts/locales/ru-taxonomy";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
 import { filterKeep, filterParams, hasFeedFilters, itemListLd, listPath, pageMeta, readFilters, siteLd } from "../lib/seo";
@@ -11,7 +12,8 @@ import type { Screen } from "../components/shell/screens";
 import { Timeline } from "../features/feed/Timeline";
 import { HotTopics } from "../features/feed/HotTopics";
 import { ActiveFilters, CategoryTabs, FeedBar, SearchField, TagClear } from "../features/feed/Filters";
-import {apiIn, L, localeOf, localizePath, useLocale, useT, metaT } from "../lib/i18n";
+import {apiIn, L, localeOf, localizePath, useT, metaT } from "../lib/i18n";
+import { useUiLocale } from "../lib/ui-locale";
 
 export const handle: Screen = { tab: "featured", name: L("精选", "Top Picks") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -52,8 +54,7 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 export default function Home() {
   const { data, filters } = useLoaderData<typeof loader>();
   const t = useT();
-  const locale = useLocale();
-  const shownTag = filters.tag ? displayTagIn(filters.tag, locale) : null;
+  const shownTag = filters.tag ? displayTagUi(filters.tag, useUiLocale(), RU_TAXONOMY) : null;
   return (
     <div className="pb-6">
       {/* Phones: the bar (精选 | 全部, filter, search), the filter in use, today's hot topics, the feed. */}

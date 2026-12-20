@@ -2,7 +2,7 @@
 // button on phones), the phone bar of 精选 and 全部, and search.
 import { useEffect, useRef, useState } from "react";
 import { Form, useNavigation, useSearchParams } from "react-router";
-import { CATEGORY_KEYS, categoryLabelUi, channelLabelUi, displayTagIn, type CategoryKey, type ChannelKey } from "@aihot/contracts/taxonomy";
+import { CATEGORY_KEYS, categoryLabelUi, channelLabelUi, displayTagUi, type CategoryKey, type ChannelKey } from "@aihot/contracts/taxonomy";
 import { RU_TAXONOMY } from "@aihot/contracts/locales/ru-taxonomy";
 import type { UiLocale } from "@aihot/contracts/ui-locale";
 import { SITE } from "@aihot/site";
@@ -144,10 +144,9 @@ function FilterSheet({ open, onClose, base, active }: { open: boolean; onClose: 
 export function ActiveFilters({ base, category, channel, tag }: { base: string; category: CategoryKey | null; channel: ChannelKey; tag: string | null }) {
   const [params] = useSearchParams();
   const t = useT();
-  const locale = useLocale();
   const uiLocale = useUiLocale();
   const label = channel === "firstParty" ? channelLabelUi("firstParty", uiLocale, RU_TAXONOMY) : category ? categoryLabelUi(category, uiLocale, RU_TAXONOMY) : null;
-  const shownTag = tag ? displayTagIn(tag, locale) : null;
+  const shownTag = tag ? displayTagUi(tag, uiLocale, RU_TAXONOMY) : null;
   if (!label && !tag) return null;
   const chip = "inline-flex min-h-11 max-w-full items-center gap-1 rounded-full bg-accent-soft pl-3 pr-2 text-ui-label font-medium text-accent transition-opacity active:opacity-60";
   const clearFilter = feedListPath(base, params, { category: null, channel: null });
@@ -174,7 +173,7 @@ export function ActiveFilters({ base, category, channel, tag }: { base: string; 
 export function TagClear({ base, tag }: { base: string; tag: string }) {
   const [params] = useSearchParams();
   const t = useT();
-  const shown = displayTagIn(tag, useLocale());
+  const shown = displayTagUi(tag, useUiLocale(), RU_TAXONOMY);
   const to = feedListPath(base, params, { tag: null });
   return (
     <Link to={to} rel={to.includes("?") ? "nofollow" : undefined} aria-label={shown ? t(`取消标签：${shown}`, `Clear tag: ${shown}`) : t("取消标签筛选", "Clear tag filter")} title={t("取消标签", "Clear tag")} className="hidden size-8 place-items-center rounded-full text-ink-4 transition-colors hover:bg-bg-sunk hover:text-ink lg:grid touch:size-11">

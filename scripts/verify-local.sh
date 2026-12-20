@@ -13,7 +13,7 @@ npm run test:i18n
 npm run test:standalone
 
 echo "==> 3/6 Architecture Gate"
-node --test --test-name-pattern="every environment variable|web font sizes|reader-facing web text|static imports|public routes read content|corners use the radius scale|site links keep" tests/architecture.test.ts
+node --test --test-name-pattern="every environment variable|web font sizes|reader-facing web text|static imports|public routes read content|corners use the radius scale|site links keep|English-primary industry" tests/architecture.test.ts
 
 echo "==> 4/6 Web Build & Playwright E2E"
 npm run build -w @aihot/web

@@ -57,7 +57,7 @@ export const SITE = {
   /** 网站开始收录的年份（结构化数据的时间范围，选填）。 */
   since: null as string | null,
   /** 界面语言（HTML lang、og:locale）。 */
-  locale: "zh-CN",
+  locale: "en",
   /** 站点默认时区（排程、日报时间窗口）。 */
   timezone: process.env.SITE_TIMEZONE || "UTC",
   /** 默认域名，只在没设置 SITE_URL 时使用。 */

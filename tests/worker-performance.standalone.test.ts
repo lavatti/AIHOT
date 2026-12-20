@@ -671,8 +671,8 @@ test("critical-band scoring early-stops outside [threshold - 12, threshold + 12]
   assert.match(articleDirectives, /收录日期：2026-12-09/);
 
   // Merged prompt preserves short_post quote-teaser exception and scopes answer-first summary to article/long_post.
-  assert.match(STRUCTURE_SUMMARIZE_SYSTEM, /引用式 teaser 例外/);
-  assert.match(STRUCTURE_SUMMARIZE_SYSTEM, /仅适用于 `article` 与 `long_post` 模式/);
+  assert.match(STRUCTURE_SUMMARIZE_SYSTEM, /Quoted-teaser exception|引用式 teaser 例外/);
+  assert.match(STRUCTURE_SUMMARIZE_SYSTEM, /apply only to `article` and `long_post` modes|仅适用于 `article` 与 `long_post` 模式/);
 });
 
 test("truncateBodyHeadTail preserves head and tail without splitting UTF-16 surrogate pairs", async () => {

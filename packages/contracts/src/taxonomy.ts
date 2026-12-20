@@ -90,6 +90,15 @@ export function displayTagIn(tag: string, lang: Lang): string | null {
   return shown === null || lang === "zh" ? shown : (TAG_EN[shown] ?? TAG_EN[tag] ?? shown);
 }
 
+/** displayTag in the active UI locale (en, ru, zh). */
+export function displayTagUi(tag: string, ui: "en" | "ru" | "zh", ruMap: Readonly<Record<string, string>> = {}): string | null {
+  const shown = displayTag(tag);
+  if (shown === null) return null;
+  if (ui === "zh") return shown;
+  const en = TAG_EN[shown] ?? TAG_EN[tag] ?? shown;
+  return ui === "ru" ? (ruMap[en] ?? en) : en;
+}
+
 export function feedCategoryLabelIn(key: PublicApiCategoryKey, lang: Lang): string {
   return lang === "en" ? CATEGORY_EN[key as CategoryKey]?.feedLabel ?? feedCategoryLabel(key) : feedCategoryLabel(key);
 }

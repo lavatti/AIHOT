@@ -652,7 +652,7 @@ test("a historical daily with a renamed section still resolves English labels vi
     highlights: [item],
     sections: [
       { key: "ai-models", label: "历史旧模型栏目", items: [entry] },
-      { label: "产品发布/更新", items: [entry] },
+      { label: "Compensation & Benefits", items: [entry] },
     ],
     flashes: [],
     metrics: { totalEvents: 1 },

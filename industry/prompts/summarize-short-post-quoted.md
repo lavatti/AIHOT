@@ -1,3 +1,3 @@
-引用式 teaser 例外：若主推文几乎没有信息量（纯感叹 / 转发 / 号召，如「Go build!」「活久见」），而下面这条引用推文才是真正的新闻，则 body_zh 改为用一两句话概括【引用推文】的核心要点，让正文和标题对得上（别只输出一句空洞的主推文），可在结尾带一句主推文的简短反应；其余情况仍然只翻译主推文。
-{{quotedLabel}}（仅供理解上下文；按上面的「引用式 teaser 例外」判断要不要概括它）：
+Quoted-teaser exception: if the main post has almost no informational content (pure exclamation, repost, or call to action) while the quoted post below carries the actual news, set `body_zh` to a 1–2 sentence English summary of the [Quoted Post]'s core point so the body matches the headline (do not output only an empty reaction), optionally ending with a brief note on the main post's reaction; in all other cases, output only the main post.
+{{quotedLabel}} (for context only; apply the "Quoted-teaser exception" above to decide whether to summarize it):
 {{quotedText}}

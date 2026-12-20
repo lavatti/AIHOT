@@ -89,26 +89,19 @@ test("source tier and event ownership are separate; mentions of an entity do not
   for (const subject of [null, "Databricks", "OpenAI合作伙伴", "Sam Altman (@sama)"]) {
     assert.equal(representativePriority({ ...org, fact_subject: subject }), 3, String(subject));
   }
-  assert.equal(representativePriority({ ...org, fact_subject: "ChatGPT" }), 1, "exact configured product alias");
+  assert.equal(representativePriority({ ...org, owner_entity_id: "amazon", fact_subject: "AWS" }), 1, "exact configured product alias");
   assert.equal(representativePriority({ ...org, fact_subject: "OpenAI / Anthropic" }), 1, "explicit co-subject list");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "qwen", fact_subject: "Qwen Team" }), 1, "the company under another of its own names");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "qwen", fact_subject: "千问创作" }), 1, "Alibaba Qwen's creation sub-brand");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "qwen", fact_subject: "HappyWan" }), 1, "Alibaba's video generation brand");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "google", fact_subject: "Google Antigravity" }), 1, "Google's agent IDE sub-brand");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "anthropic", fact_subject: "Claude Devs" }), 1, "Anthropic's developer account name");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "ant-group", fact_subject: "Ant Ling (蚂蚁百灵)" }), 1, "Ant Group Ling official account");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "tencent", fact_subject: "Tencent-Hunyuan" }), 1, "Tencent Hunyuan official account");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "stepfun", fact_subject: "阶跃星辰 (StepFun)" }), 1, "StepFun bilingual subject");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "openbmb", fact_subject: "面壁智能" }), 1, "OpenBMB official account");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "minimax", fact_subject: "Hailuo_AI" }), 1, "MiniMax Hailuo sub-brand");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "mistral", fact_subject: "Mistral AI" }), 1, "Mistral AI official account");
+  assert.equal(representativePriority({ ...org, owner_entity_id: "ilo", fact_subject: "International Labour Organization" }), 1, "the organization under another of its own names");
+  assert.equal(representativePriority({ ...org, owner_entity_id: "indeed", fact_subject: "Indeed Hiring Lab" }), 1, "Indeed Hiring Lab alias");
+  assert.equal(representativePriority({ ...org, owner_entity_id: "google", fact_subject: "Alphabet" }), 1, "Google Alphabet alias");
+  assert.equal(representativePriority({ ...org, owner_entity_id: "bls", fact_subject: "Bureau of Labor Statistics" }), 1, "BLS official name");
   for (const [id, e] of Object.entries(ENTITIES)) {
     if (e.ownerOnly) assert.equal(STRUCTURE_SYSTEM.includes(`${id}（`), false, `ownerOnly entity ${id} stays out of STRUCTURE_SYSTEM prompt`);
   }
-  assert.equal(representativePriority({ ...org, owner_entity_id: "world-labs", fact_subject: "AMD + World Labs" }), 1);
-  assert.equal(representativePriority({ ...org, owner_entity_id: "xai", fact_subject: "SpaceXSI" }), 1, "xAI after its rename to SpaceX Super Intelligence");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "xai", fact_subject: "Grok Bot" }), 1, "xAI's agent product");
-  assert.equal(representativePriority({ ...org, owner_entity_id: "meta", fact_subject: "Muse" }), 1, "Meta's agent product");
+  assert.equal(representativePriority({ ...org, owner_entity_id: "ilo", fact_subject: "OECD + ILO" }), 1);
+  assert.equal(representativePriority({ ...org, owner_entity_id: "amazon", fact_subject: "AWS" }), 1);
+  assert.equal(representativePriority({ ...org, owner_entity_id: "google", fact_subject: "Alphabet" }), 1);
+  assert.equal(representativePriority({ ...org, owner_entity_id: "meta", fact_subject: "Facebook" }), 1);
   assert.equal(representativePriority({ ...org, fact_subject: "OpenAI + " }), 3, "incomplete subject list is not evidence");
   assert.equal(representativePriority({ ...org, owner_entity_id: null }), 3);
   assert.equal(representativePriority({ ...org, owner_entity_id: "unregistered-org", fact_subject: "unregistered-org" }), 3, "equal unknown strings are not verified identity");

@@ -776,3 +776,28 @@ test("shared clustering engine under events/ stays industry-agnostic without har
     .map(({ file }) => file);
   assert.deepEqual(hardcoded, [], "packages/backend/src/events/ must receive industry vocabularies via @aihot/industry/taxonomy GROUPING_PACK, never hardcode AI brand patterns");
 });
+
+test("English-primary industry prompts, taxonomy, and site config contain zero Chinese characters", () => {
+  const cjk = /[\u4e00-\u9fff]/;
+  const violationsFound: string[] = [];
+
+  for (const name of readdirSync("industry/prompts").filter((f) => f.endsWith(".md"))) {
+    const file = `industry/prompts/${name}`;
+    const text = readFileSync(file, "utf8");
+    if (cjk.test(text)) violationsFound.push(`${file} contains Chinese characters`);
+  }
+
+  for (const file of ["industry/taxonomy.ts", "industry/selection.ts", "industry/english.ts", "site/changelog.json"]) {
+    if (!existsSync(file)) continue;
+    const raw = readFileSync(file, "utf8");
+    const clean = file.endsWith(".ts") ? stripComments(raw) : raw;
+    if (cjk.test(clean)) violationsFound.push(`${file} contains Chinese characters`);
+  }
+
+  const siteText = stripComments(readFileSync("site/site.ts", "utf8"));
+  if (/locale:\s*["']zh/.test(siteText)) {
+    violationsFound.push("site/site.ts sets SITE.locale to zh instead of en");
+  }
+
+  assert.deepEqual(violationsFound, [], violationsFound.join("\n"));
+});

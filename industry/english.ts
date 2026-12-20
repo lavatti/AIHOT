@@ -12,12 +12,6 @@ export const CATEGORY_EN: Record<CategoryKey, { label: string; feedLabel: string
 };
 
 export const TAG_EN: Record<string, string> = {
-  产品更新: "Product updates", 模型发布: "Model releases", "论文/研究": "Research", 论文: "Papers", "开源/仓库": "Open source", 开源: "Open source",
-  "教程/实践": "Tutorials", 教程: "Tutorials", "现象/趋势": "Trends", 趋势: "Trends", 大佬观点: "Opinion", "评测/基准": "Benchmarks", 评测: "Benchmarks",
-  "安全/对齐": "Safety", 安全: "Safety", 行业动态: "Industry", "政策/监管": "Policy", 政策: "Policy", "非AI/通用工具": "General tools", 其他: "Other",
-  Agent: "Agents", 编码: "Coding", 推理: "Reasoning", 多模态: "Multimodal", 语音: "Voice", 视频: "Video", 图像生成: "Image generation", RAG: "RAG",
-  端侧: "On-device", "数据/训练": "Data & training", 数据与训练: "Data & training", 搜索: "Search", "部署/工程": "Engineering", 工程部署: "Engineering",
-  开源生态: "Open source", 具身智能: "Embodied AI", "MCP/工具调用": "MCP & tool use", "MCP 与工具调用": "MCP & tool use",
   "Hiring & Layoffs": "Hiring & Layoffs",
   Compensation: "Compensation",
   "Labour Policy": "Labour Policy",
@@ -30,6 +24,11 @@ export const TAG_EN: Record<string, string> = {
   Unions: "Unions",
   "Gig Economy": "Gig Economy",
   Reskilling: "Reskilling",
+  "HR Tech": "HR Tech",
+  "AI in HR": "AI in HR",
+  Trends: "Trends",
+  Opinion: "Opinion",
+  Other: "Other",
 };
 
 export const TOPIC_EN: Record<string, { name: string; definition: string }> = {
