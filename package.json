@@ -30,6 +30,7 @@
     "test:affected": "node scripts/test-affected.mjs",
     "test:e2e": "npx playwright test",
     "upstream:triage": "node scripts/upstream-triage.mjs",
+    "verify:portainer": "node scripts/check-portainer-parity.mjs",
     "i18n:sync": "node scripts/i18n-sync.mjs",
     "verify:local": "bash scripts/verify-local.sh"
   },
