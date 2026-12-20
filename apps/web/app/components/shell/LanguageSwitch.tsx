@@ -72,8 +72,10 @@ const UI_OPTIONS: Array<{ key: UiLocale; label: string; lang: string }> = [
  */
 export function useVisibleUiOptions() {
   const { pathname } = useLocation();
-  const root = useRouteLoaderData("root") as { enabledUiLocales?: UiLocale[] } | undefined;
-  const enabled = pathname.startsWith("/admin") ? [...UI_LOCALES] : (root?.enabledUiLocales ?? [...UI_LOCALES]);
+  const root = useRouteLoaderData("root") as { enabledUiLocales?: UiLocale[]; adminUiLocales?: UiLocale[] } | undefined;
+  const enabled = pathname.startsWith("/admin")
+    ? (root?.adminUiLocales ?? [...UI_LOCALES])
+    : (root?.enabledUiLocales ?? [...UI_LOCALES]);
   return UI_OPTIONS.filter((o) => o.key === "en" || enabled.includes(o.key));
 }
 

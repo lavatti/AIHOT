@@ -360,14 +360,38 @@ export interface StoryDetail {
 
 import type { UiLocale } from "./ui-locale.ts";
 
-export const BRAND_THEME_PRESETS = ["default", "ivory", "parchment"] as const;
-export type BrandThemePreset = typeof BRAND_THEME_PRESETS[number];
+export interface ThemePalette {
+  bg: string;
+  surface: string;
+  sidebar: string;
+  accent: string;
+}
 
-/** Site-wide facts for the web shell: the changelog red-dot anchor, enabled UI languages, and brand background preset. */
+export const DEFAULT_LIGHT_PALETTE: ThemePalette = {
+  bg: "#faf9f6",
+  surface: "#ffffff",
+  sidebar: "#fdfdfb",
+  accent: "#176b75",
+};
+
+export const ARTANOVSKAYA_LIGHT_PALETTE: ThemePalette = {
+  bg: "#F8F7F4",
+  surface: "#FFFFFF",
+  sidebar: "#F0EEE8",
+  accent: "#A65011",
+};
+
+export interface SiteAppearance {
+  mode: "default" | "custom";
+  light: ThemePalette;
+}
+
+/** Site-wide facts for the web shell: the changelog red-dot anchor, enabled UI languages, and site appearance. */
 export interface SiteMeta {
   changelogVersion: string;
   enabledUiLocales?: UiLocale[];
-  themePreset?: BrandThemePreset;
+  adminUiLocales?: UiLocale[];
+  appearance?: SiteAppearance;
 }
 
 /** One entry of the site's changelog (site/changelog.json), newest first. */

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ChangelogResponse, SiteMeta } from "@aihot/contracts/site";
 import { REPO_ROOT } from "../config.ts";
-import { loadEnabledUiLocales, loadSiteThemePreset } from "./ui-settings.ts";
+import { loadSiteAppearance, loadUiLocaleSettings } from "./ui-settings.ts";
 
 let changelogCache: ChangelogResponse | null = null;
 
@@ -14,13 +14,14 @@ export function loadChangelog(): ChangelogResponse {
 }
 
 export async function siteMeta(): Promise<SiteMeta> {
-  const [enabledUiLocales, themePreset] = await Promise.all([
-    loadEnabledUiLocales(),
-    loadSiteThemePreset(),
+  const [locales, appearance] = await Promise.all([
+    loadUiLocaleSettings(),
+    loadSiteAppearance(),
   ]);
   return {
     changelogVersion: loadChangelog().latestVersion,
-    enabledUiLocales,
-    themePreset,
+    enabledUiLocales: locales.public,
+    adminUiLocales: locales.admin,
+    appearance,
   };
 }

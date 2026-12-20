@@ -107,12 +107,14 @@ export function registerAdmin(app: FastifyInstance) {
   // Settings
   app.get("/api/admin/settings", adminHandler(async (_req, _reply, admin) => AdminService.settingsOverview(humanPrincipal(admin))));
   app.put("/api/admin/settings/ui-locales", adminHandler(async (req, _reply, admin) => {
-    const b = body<{ enabled?: string[]; reason?: string }>(req);
-    return AdminService.updateUiLocales(humanPrincipal(admin), Array.isArray(b.enabled) ? b.enabled.map(String) : [], String(b.reason ?? ""));
+    const b = body<{ public?: string[]; admin?: string[]; enabled?: string[]; reason?: string }>(req);
+    const pub = Array.isArray(b.public) ? b.public.map(String) : Array.isArray(b.enabled) ? b.enabled.map(String) : undefined;
+    const adm = Array.isArray(b.admin) ? b.admin.map(String) : undefined;
+    return AdminService.updateUiLocales(humanPrincipal(admin), { public: pub, admin: adm }, String(b.reason ?? ""));
   }));
   app.put("/api/admin/settings/appearance", adminHandler(async (req, _reply, admin) => {
-    const b = body<{ themePreset?: string; reason?: string }>(req);
-    return AdminService.updateSiteAppearance(humanPrincipal(admin), String(b.themePreset ?? "default"), String(b.reason ?? ""));
+    const b = body<{ mode?: "default" | "custom"; light?: { bg: string; surface: string; sidebar: string; accent: string }; reason?: string }>(req);
+    return AdminService.updateSiteAppearance(humanPrincipal(admin), { mode: b.mode, light: b.light }, String(b.reason ?? ""));
   }));
   app.post("/api/admin/settings/contact-qr", adminHandler(async (req, _reply, admin) => {
     const b = body<{ slot: "wechatQr" | "feishuQr"; image: string }>(req);

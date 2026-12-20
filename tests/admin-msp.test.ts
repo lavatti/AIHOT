@@ -1314,21 +1314,38 @@ test("Stage 2C: Dynamic Config Registry L1 draft/validate, L2 approval-gated pub
   assert.equal(rolled.payload.selection.thresholds.T1, 62);
 });
 
-test("Site UI locales & brand theme preset: en cannot be disabled, presets persist in siteMeta()", async () => {
-  const onlyRu = await AdminService.updateUiLocales(HUMAN, ["ru"], "Disable zh");
-  assert.deepEqual(onlyRu.enabled, ["en", "ru"]);
+test("Site UI locales & custom hex appearance: public/admin split, en mandatory, custom #RRGGBB validation", async () => {
+  const split = await AdminService.updateUiLocales(HUMAN, { public: ["ru"], admin: ["zh"] }, "Split public and admin locales");
+  assert.deepEqual(split.public, ["en", "ru"]);
+  assert.deepEqual(split.admin, ["en", "zh"]);
 
-  const onlyEn = await AdminService.updateUiLocales(HUMAN, [], "Disable ru and zh");
-  assert.deepEqual(onlyEn.enabled, ["en"]);
+  const onlyEn = await AdminService.updateUiLocales(HUMAN, { public: [], admin: [] }, "Disable ru and zh everywhere");
+  assert.deepEqual(onlyEn.public, ["en"]);
+  assert.deepEqual(onlyEn.admin, ["en"]);
 
-  const ivory = await AdminService.updateSiteAppearance(HUMAN, "ivory", "Apply Artanovskaya ivory preset");
-  assert.equal(ivory.themePreset, "ivory");
+  await assert.rejects(
+    () => AdminService.updateSiteAppearance(HUMAN, {
+      mode: "custom",
+      light: { bg: "not-a-hex", surface: "#ffffff", sidebar: "#fdfdfb", accent: "#176b75" },
+    }, "Invalid hex"),
+    ValidationError,
+  );
+
+  const custom = await AdminService.updateSiteAppearance(HUMAN, {
+    mode: "custom",
+    light: { bg: "#F8F7F4", surface: "#FFFFFF", sidebar: "#F0EEE8", accent: "#A65011" },
+  }, "Apply Artanovskaya custom colors");
+  assert.equal(custom.mode, "custom");
+  assert.equal(custom.light.bg, "#f8f7f4");
+  assert.equal(custom.light.accent, "#a65011");
 
   const meta = await siteMeta();
   assert.deepEqual(meta.enabledUiLocales, ["en"]);
-  assert.equal(meta.themePreset, "ivory");
+  assert.deepEqual(meta.adminUiLocales, ["en"]);
+  assert.equal(meta.appearance?.mode, "custom");
+  assert.equal(meta.appearance?.light.bg, "#f8f7f4");
 
   // Restore defaults
-  await AdminService.updateUiLocales(HUMAN, ["en", "ru", "zh"], "Restore all locales");
-  await AdminService.updateSiteAppearance(HUMAN, "default", "Restore default preset");
+  await AdminService.updateUiLocales(HUMAN, { public: ["en", "ru", "zh"], admin: ["en", "ru", "zh"] }, "Restore all locales");
+  await AdminService.updateSiteAppearance(HUMAN, { mode: "default" }, "Restore default appearance");
 });

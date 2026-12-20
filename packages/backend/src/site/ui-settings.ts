@@ -1,4 +1,4 @@
-import { BRAND_THEME_PRESETS, type BrandThemePreset } from "@aihot/contracts/site";
+import { DEFAULT_LIGHT_PALETTE, type SiteAppearance, type ThemePalette } from "@aihot/contracts/site";
 import { UI_LOCALES, type UiLocale } from "@aihot/contracts/ui-locale";
 import { audit } from "../audit.ts";
 import { sql } from "../db.ts";
@@ -6,6 +6,7 @@ import { notifyPublicCache } from "../lib/cache-notify.ts";
 
 const UI_LOCALES_KEY = "ui_locales";
 const APPEARANCE_KEY = "site_appearance";
+const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 
 /** Normalize enabled UI locales: "en" is mandatory default and cannot be disabled. */
 export function normalizeEnabledUiLocales(input: readonly string[] | null | undefined): UiLocale[] {
@@ -18,71 +19,120 @@ export function normalizeEnabledUiLocales(input: readonly string[] | null | unde
   return UI_LOCALES.filter((l) => set.has(l));
 }
 
-export function normalizeBrandThemePreset(input: unknown): BrandThemePreset {
-  return typeof input === "string" && (BRAND_THEME_PRESETS as readonly string[]).includes(input)
-    ? (input as BrandThemePreset)
-    : "default";
+export function normalizeThemePalette(input: Partial<ThemePalette> | null | undefined): ThemePalette {
+  const pick = (val: unknown, fallback: string) =>
+    typeof val === "string" && HEX_COLOR_RE.test(val.trim()) ? val.trim().toLowerCase() : fallback;
+  return {
+    bg: pick(input?.bg, DEFAULT_LIGHT_PALETTE.bg),
+    surface: pick(input?.surface, DEFAULT_LIGHT_PALETTE.surface),
+    sidebar: pick(input?.sidebar, DEFAULT_LIGHT_PALETTE.sidebar),
+    accent: pick(input?.accent, DEFAULT_LIGHT_PALETTE.accent),
+  };
 }
 
-export async function loadEnabledUiLocales(): Promise<UiLocale[]> {
+export function validateThemePalette(input: Partial<ThemePalette> | null | undefined): string[] {
+  const errors: string[] = [];
+  for (const key of ["bg", "surface", "sidebar", "accent"] as const) {
+    const val = input?.[key];
+    if (typeof val !== "string" || !HEX_COLOR_RE.test(val.trim())) {
+      errors.push(`${key} must be a valid #RRGGBB hex color`);
+    }
+  }
+  return errors;
+}
+
+export function normalizeSiteAppearance(input: unknown): SiteAppearance {
+  if (!input || typeof input !== "object") {
+    return { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE } };
+  }
+  const obj = input as { mode?: unknown; light?: Partial<ThemePalette> };
+  const mode = obj.mode === "custom" ? "custom" : "default";
+  return {
+    mode,
+    light: mode === "custom" ? normalizeThemePalette(obj.light) : { ...DEFAULT_LIGHT_PALETTE },
+  };
+}
+
+export async function loadUiLocaleSettings(): Promise<{ public: UiLocale[]; admin: UiLocale[] }> {
   try {
-    const [row] = await sql<Array<{ value: { enabled?: string[] } }>>`
+    const [row] = await sql<Array<{ value: { public?: string[]; admin?: string[]; enabled?: string[] } }>>`
       SELECT value FROM settings WHERE key = ${UI_LOCALES_KEY} LIMIT 1
     `;
-    if (!row?.value || !Array.isArray(row.value.enabled)) return [...UI_LOCALES];
-    return normalizeEnabledUiLocales(row.value.enabled);
+    const val = row?.value;
+    if (!val) return { public: [...UI_LOCALES], admin: [...UI_LOCALES] };
+    // Backward compatibility with legacy { enabled: [...] } shape
+    const pub = Array.isArray(val.public)
+      ? normalizeEnabledUiLocales(val.public)
+      : Array.isArray(val.enabled)
+        ? normalizeEnabledUiLocales(val.enabled)
+        : [...UI_LOCALES];
+    const adm = Array.isArray(val.admin)
+      ? normalizeEnabledUiLocales(val.admin)
+      : [...UI_LOCALES];
+    return { public: pub, admin: adm };
   } catch {
-    return [...UI_LOCALES];
+    return { public: [...UI_LOCALES], admin: [...UI_LOCALES] };
   }
 }
 
-export async function loadSiteThemePreset(): Promise<BrandThemePreset> {
+export async function loadSiteAppearance(): Promise<SiteAppearance> {
   try {
-    const [row] = await sql<Array<{ value: { themePreset?: string } }>>`
+    const [row] = await sql<Array<{ value: unknown }>>`
       SELECT value FROM settings WHERE key = ${APPEARANCE_KEY} LIMIT 1
     `;
-    return normalizeBrandThemePreset(row?.value?.themePreset);
+    return normalizeSiteAppearance(row?.value);
   } catch {
-    return "default";
+    return { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE } };
   }
 }
 
-export async function saveEnabledUiLocales(
-  enabledInput: readonly string[],
+export async function saveUiLocaleSettings(
+  input: { public?: readonly string[]; admin?: readonly string[] },
   reason: string,
   actor: string,
-): Promise<{ enabled: UiLocale[] }> {
-  const before = await loadEnabledUiLocales();
-  const next = normalizeEnabledUiLocales(enabledInput);
+): Promise<{ public: UiLocale[]; admin: UiLocale[] }> {
+  const before = await loadUiLocaleSettings();
+  const next = {
+    public: input.public ? normalizeEnabledUiLocales(input.public) : before.public,
+    admin: input.admin ? normalizeEnabledUiLocales(input.admin) : before.admin,
+  };
   await sql`
     INSERT INTO settings (key, value, updated_by, updated_at)
-    VALUES (${UI_LOCALES_KEY}, ${sql.json({ enabled: next } as never)}, ${actor}, now())
+    VALUES (${UI_LOCALES_KEY}, ${sql.json(next as never)}, ${actor}, now())
     ON CONFLICT (key) DO UPDATE SET
       value = EXCLUDED.value,
       updated_by = EXCLUDED.updated_by,
       updated_at = now()
   `;
-  await audit(actor, "settings.ui_locales", `settings:${UI_LOCALES_KEY}`, reason, { enabled: before }, { enabled: next });
+  await audit(actor, "settings.ui_locales", `settings:${UI_LOCALES_KEY}`, reason, before, next);
   await notifyPublicCache("all").catch(() => {});
-  return { enabled: next };
+  return next;
 }
 
-export async function saveSiteThemePreset(
-  presetInput: unknown,
+export async function saveSiteAppearance(
+  input: Partial<SiteAppearance>,
   reason: string,
   actor: string,
-): Promise<{ themePreset: BrandThemePreset }> {
-  const before = await loadSiteThemePreset();
-  const next = normalizeBrandThemePreset(presetInput);
+): Promise<SiteAppearance> {
+  const before = await loadSiteAppearance();
+  const mode = input.mode === "custom" ? "custom" : "default";
+  if (mode === "custom") {
+    const errors = validateThemePalette(input.light);
+    if (errors.length > 0) throw new Error(errors.join("; "));
+  }
+  const next: SiteAppearance = {
+    mode,
+    light: mode === "custom" ? normalizeThemePalette(input.light) : { ...DEFAULT_LIGHT_PALETTE },
+  };
   await sql`
     INSERT INTO settings (key, value, updated_by, updated_at)
-    VALUES (${APPEARANCE_KEY}, ${sql.json({ themePreset: next } as never)}, ${actor}, now())
+    VALUES (${APPEARANCE_KEY}, ${sql.json(next as never)}, ${actor}, now())
     ON CONFLICT (key) DO UPDATE SET
       value = EXCLUDED.value,
       updated_by = EXCLUDED.updated_by,
       updated_at = now()
   `;
-  await audit(actor, "settings.appearance", `settings:${APPEARANCE_KEY}`, reason, { themePreset: before }, { themePreset: next });
+  await audit(actor, "settings.appearance", `settings:${APPEARANCE_KEY}`, reason, before, next);
   await notifyPublicCache("all").catch(() => {});
-  return { themePreset: next };
+  return next;
 }

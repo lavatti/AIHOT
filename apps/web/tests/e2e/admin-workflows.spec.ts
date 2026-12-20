@@ -227,6 +227,41 @@ test.beforeAll(async () => {
       }
     }
 
+    if (url.pathname === "/api/admin/settings") {
+      return {
+        contact: { wechatQr: null, feishuQr: null },
+        targets: [
+          {
+            key: "telegram:main",
+            purpose: "digest",
+            kind: "telegram",
+            enabled: true,
+            enabled_at: "2026-12-19T12:00:00.000Z",
+            config_ref: "TELEGRAM_MAIN",
+            note: "Main Telegram channel",
+            updated_at: "2026-12-19T12:00:00.000Z",
+            deliveries_7d: 14,
+            last_sent_at: "2026-12-20T06:00:00.000Z",
+          },
+          {
+            key: "webhook:partner",
+            purpose: "alerts",
+            kind: "webhook",
+            enabled: false,
+            enabled_at: null,
+            config_ref: "PARTNER_WEBHOOK",
+            note: "Partner webhook",
+            updated_at: "2026-12-19T12:00:00.000Z",
+            deliveries_7d: 0,
+            last_sent_at: null,
+          },
+        ],
+        budgets: [],
+        uiLocales: { public: ["en", "ru", "zh"], admin: ["en", "ru", "zh"] },
+        appearance: { mode: "default", light: { bg: "#faf9f6", surface: "#ffffff", sidebar: "#fdfdfb", accent: "#176b75" } },
+      };
+    }
+
     if (url.pathname === "/api/admin/approvals") {
       return { rows: approvalsState };
     }
@@ -480,4 +515,29 @@ test("Admin /admin/sources/:id: single danger button (Delete) and ReasonDialog d
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveURL(/\/admin\/sources$/);
   expect(sourceDeleted).toBe(true);
+});
+
+test("Admin /admin/settings: split UI locales, Default/Custom 4 hex colors, and Notification destinations fit without horizontal scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${web.origin}/admin/settings`, { waitUntil: "networkidle" });
+
+  // Notification destinations card must fit its action buttons without horizontal scroll at 1440px
+  const notifyOverflow = await page.evaluate(() => {
+    const scroller = Array.from(document.querySelectorAll(".overflow-x-auto"))
+      .find((el) => el.textContent?.includes("Main Telegram channel")) as HTMLElement | undefined;
+    if (!scroller) return null;
+    return { scrollWidth: scroller.scrollWidth, clientWidth: scroller.clientWidth };
+  });
+  expect(notifyOverflow).not.toBeNull();
+  expect(notifyOverflow!.scrollWidth).toBeLessThanOrEqual(notifyOverflow!.clientWidth + 2);
+
+  // Split Public vs Admin UI languages are both rendered with English locked
+  await expect(page.getByText("Public Site UI Languages")).toBeVisible();
+  await expect(page.getByText("Admin Panel UI Languages")).toBeVisible();
+
+  // Default mode shows the 4 default hex codes readonly; Custom mode enables editing + Artanovskaya fill
+  await expect(page.getByText("#faf9f6")).toBeVisible();
+  await page.getByRole("button", { name: "Custom" }).click();
+  await page.getByRole("button", { name: "Fill Artanovskaya Brandbook" }).click();
+  await expect(page.getByRole("button", { name: "Apply Colors" })).toBeEnabled();
 });

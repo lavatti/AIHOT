@@ -1,14 +1,20 @@
 import { ADMIN, SITE } from "@aihot/site";
 import { useRef, useState } from "react";
+import { useRevalidator } from "react-router";
 import type { Route } from "./+types/settings";
 import type { AdminSettings } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
 import { useAdminAction } from "../../features/admin/action";
 import { bj, num } from "../../features/admin/format";
 import { adminLabels } from "../../features/admin/labels";
-import type { BrandThemePreset } from "@aihot/contracts/site";
+import {
+  ARTANOVSKAYA_LIGHT_PALETTE,
+  DEFAULT_LIGHT_PALETTE,
+  type SiteAppearance,
+  type ThemePalette,
+} from "@aihot/contracts/site";
 import type { UiLocale } from "@aihot/contracts/ui-locale";
-import { AdminPage, Badge, Button, Card, DataTable, Input, ReasonDialog, Select } from "../../features/admin/ui";
+import { AdminPage, Badge, Button, Card, DataTable, Input, ReasonDialog } from "../../features/admin/ui";
 import { toast } from "../../features/admin/toast";
 import { useT } from "../../lib/i18n";
 
@@ -121,47 +127,104 @@ function TargetToggle({ target, label }: { target: AdminSettings["targets"][numb
   );
 }
 
+const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+
 function InterfaceAndThemeCard({
-  initialLocales,
-  initialPreset,
+  initialPublicLocales,
+  initialAdminLocales,
+  initialAppearance,
 }: {
-  initialLocales: UiLocale[];
-  initialPreset: BrandThemePreset;
+  initialPublicLocales: UiLocale[];
+  initialAdminLocales: UiLocale[];
+  initialAppearance: SiteAppearance;
 }) {
   const { run, pending } = useAdminAction();
+  const revalidator = useRevalidator();
   const t = useT();
-  const [ruOn, setRuOn] = useState(initialLocales.includes("ru"));
-  const [zhOn, setZhOn] = useState(initialLocales.includes("zh"));
-  const [preset, setPreset] = useState<BrandThemePreset>(initialPreset);
+
+  const [pubRu, setPubRu] = useState(initialPublicLocales.includes("ru"));
+  const [pubZh, setPubZh] = useState(initialPublicLocales.includes("zh"));
+  const [admRu, setAdmRu] = useState(initialAdminLocales.includes("ru"));
+  const [admZh, setAdmZh] = useState(initialAdminLocales.includes("zh"));
+
+  const [mode, setMode] = useState<"default" | "custom">(initialAppearance.mode);
+  const [palette, setPalette] = useState<ThemePalette>(
+    initialAppearance.mode === "custom" ? initialAppearance.light : { ...DEFAULT_LIGHT_PALETTE },
+  );
   const [confirmMode, setConfirmMode] = useState<"locales" | "appearance" | null>(null);
 
-  const nextLocales: UiLocale[] = ["en", ...(ruOn ? ["ru" as const] : []), ...(zhOn ? ["zh" as const] : [])];
-  const localesChanged = ruOn !== initialLocales.includes("ru") || zhOn !== initialLocales.includes("zh");
-  const presetChanged = preset !== initialPreset;
+  const nextPublic: UiLocale[] = ["en", ...(pubRu ? ["ru" as const] : []), ...(pubZh ? ["zh" as const] : [])];
+  const nextAdmin: UiLocale[] = ["en", ...(admRu ? ["ru" as const] : []), ...(admZh ? ["zh" as const] : [])];
+  const localesChanged =
+    pubRu !== initialPublicLocales.includes("ru") ||
+    pubZh !== initialPublicLocales.includes("zh") ||
+    admRu !== initialAdminLocales.includes("ru") ||
+    admZh !== initialAdminLocales.includes("zh");
+
+  const shownPalette = mode === "default" ? DEFAULT_LIGHT_PALETTE : palette;
+  const paletteValid = mode === "default" || (
+    HEX_RE.test(palette.bg.trim()) &&
+    HEX_RE.test(palette.surface.trim()) &&
+    HEX_RE.test(palette.sidebar.trim()) &&
+    HEX_RE.test(palette.accent.trim())
+  );
+  const appearanceChanged =
+    mode !== initialAppearance.mode ||
+    (mode === "custom" && (
+      palette.bg.toLowerCase() !== initialAppearance.light.bg.toLowerCase() ||
+      palette.surface.toLowerCase() !== initialAppearance.light.surface.toLowerCase() ||
+      palette.sidebar.toLowerCase() !== initialAppearance.light.sidebar.toLowerCase() ||
+      palette.accent.toLowerCase() !== initialAppearance.light.accent.toLowerCase()
+    ));
+
+  const colorFields: Array<{ key: keyof ThemePalette; label: string; def: string }> = [
+    { key: "bg", label: t("页面背景", "Page Background"), def: DEFAULT_LIGHT_PALETTE.bg },
+    { key: "surface", label: t("卡片表面", "Card Surface"), def: DEFAULT_LIGHT_PALETTE.surface },
+    { key: "sidebar", label: t("侧边栏", "Sidebar"), def: DEFAULT_LIGHT_PALETTE.sidebar },
+    { key: "accent", label: t("主题强调色", "Primary Accent"), def: DEFAULT_LIGHT_PALETTE.accent },
+  ];
 
   return (
-    <Card title={t("界面语言与品牌主题", "Interface Languages & Brand Theme")} className="mb-5">
+    <Card title={t("界面语言与站点配色", "Interface Languages & Site Colors")} className="mb-5">
       <div className="grid gap-6 lg:grid-cols-2">
-        <div>
-          <div className="text-ui-body-sm font-medium text-ink">{t("主站可选界面语言", "Public UI Languages")}</div>
-          <p className="mt-1 text-ui-caption text-ink-3">
-            {t("English 为默认语言且不可停用；停用俄语或中文后，主站将隐藏对应切换按钮。", "English is the required default and cannot be disabled. Disabling Russian or Chinese hides its switcher on the public site.")}
-          </p>
-          <div className="mt-3 flex flex-wrap items-center gap-4 text-ui-label">
-            <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+        <div className="space-y-4">
+          <div>
+            <div className="text-ui-body-sm font-medium text-ink">{t("主站可选界面语言", "Public Site UI Languages")}</div>
+            <p className="mt-1 text-ui-caption text-ink-3">
+              {t("English 为默认语言且不可停用；停用后主站隐藏对应按钮。", "English is the required default and cannot be disabled. Disabling a language hides its button on the public site.")}
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-4 text-ui-label">
               <Badge tone="ok">English (en) · {t("默认必选", "Default")}</Badge>
-            </span>
-            <label className="inline-flex cursor-pointer items-center gap-2">
-              <input type="checkbox" checked={ruOn} onChange={(e) => setRuOn(e.target.checked)} className="size-4 accent-accent" />
-              <span>Русский (ru)</span>
-            </label>
-            <label className="inline-flex cursor-pointer items-center gap-2">
-              <input type="checkbox" checked={zhOn} onChange={(e) => setZhOn(e.target.checked)} className="size-4 accent-accent" />
-              <span>{t("中文 (zh)", "Chinese (zh)")}</span>
-            </label>
+              <label className="inline-flex cursor-pointer items-center gap-2">
+                <input type="checkbox" checked={pubRu} onChange={(e) => setPubRu(e.target.checked)} className="size-4 accent-accent" />
+                <span>Русский (ru)</span>
+              </label>
+              <label className="inline-flex cursor-pointer items-center gap-2">
+                <input type="checkbox" checked={pubZh} onChange={(e) => setPubZh(e.target.checked)} className="size-4 accent-accent" />
+                <span>{t("中文 (zh)", "Chinese (zh)")}</span>
+              </label>
+            </div>
           </div>
+
+          <div className="border-t border-line pt-3">
+            <div className="text-ui-body-sm font-medium text-ink">{t("后台可选界面语言", "Admin Panel UI Languages")}</div>
+            <p className="mt-1 text-ui-caption text-ink-3">
+              {t("独立控制管理后台的语言切换按钮（不影响主站）。", "Independently controls which UI language buttons are shown inside the Admin Panel.")}
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-4 text-ui-label">
+              <Badge tone="ok">English (en) · {t("默认必选", "Default")}</Badge>
+              <label className="inline-flex cursor-pointer items-center gap-2">
+                <input type="checkbox" checked={admRu} onChange={(e) => setAdmRu(e.target.checked)} className="size-4 accent-accent" />
+                <span>Русский (ru)</span>
+              </label>
+              <label className="inline-flex cursor-pointer items-center gap-2">
+                <input type="checkbox" checked={admZh} onChange={(e) => setAdmZh(e.target.checked)} className="size-4 accent-accent" />
+                <span>{t("中文 (zh)", "Chinese (zh)")}</span>
+              </label>
+            </div>
+          </div>
+
           <Button
-            className="mt-3"
             size="sm"
             disabled={!localesChanged}
             busy={pending === "ui-locales"}
@@ -172,23 +235,80 @@ function InterfaceAndThemeCard({
         </div>
 
         <div>
-          <div className="text-ui-body-sm font-medium text-ink">{t("品牌背景预设", "Brand Background Preset")}</div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-ui-body-sm font-medium text-ink">{t("站点颜色配置 (4 色)", "Site Colors (4 Tokens)")}</div>
+            <div className="inline-flex rounded-control border border-line bg-bg-sunk p-0.5 text-ui-caption">
+              <button
+                type="button"
+                onClick={() => setMode("default")}
+                className={`rounded-control px-2.5 py-1 transition-colors ${mode === "default" ? "bg-surface font-medium text-ink shadow-sm" : "text-ink-3 hover:text-ink"}`}
+              >
+                {t("默认 (Default)", "Default")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("custom")}
+                className={`rounded-control px-2.5 py-1 transition-colors ${mode === "custom" ? "bg-surface font-medium text-ink shadow-sm" : "text-ink-3 hover:text-ink"}`}
+              >
+                {t("自定义 (Custom)", "Custom")}
+              </button>
+            </div>
+          </div>
           <p className="mt-1 text-ui-caption text-ink-3">
-            {t("按 Artanovskaya 品牌手册预设切换站点背景与强调色。", "Switch site surface background and gold accent preset from the Artanovskaya brandbook.")}
+            {mode === "default"
+              ? t("当前展示默认纸张配色代码；切换到 Custom 可粘贴任意 #RRGGBB 颜色代码。", "Showing Default Paper hex codes. Switch to Custom to paste your own #RRGGBB hex codes.")
+              : t("直接输入或粘贴 4 个 #RRGGBB 颜色代码（或一键填入 Artanovskaya 品牌色）。", "Enter or paste 4 #RRGGBB hex codes directly (or fill Artanovskaya brandbook colors).")}
           </p>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <Select value={preset} onChange={(e) => setPreset(e.target.value as BrandThemePreset)} aria-label={t("品牌背景预设", "Brand Background Preset")}>
-              <option value="default">{t("默认纸张 (Paper)", "Default Paper (#FAF9F6)")}</option>
-              <option value="ivory">{t("Artanovskaya 暖象牙 (Warm Ivory + Gold)", "Artanovskaya Warm Ivory (#F8F7F4 + Gold)")}</option>
-              <option value="parchment">{t("Artanovskaya 羊皮纸 (Parchment + Amber)", "Artanovskaya Parchment (#F0EEE8 + Amber)")}</option>
-            </Select>
+
+          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {colorFields.map(({ key, label, def }) => {
+              const val = shownPalette[key];
+              const valid = HEX_RE.test(val.trim());
+              return (
+                <div key={key} className="rounded-control border border-line bg-surface p-2.5">
+                  <div className="flex items-center justify-between text-ui-caption text-ink-3">
+                    <span>{label}</span>
+                    <span className="font-mono">{def}</span>
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <input
+                      type="color"
+                      aria-label={label}
+                      disabled={mode === "default"}
+                      value={valid ? val : def}
+                      onChange={(e) => setPalette((p) => ({ ...p, [key]: e.target.value }))}
+                      className="size-7 shrink-0 cursor-pointer rounded border border-line bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-60"
+                    />
+                    <Input
+                      value={val}
+                      readOnly={mode === "default"}
+                      onChange={(e) => setPalette((p) => ({ ...p, [key]: e.target.value }))}
+                      placeholder={def}
+                      className="font-mono text-ui-caption"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {mode === "custom" && (
+              <Button
+                tone="ghost"
+                size="sm"
+                onClick={() => setPalette({ ...ARTANOVSKAYA_LIGHT_PALETTE })}
+              >
+                {t("填入 Artanovskaya 品牌色", "Fill Artanovskaya Brandbook")}
+              </Button>
+            )}
             <Button
               size="sm"
-              disabled={!presetChanged}
+              disabled={!appearanceChanged || !paletteValid}
               busy={pending === "site-appearance"}
               onClick={() => setConfirmMode("appearance")}
             >
-              {t("应用主题", "Apply Theme")}
+              {t("应用配色", "Apply Colors")}
             </Button>
           </div>
         </div>
@@ -196,27 +316,33 @@ function InterfaceAndThemeCard({
 
       <ReasonDialog
         open={confirmMode !== null}
-        title={confirmMode === "locales" ? t("确认更新界面语言", "Confirm UI Language Update") : t("确认更新品牌背景预设", "Confirm Brand Theme Update")}
+        title={confirmMode === "locales" ? t("确认更新界面语言", "Confirm UI Language Update") : t("确认更新站点配色", "Confirm Site Colors Update")}
         description={
           confirmMode === "locales"
-            ? t("将立即更新主站显示的界面语言选项。", "Updates which UI language buttons are visible on the public site.")
-            : t("将切换全站背景与品牌强调色预设。", "Switches the site-wide background and brand accent preset.")
+            ? t("将分别更新主站与管理后台显示的语言切换按钮。", "Updates the visible UI language buttons separately for the public site and admin panel.")
+            : t("将立即应用所选的站点颜色配置。", "Applies the selected Default or Custom #RRGGBB color configuration.")
         }
         confirmLabel={t("确认保存", "Confirm Save")}
         busy={pending === "ui-locales" || pending === "site-appearance"}
         onClose={() => setConfirmMode(null)}
         onSubmit={async (reason) => {
           if (confirmMode === "locales") {
-            const res = await run("PUT", "/api/admin/settings/ui-locales", { enabled: nextLocales, reason }, {
+            const res = await run("PUT", "/api/admin/settings/ui-locales", { public: nextPublic, admin: nextAdmin, reason }, {
               label: "ui-locales",
               success: t("界面语言设置已更新", "UI language settings updated"),
             });
+            if (res !== null) revalidator.revalidate();
             return res !== null;
           }
-          const res = await run("PUT", "/api/admin/settings/appearance", { themePreset: preset, reason }, {
+          const res = await run("PUT", "/api/admin/settings/appearance", {
+            mode,
+            light: mode === "custom" ? palette : DEFAULT_LIGHT_PALETTE,
+            reason,
+          }, {
             label: "site-appearance",
-            success: t("品牌主题预设已更新", "Brand theme preset updated"),
+            success: t("站点配色已更新", "Site colors updated"),
           });
+          if (res !== null) revalidator.revalidate();
           return res !== null;
         }}
       />
@@ -231,17 +357,18 @@ export default function SettingsAdmin({ loaderData: s }: Route.ComponentProps) {
   return (
     <AdminPage title={t("设置", "Settings")} subtitle={t("不改代码即可替换的运营设置。每次修改都写入审计记录。", "Operational settings configurable without code changes. Every change is recorded in the audit log.")}>
       <InterfaceAndThemeCard
-        initialLocales={s.uiLocales?.enabled ?? ["en", "ru", "zh"]}
-        initialPreset={s.appearance?.themePreset ?? "default"}
+        initialPublicLocales={s.uiLocales?.public ?? ["en", "ru", "zh"]}
+        initialAdminLocales={s.uiLocales?.admin ?? ["en", "ru", "zh"]}
+        initialAppearance={s.appearance ?? { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE } }}
       />
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Card title={t("关于页二维码", "About page QR codes")}>
+      <div className="grid gap-5 xl:grid-cols-3">
+        <Card title={t("关于页二维码", "About page QR codes")} className="xl:col-span-1">
           <div className="space-y-5">
             <QrSlot slot="wechatQr" label={t("微信公众号二维码", "WeChat Official Account QR")} src={s.contact.wechatQr} />
             <QrSlot slot="feishuQr" label={t("飞书群二维码", "Feishu group QR")} src={s.contact.feishuQr} />
           </div>
         </Card>
-        <Card title={t("通知目的地", "Notification destinations")} pad={false}>
+        <Card title={t("通知目的地", "Notification destinations")} className="xl:col-span-2" pad={false}>
           <div className="overflow-x-auto">
             <DataTable
               rows={s.targets}
