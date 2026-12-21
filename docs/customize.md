@@ -1,3 +1,5 @@
+> **LEGACY / UPSTREAM REFERENCE ONLY:** Superseded for LabourLens by [docs/upstream-and-release-workflow.md](../docs/upstream-and-release-workflow.md) and the [LabourLens Documentation Portal](https://github.com/lavatti/AIHOT-labourlens-docs).
+
 # 把它改成你的行业
 
 这份仓库默认是一个“AI 行业”的示例站：示范信源是一批公开的 AI 资讯源，精选口味是 AIHOT 在 AI 领域调了很久的那一套。要把它变成“法律热点”“HR 热点”“黄金热点”，要改的东西几乎都在 [`site/`](../site/)（这个站自己的名字、文案、品牌和页面）和 [`industry/`](../industry/)（行业的分类、信源、提示词和门槛）这两个文件夹里，代码基本不用动。

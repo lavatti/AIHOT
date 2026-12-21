@@ -1,3 +1,5 @@
+> **LEGACY / UPSTREAM REFERENCE ONLY:** Superseded for LabourLens by [docs/upstream-and-release-workflow.md](../docs/upstream-and-release-workflow.md) and the [LabourLens Documentation Portal](https://github.com/lavatti/AIHOT-labourlens-docs).
+
 # 事件归组与关系评测
 
 站点用标题、摘要和结构化事实找候选。名称、版本和时间等证据会参与判断，配置了向量服务时也会比较向量相似度。归组先判断报道是否描述同一次发生，再判断不同的事实是不是同一事件的进展，规则拿不准时才请模型判断。讨论帖可以为匹配的事件增加热度。精选去重另行判断报道有无新信息，见 [精选与校准](selection.md)。提示词在 `industry/prompts/group-*.md`，归组入口在 `packages/backend/src/events/group.ts`。

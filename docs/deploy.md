@@ -1,3 +1,5 @@
+> **LEGACY / UPSTREAM REFERENCE ONLY:** Superseded for LabourLens by [docs/upstream-and-release-workflow.md](../docs/upstream-and-release-workflow.md) and the [LabourLens Documentation Portal](https://github.com/lavatti/AIHOT-labourlens-docs).
+
 # 部署
 
 ## 用 Docker（推荐）

@@ -47,7 +47,7 @@ export default function DevelopersPage() {
       <section className="mb-6 rounded-card border border-line bg-surface-1 p-5">
         <h2 className="mb-3 text-base font-semibold text-ink-1">{t("可用端点", "Available Endpoints")}</h2>
         <ul className="space-y-2 font-mono text-ui-caption text-ink-2">
-          <li>GET /api/data/v1/signals?limit=25&amp;category=ai-models</li>
+          <li>GET /api/data/v1/signals?limit=25&amp;category=hiring</li>
           <li>GET /api/data/v1/indices</li>
           <li>GET /api/data/v1/countries</li>
           <li>GET /api/data/v1/usage</li>

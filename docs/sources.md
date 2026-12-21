@@ -1,3 +1,5 @@
+> **LEGACY / UPSTREAM REFERENCE ONLY:** Superseded for LabourLens by [docs/upstream-and-release-workflow.md](../docs/upstream-and-release-workflow.md) and the [LabourLens Documentation Portal](https://github.com/lavatti/AIHOT-labourlens-docs).
+
 # 信源
 
 信源在后台“信源”页管理：新建、试抓一次看看抓到什么、改频率、启停、看失败原因和最近的条目。首次启动时，`industry/sources.json` 里的示范信源会被导入。
