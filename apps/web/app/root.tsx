@@ -3,7 +3,7 @@ import {
 } from "react-router";
 import { latestVersion } from "./lib/changelog-version.server";
 import { SITE } from "@aihot/site";
-import { resolveCommitSha } from "./lib/release.server";
+import { resolveBuildTime, resolveCommitSha } from "./lib/release.server";
 import { checkAvailableUpdate } from "./lib/update-check.server";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { useEffect, useState, type ReactNode } from "react";
@@ -53,6 +53,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     appearance: meta?.appearance ?? { mode: "default" as const, light: { ...DEFAULT_LIGHT_PALETTE } },
     release: process.env.AIHOT_RELEASE ?? null,
     commit: sha !== "unknown" ? sha.slice(0, 7) : null,
+    buildTime: resolveBuildTime(),
     update: await checkAvailableUpdate(sha),
   };
 }

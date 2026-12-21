@@ -99,7 +99,7 @@ import type { UpdateInfo } from "../../lib/update-check.server";
 export function VersionStamp({ showUpdate = false }: { showUpdate?: boolean }) {
   const t = useT();
   const rootData = useRouteLoaderData("root") as
-    | { commit?: string | null; update?: UpdateInfo | null }
+    | { commit?: string | null; buildTime?: string | null; update?: UpdateInfo | null }
     | undefined;
   const update = showUpdate ? rootData?.update : null;
 
@@ -112,20 +112,23 @@ export function VersionStamp({ showUpdate = false }: { showUpdate?: boolean }) {
       )}
       <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
         <span className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4">
-          {`v${SITE.interfaceVersion}`}{rootData?.commit ? <span data-testid="build-commit"> · {rootData.commit}</span> : null}
+          {rootData?.commit ? (
+            <span data-testid="build-commit">
+              {`Build: ${rootData.commit}${rootData.buildTime ? ` · ${rootData.buildTime}` : ""}`}
+            </span>
+          ) : (
+            `v${SITE.interfaceVersion}`
+          )}
         </span>
         {update?.status === "update-available" ? (
-          <a
-            href={update.url}
-            target="_blank"
-            rel="noreferrer"
+          <span
             data-testid="update-available"
             title={`${t("有新版本", "Update available")}: ${update.sha}`}
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-accent-soft px-1.5 py-0.5 text-ui-micro-6 font-medium leading-none text-accent transition hover:opacity-80"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-accent-soft px-1.5 py-0.5 text-ui-micro-6 font-medium leading-none text-accent"
           >
             <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
             {t("有新版本", "Update available")}
-          </a>
+          </span>
         ) : update?.status === "latest" ? (
           <span
             data-testid="version-latest"

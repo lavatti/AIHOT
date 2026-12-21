@@ -1,1 +1,1 @@
-export { resolveCommitSha } from "@aihot/contracts/release";
+export { resolveBuildTime, resolveCommitSha } from "@aihot/contracts/release";

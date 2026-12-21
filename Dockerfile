@@ -20,12 +20,13 @@ COPY site/package.json site/
 COPY modules/labor-indices/package.json modules/labor-indices/
 COPY modules/country-intelligence/package.json modules/country-intelligence/
 COPY modules/data-api/package.json modules/data-api/
+COPY modules/research-reports/package.json modules/research-reports/
 RUN npm ci --no-audit --no-fund ${NPM_REGISTRY:+--registry=$NPM_REGISTRY}
 COPY . .
 ARG AIHOT_COMMIT_SHA=unknown
 ARG AIHOT_UPDATE_REPO=lavatti/AIHOT
 ARG AIHOT_UPDATE_BRANCH=test-server
-RUN node -e '(async()=>{const fs=require("fs");let sha=process.env.AIHOT_COMMIT_SHA;if(!sha||sha==="unknown"){try{const h=fs.readFileSync(".git/HEAD","utf8").trim();if(h.startsWith("ref: ")){const r=h.slice(5).trim();if(fs.existsSync(".git/"+r))sha=fs.readFileSync(".git/"+r,"utf8").trim();else if(fs.existsSync(".git/packed-refs")){const l=fs.readFileSync(".git/packed-refs","utf8").split("\n").find(x=>x.endsWith(" "+r));if(l)sha=l.split(" ")[0];}}else sha=h;}catch{}}if((!sha||sha==="unknown")&&process.env.AIHOT_UPDATE_REPO&&process.env.AIHOT_UPDATE_BRANCH){try{const r=await fetch("https://api.github.com/repos/"+process.env.AIHOT_UPDATE_REPO+"/commits/"+encodeURIComponent(process.env.AIHOT_UPDATE_BRANCH),{headers:{Accept:"application/vnd.github.sha","User-Agent":"aihot-docker-build"},signal:AbortSignal.timeout(3000)});if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{7,40}$/i.test(t))sha=t;}}catch{}}if(sha&&sha!=="unknown")fs.writeFileSync(".aihot-commit",sha+"\n");})()' \
+RUN node -e '(async()=>{const fs=require("fs");let sha=process.env.AIHOT_COMMIT_SHA;if(!sha||sha==="unknown"){try{const h=fs.readFileSync(".git/HEAD","utf8").trim();if(h.startsWith("ref: ")){const r=h.slice(5).trim();if(fs.existsSync(".git/"+r))sha=fs.readFileSync(".git/"+r,"utf8").trim();else if(fs.existsSync(".git/packed-refs")){const l=fs.readFileSync(".git/packed-refs","utf8").split("\n").find(x=>x.endsWith(" "+r));if(l)sha=l.split(" ")[0];}}else sha=h;}catch{}}if((!sha||sha==="unknown")&&process.env.AIHOT_UPDATE_REPO&&process.env.AIHOT_UPDATE_BRANCH){try{const r=await fetch("https://api.github.com/repos/"+process.env.AIHOT_UPDATE_REPO+"/commits/"+encodeURIComponent(process.env.AIHOT_UPDATE_BRANCH),{headers:{Accept:"application/vnd.github.sha","User-Agent":"aihot-docker-build"},signal:AbortSignal.timeout(3000)});if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{7,40}$/i.test(t))sha=t;}}catch{}}if(sha&&sha!=="unknown")fs.writeFileSync(".aihot-commit",sha+"\n");const d=new Date();fs.writeFileSync(".aihot-build-time",d.toISOString().slice(0,16).replace("T"," ")+" UTC\n");})()' \
  && rm -rf .git \
  && npm run build -w @aihot/web && npm prune --omit=dev --no-audit --no-fund
 
