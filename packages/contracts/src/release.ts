@@ -24,27 +24,3 @@ export function resolveCommitSha(cwd = process.cwd()): string {
   }
   return "unknown";
 }
-
-/**
- * Resolves the UTC build timestamp from AIHOT_BUILD_TIME env var or `.aihot-build-time`
- * written by Dockerfile during image build.
- */
-export function resolveBuildTime(cwd = process.cwd()): string | null {
-  const env = process.env.AIHOT_BUILD_TIME?.trim();
-  if (env) return env;
-  const candidates = [
-    path.join(cwd, ".aihot-build-time"),
-    path.resolve(import.meta.dirname, "../../../.aihot-build-time"),
-  ];
-  for (const file of candidates) {
-    try {
-      if (existsSync(file)) {
-        const val = readFileSync(file, "utf8").trim();
-        if (val) return val;
-      }
-    } catch {
-      // ignore read errors
-    }
-  }
-  return null;
-}
