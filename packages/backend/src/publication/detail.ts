@@ -291,12 +291,12 @@ export async function exportMarkdown(id: string): Promise<{ filename: string; bo
     }
     const q = post?.quoted;
     if (q?.text) lines.push(isEn ? `## Quoted @${q.handle ?? ""}` : `## 引用 @${q.handle ?? ""}`, "", ...String(q.text).split("\n").map((l) => `> ${l}`), "", ...(q.url ? [q.url, ""] : []));
-    if (q?.text && q.translation) lines.push("### 引用中文译文", "", ...q.translation.split("\n").map((l) => `> ${l}`), "");
+    if (q?.text && q.translation) lines.push(isEn ? "### Quoted translation" : "### 引用中文译文", "", ...q.translation.split("\n").map((l) => `> ${l}`), "");
   } else if (row.body_mode === "full" && row.body_html) {
     const translation = exportTranslation(row);
     const cover = filterCover(row.cover, row.stripped_images);
-    if (translation) lines.push("## 正文 · 中文译文", "", bodyToMarkdown(stripBodyImages(withCover(translation, cover, row.body_html), row.stripped_images), row.url), "");
-    lines.push(isChineseBody(row) ? "## 正文" : "## 正文 · 原文", "", bodyToMarkdown(stripBodyImages(withCover(row.body_html, cover, row.body_html), row.stripped_images), row.url), "");
+    if (translation) lines.push(isEn ? "## Body · Translation" : "## 正文 · 中文译文", "", bodyToMarkdown(stripBodyImages(withCover(translation, cover, row.body_html), row.stripped_images), row.url), "");
+    lines.push(isChineseBody(row) ? (isEn ? "## Body" : "## 正文") : (isEn ? "## Body · Original" : "## 正文 · 原文"), "", bodyToMarkdown(stripBodyImages(withCover(row.body_html, cover, row.body_html), row.stripped_images), row.url), "");
   }
   return { filename: `${SITE.mcpPrefix}-${row.id}.md`, body: lines.join("\n").replace(/\n{3,}/g, "\n\n") };
 }
