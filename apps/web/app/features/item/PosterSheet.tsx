@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import { SITE } from "@aihot/site";
 import { Sheet } from "../../components/ui/Sheet";
 import { IconDownload, IconShare } from "../../components/icons";
-import { ogPath, useLocale, useT } from "../../lib/i18n";
+import { ogPath, useT, useUiLocale } from "../../lib/i18n";
 import { inWeChat } from "./ReaderTools";
 
 export default function PosterSheet({ id, title, open, onClose }: { id: string; title: string; open: boolean; onClose: () => void }) {
   const t = useT();
-  const src = ogPath(`/og/posters/${id}.png`, useLocale());
+  const posterLocale = useUiLocale() === "zh" ? "zh" : "en";
+  const src = ogPath(`/og/posters/${id}.png`, posterLocale);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [canShareFile, setCanShareFile] = useState(false);
