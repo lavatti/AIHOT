@@ -2,6 +2,38 @@
   "$comment": "LabourLens Pilot v1 curated sources (11 verified live RSS feeds). Imported on seed when SEED_SOURCES=true, or staged via Admin UI / Admin MCP.",
   "sources": [
     {
+      "id": "rss-bls-latest",
+      "name": "U.S. Bureau of Labor Statistics (BLS)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.bls.gov/feed/bls_latest.rss",
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1",
+      "owner_entity_id": "bls",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["Hiring & Layoffs", "Compensation", "Labour Policy"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-eurostat-news",
+      "name": "Eurostat News Releases",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://ec.europa.eu/eurostat/en/search?p_p_id=estatsearchportlet_WAR_estatsearchportlet&p_p_lifecycle=2&p_p_state=maximized&p_p_mode=view&p_p_resource_id=atom&_estatsearchportlet_WAR_estatsearchportlet_collection=CAT_EURNEW",
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1",
+      "owner_entity_id": "eurostat",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": ["Hiring & Layoffs", "Compensation", "Labour Policy"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
       "id": "rss-indeed-hiring-lab",
       "name": "Indeed Hiring Lab",
       "kind": "rss",
