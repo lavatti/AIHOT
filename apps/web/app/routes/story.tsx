@@ -27,7 +27,7 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import { hotInNav, navUp } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
-import {apiIn, L, localeOf, localizePath, useContentT, useT, useUiLocale, metaT } from "../lib/i18n";
+import {apiIn, L, localeOf, localizePath, useT, useUiLocale, metaT } from "../lib/i18n";
 
 // Stories are reached from the hot board, as long as the site shows it.
 const UP = navUp("/hot");
@@ -172,7 +172,6 @@ const viewCache = sessionCache<{ savedAt: number; filter: Filter; order: Order }
 
 export default function StoryPage() {
   const t = useT();
-  const tc = useContentT();
   const uiLocale = useUiLocale();
   const { story } = useLoaderData<typeof loader>();
   const entry = useLocation().key;
@@ -262,16 +261,16 @@ export default function StoryPage() {
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-ui-caption-lg text-ink-3">
           <span className="inline-flex items-center gap-1.5">
             <IconDoc size={15} className="text-ink-4" />
-            <b className="num font-semibold text-ink">{story.reportCount}</b>{tc(" 篇报道", story.reportCount === 1 ? " report" : " reports")}
+            <b className="num font-semibold text-ink">{story.reportCount}</b>{t(" 篇报道", story.reportCount === 1 ? " report" : " reports")}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <IconUsers size={15} className="text-ink-4" />
-            <b className="num font-semibold text-ink">{story.sourceCount}</b>{tc(" 个报道来源", story.sourceCount === 1 ? " source" : " sources")}
+            <b className="num font-semibold text-ink">{story.sourceCount}</b>{t(" 个报道来源", story.sourceCount === 1 ? " source" : " sources")}
           </span>
           {story.firstReportAt && (
             <span className="inline-flex items-center gap-1.5">
               <IconCalendar size={15} className="text-ink-4" />
-              {tc(
+              {t(
                 <>
                   <b className="num font-semibold text-ink">
                     <time dateTime={story.firstReportAt}>{monthDay(beijingDate(story.firstReportAt))}</time>
@@ -290,7 +289,7 @@ export default function StoryPage() {
           {story.latestAt && (
             <span className="inline-flex items-center gap-1.5" suppressHydrationWarning>
               <IconClock size={15} className="text-ink-4" />
-              {tc(<>{relativeTime(story.latestAt)}更新</>, <>Updated {relativeTime(story.latestAt, undefined, uiLocale)}</>)}
+              {t(<>{relativeTime(story.latestAt)}更新</>, <>Updated {relativeTime(story.latestAt, undefined, uiLocale)}</>)}
             </span>
           )}
         </div>

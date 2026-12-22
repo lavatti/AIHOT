@@ -27,10 +27,24 @@ describe("systemic CJK leak prevention across exports, posters, and module UI", 
       "apps/web/app/features/item/PosterSheet.tsx",
       "modules/research-reports/web/reports.tsx",
       "modules/research-reports/web/report-detail.tsx",
+      "modules/industry-intelligence/web/industries.tsx",
+      "modules/industry-intelligence/web/industry-detail.tsx",
     ];
     for (const rel of files) {
       const src = readFileSync(path.join(ROOT, rel), "utf8");
       assert.equal(src.includes("useLocale("), false, `${rel} must use useUiLocale(), not useLocale()`);
     }
+  });
+
+  it("never uses tc() (useContentT) for Source/Topics/Tags/story UI labels", () => {
+    for (const rel of ["apps/web/app/routes/item.tsx", "apps/web/app/routes/story.tsx"]) {
+      const src = readFileSync(path.join(ROOT, rel), "utf8");
+      assert.equal(/\btc\s*\(/.test(src), false, `${rel} must use t() (useT()), not tc() (useContentT)`);
+    }
+  });
+
+  it("renders English share posters on SITE.locale === 'en' even on /og/posters/:file", () => {
+    const og = readFileSync(path.join(ROOT, "apps/api/src/routes/og.ts"), "utf8");
+    assert.ok(og.includes('en || SITE.locale === "en" ? "en" : lang'), "og.ts must honor SITE.locale === 'en' for posters");
   });
 });

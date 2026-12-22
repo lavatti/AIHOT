@@ -137,7 +137,8 @@ function registerIn(app: FastifyInstance, lang: Locale) {
   app.get(`${og}/posters/:file`, async (req, reply) => {
     const file = (req.params as { file: string }).file;
     if (!file.endsWith(".png")) return notFound(reply);
-    const poster = await loadItemPoster(file.slice(0, -4), lang);
+    const posterLang = en || SITE.locale === "en" ? "en" : lang;
+    const poster = await loadItemPoster(file.slice(0, -4), posterLang);
     if (!poster) return notFound(reply);
     return sendPng(req, reply, {
       tag: `"poster-${posterEtag(poster)}"`,
