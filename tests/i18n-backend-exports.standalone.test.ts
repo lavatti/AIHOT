@@ -47,4 +47,22 @@ describe("systemic CJK leak prevention across exports, posters, and module UI", 
     const og = readFileSync(path.join(ROOT, "apps/api/src/routes/og.ts"), "utf8");
     assert.ok(og.includes('en || SITE.locale === "en" ? "en" : lang'), "og.ts must honor SITE.locale === 'en' for posters");
   });
+
+  it("posterText() emits zero Chinese characters when lang is 'en'", async () => {
+    const { posterText } = await import("@aihot/backend/media/poster");
+    const pt = posterText({
+      url: "https://career.artanovskaya.com/items/test",
+      kicker: "Policy",
+      title: "UK Government Launches Consultation on Non-Compete Clauses",
+      summary: "The UK government opened a consultation on restrictive covenants.",
+      source: "Personnel Today",
+      date: "2026-12-20",
+      score: 52,
+      lang: "en",
+    });
+    const combined = [pt.kicker, pt.title, pt.summary ?? "", pt.source, pt.score ?? "", pt.scan, pt.read, pt.footer].join(" ");
+    assert.equal(/[\u4e00-\u9fff]/.test(combined), false, `Chinese leaked into English posterText: ${combined}`);
+    assert.equal(pt.scan, "Scan to read");
+    assert.equal(pt.source, "Source: Personnel Today");
+  });
 });
