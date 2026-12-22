@@ -38,16 +38,44 @@ export const meta: MetaFunction = ({ location }) => {
   });
 };
 
-const KIND_DOT: Record<Release["kind"], string> = {
-  更新: "bg-accent",
-  优化: "bg-ok",
-  公告: "bg-amber",
-  下线: "bg-ink-4",
+type CanonicalKind = "update" | "improvement" | "announcement" | "retirement";
+
+function normalizeKind(kind: Release["kind"]): CanonicalKind {
+  switch (kind) {
+    case "update":
+    case "Update":
+    case "更新":
+      return "update";
+    case "improvement":
+    case "Improvement":
+    case "优化":
+      return "improvement";
+    case "announcement":
+    case "Announcement":
+    case "公告":
+      return "announcement";
+    case "retirement":
+    case "Retirement":
+    case "下线":
+      return "retirement";
+  }
+}
+
+const KIND_DOT: Record<CanonicalKind, string> = {
+  update: "bg-accent",
+  improvement: "bg-ok",
+  announcement: "bg-amber",
+  retirement: "bg-ink-4",
 };
 
-const KIND_NAMES = { 更新: L("更新", "Updates"), 优化: L("优化", "Improvements"), 公告: L("公告", "Announcements"), 下线: L("下线", "Retirements") };
+const KIND_NAMES: Record<CanonicalKind, ReturnType<typeof L>> = {
+  update: L("更新", "Updates"),
+  improvement: L("优化", "Improvements"),
+  announcement: L("公告", "Announcements"),
+  retirement: L("下线", "Retirements"),
+};
 
-const KINDS = Object.keys(KIND_DOT) as Release["kind"][];
+const KINDS: CanonicalKind[] = ["update", "improvement", "announcement", "retirement"];
 
 function ReleaseBody({ lines }: { lines: string[] }) {
   const blocks: Array<string | string[]> = [];
@@ -100,8 +128,8 @@ function Day({ date, releases, id }: { date: string; releases: Release[]; id?: s
             <div className="flex items-center gap-3 sm:block">
               <span className="mono block text-ui-caption-lg text-ink-3">{r.time}</span>
               <span className="inline-flex items-center gap-1.5 text-ui-caption-md text-ink-4 sm:mt-1.5">
-                <span className={`size-1.5 rounded-full ${r.urgent ? "bg-hot" : KIND_DOT[r.kind]}`} aria-hidden="true" />
-                {t(KIND_NAMES[r.kind])}
+                <span className={`size-1.5 rounded-full ${r.urgent ? "bg-hot" : KIND_DOT[normalizeKind(r.kind)]}`} aria-hidden="true" />
+                {t(KIND_NAMES[normalizeKind(r.kind)])}
               </span>
             </div>
             <article className={`min-w-0 sm:border-l sm:pl-8 ${r.urgent ? "sm:border-hot/40" : "sm:border-line"}`}>
@@ -144,10 +172,10 @@ export default function ChangelogPage() {
   const t = useT();
   const data = useLoaderData<typeof loader>();
   useEffect(() => setChangelogSeen(data.latestVersion), [data.latestVersion]);
-  const [kind, setKind] = useState<Release["kind"] | null>(null);
+  const [kind, setKind] = useState<CanonicalKind | null>(null);
   const filtered = useSwapped(kind ?? "all");
   const groups = new Map<string, Release[]>();
-  for (const r of data.releases) if (!kind || r.kind === kind) groups.set(r.date, [...(groups.get(r.date) ?? []), r]);
+  for (const r of data.releases) if (!kind || normalizeKind(r.kind) === kind) groups.set(r.date, [...(groups.get(r.date) ?? []), r]);
   // Month → the newest date shown in it (the jump target) and how many entries it holds.
   const months = new Map<string, { first: string; count: number }>();
   for (const [date, releases] of groups) {
@@ -170,7 +198,7 @@ export default function ChangelogPage() {
             >
               <span className={`size-1.5 rounded-full ${k ? KIND_DOT[k] : "bg-ink-2"}`} aria-hidden="true" />
               <span className="flex-1">{k ? t(KIND_NAMES[k]) : t("全部", "All")}</span>
-              <span className="num text-ui-caption text-ink-4">{k ? data.releases.filter((r) => r.kind === k).length : data.releases.length}</span>
+              <span className="num text-ui-caption text-ink-4">{k ? data.releases.filter((r) => normalizeKind(r.kind) === k).length : data.releases.length}</span>
             </button>
           ))}
         </div>
