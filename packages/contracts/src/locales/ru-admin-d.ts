@@ -198,4 +198,5 @@ export const RU_ADMIN_D: Readonly<Record<string, string>> = {
   "No research reports yet": "Исследований пока нет",
   "Title & Period": "Заголовок и период",
   "Citations / Mode": "Источники / Режим",
+  "Operator Docs": "Документация оператора",
 };

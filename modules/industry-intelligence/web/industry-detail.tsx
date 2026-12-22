@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
+import { copyText } from "@aihot/web/lib/clipboard";
 import { L, metaT, useT } from "@aihot/web/lib/i18n";
 import { Link } from "@aihot/web/lib/link";
-import { pageMeta } from "@aihot/web/lib/seo";
+import { pageMeta, siteUrl } from "@aihot/web/lib/seo";
 
 interface IndustryDossierResponse {
+  publicOrigin?: string | null;
   industry: { slug: string; name: string; sector_group: string; description: string };
   articles: Array<{
     id: string;
@@ -18,7 +21,9 @@ interface IndustryDossierResponse {
 }
 
 export async function loader({ params }: LoaderFunctionArgs) {
-  return loadOr404<IndustryDossierResponse>(`/api/industries/${encodeURIComponent(params.slug ?? "")}`);
+  const data = await loadOr404<IndustryDossierResponse>(`/api/industries/${encodeURIComponent(params.slug ?? "")}`);
+  const publicOrigin = typeof process !== "undefined" ? (process.env.SITE_URL ?? "").replace(/\/+$/, "") || null : null;
+  return { ...data, publicOrigin };
 }
 
 export function meta({ data, location }: { data?: IndustryDossierResponse; location: { pathname: string } }) {
@@ -37,7 +42,27 @@ export function meta({ data, location }: { data?: IndustryDossierResponse; locat
 
 export default function IndustryDetailPage() {
   const t = useT();
-  const { industry, articles } = useLoaderData<typeof loader>();
+  const { industry, articles, publicOrigin } = useLoaderData<typeof loader>();
+  const [copied, setCopied] = useState(false);
+
+  const canonicalUrl = `${publicOrigin || siteUrl()}/industries/${industry.slug}`;
+  const bullets = articles.slice(0, 3).map((a) => `• ${a.title} (${a.source_name})`);
+  const shareText = [
+    `${industry.name} — Labour Market Snapshot`,
+    "",
+    `${articles.length} recent verified signals tracked on LabourLens.`,
+    ...(bullets.length ? ["", ...bullets] : []),
+    "",
+    canonicalUrl,
+    "#LabourMarket #WorkforceIntelligence #HiringTrends",
+  ].join("\n");
+  const linkedinShareHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`;
+
+  const handleCopy = () => {
+    copyText(shareText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
@@ -56,6 +81,23 @@ export default function IndustryDetailPage() {
         </div>
         <h1 className="mt-2 text-2xl font-semibold text-ink-1">{industry.name}</h1>
         <p className="mt-2 text-ui-body text-ink-2">{industry.description}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="rounded border border-line bg-surface-2 px-3 py-1.5 text-ui-caption font-medium text-ink-1 hover:border-accent"
+          >
+            {copied ? t("已复制", "Copied") : t("复制 LinkedIn 贴文", "Copy LinkedIn Post")}
+          </button>
+          <a
+            href={linkedinShareHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded bg-accent px-3 py-1.5 text-ui-caption font-medium text-white hover:opacity-90"
+          >
+            {t("分享到 LinkedIn", "Share on LinkedIn")}
+          </a>
+        </div>
       </header>
 
       <section className="rounded-card border border-line bg-surface-1 p-6">

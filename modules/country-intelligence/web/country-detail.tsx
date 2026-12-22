@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
+import { copyText } from "@aihot/web/lib/clipboard";
 import { useT } from "@aihot/web/lib/i18n";
 import { Link } from "@aihot/web/lib/link";
-import { pageMeta } from "@aihot/web/lib/seo";
+import { pageMeta, siteUrl } from "@aihot/web/lib/seo";
 
 interface CountryDossierResponse {
+  publicOrigin?: string | null;
   country: { code: string; name: string; region: string; currency: string };
   articles: Array<{
     article_id: string;
@@ -18,7 +21,9 @@ interface CountryDossierResponse {
 }
 
 export async function loader({ params }: LoaderFunctionArgs) {
-  return loadOr404<CountryDossierResponse>(`/api/countries/${encodeURIComponent(params.code ?? "")}`);
+  const data = await loadOr404<CountryDossierResponse>(`/api/countries/${encodeURIComponent(params.code ?? "")}`);
+  const publicOrigin = typeof process !== "undefined" ? (process.env.SITE_URL ?? "").replace(/\/+$/, "") || null : null;
+  return { ...data, publicOrigin };
 }
 
 export function meta({ data }: { data?: CountryDossierResponse }) {
@@ -33,7 +38,27 @@ export function meta({ data }: { data?: CountryDossierResponse }) {
 
 export default function CountryDetailPage() {
   const t = useT();
-  const { country, articles } = useLoaderData<typeof loader>();
+  const { country, articles, publicOrigin } = useLoaderData<typeof loader>();
+  const [copied, setCopied] = useState(false);
+
+  const canonicalUrl = `${publicOrigin || siteUrl()}/countries/${country.code}`;
+  const bullets = articles.slice(0, 3).map((a) => `• ${a.title}`);
+  const shareText = [
+    `${country.name} (${country.code}) — Labour Market Brief`,
+    "",
+    `${articles.length} recent verified signals tracked on LabourLens.`,
+    ...(bullets.length ? ["", ...bullets] : []),
+    "",
+    canonicalUrl,
+    "#LabourMarket #WorkforceIntelligence #HiringTrends",
+  ].join("\n");
+  const linkedinShareHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`;
+
+  const handleCopy = () => {
+    copyText(shareText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
@@ -48,6 +73,23 @@ export default function CountryDetailPage() {
           <span className="font-mono text-sm font-semibold text-accent">{country.code} · {country.currency}</span>
         </div>
         <p className="mt-1 text-ui-caption text-ink-3">{country.region}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="rounded border border-line bg-surface-2 px-3 py-1.5 text-ui-caption font-medium text-ink-1 hover:border-accent"
+          >
+            {copied ? t("已复制", "Copied") : t("复制 LinkedIn 贴文", "Copy LinkedIn Post")}
+          </button>
+          <a
+            href={linkedinShareHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded bg-accent px-3 py-1.5 text-ui-caption font-medium text-white hover:opacity-90"
+          >
+            {t("分享到 LinkedIn", "Share on LinkedIn")}
+          </a>
+        </div>
       </header>
 
       <section className="space-y-3">
@@ -60,7 +102,7 @@ export default function CountryDetailPage() {
           articles.map((a) => (
             <Link
               key={a.article_id}
-              to={`/item/${a.article_id}`}
+              to={`/items/${a.article_id}`}
               className="block rounded-card border border-line bg-surface-1 p-4 transition hover:border-accent/50"
             >
               <div className="flex items-center justify-between gap-3 text-ui-caption text-ink-3">

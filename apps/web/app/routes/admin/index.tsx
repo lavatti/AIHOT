@@ -30,6 +30,14 @@ export default function AdminOverviewPage({ loaderData }: Route.ComponentProps) 
             {t("审批队列", "Approvals Queue")} ({d.approvals.pending})
           </ButtonLink>
           <ButtonLink to="/admin/iam/tokens">{t("服务令牌", "Service Tokens")}</ButtonLink>
+          <a
+            href="https://labourlens.pages.dev/operators/admin-msp"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-control border border-line bg-surface px-3 py-1.5 text-ui-caption font-medium text-ink-2 hover:text-ink"
+          >
+            {t("运维文档", "Operator Docs")}
+          </a>
         </div>
       }
     >

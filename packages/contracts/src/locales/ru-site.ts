@@ -49,4 +49,7 @@ export const RU_SITE: Readonly<Record<string, string>> = {
   "Back to Industries": "Назад к списку отраслей",
   "Recent Sector Signals": "Последние сигналы по отрасли",
   "No tagged public signals for this industry yet.": "Для этой отрасли пока нет размеченных публичных сигналов.",
+  "Read full Data API docs": "Полная документация Data API",
+  "Documentation": "Документация",
+  "Roadmap": "Дорожная карта",
 };

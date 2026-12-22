@@ -42,6 +42,16 @@ export default function DevelopersPage() {
         <p className="mt-1 text-ui-caption text-ink-3">
           {t("每个响应均包含 X-RateLimit-* 限流与月度配额头；超出配额将返回 HTTP 429 与 Retry-After。", "All authenticated responses include X-RateLimit-* RPM and monthly quota headers; exceeding limits returns HTTP 429 with Retry-After.")}
         </p>
+        <p className="mt-3 text-ui-caption">
+          <a
+            href="https://labourlens.pages.dev/developers/data-api"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:underline"
+          >
+            {t("查看完整 Data API 文档", "Read full Data API docs")} →
+          </a>
+        </p>
       </section>
 
       <section className="mb-6 rounded-card border border-line bg-surface-1 p-5">

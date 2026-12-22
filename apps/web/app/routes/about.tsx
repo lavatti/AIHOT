@@ -366,6 +366,22 @@ export default function AboutPage() {
               {ENGLISH?.policyLinks.privacy ?? "Privacy"}
             </a>,
           )}
+          <a
+            href="https://labourlens.pages.dev/guide/overview"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-accent"
+          >
+            {t("文档中心", "Documentation")}
+          </a>
+          <a
+            href="https://labourlens.pages.dev/guide/roadmap"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-accent"
+          >
+            {t("产品路线图", "Roadmap")}
+          </a>
         </nav>
       </footer>
     </div>
