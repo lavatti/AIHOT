@@ -12,6 +12,7 @@ import type { Screen } from "../components/shell/screens";
 import { Timeline } from "../features/feed/Timeline";
 import { HotTopics } from "../features/feed/HotTopics";
 import { ActiveFilters, CategoryTabs, FeedBar, SearchField, TagClear } from "../features/feed/Filters";
+import { IntelligenceHero, type HomeIndexItem, type HomeReportItem } from "../features/feed/IntelligenceHero";
 import {apiIn, L, localeOf, localizePath, useT, metaT } from "../lib/i18n";
 import { useUiLocale } from "../lib/ui-locale";
 
@@ -27,9 +28,15 @@ export async function loader({ request }: Route.LoaderArgs) {
   if (q && q.trim()) throw redirect(localizePath(`/all${url.search}`, locale));
   const filters = readFilters(url.searchParams);
   const upstream = new Headers();
-  const data = await loadOr404<TimelineResponse>(listPath(apiIn("/timeline", locale), filterParams(filters)), { responseHeaders: upstream, signal: request.signal });
+  const [data, indicesRes, reportsRes] = await Promise.all([
+    loadOr404<TimelineResponse>(listPath(apiIn("/timeline", locale), filterParams(filters)), { responseHeaders: upstream, signal: request.signal }),
+    loadOr404<{ indices?: HomeIndexItem[] }>("/api/indices", { signal: request.signal }).catch(() => null),
+    loadOr404<{ reports?: HomeReportItem[] }>("/api/research-reports?limit=1", { signal: request.signal }).catch(() => null),
+  ]);
+  const indices = indicesRes?.indices ?? [];
+  const latestReport = reportsRes?.reports?.[0] ?? null;
   // A minute at most, here and on /all: new selections must not wait longer at the edge or in a browser.
-  return cachedPage(60, { data, filters }, upstream);
+  return cachedPage(60, { data, filters, indices, latestReport }, upstream);
 }
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
@@ -52,14 +59,16 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 }
 
 export default function Home() {
-  const { data, filters } = useLoaderData<typeof loader>();
+  const { data, filters, indices, latestReport } = useLoaderData<typeof loader>();
   const t = useT();
   const shownTag = filters.tag ? displayTagUi(filters.tag, useUiLocale(), RU_TAXONOMY) : null;
+  const showHero = !hasFeedFilters(filters);
   return (
     <div className="pb-6">
       {/* Phones: the bar (精选 | 全部, filter, search), the filter in use, today's hot topics, the feed. */}
       <FeedBar base="/" category={filters.category} channel={filters.channel} />
       <ActiveFilters base="/" category={filters.category} channel={filters.channel} tag={filters.tag} />
+      {showHero && <IntelligenceHero indices={indices} latestReport={latestReport} />}
       <div className="lg:flex lg:items-center lg:gap-1.5">
         <h1 className="sr-only lg:not-sr-only lg:text-ui-heading-lg lg:font-semibold lg:leading-[1.3] lg:text-ink">
           {shownTag ? `#${shownTag}` : t("精选", "Top Picks")}
