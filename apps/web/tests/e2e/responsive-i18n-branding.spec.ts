@@ -82,6 +82,9 @@ test.beforeAll(async () => {
     if (url.pathname === "/api/countries") {
       return { countries: [{ code: "US", name: "United States", region: "North America", currency: "USD", article_count: 14 }] };
     }
+    if (url.pathname === "/api/industries") {
+      return { industries: [{ slug: "tech", name: "Technology & AI", sector_group: "Digital", description: "Software and AI workforce shifts.", article_count: 12 }] };
+    }
     if (url.pathname === "/api/data/v1/plans") {
       return { plans: [{ slug: "free", name: "Free", rate_limit_rpm: 30, monthly_quota: 5000, allowed_endpoints: ["/api/data/v1/signals"] }] };
     }
@@ -386,7 +389,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
       expect(allText).toContain("Найм");
       expect(allText).toContain("#Найм и сокращения");
     }
-    for (const publicPath of ["/", "/hot", "/all", "/about", "/agent", "/topics", "/daily", "/weekly", "/monthly", "/more", "/feedback", "/privacy", "/terms", "/changelog", "/indices", "/countries", "/developers", "/reports", "/reports/2026-12-20-weekly-pulse-test"]) {
+    for (const publicPath of ["/", "/hot", "/all", "/about", "/agent", "/topics", "/daily", "/weekly", "/monthly", "/more", "/feedback", "/privacy", "/terms", "/changelog", "/indices", "/countries", "/industries", "/developers", "/reports", "/reports/2026-12-20-weekly-pulse-test"]) {
       await page.goto(`${web.origin}${publicPath}`, { waitUntil: "networkidle" });
       const check = await page.evaluate(() => ({
         text: document.body.innerText.replace(/中文/g, ""),

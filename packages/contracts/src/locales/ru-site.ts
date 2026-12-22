@@ -43,4 +43,10 @@ export const RU_SITE: Readonly<Record<string, string>> = {
   "Share on LinkedIn": "Поделиться в LinkedIn",
   "Methodology & Limitations": "Методология и ограничения",
   "Verified Citations & Sources": "Проверенные источники и цитаты",
+  "Industry Intelligence": "Отраслевой радар",
+  "Industry Labour Intelligence": "Аналитика рынка труда по отраслям",
+  "Hiring, layoff, compensation, and regulatory signals grouped by industry sector.": "Сигналы найма, сокращений, зарплат и регулирования по отраслям.",
+  "Back to Industries": "Назад к списку отраслей",
+  "Recent Sector Signals": "Последние сигналы по отрасли",
+  "No tagged public signals for this industry yet.": "Для этой отрасли пока нет размеченных публичных сигналов.",
 };
