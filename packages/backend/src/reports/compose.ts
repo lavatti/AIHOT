@@ -79,9 +79,14 @@ async function saveReport(kind: ReportKind, key: string, start: Date, end: Date,
   });
 }
 
-/** "10 月 4 日 08:00": one end of a quiet issue's window, as its lead paragraph names it. */
+/** "10 月 4 日 08:00" (or "Oct 4, 08:00" for SITE.locale=en): one end of a quiet issue's window. */
 function windowPoint(at: Date): string {
   const day = beijingDate(at);
+  if (SITE.locale.startsWith("en")) {
+    const [y, m, d] = day.split("-").map(Number) as [number, number, number];
+    const label = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+    return `${label}, ${beijingTime(at)}`;
+  }
   return `${Number(day.slice(5, 7))} 月 ${Number(day.slice(8, 10))} 日 ${beijingTime(at)}`;
 }
 

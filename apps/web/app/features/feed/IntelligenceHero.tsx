@@ -3,9 +3,11 @@ import { useUiLocale } from "../../lib/ui-locale";
 
 export interface HomeIndexItem {
   slug: string;
-  name_en: string;
-  latest_score?: number | null;
-  delta_7d?: number | null;
+  name: string;
+  latest?: {
+    value?: number | null;
+    delta_7d?: number | null;
+  } | null;
 }
 
 export interface HomeReportItem {
@@ -60,8 +62,9 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
       {shownIndices.length > 0 && (
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {shownIndices.map((idx) => {
-            const score = typeof idx.latest_score === "number" ? idx.latest_score.toFixed(1) : "—";
-            const delta = typeof idx.delta_7d === "number" ? idx.delta_7d : null;
+            const val = idx.latest?.value;
+            const score = typeof val === "number" ? val.toFixed(1) : "—";
+            const delta = typeof idx.latest?.delta_7d === "number" ? idx.latest.delta_7d : null;
             const deltaText = delta === null ? null : `${delta >= 0 ? "+" : ""}${delta.toFixed(1)} 7d`;
             const deltaTone = delta === null ? "text-ink-4" : delta > 0 ? "text-ok" : delta < 0 ? "text-hot" : "text-ink-4";
             return (
@@ -70,7 +73,7 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
                 to={`/indices/${encodeURIComponent(idx.slug)}`}
                 className="flex flex-col gap-1 rounded-control border border-line bg-bg px-3 py-2.5 transition-colors hover:border-accent/60"
               >
-                <span className="truncate text-ui-caption text-ink-3">{idx.name_en}</span>
+                <span className="truncate text-ui-caption text-ink-3">{idx.name}</span>
                 <div className="flex items-baseline gap-2">
                   <span className="num text-ui-heading-sm font-semibold text-ink">{score}</span>
                   {deltaText && <span className={`num text-ui-caption ${deltaTone}`}>{deltaText}</span>}
