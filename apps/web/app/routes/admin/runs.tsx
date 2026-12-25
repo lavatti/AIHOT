@@ -66,9 +66,9 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
       </div>
 
       {r.grouping.waiting > 0 && (
-        <Card className="mb-5" title={t("等待去重确认的精选", "Picks awaiting deduplication")} right={<span>{t("{n} 条等待", "{n} waiting", { n: num(r.grouping.waiting) })} · {t("{n} 条超过 10 分钟", "{n} over 10m", { n: num(r.grouping.needsAttention) })}</span>} pad={false} scrollable>
+        <Card className="mb-5" title={t("等待去重确认的精选", "Picks awaiting deduplication")} right={<span>{t("{n} 条等待", "{n} waiting", { n: num(r.grouping.waiting) })} · {t("{n} 条超过 10 分钟", "{n} over 10m", { n: num(r.grouping.needsAttention) })}</span>} pad={false}>
           <p className="px-4 py-3 text-ui-label text-ink-3">{t("这些新闻已达到精选条件，确认是否重复后才会进入精选。最多展示等待最久的 30 条。", "These items meet pick criteria and are awaiting deduplication before entering Top Picks. Up to 30 oldest shown.")}</p>
-          <DataTable dense rows={r.grouping.items} rowKey={(item) => item.articleId} columns={[
+          <DataTable minWidth={false} dense rows={r.grouping.items} rowKey={(item) => item.articleId} columns={[
             { key: "title", label: t("新闻", "News"), render: (item) => <Link className="text-accent" to={`/admin/content/${item.articleId}`}>{item.title}</Link> },
             { key: "since", label: t("开始等待", "Waiting since"), render: (item) => <Time at={item.since} /> },
             { key: "recovery", label: t("下一步", "Next step"), render: (item) => <Badge tone={item.recovery === "manual" ? "bad" : "warn"}>{item.recovery === "manual" ? t("需处理后恢复", "Needs manual action") : item.recovery === "receipt" ? t("等待付费结果自动恢复", "Waiting for paid receipt") : t("自动处理中", "Processing")}</Badge> },
@@ -78,8 +78,9 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
       )}
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <Card title={t("队列", "Queues")} pad={false} scrollable>
+        <Card title={t("队列", "Queues")} pad={false}>
           <DataTable
+            minWidth={false}
             dense
             rows={[...backlog.entries()]}
             rowKey={([name]) => name}
@@ -114,8 +115,9 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
       </div>
 
       {r.failedJobs.length > 0 && (
-        <Card className="mt-5" title={t("24 小时内失败的队列任务", "Failed queue jobs (24h)")} pad={false} scrollable>
+        <Card className="mt-5" title={t("24 小时内失败的队列任务", "Failed queue jobs (24h)")} pad={false}>
           <DataTable
+            minWidth={false}
             dense
             rows={r.failedJobs}
             rowKey={(j) => j.name}
@@ -129,9 +131,10 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
         </Card>
       )}
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-2">
-        <Card title={t("需要核对的付费回执", "Paid receipts needing review")} right={<span>{Object.entries(r.receipts.counts).map(([k, v]) => `${k} ${v}`).join(" · ")}</span>} pad={false} scrollable>
+      <div className="mt-5 grid gap-5 grid-cols-1">
+        <Card title={t("需要核对的付费回执", "Paid receipts needing review")} right={<span>{Object.entries(r.receipts.counts).map(([k, v]) => `${k} ${v}`).join(" · ")}</span>} pad={false}>
           <DataTable
+            minWidth={false}
             dense
             rows={r.receipts.issues}
             rowKey={(x) => x.id}
@@ -139,7 +142,7 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
             columns={[
               { key: "id", label: t("回执", "Receipt"), render: (x) => <span className="num">#{x.id}</span> },
               { key: "s", label: t("状态", "Status"), render: (x) => <Badge tone={x.status === "unknown" ? "bad" : "warn"}>{x.status}</Badge> },
-              { key: "w", label: t("服务", "Service"), render: (x) => <span className="whitespace-nowrap">{x.service}{x.model ? ` · ${x.model}` : ""}</span> },
+              { key: "w", label: t("服务", "Service"), render: (x) => <span className="break-words">{x.service}{x.model ? ` · ${x.model}` : ""}</span> },
               {
                 key: "p",
                 label: t("用途", "Purpose"),
@@ -148,13 +151,14 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
                   return href ? <Link className="text-accent hover:underline" to={href}>{x.purpose}</Link> : x.purpose;
                 },
               },
-              { key: "e", label: t("错误", "Error"), render: (x) => <span className="line-clamp-2 text-ui-caption text-ink-3" title={x.error ?? ""}>{x.error}</span> },
+              { key: "e", label: t("错误", "Error"), render: (x) => <span className="line-clamp-2 break-words text-ui-caption text-ink-3" title={x.error ?? ""}>{x.error}</span> },
               { key: "a", label: "", render: (x) => (x.status === "unknown" ? <Button size="sm" onClick={() => setReceipt(x)}>{t("核对", "Review")}</Button> : null) },
             ]}
           />
         </Card>
-        <Card title={t("需要核实的投递", "Deliveries needing review")} pad={false} scrollable>
+        <Card title={t("需要核实的投递", "Deliveries needing review")} pad={false}>
           <DataTable
+            minWidth={false}
             dense
             rows={r.deliveries}
             rowKey={(d) => d.id}
@@ -170,9 +174,10 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
         </Card>
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-2">
-        <Card title={t("延迟或失败的信源", "Lagging or failing sources")} right={<Link className="text-accent" to="/admin/sources?health=failing">{t("全部失败信源", "All failing sources")}</Link>} pad={false} scrollable>
+      <div className="mt-5 grid gap-5 grid-cols-1">
+        <Card title={t("延迟或失败的信源", "Lagging or failing sources")} right={<Link className="text-accent" to="/admin/sources?health=failing">{t("全部失败信源", "All failing sources")}</Link>} pad={false}>
           <DataTable
+            minWidth={false}
             dense
             rows={r.lagging}
             rowKey={(s) => s.id}
@@ -182,7 +187,7 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
               { key: "h", label: t("健康", "Health"), render: (s) => <Badge tone={s.health === "failing" ? "bad" : s.health === "degraded" ? "warn" : "muted"}>{s.health}</Badge> },
               { key: "ok", label: t("上次成功", "Last OK"), render: (s) => <Time at={s.last_ok_at} /> },
               { key: "nx", label: t("应抓", "Next due"), render: (s) => <Time at={s.next_fetch_at} /> },
-              { key: "e", label: t("错误", "Error"), render: (s) => <span className="line-clamp-1 text-ui-caption text-ink-3" title={s.last_error ?? ""}>{s.last_error}</span> },
+              { key: "e", label: t("错误", "Error"), render: (s) => <span className="line-clamp-1 break-words text-ui-caption text-ink-3" title={s.last_error ?? ""}>{s.last_error}</span> },
             ]}
           />
         </Card>
@@ -194,15 +199,16 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
               {r.errors.length > 0 && <Button size="sm" onClick={() => setRequeue("")}>{t("全部重新处理", "Requeue all")}</Button>}
             </span>
           }
-          pad={false} scrollable
+          pad={false}
         >
           <DataTable
+            minWidth={false}
             dense
             rows={r.errors}
             rowKey={(e) => e.error}
             empty={t("没有处理失败", "No processing failures")}
             columns={[
-              { key: "e", label: t("错误", "Error"), render: (e) => <span className="font-mono text-ui-caption-md text-ink-2">{e.error}</span> },
+              { key: "e", label: t("错误", "Error"), render: (e) => <span className="break-words font-mono text-ui-caption-md text-ink-2">{e.error}</span> },
               { key: "n", label: t("条数", "Count"), align: "right", render: (e) => num(e.n) },
               { key: "x", label: t("示例", "Example"), render: (e) => <Link className="text-accent" to={`/admin/content/${e.example}`}>{t("查看", "View")}</Link> },
               { key: "l", label: t("最近", "Latest"), render: (e) => <Time at={e.last} /> },
@@ -213,22 +219,24 @@ export default function RunsAdmin({ loaderData }: Route.ComponentProps) {
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-2">
-        <Card title={t("任务时间线", "Job timeline")} pad={false} scrollable>
+        <Card title={t("任务时间线", "Job timeline")} pad={false}>
           <DataTable
+            minWidth={false}
             dense
             rows={r.timeline}
             rowKey={(jobRow) => jobRow.id}
             columns={[
-              { key: "at", label: t("开始", "Started"), render: (jobRow) => <span className="num whitespace-nowrap">{bj(jobRow.started_at)}</span> },
-              { key: "j", label: t("任务", "Job"), render: (jobRow) => <span className="font-mono text-ui-caption">{jobRow.job}</span> },
+              { key: "at", label: t("开始", "Started"), render: (jobRow) => <span className="num">{bj(jobRow.started_at)}</span> },
+              { key: "j", label: t("任务", "Job"), render: (jobRow) => <span className="break-words font-mono text-ui-caption">{jobRow.job}</span> },
               { key: "s", label: t("结果", "Result"), render: (jobRow) => <Badge tone={jobRow.status === "ok" ? "ok" : jobRow.status === "failed" ? "bad" : "muted"} title={jobRow.error ?? undefined}>{jobRow.status ?? t("运行中", "Running")}</Badge> },
               { key: "d", label: t("耗时", "Duration"), align: "right", render: (jobRow) => duration(jobRow.started_at, jobRow.finished_at) },
             ]}
           />
         </Card>
-        <Card title={t("外部上报", "External ingest")} pad={false} scrollable>
+        <Card title={t("外部上报", "External ingest")} pad={false}>
           {r.ingest.length ? (
             <DataTable
+              minWidth={false}
               dense
               rows={r.ingest}
               rowKey={(e) => `${e.client}-${e.created_at}`}
