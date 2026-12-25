@@ -65,4 +65,24 @@ describe("systemic CJK leak prevention across exports, posters, and module UI", 
     assert.equal(pt.scan, "Scan to read");
     assert.equal(pt.source, "Source: Personnel Today");
   });
+
+  it("feedback API route contains zero hardcoded Chinese strings", () => {
+    const src = readFileSync(path.join(ROOT, "apps/api/src/routes/feedback.ts"), "utf8");
+    const cjk = src
+      .split("\n")
+      .map((line, i) => ({ line: line.trim(), num: i + 1 }))
+      .filter(({ line }) => !line.startsWith("//") && /[\u4e00-\u9fff]/.test(line));
+    assert.deepEqual(cjk, [], `Found Chinese literals in feedback.ts:\n${cjk.map((c) => `  +${c.num}: ${c.line}`).join("\n")}`);
+  });
+
+  it("root RSS link honors SITE.locale === 'en' and report windowPoint() guards Chinese date format", () => {
+    const root = readFileSync(path.join(ROOT, "apps/web/app/root.tsx"), "utf8");
+    assert.ok(root.includes('SITE.locale === "en"'), "root.tsx must honor SITE.locale === 'en' for RSS alternate link title");
+
+    const compose = readFileSync(path.join(ROOT, "packages/backend/src/reports/compose.ts"), "utf8");
+    const fnStart = compose.indexOf("function windowPoint(");
+    assert.ok(fnStart >= 0, "windowPoint() must exist in compose.ts");
+    const fnBody = compose.slice(fnStart, compose.indexOf("}", fnStart) + 1);
+    assert.ok(fnBody.includes('SITE.locale.startsWith("en")'), "windowPoint() must format English dates when SITE.locale is en");
+  });
 });
