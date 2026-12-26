@@ -17,6 +17,7 @@ import { useDisclosureMotion } from "./lib/disclosure";
 import { SearchOverlay } from "./features/search/SearchOverlay";
 import { BackToTop, NavigationProgress, refreshAsked } from "./components/shell/Chrome";
 import { EnglishHint } from "./components/shell/EnglishHint";
+import { useVisibleUiOptions } from "./components/shell/LanguageSwitch";
 import { buttonClass } from "./components/ui/Controls";
 import { rememberPage, APPEARANCE_BOOT_SCRIPT, THEME_COLOR, useAppearanceSync } from "./lib/local-state";
 import { apiGet, documentRead } from "./lib/api.server";
@@ -29,11 +30,13 @@ import { useHydrated, useHydratedFlag } from "./lib/hydration";
 import { titled } from "./lib/seo";
 import { webModules } from "./site-modules";
 import { Link } from "./lib/link";
-import { feedPath, localeOf, metaT, useContentT, useLocale, useT } from "./lib/i18n";
+import { feedPath, localeOf, metaT, useContentT, useLocale, useT, zh } from "./lib/i18n";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", sizes: "any" },
-  { rel: "icon", type: "image/png", href: "/icon.png" },
+  { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
+  { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+  { rel: "icon", type: "image/png", sizes: "512x512", href: "/icon.png" },
   { rel: "apple-touch-icon", href: "/apple-icon.png" },
   { rel: "manifest", href: "/manifest.webmanifest" },
 ];
@@ -126,6 +129,44 @@ export function meta({ error, location }: Route.MetaArgs) {
   return [{ title: titled(label) }, { name: "robots", content: "noindex" }];
 }
 
+/** Compact always-visible public UI language switcher (top-right); respects admin public-language toggles. */
+function PublicLanguageBar() {
+  const t = useT();
+  const uiLocale = useUiLocale();
+  const options = useVisibleUiOptions();
+  if (options.length <= 1) return null;
+  const shortLabel = (key: string) => (key === "en" ? "EN" : key === "ru" ? "RU" : zh("中文"));
+  return (
+    <div className="mb-2 flex justify-end lg:mb-3" data-testid="public-lang-bar">
+      <div
+        role="group"
+        aria-label={t("语言", "Language")}
+        className="inline-flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5 shadow-[var(--shadow-card)]"
+      >
+        {options.map((o) => {
+          const active = o.key === uiLocale;
+          return (
+            <button
+              key={o.key}
+              type="button"
+              lang={o.lang}
+              aria-pressed={active}
+              onClick={() => setUiLocale(o.key)}
+              className={`rounded-full px-2 py-0.5 text-ui-caption-sm font-medium leading-tight transition-colors ${
+                active
+                  ? "bg-accent-soft text-accent"
+                  : "text-ink-3 hover:bg-bg-sunk hover:text-ink"
+              }`}
+            >
+              {shortLabel(o.key)}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /** Sidebar, main column and phone tab bar around a page (or an error). */
 function SiteShell({ changelogVersion, children }: { changelogVersion: string | null; children: ReactNode }) {
   const navigation = useNavigation();
@@ -148,6 +189,7 @@ function SiteShell({ changelogVersion, children }: { changelogVersion: string | 
           Desktop: the page fills the main area up to the list width (--page-max-wide), centred beyond it. */}
       <main id="main" className="min-w-0 flex-1 pb-[calc(72px+env(safe-area-inset-bottom))] lg:px-5 lg:pb-[72px] lg:pt-6 wide:px-7">
         <div className="mx-auto w-full max-w-[640px] pl-[var(--gutter-l)] pr-[var(--gutter-r)] lg:max-w-[var(--page-max-wide)] lg:px-0">
+          <PublicLanguageBar />
           {webModules().map((m) => m.root?.Top && <m.root.Top key={m.name} />)}
           {children}
         </div>

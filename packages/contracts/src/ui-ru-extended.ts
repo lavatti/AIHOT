@@ -60,6 +60,4 @@ export const RU_UI_EXTENDED: Readonly<Record<string, string>> = {
   "Article not found": "Статья не найдена",
   "Daily archive": "Архив дайджестов",
   "Past issues": "Прошлые выпуски",
-  "Terms": "Условия использования",
-  "Privacy": "Конфиденциальность",
 };
