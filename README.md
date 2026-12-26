@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="site/brand/og-card-default.png" alt="LabourLens by Artanovskaya" width="100%" />
+</p>
+
 # LabourLens by Artanovskaya
 
 **LabourLens** is an evidence-backed labour-market intelligence platform delivering real-time hiring, layoff, compensation, workforce policy, and industry signals with deterministic scoring and cited research reports.
@@ -24,14 +28,11 @@ Official Artanovskaya / LabourLens icons and social preview assets are served at
 Run all checks locally before pushing to `test-server`:
 
 ```bash
-npm run typecheck
-npm run test:i18n
-npm run test:standalone
-node --test --test-name-pattern="every environment variable|web font sizes|reader-facing web text|static imports" tests/architecture.test.ts
+npm run allure:gate
 npm run build -w @aihot/web
 ```
 
-For end-to-end verification and Allure 3 reporting, run the Playwright suite inside `apps/web/`:
+For end-to-end verification, run the Playwright suite inside `apps/web/`:
 
 ```bash
 cd apps/web && npx playwright test tests/e2e/responsive-i18n-branding.spec.ts
