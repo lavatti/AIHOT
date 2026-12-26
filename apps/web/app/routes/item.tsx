@@ -23,6 +23,7 @@ import { ArticleLayout, RailSection, useContainedScroll } from "../components/ui
 import { Menu, MenuItem } from "../components/ui/Menu";
 import { StarButton } from "../features/feed/parts";
 import { TopicCover } from "../features/feed/TopicCover";
+import { LinkedInShareKit } from "../components/ui/LinkedInShareKit";
 import { GroupButton, GroupSources } from "../features/feed/ReadingGroup";
 import { StoryFollowups } from "../features/item/StoryFollowups";
 import { MediaGallery } from "../features/item/MediaGallery";
@@ -452,8 +453,10 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
         <article className="pb-6 pt-3 lg:pt-2 2xl:pt-1">
           {!isX && !item.cover?.src && (
             <TopicCover
+              id={item.id}
               category={item.category}
               tags={item.tags}
+              sourceName={item.source.name}
               className="mb-5 h-36 w-full rounded-card sm:h-44"
             />
           )}
@@ -480,10 +483,31 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
           {!isPost && item.originalTitle && <p className="mt-2.5 text-ui-body-sm leading-relaxed text-ink-4">{item.originalTitle}</p>}
 
           {item.summary && (!isPost || item.summary.replace(/\s+/g, " ").trim() !== item.title) && (
-            <section className={isPost ? "mt-4" : "mt-7 xl:mt-8"}>
-              <div className="mb-2 text-ui-caption font-semibold text-accent">{summaryOnly ? t("摘要", "Summary") : t("AI 导读", "AI brief")}</div>
+            <section className={isPost ? "mt-4 rounded-control border-l-2 border-accent bg-surface/60 px-4 py-3.5" : "mt-7 rounded-control border-l-2 border-accent bg-surface/60 px-4 py-3.5 xl:mt-8"}>
+              <div className="mb-2 flex flex-wrap items-center gap-2 text-ui-caption font-semibold text-accent">
+                <span>{summaryOnly ? t("摘要", "Summary") : t("执行摘要", "Executive Brief")}</span>
+                {shownScore(item.score) !== null && (
+                  <span className="rounded-full border border-line bg-bg px-2 py-0.5 text-ui-micro-7 font-medium text-ink-2">
+                    {shownScore(item.score)! >= 70
+                      ? t("高影响", "High Impact")
+                      : shownScore(item.score)! >= 45
+                        ? t("中影响", "Medium Impact")
+                        : t("观察", "Signal")}
+                  </span>
+                )}
+              </div>
               <p className="text-ui-heading-sm leading-[1.7] text-ink xl:text-ui-heading xl:leading-[1.7]"><MentionText runs={summaryRuns} /></p>
             </section>
+          )}
+
+          {!isPost && (
+            <LinkedInShareKit
+              title={item.title}
+              summary={item.summary}
+              sourceName={item.source.name}
+              canonicalUrl={`${siteUrl()}${localizePath(`/items/${item.id}`, locale)}`}
+              className="mt-6"
+            />
           )}
 
           {item.reason && !summaryOnly && (

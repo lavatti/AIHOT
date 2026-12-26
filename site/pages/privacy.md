@@ -1,34 +1,27 @@
-# Privacy
-
-This is the template that ships with the open-source framework. It only describes which data this software processes by default. Before launch, rewrite it to match your actual setup (operator, contact details, any analytics or services you add) and have a professional review it if needed.
+# Privacy Notice
 
 | Item | Value |
 |---|---|
-| Version | Please fill in |
-| Effective date | Please fill in |
-| Operator | Please fill in |
-| Contact | Please fill in |
+| Version | 1.0 |
+| Effective date | 2026-12-26 |
+| Operator | Artanovskaya (LabourLens) |
+| Website | https://career.artanovskaya.com/ |
 
 Page note:
 
-> You do not need to register or sign in to use this site. We only process the information needed to run the site and handle feedback, and we do not sell personal information.
+> You can browse LabourLens, read briefings, and use RSS or public feeds without creating an account. We collect only the minimum operational data needed to run the site and respond to feedback, and we never sell personal data.
 
-## 1. Local browser data
+## 1. Data Stored in Your Browser
+Preferences such as theme (`light` / `dark`), interface language (`EN` / `RU` / `中文`), font choice, saved bookmarks, and read indicators are stored locally in your browser (`localStorage`). Clearing browser storage removes them immediately.
 
-Saved items, read history, light/dark and font settings, recent searches (the terms you searched, up to 10), changelog read state and feedback drafts are kept in your current browser. List position, scroll position and expanded state on return are kept only in the current tab's session storage and are cleared when the tab closes. None of this is sent to the server. It disappears when you clear browser data and does not sync across devices. Saved items, read history and appearance settings can be exported and imported on the Saved page.
+## 2. Optional Sign-In (OIDC)
+Where user sign-in is enabled via Logto (OIDC), we store only your session cookie (signed, `httpOnly`) and basic identity claims (subject ID, display name, email, avatar URL) needed to display your account state. You may sign out at any time from `/more` or the top header.
 
-## 2. Feedback
+## 3. Feedback Submissions
+When you submit feedback on `/feedback`, we process the message text and optional email solely to triage the request, prevent abuse, and respond if you requested follow-up.
 
-What you submit on the feedback page, the optional email address, the address of the page you were on and any screenshot you choose to attach are stored on the server to handle your feedback. If the site is configured with an internal chat group, feedback is forwarded to that group, and screenshots are not kept on the server once uploaded there. To prevent abuse, the server stores an irreversible identifier computed from the network address and browser class, used for rate limiting and blocking abusive sources.
+## 4. Server Logs & Security
+Standard operational logs (request path, status code, latency, hashed/rate-limit keys) are kept strictly for reliability, rate limiting, and security diagnostics.
 
-## 3. Server and network logs
-
-This software does not run visitor analytics by default. Your server, reverse proxy or CDN may record access logs according to their own configuration (such as IP address, access time, page address and browser information). State here which services you actually use and how long logs are kept.
-
-## 4. Third-party content
-
-This site shows summaries of, and links to, third-party originals. After you follow a link to an original, you are on that site and its privacy policy applies.
-
-## 5. Contact us
-
-State your contact details here, and how to inquire about, correct or delete feedback data.
+## 5. Third-Party Links
+Briefings link out to original publishers and optional share flows (such as LinkedIn). Those external sites operate under their own privacy policies.

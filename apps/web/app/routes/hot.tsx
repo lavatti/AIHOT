@@ -16,6 +16,7 @@ import { IconChevronDown, IconInfo } from "../components/icons";
 import { Sparkline } from "../features/hot/Sparkline";
 import { Faces } from "../features/hot/Faces";
 import { Delta } from "../features/hot/Delta";
+import { WorkforceTrendCloud } from "../features/feed/WorkforceTrendCloud";
 import { PhoneBar } from "../components/shell/PhoneBar";
 import { Picture } from "../components/ui/Picture";
 import { navUp } from "../components/shell/nav";
@@ -368,6 +369,8 @@ export default function HotPage() {
           )}
         </>
       )}
+
+      <WorkforceTrendCloud className="mb-6" />
 
       <details id="hot-method" className="disclosure group/method mt-8 scroll-mt-[calc(var(--bar-h)+16px)] text-ui-caption text-ink-4">
         <summary className="flex items-center gap-1.5 py-1 transition-colors hover:text-ink-2">

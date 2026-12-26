@@ -44,7 +44,7 @@ test.beforeAll(async () => {
       };
     }
     if (url.pathname === "/api/site/hot") {
-      return { window: "7d", topics: [], events: [], updatedAt: "2026-10-01T08:00:00.000Z" };
+      return { windowHours: 48, entries: [], computedAt: "2026-10-01T08:00:00.000Z" };
     }
     if (url.pathname === "/api/site/topics") {
       return {
@@ -484,7 +484,7 @@ test("desktop left sidebar keeps /more without duplicated utility links", async 
   const leftAside = page.locator("aside:visible").first();
   await expect(leftAside.locator('a[href="/more"]')).toBeVisible();
 
-  for (const href of ["/agent", "/about", "/changelog", "/feedback", "/starred", "/terms", "/privacy"]) {
+  for (const href of ["/agent", "/about", "/changelog", "/feedback", "/starred", "/terms", "/privacy", "/developers"]) {
     await expect(leftAside.locator(`a[href="${href}"]`), `Unexpected duplicated sidebar link ${href}`).toHaveCount(0);
   }
 });
@@ -537,4 +537,15 @@ test("imageless cards on /all render distinct TopicCover compositions", async ({
   if (variants.length >= 2) {
     expect(new Set(variants).size, `Expected distinct cover variants on /all, got: ${variants.join(", ")}`).toBeGreaterThan(1);
   }
+});
+
+test("hot page renders Workforce Trend Cloud and /more includes Data API", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${web.origin}/hot`, { waitUntil: "networkidle" });
+  await expect(page.getByTestId("workforce-trend-cloud")).toBeVisible();
+  await page.getByTestId("workforce-trend-cloud").getByRole("tab", { name: "Policy" }).click();
+  await expect(page.getByTestId("workforce-trend-cloud").getByRole("link", { name: /RTO Mandates/i })).toBeVisible();
+
+  await page.goto(`${web.origin}/more`, { waitUntil: "networkidle" });
+  await expect(page.locator('a[href="/developers"]')).toBeVisible();
 });

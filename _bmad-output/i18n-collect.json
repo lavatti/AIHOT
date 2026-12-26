@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-26T21:29:54.656Z",
+  "generatedAt": "2026-12-26T21:40:09.559Z",
   "summary": {
-    "uniquePairs": 1200,
-    "ruCovered": 1200,
+    "uniquePairs": 1215,
+    "ruCovered": 1215,
     "ruMissing": 0,
     "nonTranslatableKeys": 10,
     "ruCoveragePercent": 100,
     "fragmentCalls": 61,
     "dynamicCalls": 275,
-    "hardcodedCjk": 80,
+    "hardcodedCjk": 83,
     "hardcodedBySurface": {
       "public": 40,
-      "contracts": 40
+      "contracts": 43
     }
   },
   "pairs": [
@@ -26,7 +26,7 @@
         "apps/web/app/components/shell/BackLink.tsx:31",
         "apps/web/app/components/shell/BackLink.tsx:33",
         "apps/web/app/components/shell/PhoneBar.tsx:73",
-        "apps/web/app/routes/item.tsx:283"
+        "apps/web/app/routes/item.tsx:284"
       ]
     },
     {
@@ -318,8 +318,8 @@
         "apps/web/app/routes/home.tsx:20",
         "apps/web/app/routes/home.tsx:48",
         "apps/web/app/routes/home.tsx:77",
-        "apps/web/app/routes/item.tsx:105",
-        "apps/web/app/routes/item.tsx:411",
+        "apps/web/app/routes/item.tsx:106",
+        "apps/web/app/routes/item.tsx:412",
         "apps/web/app/routes/search-busy.tsx:49"
       ]
     },
@@ -335,8 +335,8 @@
         "apps/web/app/components/shell/nav.ts:54",
         "apps/web/app/components/shell/nav.ts:54",
         "apps/web/app/components/shell/nav.ts:131",
-        "apps/web/app/routes/hot.tsx:27",
-        "apps/web/app/routes/hot.tsx:303",
+        "apps/web/app/routes/hot.tsx:28",
+        "apps/web/app/routes/hot.tsx:304",
         "apps/web/app/routes/stories.tsx:163"
       ]
     },
@@ -352,7 +352,7 @@
         "apps/web/app/components/shell/nav.ts:37",
         "apps/web/app/components/shell/nav.ts:55",
         "apps/web/app/routes/admin/config.tsx:318",
-        "apps/web/app/routes/item.tsx:389",
+        "apps/web/app/routes/item.tsx:390",
         "apps/web/app/routes/more.tsx:50",
         "apps/web/app/routes/story.tsx:495",
         "apps/web/app/routes/topics.tsx:21",
@@ -403,7 +403,7 @@
         "apps/web/app/routes/all.tsx:27",
         "apps/web/app/routes/all.tsx:76",
         "apps/web/app/routes/changelog.tsx:202",
-        "apps/web/app/routes/item.tsx:411",
+        "apps/web/app/routes/item.tsx:412",
         "apps/web/app/routes/search-busy.tsx:49"
       ]
     },
@@ -527,6 +527,74 @@
       ]
     },
     {
+      "en": "LinkedIn Share Kit",
+      "zh": "LinkedIn 分享工具包",
+      "ru": "Набор для публикации в LinkedIn",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/ui/LinkedInShareKit.tsx:53"
+      ]
+    },
+    {
+      "en": "Copy a ready-to-post LinkedIn draft with the canonical link",
+      "zh": "一键复制带链接的 LinkedIn 贴文草稿",
+      "ru": "Скопируйте готовый черновик поста для LinkedIn со ссылкой",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/ui/LinkedInShareKit.tsx:56"
+      ]
+    },
+    {
+      "en": "Preview post",
+      "zh": "预览贴文",
+      "ru": "Предпросмотр поста",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/ui/LinkedInShareKit.tsx:83"
+      ]
+    },
+    {
+      "en": "Copied",
+      "zh": "已复制",
+      "ru": "Скопировано",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/ui/LinkedInShareKit.tsx:97",
+        "apps/web/app/features/agent/CodeBlock.tsx:13",
+        "apps/web/app/features/item/ArticleBody.tsx:99"
+      ]
+    },
+    {
+      "en": "Copy LinkedIn Post",
+      "zh": "复制 LinkedIn 贴文",
+      "ru": "Копировать пост для LinkedIn",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/ui/LinkedInShareKit.tsx:97"
+      ]
+    },
+    {
+      "en": "Share on LinkedIn",
+      "zh": "分享到 LinkedIn",
+      "ru": "Поделиться в LinkedIn",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/ui/LinkedInShareKit.tsx:105"
+      ]
+    },
+    {
       "en": "Contents",
       "zh": "目录",
       "ru": "Содержание",
@@ -538,8 +606,8 @@
         "apps/web/app/features/copy/CopyPage.tsx:32",
         "apps/web/app/features/copy/CopyPage.tsx:33",
         "apps/web/app/features/item/ReaderTools.tsx:92",
-        "apps/web/app/routes/item.tsx:129",
-        "apps/web/app/routes/item.tsx:130"
+        "apps/web/app/routes/item.tsx:130",
+        "apps/web/app/routes/item.tsx:131"
       ]
     },
     {
@@ -562,7 +630,7 @@
       ],
       "sites": [
         "apps/web/app/components/ui/Score.tsx:35",
-        "apps/web/app/routes/item.tsx:377"
+        "apps/web/app/routes/item.tsx:378"
       ]
     },
     {
@@ -586,7 +654,7 @@
       "sites": [
         "apps/web/app/entry.server.tsx:58",
         "apps/web/app/features/item/ItemChrome.tsx:167",
-        "apps/web/app/routes/item.tsx:84"
+        "apps/web/app/routes/item.tsx:85"
       ]
     },
     {
@@ -693,7 +761,7 @@
         "apps/web/app/routes/admin/feedback.tsx:169",
         "apps/web/app/routes/admin/runs.tsx:186",
         "apps/web/app/routes/admin/sources.tsx:77",
-        "apps/web/app/routes/item.tsx:354"
+        "apps/web/app/routes/item.tsx:355"
       ]
     },
     {
@@ -1463,18 +1531,6 @@
       ]
     },
     {
-      "en": "Copied",
-      "zh": "已复制",
-      "ru": "Скопировано",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/features/agent/CodeBlock.tsx:13",
-        "apps/web/app/features/item/ArticleBody.tsx:99"
-      ]
-    },
-    {
       "en": "Copy manually",
       "zh": "请手动复制",
       "ru": "Скопировать вручную",
@@ -1897,7 +1953,7 @@
         "apps/web/app/routes/admin/content-item.tsx:373",
         "apps/web/app/routes/admin/runs.tsx:248",
         "apps/web/app/routes/admin/runs.tsx:248",
-        "apps/web/app/routes/item.tsx:484"
+        "apps/web/app/routes/item.tsx:488"
       ]
     },
     {
@@ -1909,7 +1965,7 @@
       ],
       "sites": [
         "apps/web/app/features/agent/panels.tsx:169",
-        "apps/web/app/routes/item.tsx:252"
+        "apps/web/app/routes/item.tsx:253"
       ]
     },
     {
@@ -2503,7 +2559,7 @@
       ],
       "sites": [
         "apps/web/app/features/feed/FeedItem.tsx:168",
-        "apps/web/app/routes/item.tsx:498"
+        "apps/web/app/routes/item.tsx:522"
       ]
     },
     {
@@ -2655,7 +2711,7 @@
       ],
       "sites": [
         "apps/web/app/features/feed/HotTopics.tsx:62",
-        "apps/web/app/routes/hot.tsx:203"
+        "apps/web/app/routes/hot.tsx:204"
       ]
     },
     {
@@ -2691,7 +2747,7 @@
       "sites": [
         "apps/web/app/features/feed/ReadingGroup.tsx:226",
         "apps/web/app/features/feed/ReadingGroup.tsx:290",
-        "apps/web/app/routes/item.tsx:265"
+        "apps/web/app/routes/item.tsx:266"
       ]
     },
     {
@@ -2850,6 +2906,72 @@
       ]
     },
     {
+      "en": "Skills & AI",
+      "zh": "技能与 AI",
+      "ru": "Навыки и ИИ",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/feed/WorkforceTrendCloud.tsx:69"
+      ]
+    },
+    {
+      "en": "Roles",
+      "zh": "职业与岗位",
+      "ru": "Роли",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/feed/WorkforceTrendCloud.tsx:70"
+      ]
+    },
+    {
+      "en": "Companies",
+      "zh": "企业",
+      "ru": "Компании",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/feed/WorkforceTrendCloud.tsx:71"
+      ]
+    },
+    {
+      "en": "Policy",
+      "zh": "政策与趋势",
+      "ru": "Регулирование",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/feed/WorkforceTrendCloud.tsx:72"
+      ]
+    },
+    {
+      "en": "Workforce Trend Cloud",
+      "zh": "劳动力市场热词云",
+      "ru": "Облако трендов рынка труда",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/feed/WorkforceTrendCloud.tsx:85"
+      ]
+    },
+    {
+      "en": "Click any term to filter live news signals.",
+      "zh": "点击关键词筛选相关动态。",
+      "ru": "Нажмите на тему, чтобы отфильтровать новости.",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/feed/WorkforceTrendCloud.tsx:90"
+      ]
+    },
+    {
       "en": "Remove from Saved",
       "zh": "取消收藏",
       "ru": "Удалить из сохранённого",
@@ -2988,7 +3110,7 @@
       ],
       "sites": [
         "apps/web/app/features/item/ItemChrome.tsx:65",
-        "apps/web/app/routes/item.tsx:235"
+        "apps/web/app/routes/item.tsx:236"
       ]
     },
     {
@@ -3000,7 +3122,7 @@
       ],
       "sites": [
         "apps/web/app/features/item/ItemChrome.tsx:67",
-        "apps/web/app/routes/item.tsx:237"
+        "apps/web/app/routes/item.tsx:238"
       ]
     },
     {
@@ -3013,8 +3135,8 @@
       "sites": [
         "apps/web/app/features/item/ItemChrome.tsx:112",
         "apps/web/app/features/item/ReaderTools.tsx:114",
-        "apps/web/app/routes/item.tsx:301",
-        "apps/web/app/routes/item.tsx:414"
+        "apps/web/app/routes/item.tsx:302",
+        "apps/web/app/routes/item.tsx:415"
       ]
     },
     {
@@ -3028,8 +3150,8 @@
         "apps/web/app/features/item/ItemChrome.tsx:131",
         "apps/web/app/features/item/ItemChrome.tsx:149",
         "apps/web/app/features/item/QuotedPost.tsx:36",
-        "apps/web/app/routes/item.tsx:526",
-        "apps/web/app/routes/item.tsx:586"
+        "apps/web/app/routes/item.tsx:550",
+        "apps/web/app/routes/item.tsx:610"
       ]
     },
     {
@@ -3040,8 +3162,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/item/ItemChrome.tsx:131",
-        "apps/web/app/routes/item.tsx:484"
+        "apps/web/app/features/item/ItemChrome.tsx:131"
       ]
     },
     {
@@ -3053,8 +3174,8 @@
       ],
       "sites": [
         "apps/web/app/features/item/ItemChrome.tsx:149",
-        "apps/web/app/routes/item.tsx:265",
-        "apps/web/app/routes/item.tsx:586"
+        "apps/web/app/routes/item.tsx:266",
+        "apps/web/app/routes/item.tsx:610"
       ]
     },
     {
@@ -3123,7 +3244,7 @@
       ],
       "sites": [
         "apps/web/app/features/item/PosterSheet.tsx:49",
-        "apps/web/app/routes/item.tsx:292"
+        "apps/web/app/routes/item.tsx:293"
       ]
     },
     {
@@ -3670,7 +3791,7 @@
       ],
       "sites": [
         "apps/web/app/features/story/HeatChart.tsx:153",
-        "apps/web/app/routes/hot.tsx:150"
+        "apps/web/app/routes/hot.tsx:151"
       ]
     },
     {
@@ -5313,7 +5434,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/content-item.tsx:134",
-        "apps/web/app/routes/item.tsx:262"
+        "apps/web/app/routes/item.tsx:263"
       ]
     },
     {
@@ -5562,7 +5683,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/content-item.tsx:192",
-        "apps/web/app/routes/item.tsx:396"
+        "apps/web/app/routes/item.tsx:397"
       ]
     },
     {
@@ -12514,7 +12635,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:68"
+        "apps/web/app/routes/hot.tsx:69"
       ]
     },
     {
@@ -12525,7 +12646,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:68"
+        "apps/web/app/routes/hot.tsx:69"
       ]
     },
     {
@@ -12536,7 +12657,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:69"
+        "apps/web/app/routes/hot.tsx:70"
       ]
     },
     {
@@ -12547,7 +12668,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:69"
+        "apps/web/app/routes/hot.tsx:70"
       ]
     },
     {
@@ -12558,7 +12679,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:70"
+        "apps/web/app/routes/hot.tsx:71"
       ]
     },
     {
@@ -12569,7 +12690,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:70"
+        "apps/web/app/routes/hot.tsx:71"
       ]
     },
     {
@@ -12580,7 +12701,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:141"
+        "apps/web/app/routes/hot.tsx:142"
       ]
     },
     {
@@ -12591,7 +12712,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:143"
+        "apps/web/app/routes/hot.tsx:144"
       ]
     },
     {
@@ -12602,7 +12723,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:144"
+        "apps/web/app/routes/hot.tsx:145"
       ]
     },
     {
@@ -12613,7 +12734,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:149"
+        "apps/web/app/routes/hot.tsx:150"
       ]
     },
     {
@@ -12624,7 +12745,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:189",
+        "apps/web/app/routes/hot.tsx:190",
         "apps/web/app/routes/story.tsx:332"
       ]
     },
@@ -12636,7 +12757,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:306"
+        "apps/web/app/routes/hot.tsx:307"
       ]
     },
     {
@@ -12647,7 +12768,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:314"
+        "apps/web/app/routes/hot.tsx:315"
       ]
     },
     {
@@ -12658,7 +12779,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:339"
+        "apps/web/app/routes/hot.tsx:340"
       ]
     },
     {
@@ -12669,7 +12790,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:339"
+        "apps/web/app/routes/hot.tsx:340"
       ]
     },
     {
@@ -12680,7 +12801,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:343"
+        "apps/web/app/routes/hot.tsx:344"
       ]
     },
     {
@@ -12691,7 +12812,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:355"
+        "apps/web/app/routes/hot.tsx:356"
       ]
     },
     {
@@ -12702,7 +12823,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:358"
+        "apps/web/app/routes/hot.tsx:359"
       ]
     },
     {
@@ -12713,7 +12834,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:360"
+        "apps/web/app/routes/hot.tsx:361"
       ]
     },
     {
@@ -12724,7 +12845,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:375"
+        "apps/web/app/routes/hot.tsx:378"
       ]
     },
     {
@@ -12735,7 +12856,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:377"
+        "apps/web/app/routes/hot.tsx:380"
       ]
     },
     {
@@ -12746,7 +12867,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:378"
+        "apps/web/app/routes/hot.tsx:381"
       ]
     },
     {
@@ -12757,7 +12878,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:384"
+        "apps/web/app/routes/hot.tsx:387"
       ]
     },
     {
@@ -12768,7 +12889,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:390"
+        "apps/web/app/routes/hot.tsx:393"
       ]
     },
     {
@@ -12779,7 +12900,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/hot.tsx:396"
+        "apps/web/app/routes/hot.tsx:399"
       ]
     },
     {
@@ -12790,7 +12911,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:245"
+        "apps/web/app/routes/item.tsx:246"
       ]
     },
     {
@@ -12801,7 +12922,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:247"
+        "apps/web/app/routes/item.tsx:248"
       ]
     },
     {
@@ -12812,7 +12933,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:252"
+        "apps/web/app/routes/item.tsx:253"
       ]
     },
     {
@@ -12823,7 +12944,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:252"
+        "apps/web/app/routes/item.tsx:253"
       ]
     },
     {
@@ -12834,8 +12955,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:262",
-        "apps/web/app/routes/item.tsx:465"
+        "apps/web/app/routes/item.tsx:263",
+        "apps/web/app/routes/item.tsx:468"
       ]
     },
     {
@@ -12846,7 +12967,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:291"
+        "apps/web/app/routes/item.tsx:292"
       ]
     },
     {
@@ -12857,7 +12978,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:293"
+        "apps/web/app/routes/item.tsx:294"
       ]
     },
     {
@@ -12868,7 +12989,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:296"
+        "apps/web/app/routes/item.tsx:297"
       ]
     },
     {
@@ -12879,7 +13000,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:297"
+        "apps/web/app/routes/item.tsx:298"
       ]
     },
     {
@@ -12890,7 +13011,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:380"
+        "apps/web/app/routes/item.tsx:381"
       ]
     },
     {
@@ -12901,7 +13022,51 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:444"
+        "apps/web/app/routes/item.tsx:445"
+      ]
+    },
+    {
+      "en": "Executive Brief",
+      "zh": "执行摘要",
+      "ru": "Краткий брифинг",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/item.tsx:488"
+      ]
+    },
+    {
+      "en": "High Impact",
+      "zh": "高影响",
+      "ru": "Высокое влияние",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/item.tsx:492"
+      ]
+    },
+    {
+      "en": "Medium Impact",
+      "zh": "中影响",
+      "ru": "Среднее влияние",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/item.tsx:494"
+      ]
+    },
+    {
+      "en": "Signal",
+      "zh": "观察",
+      "ru": "Сигнал",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/item.tsx:495"
       ]
     },
     {
@@ -12912,7 +13077,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:512"
+        "apps/web/app/routes/item.tsx:536"
       ]
     },
     {
@@ -12923,7 +13088,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:522"
+        "apps/web/app/routes/item.tsx:546"
       ]
     },
     {
@@ -12934,7 +13099,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:525"
+        "apps/web/app/routes/item.tsx:549"
       ]
     },
     {
@@ -12945,7 +13110,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:532"
+        "apps/web/app/routes/item.tsx:556"
       ]
     },
     {
@@ -12956,7 +13121,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:545"
+        "apps/web/app/routes/item.tsx:569"
       ]
     },
     {
@@ -12967,7 +13132,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:568",
+        "apps/web/app/routes/item.tsx:592",
         "apps/web/app/routes/story.tsx:426"
       ]
     },
@@ -13922,37 +14087,37 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:88",
+      "at": "apps/web/app/routes/hot.tsx:89",
       "zh": "<>\n            {names.length > 0 && <span className=\"text-ink-3\">{names.join(\"、\"",
       "en": "names.length === 0 ? (\n            <>{e.sourceCount} {e.sourceCount === 1 ? \"sou",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:318",
+      "at": "apps/web/app/routes/hot.tsx:319",
       "zh": "<>过去 {hot.windowHours}{` 小时，${withSubject(\"圈\")}讨论最多的 `}{hot.entries.length || 10",
       "en": "<>The {hot.entries.length || 10} most-discussed {SITE.subject} {(hot.entries.len",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:325",
+      "at": "apps/web/app/routes/hot.tsx:326",
       "zh": "<><span className=\"num\">{monthDayTime(hot.computedAt)}</span> 更新</>",
       "en": "<>Updated <span className=\"num\">{monthDayTime(hot.computedAt, \"en\")}</span> GMT+",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:332",
+      "at": "apps/web/app/routes/hot.tsx:333",
       "zh": "<><span className=\"num\">{monthDayTime(hot.computedAt)}</span> 更新 · 按讨论热度排序</>",
       "en": "<>Updated <span className=\"num\">{monthDayTime(hot.computedAt, \"en\")}</span> GMT+",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/item.tsx:500",
+      "at": "apps/web/app/routes/item.tsx:524",
       "zh": "<>《{item.sameEvent.title}》</>",
       "en": "<>“{item.sameEvent.title}”</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/item.tsx:556",
+      "at": "apps/web/app/routes/item.tsx:580",
       "zh": "<>收录于 {daily.name}</>",
       "en": "<>Featured in {daily.name}</>",
       "surface": "public"
@@ -15141,72 +15306,72 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:41",
+      "at": "apps/web/app/routes/hot.tsx:42",
       "code": "t(SEO_TITLES.hot, ENGLISH?.seoTitles.hot ?? SEO_TITLES.hot)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:44",
+      "at": "apps/web/app/routes/hot.tsx:45",
       "code": "t(\n        `${subjectAfter(monthDay(beijingDate(hot.computedAt)), \"热点\")}：${entries.slice(0, 3).map((",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:52",
+      "at": "apps/web/app/routes/hot.tsx:53",
       "code": "t(\n      `${lead}${subjectAfter(\"过去 48 小时\", \"圈\")}讨论最多的 10 个事件：热度、走势，以及都有谁在报道。`,\n      `${lead && `${",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:62",
+      "at": "apps/web/app/routes/hot.tsx:63",
       "code": "t(withSubject(\"热点榜\"), `Trending in ${SITE.subject}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:104",
+      "at": "apps/web/app/routes/hot.tsx:105",
       "code": "t(\" 位参与者\", e.participantCount === 1 ? \" participant\" : \" participants\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:144",
+      "at": "apps/web/app/routes/hot.tsx:145",
       "code": "t(`${e.spark.length - 1 - peakAt} 小时前`, `${e.spark.length - 1 - peakAt}h ago`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:230",
+      "at": "apps/web/app/routes/hot.tsx:231",
       "code": "t(\" 个来源\", e.sourceCount === 1 ? \" source\" : \" sources\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:231",
+      "at": "apps/web/app/routes/hot.tsx:232",
       "code": "t(\" 位参与者\", e.participantCount === 1 ? \" participant\" : \" participants\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:249",
+      "at": "apps/web/app/routes/hot.tsx:250",
       "code": "t(`热度排名第 ${e.rank} 位`, `No. ${e.rank} by heat`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:265",
+      "at": "apps/web/app/routes/hot.tsx:266",
       "code": "t(\" 个来源\", e.sourceCount === 1 ? \" source\" : \" sources\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/hot.tsx:316",
+      "at": "apps/web/app/routes/hot.tsx:317",
       "code": "t(withSubject(\"热点榜\"), `Trending in ${SITE.subject}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/item.tsx:105",
+      "at": "apps/web/app/routes/item.tsx:106",
       "code": "t(\"全部动态\", `All ${SITE.subject} News`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/item.tsx:164",
+      "at": "apps/web/app/routes/item.tsx:165",
       "code": "t(\n    `${reportDateLabel(\"daily\", daily.key)} ${withSubject(REPORT_NAMES.daily)}${daily.lead ? \" · ",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/item.tsx:276",
+      "at": "apps/web/app/routes/item.tsx:277",
       "code": "t(ITEM_COPY.reasonLabel, ENGLISH?.reasonLabel ?? ITEM_COPY.reasonLabel)",
       "surface": "public"
     },
@@ -15755,6 +15920,21 @@
     {
       "at": "packages/contracts/src/reports.ts:28",
       "text": "日",
+      "surface": "contracts"
+    },
+    {
+      "at": "packages/contracts/src/share-draft.ts:26",
+      "text": "来源：",
+      "surface": "contracts"
+    },
+    {
+      "at": "packages/contracts/src/share-draft.ts:27",
+      "text": "完整核验信号与原文链接（LabourLens）：",
+      "surface": "contracts"
+    },
+    {
+      "at": "packages/contracts/src/share-draft.ts:28",
+      "text": "#劳动力市场 #招聘趋势 #HR",
       "surface": "contracts"
     },
     {

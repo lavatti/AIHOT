@@ -16,7 +16,7 @@ export function headers() {
 }
 
 export function meta() {
-  return pageMeta({ locale: "zh", title: PRIVACY.doc.title, description: POLICY.privacy.description, path: "/privacy", image: "/og/pages/privacy.png" });
+  return pageMeta({ locale: "en", title: PRIVACY.doc.title, description: POLICY.privacy.description, path: "/privacy", image: "/og/pages/privacy.png" });
 }
 
 export default function PrivacyPage() {
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       doc={PRIVACY.doc}
       rendered={PRIVACY.rendered}
       eyebrow={SITE.name}
-      footer={<LegalFooterLinks links={[{ to: "/terms", label: t("使用条款", "Terms") }, { to: "/feedback", label: t("反馈页", "Feedback page") }]} note={`${PRIVACY.doc.title} ${PRIVACY.doc.meta["版本"] ?? ""} · ${PRIVACY.doc.meta["生效日期"] ?? ""}`} />}
+      footer={<LegalFooterLinks links={[{ to: "/terms", label: t("使用条款", "Terms") }, { to: "/feedback", label: t("反馈页", "Feedback page") }]} note={`${PRIVACY.doc.title} ${PRIVACY.doc.meta["Version"] ?? PRIVACY.doc.meta["版本"] ?? ""} · ${PRIVACY.doc.meta["Effective date"] ?? PRIVACY.doc.meta["生效日期"] ?? ""}`} />}
     />
   );
 }

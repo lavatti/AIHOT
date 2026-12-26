@@ -17,8 +17,8 @@ export function headers() {
 }
 
 export function meta() {
-  const t = metaT("zh");
-  return pageMeta({ locale: "zh", title: t("使用条款", "Terms"), description: POLICY.terms.description, path: "/terms", image: "/og/pages/terms.png" });
+  const t = metaT("en");
+  return pageMeta({ locale: "en", title: t("使用条款", "Terms"), description: POLICY.terms.description, path: "/terms", image: "/og/pages/terms.png" });
 }
 
 export default function TermsPage() {
@@ -35,7 +35,7 @@ export default function TermsPage() {
             { to: "/agent", label: t("Agent 接入页", "Agent guide") },
             ...webModules().flatMap((m) => m.termsLinks ?? []),
           ]}
-          note={`${t("使用条款", "Terms")} ${TERMS.doc.meta["版本"] ?? ""} · ${TERMS.doc.meta["生效日期"] ?? ""}`}
+          note={`${t("使用条款", "Terms")} ${TERMS.doc.meta["Version"] ?? TERMS.doc.meta["版本"] ?? ""} · ${TERMS.doc.meta["Effective date"] ?? TERMS.doc.meta["生效日期"] ?? ""}`}
         />
       }
     />
