@@ -17,12 +17,12 @@ import { useDisclosureMotion } from "./lib/disclosure";
 import { SearchOverlay } from "./features/search/SearchOverlay";
 import { BackToTop, NavigationProgress, refreshAsked } from "./components/shell/Chrome";
 import { EnglishHint } from "./components/shell/EnglishHint";
-import { useVisibleUiOptions } from "./components/shell/LanguageSwitch";
+import { CompactLanguageSwitch, useVisibleUiOptions } from "./components/shell/LanguageSwitch";
 import { buttonClass } from "./components/ui/Controls";
 import { rememberPage, APPEARANCE_BOOT_SCRIPT, THEME_COLOR, useAppearanceSync } from "./lib/local-state";
 import { buildCustomThemeCss, CUSTOM_THEME_STYLE_ID } from "./lib/appearance";
 import { apiGet, documentRead } from "./lib/api.server";
-import { DEFAULT_LIGHT_PALETTE, type SiteMeta } from "@aihot/contracts/site";
+import { DEFAULT_DARK_PALETTE, DEFAULT_LIGHT_PALETTE, type SiteMeta } from "@aihot/contracts/site";
 import { UI_LOCALES } from "@aihot/contracts/ui-locale";
 import { setUiLocale, useUiLocale } from "./lib/ui-locale.ts";
 import { streamsLoaderScript, TEXT_ENCODER_STREAM_BOOT_SCRIPT } from "./lib/stream-compat";
@@ -31,7 +31,7 @@ import { useHydrated, useHydratedFlag } from "./lib/hydration";
 import { titled } from "./lib/seo";
 import { webModules } from "./site-modules";
 import { Link } from "./lib/link";
-import { feedPath, localeOf, metaT, useContentT, useLocale, useT, zh } from "./lib/i18n";
+import { feedPath, localeOf, metaT, useContentT, useLocale, useT } from "./lib/i18n";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", sizes: "any" },
@@ -54,7 +54,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     changelogVersion: latestVersion,
     enabledUiLocales: meta?.enabledUiLocales ?? [...UI_LOCALES],
     adminUiLocales: meta?.adminUiLocales ?? [...UI_LOCALES],
-    appearance: meta?.appearance ?? { mode: "default" as const, light: { ...DEFAULT_LIGHT_PALETTE } },
+    appearance: meta?.appearance ?? { mode: "default" as const, light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } },
     release: process.env.AIHOT_RELEASE ?? null,
     commit: sha !== "unknown" ? sha.slice(0, 7) : null,
     update: await checkAvailableUpdate(sha),
@@ -72,7 +72,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const uiLocale = useUiLocale();
   const enabledUiLocales = site?.enabledUiLocales ?? [...UI_LOCALES];
   const adminUiLocales = site?.adminUiLocales ?? [...UI_LOCALES];
-  const activeAllowedLocales = pathname.startsWith("/admin") ? adminUiLocales : enabledUiLocales;
+  const activeAllowedLocales = (pathname.startsWith("/admin") ? adminUiLocales : enabledUiLocales)
+    .filter((l) => !(l === "zh" && SITE.locale === "en"));
   const appearance = site?.appearance;
   // The feed's title names the site's content, so it follows the address, not the interface language.
   const t = useContentT();
@@ -95,7 +96,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {documentRelease && <meta name="aihot-release" content={documentRelease} />}
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content={appearance?.mode === "custom" ? appearance.light.bg : THEME_COLOR.light} />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLOR.dark} />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content={appearance?.mode === "custom" ? (appearance.dark?.bg ?? THEME_COLOR.dark) : THEME_COLOR.dark} />
         <meta name="apple-mobile-web-app-title" content={SITE.name} />
         <script dangerouslySetInnerHTML={{ __html: streamsLoaderScript(streamsPonyfillUrl) }} />
         <script dangerouslySetInnerHTML={{ __html: TEXT_ENCODER_STREAM_BOOT_SCRIPT }} />
@@ -128,40 +129,58 @@ export function meta({ error, location }: Route.MetaArgs) {
   return [{ title: titled(label) }, { name: "robots", content: "noindex" }];
 }
 
-/** Compact always-visible public UI language switcher (top-right); respects admin public-language toggles. */
+type PublicAuthSession = {
+  enabled: boolean;
+  user: { sub: string; name: string | null; email: string | null; picture: string | null } | null;
+};
+
+/** Compact always-visible public UI language switcher and optional OIDC Sign in (top-right). */
 function PublicLanguageBar() {
   const t = useT();
-  const uiLocale = useUiLocale();
   const options = useVisibleUiOptions();
-  if (options.length <= 1) return null;
-  const shortLabel = (key: string) => (key === "en" ? "EN" : key === "ru" ? "RU" : zh("中文"));
+  const [session, setSession] = useState<PublicAuthSession | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/auth/oidc/session", { signal: controller.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<PublicAuthSession>) : null))
+      .then((data) => {
+        if (data && typeof data.enabled === "boolean") setSession(data);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  if (options.length <= 1 && !session?.enabled) return null;
   return (
-    <div className="mb-2 flex justify-end lg:mb-3" data-testid="public-lang-bar">
-      <div
-        role="group"
-        aria-label={t("语言", "Language")}
-        className="inline-flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5 shadow-[var(--shadow-card)]"
-      >
-        {options.map((o) => {
-          const active = o.key === uiLocale;
-          return (
-            <button
-              key={o.key}
-              type="button"
-              lang={o.lang}
-              aria-pressed={active}
-              onClick={() => setUiLocale(o.key)}
-              className={`rounded-full px-2 py-0.5 text-ui-caption-sm font-medium leading-tight transition-colors ${
-                active
-                  ? "bg-accent-soft text-accent"
-                  : "text-ink-3 hover:bg-bg-sunk hover:text-ink"
-              }`}
-            >
-              {shortLabel(o.key)}
-            </button>
-          );
-        })}
-      </div>
+    <div className="mb-2 flex items-center justify-end gap-2 lg:mb-3" data-testid="public-lang-bar">
+      {session?.enabled && (
+        session.user ? (
+          <Link
+            to="/more"
+            data-testid="public-auth-user"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-ui-caption-sm font-medium leading-tight text-ink-2 shadow-[var(--shadow-card)] transition-colors hover:bg-bg-sunk hover:text-ink"
+          >
+            {session.user.picture ? (
+              <img src={session.user.picture} alt="" className="size-4 shrink-0 rounded-full object-cover" />
+            ) : (
+              <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-accent-soft text-ui-micro-7 font-semibold text-accent">
+                {(session.user.name || session.user.email || "U").slice(0, 1).toUpperCase()}
+              </span>
+            )}
+            <span className="max-w-[120px] truncate">{session.user.name || session.user.email || t("账号", "Account")}</span>
+          </Link>
+        ) : (
+          <a
+            href="/api/auth/oidc/login"
+            data-testid="public-sign-in"
+            className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1 text-ui-caption-sm font-medium leading-tight text-ink-2 shadow-[var(--shadow-card)] transition-colors hover:bg-bg-sunk hover:text-ink"
+          >
+            {t("登录", "Sign in")}
+          </a>
+        )
+      )}
+      {options.length > 1 && <CompactLanguageSwitch />}
     </div>
   );
 }

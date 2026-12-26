@@ -3,6 +3,7 @@ export const RU_UI_BULK: Readonly<Record<string, string>> = {
   "Dark": "Тёмная",
   "Light": "Светлая",
   "News": "Новости",
+  "All News": "Все новости",
   "All topics": "Все темы",
   "Daily": "Дайджест",
   "Me": "Профиль",

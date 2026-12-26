@@ -1,5 +1,5 @@
 import { ADMIN, SITE } from "@aihot/site";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRevalidator } from "react-router";
 import type { Route } from "./+types/settings";
 import type { AdminSettings } from "@aihot/contracts/admin";
@@ -9,6 +9,7 @@ import { bj, num } from "../../features/admin/format";
 import { adminLabels } from "../../features/admin/labels";
 import {
   ARTANOVSKAYA_LIGHT_PALETTE,
+  DEFAULT_DARK_PALETTE,
   DEFAULT_LIGHT_PALETTE,
   type SiteAppearance,
   type ThemePalette,
@@ -18,8 +19,6 @@ import { AdminPage, Badge, Button, Card, DataTable, Input, ReasonDialog } from "
 import { toast } from "../../features/admin/toast";
 import { useT } from "../../lib/i18n";
 import { HEX_COLOR_RE, normalizePalette, syncCustomThemeStyle } from "../../lib/appearance";
-import { useHydrated } from "../../lib/hydration";
-import { applyTheme, setThemePreference, useThemePreference, watchAppearance } from "../../lib/local-state";
 
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -130,6 +129,24 @@ function TargetToggle({ target, label }: { target: AdminSettings["targets"][numb
   );
 }
 
+function isPaletteValid(palette: ThemePalette): boolean {
+  return (
+    HEX_COLOR_RE.test(palette.bg.trim()) &&
+    HEX_COLOR_RE.test(palette.surface.trim()) &&
+    HEX_COLOR_RE.test(palette.sidebar.trim()) &&
+    HEX_COLOR_RE.test(palette.accent.trim())
+  );
+}
+
+function palettesEqual(a: ThemePalette, b: ThemePalette): boolean {
+  return (
+    a.bg.trim().toLowerCase() === b.bg.trim().toLowerCase() &&
+    a.surface.trim().toLowerCase() === b.surface.trim().toLowerCase() &&
+    a.sidebar.trim().toLowerCase() === b.sidebar.trim().toLowerCase() &&
+    a.accent.trim().toLowerCase() === b.accent.trim().toLowerCase()
+  );
+}
+
 function InterfaceAndThemeCard({
   initialPublicLocales,
   initialAdminLocales,
@@ -142,18 +159,6 @@ function InterfaceAndThemeCard({
   const { run, pending } = useAdminAction();
   const revalidator = useRevalidator();
   const t = useT();
-  const mounted = useHydrated();
-  const themePref = useThemePreference();
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const read = () => setIsDark(document.documentElement.getAttribute("data-theme") === "dark");
-    read();
-    return watchAppearance((change) => {
-      if (change === "theme") read();
-    });
-  }, [mounted, themePref]);
 
   const [pubRu, setPubRu] = useState(initialPublicLocales.includes("ru"));
   const [pubZh, setPubZh] = useState(initialPublicLocales.includes("zh"));
@@ -161,8 +166,11 @@ function InterfaceAndThemeCard({
   const [admZh, setAdmZh] = useState(initialAdminLocales.includes("zh"));
 
   const [mode, setMode] = useState<"default" | "custom">(initialAppearance.mode);
-  const [palette, setPalette] = useState<ThemePalette>(
+  const [lightPalette, setLightPalette] = useState<ThemePalette>(
     initialAppearance.mode === "custom" ? initialAppearance.light : { ...DEFAULT_LIGHT_PALETTE },
+  );
+  const [darkPalette, setDarkPalette] = useState<ThemePalette>(
+    initialAppearance.mode === "custom" && initialAppearance.dark ? initialAppearance.dark : { ...DEFAULT_DARK_PALETTE },
   );
   const [confirmMode, setConfirmMode] = useState<"locales" | "appearance" | null>(null);
 
@@ -174,27 +182,39 @@ function InterfaceAndThemeCard({
     admRu !== initialAdminLocales.includes("ru") ||
     admZh !== initialAdminLocales.includes("zh");
 
-  const shownPalette = mode === "default" ? DEFAULT_LIGHT_PALETTE : palette;
-  const paletteValid = mode === "default" || (
-    HEX_COLOR_RE.test(palette.bg.trim()) &&
-    HEX_COLOR_RE.test(palette.surface.trim()) &&
-    HEX_COLOR_RE.test(palette.sidebar.trim()) &&
-    HEX_COLOR_RE.test(palette.accent.trim())
-  );
+  const shownLight = mode === "default" ? DEFAULT_LIGHT_PALETTE : lightPalette;
+  const shownDark = mode === "default" ? DEFAULT_DARK_PALETTE : darkPalette;
+  const paletteValid = mode === "default" || (isPaletteValid(lightPalette) && isPaletteValid(darkPalette));
+  const initialDark = initialAppearance.dark ?? DEFAULT_DARK_PALETTE;
   const appearanceChanged =
     mode !== initialAppearance.mode ||
     (mode === "custom" && (
-      palette.bg.trim().toLowerCase() !== initialAppearance.light.bg.trim().toLowerCase() ||
-      palette.surface.trim().toLowerCase() !== initialAppearance.light.surface.trim().toLowerCase() ||
-      palette.sidebar.trim().toLowerCase() !== initialAppearance.light.sidebar.trim().toLowerCase() ||
-      palette.accent.trim().toLowerCase() !== initialAppearance.light.accent.trim().toLowerCase()
+      !palettesEqual(lightPalette, initialAppearance.light) ||
+      !palettesEqual(darkPalette, initialDark)
     ));
 
-  const colorFields: Array<{ key: keyof ThemePalette; label: string; def: string }> = [
-    { key: "bg", label: t("页面背景", "Page Background"), def: DEFAULT_LIGHT_PALETTE.bg },
-    { key: "surface", label: t("卡片表面", "Card Surface"), def: DEFAULT_LIGHT_PALETTE.surface },
-    { key: "sidebar", label: t("侧边栏", "Sidebar"), def: DEFAULT_LIGHT_PALETTE.sidebar },
-    { key: "accent", label: t("主题强调色", "Primary Accent"), def: DEFAULT_LIGHT_PALETTE.accent },
+  const tokenLabels: Array<{ key: keyof ThemePalette; label: string }> = [
+    { key: "bg", label: t("页面背景", "Page Background") },
+    { key: "surface", label: t("卡片表面", "Card Surface") },
+    { key: "sidebar", label: t("侧边栏", "Sidebar") },
+    { key: "accent", label: t("主题强调色", "Primary Accent") },
+  ];
+
+  const themeSections = [
+    {
+      id: "light" as const,
+      title: t("浅色主题颜色 (4 色)", "Light Theme Colors (4 Tokens)"),
+      defaults: DEFAULT_LIGHT_PALETTE,
+      shown: shownLight,
+      setPalette: setLightPalette,
+    },
+    {
+      id: "dark" as const,
+      title: t("深色主题颜色 (4 色)", "Dark Theme Colors (4 Tokens)"),
+      defaults: DEFAULT_DARK_PALETTE,
+      shown: shownDark,
+      setPalette: setDarkPalette,
+    },
   ];
 
   return (
@@ -273,61 +293,45 @@ function InterfaceAndThemeCard({
               : t("直接输入或粘贴 4 个 #RRGGBB 颜色代码（或一键填入 Artanovskaya 品牌色）。", "Enter or paste 4 #RRGGBB hex codes directly (or fill Artanovskaya brandbook colors).")}
           </p>
 
-          {isDark && (
-            <div
-              className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-bg-sunk px-3 py-2 text-ui-caption text-ink-2"
-              data-testid="dark-mode-palette-notice"
-            >
-              <span>
-                {t(
-                  "当前为深色模式：自定义 4 色仅作用于浅色主题。",
-                  "Dark mode is active: custom palette tokens apply to the Light theme.",
-                )}
-              </span>
-              <Button
-                size="sm"
-                tone="ghost"
-                onClick={() => {
-                  setThemePreference("light");
-                  applyTheme("light", false);
-                }}
-              >
-                {t("切换到浅色预览", "Switch to Light to preview")}
-              </Button>
-            </div>
-          )}
-
-          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {colorFields.map(({ key, label, def }) => {
-              const val = shownPalette[key];
-              const trimmed = val.trim();
-              const valid = HEX_COLOR_RE.test(trimmed);
-              return (
-                <div key={key} className="rounded-control border border-line bg-surface p-2.5">
-                  <div className="flex items-center justify-between text-ui-caption text-ink-3">
-                    <span>{label}</span>
-                    <span className="font-mono">{def}</span>
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-2">
-                    <input
-                      type="color"
-                      aria-label={label}
-                      disabled={mode === "default"}
-                      value={valid ? trimmed.toLowerCase() : def}
-                      onChange={(e) => setPalette((p) => ({ ...p, [key]: e.target.value }))}
-                      className="size-7 shrink-0 cursor-pointer rounded border border-line bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-60"
-                    />
-                    <Input
-                      value={val}
-                      readOnly={mode === "default"}
-                      onChange={(e) => setPalette((p) => ({ ...p, [key]: e.target.value }))}
-                      placeholder={def}
-                      className="font-mono text-ui-caption"
-                    />
-                  </div>
+          <div className="mt-3 space-y-4">
+            {themeSections.map(({ id, title, defaults, shown, setPalette }) => (
+              <div key={id} data-testid={`theme-palette-${id}`}>
+                <div className="mb-2 text-ui-caption font-medium text-ink-2">{title}</div>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {tokenLabels.map(({ key, label }) => {
+                    const def = defaults[key];
+                    const val = shown[key];
+                    const trimmed = val.trim();
+                    const valid = HEX_COLOR_RE.test(trimmed);
+                    return (
+                      <div key={key} className="rounded-control border border-line bg-surface p-2.5">
+                        <div className="flex items-center justify-between text-ui-caption text-ink-3">
+                          <span>{label}</span>
+                          <span className="font-mono">{def}</span>
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <input
+                            type="color"
+                            aria-label={`${title} · ${label}`}
+                            disabled={mode === "default"}
+                            value={valid ? trimmed.toLowerCase() : def}
+                            onChange={(e) => setPalette((p) => ({ ...p, [key]: e.target.value }))}
+                            className="size-7 shrink-0 cursor-pointer rounded border border-line bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-60"
+                          />
+                          <Input
+                            value={val}
+                            readOnly={mode === "default"}
+                            onChange={(e) => setPalette((p) => ({ ...p, [key]: e.target.value }))}
+                            placeholder={def}
+                            className="font-mono text-ui-caption"
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -336,7 +340,7 @@ function InterfaceAndThemeCard({
                 <Button
                   tone="ghost"
                   size="sm"
-                  onClick={() => setPalette({ ...ARTANOVSKAYA_LIGHT_PALETTE })}
+                  onClick={() => setLightPalette({ ...ARTANOVSKAYA_LIGHT_PALETTE })}
                 >
                   {t("填入 Artanovskaya 品牌色", "Fill Artanovskaya Brandbook")}
                 </Button>
@@ -345,7 +349,8 @@ function InterfaceAndThemeCard({
                   size="sm"
                   onClick={() => {
                     setMode("default");
-                    setPalette({ ...DEFAULT_LIGHT_PALETTE });
+                    setLightPalette({ ...DEFAULT_LIGHT_PALETTE });
+                    setDarkPalette({ ...DEFAULT_DARK_PALETTE });
                   }}
                 >
                   {t("恢复默认", "Reset to Default")}
@@ -386,7 +391,8 @@ function InterfaceAndThemeCard({
           }
           const nextAppearance: SiteAppearance = {
             mode,
-            light: mode === "custom" ? normalizePalette(palette) : { ...DEFAULT_LIGHT_PALETTE },
+            light: mode === "custom" ? normalizePalette(lightPalette, DEFAULT_LIGHT_PALETTE) : { ...DEFAULT_LIGHT_PALETTE },
+            dark: mode === "custom" ? normalizePalette(darkPalette, DEFAULT_DARK_PALETTE) : { ...DEFAULT_DARK_PALETTE },
           };
           const res = await run("PUT", "/api/admin/settings/appearance", {
             ...nextAppearance,
@@ -415,7 +421,7 @@ export default function SettingsAdmin({ loaderData: s }: Route.ComponentProps) {
       <InterfaceAndThemeCard
         initialPublicLocales={s.uiLocales?.public ?? ["en", "ru", "zh"]}
         initialAdminLocales={s.uiLocales?.admin ?? ["en", "ru", "zh"]}
-        initialAppearance={s.appearance ?? { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE } }}
+        initialAppearance={s.appearance ?? { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } }}
       />
       <div className="grid gap-5 xl:grid-cols-3">
         <Card title={t("关于页二维码", "About page QR codes")} className="xl:col-span-1">

@@ -2,8 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Presence } from "../ui/Presence";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { FontSelect } from "./FontSelect";
-import { LanguageSwitch, UiLanguageSwitch, useVisibleUiOptions } from "./LanguageSwitch";
-import { ENGLISH } from "@aihot/contracts/english";
 import { webModules } from "../../site-modules";
 import { useT } from "../../lib/i18n";
 
@@ -26,11 +24,9 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
  */
 export function MoreMenu({
   anchor,
-  showEdition = true,
   className = "flex-1",
 }: {
   anchor: () => HTMLElement | null;
-  showEdition?: boolean;
   className?: string;
 }) {
   const t = useT();
@@ -39,7 +35,6 @@ export function MoreMenu({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const Account = webModules().find((m) => m.account)?.account;
-  const visibleUiOptions = useVisibleUiOptions();
 
   const toggle = () => {
     if (open) return setOpen(false);
@@ -115,18 +110,6 @@ export function MoreMenu({
             <Row label={t("字体", "Font")}>
               <FontSelect />
             </Row>
-            {/* The interface language: hidden when only English is enabled on the public site. */}
-            {visibleUiOptions.length > 1 && (
-              <Row label={t("语言", "Language")}>
-                <UiLanguageSwitch compact className={visibleUiOptions.length === 2 ? "min-w-[136px] w-auto" : "min-w-[186px] w-auto"} />
-              </Row>
-            )}
-            {/* The English edition's address switch exists only on a site with an English edition (not this fork). */}
-            {showEdition && ENGLISH && (
-              <Row label={t("版本", "Edition")}>
-                <LanguageSwitch compact className="w-[124px]" />
-              </Row>
-            )}
           </div>
         </Presence>
       </div>

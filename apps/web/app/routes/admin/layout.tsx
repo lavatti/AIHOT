@@ -5,6 +5,7 @@ import type { Route } from "./+types/layout";
 import { RingMark } from "@aihot/site/brand/Logo.tsx";
 import { NavigationProgress } from "../../components/shell/Chrome";
 import { MoreMenu } from "../../components/shell/MoreMenu";
+import { CompactLanguageSwitch, useVisibleUiOptions } from "../../components/shell/LanguageSwitch";
 import { VersionStamp } from "../../components/shell/Sidebar";
 import { AdminArea } from "../../features/admin/area";
 import type { AdminMe, AdminNavCounts } from "@aihot/contracts/admin";
@@ -129,7 +130,7 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
           ))}
         </nav>
         <div ref={footerRef} className="mt-3 space-y-2 border-t border-line px-2 pt-3 text-ui-caption-lg text-ink-3">
-          <MoreMenu anchor={() => footerRef.current} showEdition={false} className="w-full" />
+          <MoreMenu anchor={() => footerRef.current} className="w-full" />
           <div className="flex items-center justify-between gap-2">
             <span className="truncate">{actorName}</span>
             {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">{t("开发", "Dev")}</span>}
@@ -149,7 +150,7 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
             <span className="text-ui-body-sm font-semibold text-ink">{`${SITE.name} ${t("后台", "Admin")}`}</span>
             {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">{t("开发", "Dev")}</span>}
             <div className="ml-auto">
-              <MoreMenu anchor={() => mobileAnchorRef.current} showEdition={false} className="px-3" />
+              <MoreMenu anchor={() => mobileAnchorRef.current} className="px-3" />
             </div>
           </div>
           <nav className="scrollbar-none flex gap-1 overflow-x-auto px-3 py-2">
@@ -164,11 +165,22 @@ function AdminLayoutPage({ loaderData }: Route.ComponentProps) {
             })}
           </nav>
         </div>
+        <AdminLanguageBar />
         <main className="min-w-0 flex-1">
           <Outlet />
         </main>
       </div>
       <Toaster />
+    </div>
+  );
+}
+
+function AdminLanguageBar() {
+  const options = useVisibleUiOptions();
+  if (options.length <= 1) return null;
+  return (
+    <div className="flex justify-end px-4 pt-3 lg:px-6 lg:pt-4" data-testid="admin-lang-bar">
+      <CompactLanguageSwitch />
     </div>
   );
 }

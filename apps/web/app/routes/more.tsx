@@ -20,7 +20,7 @@ import { IconBookmark, IconChevronRight, IconGrid, IconHeart, IconMessage, IconM
 import { Link } from "../lib/link";
 import {feedPath, hasEnglish, L, localeOf, useLocale, useT, type Locale, type Text, metaT } from "../lib/i18n";
 
-export const handle: Screen = { tab: "me", name: L("我的", "Me") };
+export const handle: Screen = { tab: "me", name: L("更多", "More") };
 
 export function headers() {
   return edgeTtl(300);
@@ -29,7 +29,7 @@ export function headers() {
 export function meta({ location }: Route.MetaArgs) {
   const locale = localeOf(location.pathname);
   const t = metaT(locale);
-  return pageMeta({ locale, title: t("我的", "Me"), path: "/more", noindex: true });
+  return pageMeta({ locale, title: t("更多", "More"), path: "/more", noindex: true });
 }
 
 /**
@@ -113,8 +113,8 @@ export default function MorePage() {
 
   return (
     <div className="mx-auto max-w-[var(--page-max-reading)] pb-8 lg:max-w-[640px] lg:pt-3">
-      <PhoneBar title={t("我的", "Me")} />
-      <h1 data-page-title="" className="mb-4 pb-1 pt-0.5 text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mb-6 lg:pt-1 lg:text-ui-heading-lg-sm">{t("我的", "Me")}</h1>
+      <PhoneBar title={t("更多", "More")} />
+      <h1 data-page-title="" className="mb-4 pb-1 pt-0.5 text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mb-6 lg:pt-1 lg:text-ui-heading-lg-sm">{t("更多", "More")}</h1>
       <div className="space-y-1">
         {session?.enabled && (
           <Group>

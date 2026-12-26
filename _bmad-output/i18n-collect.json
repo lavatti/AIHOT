@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-20T05:01:01.176Z",
+  "generatedAt": "2026-12-26T09:46:40.630Z",
   "summary": {
-    "uniquePairs": 1095,
-    "ruCovered": 1095,
+    "uniquePairs": 1197,
+    "ruCovered": 1197,
     "ruMissing": 0,
     "nonTranslatableKeys": 10,
     "ruCoveragePercent": 100,
     "fragmentCalls": 61,
     "dynamicCalls": 275,
-    "hardcodedCjk": 56,
+    "hardcodedCjk": 61,
     "hardcodedBySurface": {
-      "public": 20,
+      "public": 25,
       "contracts": 36
     }
   },
@@ -25,7 +25,7 @@
       "sites": [
         "apps/web/app/components/shell/BackLink.tsx:31",
         "apps/web/app/components/shell/BackLink.tsx:33",
-        "apps/web/app/components/shell/PhoneBar.tsx:70",
+        "apps/web/app/components/shell/PhoneBar.tsx:73",
         "apps/web/app/routes/item.tsx:282"
       ]
     },
@@ -49,8 +49,8 @@
       ],
       "sites": [
         "apps/web/app/components/shell/FontSelect.tsx:10",
-        "apps/web/app/components/shell/MoreMenu.tsx:114",
-        "apps/web/app/routes/more.tsx:109"
+        "apps/web/app/components/shell/MoreMenu.tsx:110",
+        "apps/web/app/routes/more.tsx:177"
       ]
     },
     {
@@ -85,8 +85,8 @@
       ],
       "sites": [
         "apps/web/app/components/shell/LanguageSwitch.tsx:34",
-        "apps/web/app/components/shell/LanguageSwitch.tsx:77",
-        "apps/web/app/components/shell/MoreMenu.tsx:118",
+        "apps/web/app/components/shell/LanguageSwitch.tsx:94",
+        "apps/web/app/components/shell/LanguageSwitch.tsx:129",
         "apps/web/app/routes/admin/content-item.tsx:283"
       ]
     },
@@ -98,8 +98,13 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/MoreMenu.tsx:87",
-        "apps/web/app/components/shell/MoreMenu.tsx:94"
+        "apps/web/app/components/shell/MoreMenu.tsx:83",
+        "apps/web/app/components/shell/MoreMenu.tsx:90",
+        "apps/web/app/components/shell/Sidebar.tsx:200",
+        "apps/web/app/routes/more.tsx:23",
+        "apps/web/app/routes/more.tsx:32",
+        "apps/web/app/routes/more.tsx:116",
+        "apps/web/app/routes/more.tsx:117"
       ]
     },
     {
@@ -110,21 +115,9 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/MoreMenu.tsx:111",
+        "apps/web/app/components/shell/MoreMenu.tsx:107",
         "apps/web/app/components/shell/ThemeSwitch.tsx:47",
-        "apps/web/app/routes/more.tsx:104"
-      ]
-    },
-    {
-      "en": "Edition",
-      "zh": "版本",
-      "ru": "Выпуск",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/components/shell/MoreMenu.tsx:123",
-        "apps/web/app/routes/more.tsx:117"
+        "apps/web/app/routes/more.tsx:172"
       ]
     },
     {
@@ -135,10 +128,10 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/Sidebar.tsx:49",
-        "apps/web/app/components/shell/Sidebar.tsx:87",
-        "apps/web/app/components/shell/TabBar.tsx:71",
-        "apps/web/app/routes/more.tsx:74"
+        "apps/web/app/components/shell/Sidebar.tsx:48",
+        "apps/web/app/components/shell/Sidebar.tsx:86",
+        "apps/web/app/components/shell/TabBar.tsx:72",
+        "apps/web/app/routes/more.tsx:73"
       ]
     },
     {
@@ -149,8 +142,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/Sidebar.tsx:70",
-        "apps/web/app/components/shell/Sidebar.tsx:160"
+        "apps/web/app/components/shell/Sidebar.tsx:69",
+        "apps/web/app/components/shell/Sidebar.tsx:158"
       ]
     },
     {
@@ -161,8 +154,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/Sidebar.tsx:123",
-        "apps/web/app/components/shell/Sidebar.tsx:127"
+        "apps/web/app/components/shell/Sidebar.tsx:122",
+        "apps/web/app/components/shell/Sidebar.tsx:126"
       ]
     },
     {
@@ -173,9 +166,35 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/components/shell/Sidebar.tsx:188",
-        "apps/web/app/components/shell/Sidebar.tsx:189",
-        "apps/web/app/routes/more.tsx:138"
+        "apps/web/app/components/shell/Sidebar.tsx:186",
+        "apps/web/app/components/shell/Sidebar.tsx:187",
+        "apps/web/app/routes/more.tsx:197"
+      ]
+    },
+    {
+      "en": "Terms",
+      "zh": "使用条款",
+      "ru": "Условия использования",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/shell/Sidebar.tsx:206",
+        "apps/web/app/routes/privacy.tsx:29",
+        "apps/web/app/routes/terms.tsx:21",
+        "apps/web/app/routes/terms.tsx:38"
+      ]
+    },
+    {
+      "en": "Privacy",
+      "zh": "隐私说明",
+      "ru": "Конфиденциальность",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/components/shell/Sidebar.tsx:207",
+        "apps/web/app/routes/terms.tsx:34"
       ]
     },
     {
@@ -210,7 +229,7 @@
       ],
       "sites": [
         "apps/web/app/components/shell/ThemeSwitch.tsx:12",
-        "apps/web/app/routes/admin/layout.tsx:53"
+        "apps/web/app/routes/admin/layout.tsx:54"
       ]
     },
     {
@@ -253,9 +272,9 @@
         "apps/web/app/features/feed/Filters.tsx:77",
         "apps/web/app/features/item/ItemChrome.tsx:109",
         "apps/web/app/features/item/ItemChrome.tsx:165",
-        "apps/web/app/routes/home.tsx:18",
-        "apps/web/app/routes/home.tsx:40",
-        "apps/web/app/routes/home.tsx:65",
+        "apps/web/app/routes/home.tsx:19",
+        "apps/web/app/routes/home.tsx:47",
+        "apps/web/app/routes/home.tsx:74",
         "apps/web/app/routes/item.tsx:104",
         "apps/web/app/routes/item.tsx:410",
         "apps/web/app/routes/search-busy.tsx:49"
@@ -289,13 +308,13 @@
       "sites": [
         "apps/web/app/components/shell/nav.ts:37",
         "apps/web/app/components/shell/nav.ts:65",
-        "apps/web/app/routes/admin/config.tsx:56",
+        "apps/web/app/routes/admin/config.tsx:318",
         "apps/web/app/routes/item.tsx:388",
-        "apps/web/app/routes/more.tsx:51",
-        "apps/web/app/routes/story.tsx:496",
+        "apps/web/app/routes/more.tsx:50",
+        "apps/web/app/routes/story.tsx:495",
         "apps/web/app/routes/topics.tsx:21",
         "apps/web/app/routes/topics.tsx:72",
-        "apps/web/app/routes/topics.tsx:141"
+        "apps/web/app/routes/topics.tsx:142"
       ]
     },
     {
@@ -310,8 +329,8 @@
         "apps/web/app/components/shell/nav.ts:38",
         "apps/web/app/features/item/ReaderTools.tsx:85",
         "apps/web/app/routes/admin/feedback.tsx:87",
-        "apps/web/app/routes/admin/source.tsx:338",
-        "apps/web/app/routes/more.tsx:99",
+        "apps/web/app/routes/admin/source.tsx:339",
+        "apps/web/app/routes/more.tsx:165",
         "apps/web/app/routes/starred.tsx:22",
         "apps/web/app/routes/starred.tsx:31",
         "apps/web/app/routes/starred.tsx:151",
@@ -331,7 +350,7 @@
         "apps/web/app/routes/agent.tsx:142",
         "apps/web/app/routes/agent.tsx:255",
         "apps/web/app/routes/agent.tsx:258",
-        "apps/web/app/routes/more.tsx:52"
+        "apps/web/app/routes/more.tsx:51"
       ]
     },
     {
@@ -343,8 +362,8 @@
       ],
       "sites": [
         "apps/web/app/components/shell/nav.ts:45",
-        "apps/web/app/routes/about.tsx:21",
-        "apps/web/app/routes/more.tsx:127"
+        "apps/web/app/routes/about.tsx:22",
+        "apps/web/app/routes/more.tsx:186"
       ]
     },
     {
@@ -359,9 +378,9 @@
         "apps/web/app/routes/changelog.tsx:17",
         "apps/web/app/routes/changelog.tsx:33",
         "apps/web/app/routes/changelog.tsx:37",
-        "apps/web/app/routes/changelog.tsx:201",
-        "apps/web/app/routes/changelog.tsx:204",
-        "apps/web/app/routes/more.tsx:129"
+        "apps/web/app/routes/changelog.tsx:231",
+        "apps/web/app/routes/changelog.tsx:234",
+        "apps/web/app/routes/more.tsx:188"
       ]
     },
     {
@@ -375,12 +394,12 @@
       "sites": [
         "apps/web/app/components/shell/nav.ts:47",
         "apps/web/app/routes/admin/feedback.tsx:135",
-        "apps/web/app/routes/admin/layout.tsx:49",
+        "apps/web/app/routes/admin/layout.tsx:50",
         "apps/web/app/routes/feedback.tsx:23",
         "apps/web/app/routes/feedback.tsx:34",
         "apps/web/app/routes/feedback.tsx:269",
         "apps/web/app/routes/feedback.tsx:296",
-        "apps/web/app/routes/more.tsx:130"
+        "apps/web/app/routes/more.tsx:189"
       ]
     },
     {
@@ -417,14 +436,10 @@
       "sites": [
         "apps/web/app/components/shell/nav.ts:145",
         "apps/web/app/features/copy/CopyPage.tsx:48",
-        "apps/web/app/routes/about.tsx:54",
+        "apps/web/app/routes/about.tsx:55",
         "apps/web/app/routes/agent.tsx:255",
-        "apps/web/app/routes/changelog.tsx:201",
+        "apps/web/app/routes/changelog.tsx:231",
         "apps/web/app/routes/feedback.tsx:78",
-        "apps/web/app/routes/more.tsx:24",
-        "apps/web/app/routes/more.tsx:33",
-        "apps/web/app/routes/more.tsx:94",
-        "apps/web/app/routes/more.tsx:95",
         "apps/web/app/routes/starred.tsx:34",
         "apps/web/app/routes/topics.tsx:77"
       ]
@@ -447,7 +462,7 @@
         "apps/web/app/routes/admin/sources.tsx:53",
         "apps/web/app/routes/all.tsx:27",
         "apps/web/app/routes/all.tsx:76",
-        "apps/web/app/routes/changelog.tsx:172",
+        "apps/web/app/routes/changelog.tsx:202",
         "apps/web/app/routes/item.tsx:410",
         "apps/web/app/routes/search-busy.tsx:49"
       ]
@@ -501,8 +516,8 @@
       "sites": [
         "apps/web/app/components/ui/FilterSearch.tsx:22",
         "apps/web/app/features/feed/Filters.tsx:257",
-        "apps/web/app/features/search/SearchOverlay.tsx:173",
-        "apps/web/app/features/search/SearchOverlay.tsx:199"
+        "apps/web/app/features/search/SearchOverlay.tsx:174",
+        "apps/web/app/features/search/SearchOverlay.tsx:200"
       ]
     },
     {
@@ -516,10 +531,10 @@
         "apps/web/app/components/ui/Kicker.tsx:8",
         "apps/web/app/features/report/IssueDots.tsx:171",
         "apps/web/app/features/report/ReportNav.tsx:45",
-        "apps/web/app/features/report/ReportPaper.tsx:47",
-        "apps/web/app/features/report/ReportPaper.tsx:60",
-        "apps/web/app/features/report/ReportPaper.tsx:67",
-        "apps/web/app/features/report/ReportPaper.tsx:592"
+        "apps/web/app/features/report/ReportPaper.tsx:48",
+        "apps/web/app/features/report/ReportPaper.tsx:61",
+        "apps/web/app/features/report/ReportPaper.tsx:68",
+        "apps/web/app/features/report/ReportPaper.tsx:593"
       ]
     },
     {
@@ -538,12 +553,14 @@
       "zh": "关闭",
       "ru": "Закрыть",
       "surfaces": [
-        "public"
+        "public",
+        "admin"
       ],
       "sites": [
         "apps/web/app/components/ui/Lightbox.tsx:184",
         "apps/web/app/components/ui/Sheet.tsx:175",
         "apps/web/app/components/ui/Sheet.tsx:192",
+        "apps/web/app/routes/admin/config.tsx:174",
         "apps/web/app/routes/starred.tsx:183"
       ]
     },
@@ -718,7 +735,7 @@
       ],
       "sites": [
         "apps/web/app/features/about/SignalRiver.tsx:34",
-        "apps/web/app/routes/about.tsx:81"
+        "apps/web/app/routes/about.tsx:82"
       ]
     },
     {
@@ -734,7 +751,7 @@
         "apps/web/app/routes/admin/content-item.tsx:115",
         "apps/web/app/routes/admin/content.tsx:51",
         "apps/web/app/routes/admin/feedback.tsx:169",
-        "apps/web/app/routes/admin/runs.tsx:180",
+        "apps/web/app/routes/admin/runs.tsx:186",
         "apps/web/app/routes/admin/sources.tsx:77",
         "apps/web/app/routes/item.tsx:353"
       ]
@@ -1005,8 +1022,9 @@
       ],
       "sites": [
         "apps/web/app/features/admin/labels.ts:24",
+        "apps/web/app/routes/admin/data-api.tsx:193",
         "apps/web/app/routes/admin/source.tsx:142",
-        "apps/web/app/routes/admin/source.tsx:351",
+        "apps/web/app/routes/admin/source.tsx:352",
         "apps/web/app/routes/admin/sources.tsx:53",
         "apps/web/app/routes/admin/sources.tsx:108"
       ]
@@ -1104,7 +1122,7 @@
       ],
       "sites": [
         "apps/web/app/features/admin/labels.ts:36",
-        "apps/web/app/routes/admin/runs.tsx:296"
+        "apps/web/app/routes/admin/runs.tsx:305"
       ]
     },
     {
@@ -1371,8 +1389,8 @@
       ],
       "sites": [
         "apps/web/app/features/admin/labels.ts:92",
-        "apps/web/app/routes/admin/layout.tsx:115",
-        "apps/web/app/routes/admin/layout.tsx:147",
+        "apps/web/app/routes/admin/layout.tsx:118",
+        "apps/web/app/routes/admin/layout.tsx:150",
         "apps/web/app/routes/admin-login.tsx:48"
       ]
     },
@@ -1396,7 +1414,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/admin/ui.tsx:254",
+        "apps/web/app/features/admin/ui.tsx:255",
         "apps/web/app/features/feed/DayList.tsx:60",
         "apps/web/app/features/report/format.ts:183"
       ]
@@ -1409,7 +1427,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/admin/ui.tsx:255"
+        "apps/web/app/features/admin/ui.tsx:256"
       ]
     },
     {
@@ -1421,10 +1439,10 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/admin/ui.tsx:256",
+        "apps/web/app/features/admin/ui.tsx:257",
         "apps/web/app/features/feed/DayList.tsx:80",
         "apps/web/app/features/report/format.ts:183",
-        "apps/web/app/routes/admin/runs.tsx:192"
+        "apps/web/app/routes/admin/runs.tsx:198"
       ]
     },
     {
@@ -1435,7 +1453,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/admin/ui.tsx:266"
+        "apps/web/app/features/admin/ui.tsx:267"
       ]
     },
     {
@@ -1446,7 +1464,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/admin/ui.tsx:335"
+        "apps/web/app/features/admin/ui.tsx:336"
       ]
     },
     {
@@ -1457,7 +1475,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/admin/ui.tsx:336"
+        "apps/web/app/features/admin/ui.tsx:337"
       ]
     },
     {
@@ -1469,8 +1487,9 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/admin/ui.tsx:341",
-        "apps/web/app/features/search/SearchOverlay.tsx:187"
+        "apps/web/app/features/admin/ui.tsx:342",
+        "apps/web/app/features/search/SearchOverlay.tsx:188",
+        "apps/web/app/routes/admin/config.tsx:145"
       ]
     },
     {
@@ -1481,8 +1500,9 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/admin/ui.tsx:343",
-        "apps/web/app/routes/admin/runs.tsx:292"
+        "apps/web/app/features/admin/ui.tsx:344",
+        "apps/web/app/routes/admin/data-api.tsx:277",
+        "apps/web/app/routes/admin/runs.tsx:301"
       ]
     },
     {
@@ -1498,6 +1518,7 @@
         "apps/web/app/features/item/ArticleBody.tsx:66",
         "apps/web/app/features/item/ArticleBody.tsx:80",
         "apps/web/app/features/item/ArticleBody.tsx:104",
+        "apps/web/app/routes/admin/data-api.tsx:113",
         "apps/web/app/routes/admin/tokens.tsx:98"
       ]
     },
@@ -1579,7 +1600,7 @@
       ],
       "sites": [
         "apps/web/app/features/agent/panels.tsx:62",
-        "apps/web/app/routes/admin/runs.tsx:236"
+        "apps/web/app/routes/admin/runs.tsx:245"
       ]
     },
     {
@@ -1934,8 +1955,8 @@
         "apps/web/app/features/agent/panels.tsx:169",
         "apps/web/app/routes/admin/content-item.tsx:193",
         "apps/web/app/routes/admin/content-item.tsx:373",
-        "apps/web/app/routes/admin/runs.tsx:239",
-        "apps/web/app/routes/admin/runs.tsx:239",
+        "apps/web/app/routes/admin/runs.tsx:248",
+        "apps/web/app/routes/admin/runs.tsx:248",
         "apps/web/app/routes/item.tsx:476"
       ]
     },
@@ -2524,7 +2545,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/FeedItem.tsx:128",
+        "apps/web/app/features/feed/FeedItem.tsx:156",
         "apps/web/app/routes/item.tsx:490"
       ]
     },
@@ -2620,7 +2641,7 @@
       ],
       "sites": [
         "apps/web/app/features/feed/Filters.tsx:189",
-        "apps/web/app/features/search/SearchOverlay.tsx:135"
+        "apps/web/app/features/search/SearchOverlay.tsx:136"
       ]
     },
     {
@@ -2632,7 +2653,7 @@
       ],
       "sites": [
         "apps/web/app/features/feed/Filters.tsx:238",
-        "apps/web/app/features/search/SearchOverlay.tsx:156"
+        "apps/web/app/features/search/SearchOverlay.tsx:157"
       ]
     },
     {
@@ -2644,7 +2665,7 @@
       ],
       "sites": [
         "apps/web/app/features/feed/Filters.tsx:247",
-        "apps/web/app/features/search/SearchOverlay.tsx:164"
+        "apps/web/app/features/search/SearchOverlay.tsx:165"
       ]
     },
     {
@@ -2690,7 +2711,7 @@
       ],
       "sites": [
         "apps/web/app/features/feed/HotTopics.tsx:43",
-        "apps/web/app/features/search/SearchOverlay.tsx:232"
+        "apps/web/app/features/search/SearchOverlay.tsx:233"
       ]
     },
     {
@@ -2915,7 +2936,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/feed/parts.tsx:81",
+        "apps/web/app/features/feed/parts.tsx:89",
         "apps/web/app/routes/starred.tsx:218",
         "apps/web/app/routes/starred.tsx:219"
       ]
@@ -2929,11 +2950,12 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/feed/parts.tsx:81",
+        "apps/web/app/features/feed/parts.tsx:89",
         "apps/web/app/features/item/ReaderTools.tsx:85",
+        "apps/web/app/routes/admin/data-api.tsx:42",
         "apps/web/app/routes/admin/feedback.tsx:88",
-        "apps/web/app/routes/admin/settings.tsx:85",
-        "apps/web/app/routes/admin/settings.tsx:90",
+        "apps/web/app/routes/admin/settings.tsx:95",
+        "apps/web/app/routes/admin/settings.tsx:100",
         "apps/web/app/routes/admin/source.tsx:251",
         "apps/web/app/routes/starred.tsx:218",
         "apps/web/app/routes/starred.tsx:219"
@@ -3123,8 +3145,8 @@
       ],
       "sites": [
         "apps/web/app/features/item/ItemChrome.tsx:167",
-        "apps/web/app/root.tsx:96",
-        "apps/web/app/root.tsx:181"
+        "apps/web/app/root.tsx:128",
+        "apps/web/app/root.tsx:270"
       ]
     },
     {
@@ -3179,7 +3201,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/item/PosterSheet.tsx:48",
+        "apps/web/app/features/item/PosterSheet.tsx:49",
         "apps/web/app/routes/item.tsx:291"
       ]
     },
@@ -3191,7 +3213,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/item/PosterSheet.tsx:53"
+        "apps/web/app/features/item/PosterSheet.tsx:54"
       ]
     },
     {
@@ -3202,7 +3224,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/item/PosterSheet.tsx:65"
+        "apps/web/app/features/item/PosterSheet.tsx:66"
       ]
     },
     {
@@ -3213,7 +3235,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/item/PosterSheet.tsx:65"
+        "apps/web/app/features/item/PosterSheet.tsx:66"
       ]
     },
     {
@@ -3224,7 +3246,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/item/PosterSheet.tsx:76"
+        "apps/web/app/features/item/PosterSheet.tsx:77"
       ]
     },
     {
@@ -3235,7 +3257,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/item/PosterSheet.tsx:81"
+        "apps/web/app/features/item/PosterSheet.tsx:82"
       ]
     },
     {
@@ -3403,10 +3425,10 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:103",
+        "apps/web/app/features/report/ReportPaper.tsx:104",
         "apps/web/app/routes/admin/sources.tsx:98",
-        "apps/web/app/routes/story.tsx:209",
-        "apps/web/app/routes/story.tsx:475"
+        "apps/web/app/routes/story.tsx:208",
+        "apps/web/app/routes/story.tsx:474"
       ]
     },
     {
@@ -3417,7 +3439,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:116"
+        "apps/web/app/features/report/ReportPaper.tsx:117"
       ]
     },
     {
@@ -3428,7 +3450,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:165"
+        "apps/web/app/features/report/ReportPaper.tsx:166"
       ]
     },
     {
@@ -3439,9 +3461,9 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:190",
-        "apps/web/app/features/report/ReportPaper.tsx:306",
-        "apps/web/app/features/report/ReportPaper.tsx:552"
+        "apps/web/app/features/report/ReportPaper.tsx:191",
+        "apps/web/app/features/report/ReportPaper.tsx:307",
+        "apps/web/app/features/report/ReportPaper.tsx:553"
       ]
     },
     {
@@ -3452,7 +3474,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:239"
+        "apps/web/app/features/report/ReportPaper.tsx:240"
       ]
     },
     {
@@ -3464,11 +3486,11 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:304",
         "apps/web/app/features/report/ReportPaper.tsx:305",
-        "apps/web/app/features/report/ReportPaper.tsx:334",
-        "apps/web/app/routes/admin/layout.tsx:46",
-        "apps/web/app/routes/story.tsx:307"
+        "apps/web/app/features/report/ReportPaper.tsx:306",
+        "apps/web/app/features/report/ReportPaper.tsx:335",
+        "apps/web/app/routes/admin/layout.tsx:47",
+        "apps/web/app/routes/story.tsx:306"
       ]
     },
     {
@@ -3479,7 +3501,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:327"
+        "apps/web/app/features/report/ReportPaper.tsx:328"
       ]
     },
     {
@@ -3490,7 +3512,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:327"
+        "apps/web/app/features/report/ReportPaper.tsx:328"
       ]
     },
     {
@@ -3501,7 +3523,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:327"
+        "apps/web/app/features/report/ReportPaper.tsx:328"
       ]
     },
     {
@@ -3512,9 +3534,9 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:328",
-        "apps/web/app/features/report/ReportPaper.tsx:515",
-        "apps/web/app/features/report/ReportPaper.tsx:562"
+        "apps/web/app/features/report/ReportPaper.tsx:329",
+        "apps/web/app/features/report/ReportPaper.tsx:516",
+        "apps/web/app/features/report/ReportPaper.tsx:563"
       ]
     },
     {
@@ -3525,9 +3547,9 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:331",
-        "apps/web/app/features/report/ReportPaper.tsx:423",
-        "apps/web/app/features/report/ReportPaper.tsx:513"
+        "apps/web/app/features/report/ReportPaper.tsx:332",
+        "apps/web/app/features/report/ReportPaper.tsx:424",
+        "apps/web/app/features/report/ReportPaper.tsx:514"
       ]
     },
     {
@@ -3538,7 +3560,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:334"
+        "apps/web/app/features/report/ReportPaper.tsx:335"
       ]
     },
     {
@@ -3549,7 +3571,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:347"
+        "apps/web/app/features/report/ReportPaper.tsx:348"
       ]
     },
     {
@@ -3560,8 +3582,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:396",
-        "apps/web/app/features/report/ReportPaper.tsx:397"
+        "apps/web/app/features/report/ReportPaper.tsx:397",
+        "apps/web/app/features/report/ReportPaper.tsx:398"
       ]
     },
     {
@@ -3572,8 +3594,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:458",
-        "apps/web/app/features/report/ReportPaper.tsx:458"
+        "apps/web/app/features/report/ReportPaper.tsx:459",
+        "apps/web/app/features/report/ReportPaper.tsx:459"
       ]
     },
     {
@@ -3584,7 +3606,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:553"
+        "apps/web/app/features/report/ReportPaper.tsx:554"
       ]
     },
     {
@@ -3595,7 +3617,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:592"
+        "apps/web/app/features/report/ReportPaper.tsx:593"
       ]
     },
     {
@@ -3606,7 +3628,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/report/ReportPaper.tsx:599",
+        "apps/web/app/features/report/ReportPaper.tsx:600",
         "apps/web/app/routes/daily-archive.tsx:56",
         "apps/web/app/routes/daily-archive.tsx:67"
       ]
@@ -3641,7 +3663,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/search/SearchOverlay.tsx:197"
+        "apps/web/app/features/search/SearchOverlay.tsx:198"
       ]
     },
     {
@@ -3652,7 +3674,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/search/SearchOverlay.tsx:214"
+        "apps/web/app/features/search/SearchOverlay.tsx:215"
       ]
     },
     {
@@ -3663,7 +3685,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:26"
+        "apps/web/app/features/story/HeatChart.tsx:27"
       ]
     },
     {
@@ -3674,7 +3696,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:27"
+        "apps/web/app/features/story/HeatChart.tsx:28"
       ]
     },
     {
@@ -3685,7 +3707,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:28"
+        "apps/web/app/features/story/HeatChart.tsx:29"
       ]
     },
     {
@@ -3696,7 +3718,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:134"
+        "apps/web/app/features/story/HeatChart.tsx:135"
       ]
     },
     {
@@ -3707,7 +3729,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:152",
+        "apps/web/app/features/story/HeatChart.tsx:153",
         "apps/web/app/routes/hot.tsx:150"
       ]
     },
@@ -3719,7 +3741,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:155"
+        "apps/web/app/features/story/HeatChart.tsx:156"
       ]
     },
     {
@@ -3730,7 +3752,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:159"
+        "apps/web/app/features/story/HeatChart.tsx:160"
       ]
     },
     {
@@ -3741,7 +3763,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:169"
+        "apps/web/app/features/story/HeatChart.tsx:170"
       ]
     },
     {
@@ -3752,7 +3774,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:240"
+        "apps/web/app/features/story/HeatChart.tsx:241"
       ]
     },
     {
@@ -3763,7 +3785,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/features/story/HeatChart.tsx:263"
+        "apps/web/app/features/story/HeatChart.tsx:264"
       ]
     },
     {
@@ -3774,7 +3796,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/lib/format.ts:56"
+        "apps/web/app/lib/format.ts:65"
       ]
     },
     {
@@ -3863,8 +3885,8 @@
       ],
       "sites": [
         "apps/web/app/lib/seo.ts:459",
-        "apps/web/app/routes/story.tsx:308",
-        "apps/web/app/routes/story.tsx:376"
+        "apps/web/app/routes/story.tsx:307",
+        "apps/web/app/routes/story.tsx:375"
       ]
     },
     {
@@ -3875,7 +3897,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:93"
+        "apps/web/app/root.tsx:125"
       ]
     },
     {
@@ -3886,8 +3908,35 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:95",
-        "apps/web/app/root.tsx:181"
+        "apps/web/app/root.tsx:127",
+        "apps/web/app/root.tsx:270"
+      ]
+    },
+    {
+      "en": "Account",
+      "zh": "账号",
+      "ru": "Аккаунт",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/root.tsx:171",
+        "apps/web/app/routes/more.tsx:132",
+        "apps/web/app/routes/more.tsx:155"
+      ]
+    },
+    {
+      "en": "Sign in",
+      "zh": "登录",
+      "ru": "Войти",
+      "surfaces": [
+        "public",
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/root.tsx:179",
+        "apps/web/app/routes/admin-login.tsx:70",
+        "apps/web/app/routes/more.tsx:156"
       ]
     },
     {
@@ -3898,7 +3947,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:115"
+        "apps/web/app/root.tsx:203"
       ]
     },
     {
@@ -3909,7 +3958,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:181"
+        "apps/web/app/root.tsx:270"
       ]
     },
     {
@@ -3920,7 +3969,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:185"
+        "apps/web/app/root.tsx:274"
       ]
     },
     {
@@ -3931,7 +3980,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:187"
+        "apps/web/app/root.tsx:276"
       ]
     },
     {
@@ -3942,7 +3991,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:188"
+        "apps/web/app/root.tsx:277"
       ]
     },
     {
@@ -3953,7 +4002,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:192"
+        "apps/web/app/root.tsx:281"
       ]
     },
     {
@@ -3964,7 +4013,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:195",
+        "apps/web/app/root.tsx:284",
         "apps/web/app/routes/feedback.tsx:283",
         "apps/web/app/routes/search-busy.tsx:69"
       ]
@@ -3977,7 +4026,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/root.tsx:198",
+        "apps/web/app/root.tsx:287",
         "apps/web/app/routes/search-busy.tsx:68"
       ]
     },
@@ -3989,7 +4038,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:79"
+        "apps/web/app/routes/about.tsx:80"
       ]
     },
     {
@@ -4000,7 +4049,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:80"
+        "apps/web/app/routes/about.tsx:81"
       ]
     },
     {
@@ -4011,7 +4060,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:112"
+        "apps/web/app/routes/about.tsx:113"
       ]
     },
     {
@@ -4022,7 +4071,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:119"
+        "apps/web/app/routes/about.tsx:120"
       ]
     },
     {
@@ -4034,7 +4083,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:126",
+        "apps/web/app/routes/about.tsx:127",
         "apps/web/app/routes/admin/content-item.tsx:162",
         "apps/web/app/routes/admin/selectbench-run.tsx:35"
       ]
@@ -4044,10 +4093,14 @@
       "zh": "成刊",
       "ru": "Опубликовать",
       "surfaces": [
-        "public"
+        "public",
+        "admin"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:133"
+        "apps/web/app/routes/about.tsx:134",
+        "apps/web/app/routes/admin/config.tsx:336",
+        "apps/web/app/routes/admin/research-reports.tsx:35",
+        "apps/web/app/routes/admin/research-reports.tsx:46"
       ]
     },
     {
@@ -4058,7 +4111,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:136"
+        "apps/web/app/routes/about.tsx:137"
       ]
     },
     {
@@ -4069,7 +4122,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:177"
+        "apps/web/app/routes/about.tsx:178"
       ]
     },
     {
@@ -4080,7 +4133,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:214"
+        "apps/web/app/routes/about.tsx:215"
       ]
     },
     {
@@ -4091,7 +4144,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:230"
+        "apps/web/app/routes/about.tsx:231"
       ]
     },
     {
@@ -4102,7 +4155,29 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/about.tsx:345"
+        "apps/web/app/routes/about.tsx:346"
+      ]
+    },
+    {
+      "en": "Documentation",
+      "zh": "文档中心",
+      "ru": "Документация",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/about.tsx:375"
+      ]
+    },
+    {
+      "en": "Roadmap",
+      "zh": "产品路线图",
+      "ru": "Дорожная карта",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/about.tsx:383"
       ]
     },
     {
@@ -4199,7 +4274,7 @@
       "sites": [
         "apps/web/app/routes/admin/approvals.tsx:122",
         "apps/web/app/routes/admin/audit.tsx:59",
-        "apps/web/app/routes/admin/models.tsx:139",
+        "apps/web/app/routes/admin/models.tsx:140",
         "apps/web/app/routes/admin/runs.tsx:75",
         "apps/web/app/routes/admin/tokens.tsx:121"
       ]
@@ -4336,7 +4411,7 @@
       "sites": [
         "apps/web/app/routes/admin/approvals.tsx:260",
         "apps/web/app/routes/admin/index.tsx:30",
-        "apps/web/app/routes/admin/layout.tsx:55"
+        "apps/web/app/routes/admin/layout.tsx:56"
       ]
     },
     {
@@ -4392,7 +4467,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:28",
-        "apps/web/app/routes/admin/layout.tsx:62"
+        "apps/web/app/routes/admin/layout.tsx:65"
       ]
     },
     {
@@ -4492,13 +4567,13 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:53",
-        "apps/web/app/routes/admin/index.tsx:82",
-        "apps/web/app/routes/admin/models.tsx:136",
-        "apps/web/app/routes/admin/models.tsx:157",
-        "apps/web/app/routes/admin/runs.tsx:107",
-        "apps/web/app/routes/admin/runs.tsx:165",
-        "apps/web/app/routes/admin/runs.tsx:235",
-        "apps/web/app/routes/admin/source.tsx:294"
+        "apps/web/app/routes/admin/index.tsx:90",
+        "apps/web/app/routes/admin/models.tsx:137",
+        "apps/web/app/routes/admin/models.tsx:159",
+        "apps/web/app/routes/admin/runs.tsx:109",
+        "apps/web/app/routes/admin/runs.tsx:170",
+        "apps/web/app/routes/admin/runs.tsx:244",
+        "apps/web/app/routes/admin/source.tsx:295"
       ]
     },
     {
@@ -4510,7 +4585,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:54",
-        "apps/web/app/routes/admin/index.tsx:85",
+        "apps/web/app/routes/admin/index.tsx:93",
         "apps/web/app/routes/admin/tokens.tsx:199"
       ]
     },
@@ -4523,8 +4598,8 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:55",
-        "apps/web/app/routes/admin/config.tsx:27",
-        "apps/web/app/routes/admin/runs.tsx:164"
+        "apps/web/app/routes/admin/config.tsx:288",
+        "apps/web/app/routes/admin/runs.tsx:169"
       ]
     },
     {
@@ -4536,8 +4611,8 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:56",
-        "apps/web/app/routes/admin/index.tsx:83",
-        "apps/web/app/routes/admin/models.tsx:140"
+        "apps/web/app/routes/admin/index.tsx:91",
+        "apps/web/app/routes/admin/models.tsx:141"
       ]
     },
     {
@@ -4550,8 +4625,8 @@
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:57",
         "apps/web/app/routes/admin/feedback.tsx:71",
-        "apps/web/app/routes/admin/index.tsx:84",
-        "apps/web/app/routes/admin/runs.tsx:237",
+        "apps/web/app/routes/admin/index.tsx:92",
+        "apps/web/app/routes/admin/runs.tsx:246",
         "apps/web/app/routes/admin/source-new.tsx:56",
         "apps/web/app/routes/admin/sources.tsx:88"
       ]
@@ -4565,10 +4640,10 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/audit.tsx:58",
-        "apps/web/app/routes/admin/index.tsx:86",
-        "apps/web/app/routes/admin/runs.tsx:223",
-        "apps/web/app/routes/admin/runs.tsx:238",
-        "apps/web/app/routes/admin/source.tsx:297"
+        "apps/web/app/routes/admin/index.tsx:94",
+        "apps/web/app/routes/admin/runs.tsx:231",
+        "apps/web/app/routes/admin/runs.tsx:247",
+        "apps/web/app/routes/admin/source.tsx:298"
       ]
     },
     {
@@ -4594,26 +4669,365 @@
       ]
     },
     {
-      "en": "Read-Only Config",
-      "zh": "只读配置",
-      "ru": "Конфигурация (чтение)",
+      "en": "Config draft created",
+      "zh": "已创建配置草稿",
+      "ru": "Черновик конфигурации создан",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:19",
-        "apps/web/app/routes/admin/layout.tsx:61"
+        "apps/web/app/routes/admin/config.tsx:63"
       ]
     },
     {
-      "en": "Active site parameters, categories, topics, and selection thresholds (Stage 2A read-only).",
-      "zh": "当前站点参数、分类、主题与精选阈值（Stage 2A 只读）。",
-      "ru": "Активные параметры сайта, категории, темы и пороги отбора (Stage 2A, только чтение).",
+      "en": "Config validation completed",
+      "zh": "已完成配置校验",
+      "ru": "Проверка конфигурации завершена",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:20"
+        "apps/web/app/routes/admin/config.tsx:76"
+      ]
+    },
+    {
+      "en": "Config version published",
+      "zh": "配置版本已发布",
+      "ru": "Версия конфигурации опубликована",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:105"
+      ]
+    },
+    {
+      "en": "Config rolled back",
+      "zh": "配置已回滚",
+      "ru": "Конфигурация откачена",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:105"
+      ]
+    },
+    {
+      "en": "Config & Taxonomy Registry",
+      "zh": "配置与分类注册表",
+      "ru": "Реестр конфигураций и таксономии",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:118"
+      ]
+    },
+    {
+      "en": "Manage site parameters, versioned taxonomy, topics, and selection thresholds.",
+      "zh": "管理站点参数、版本化行业分类、主题与精选阈值。",
+      "ru": "Управление параметрами сайта, версионированной таксономией, темами и порогами отбора.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:119"
+      ]
+    },
+    {
+      "en": "Static Fallback",
+      "zh": "静态回退",
+      "ru": "Статический фолбэк",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:123"
+      ]
+    },
+    {
+      "en": "Edit JSON Draft",
+      "zh": "编辑 JSON 草稿",
+      "ru": "Редактировать JSON-черновик",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:126"
+      ]
+    },
+    {
+      "en": "New Draft",
+      "zh": "新建草稿",
+      "ru": "Новый черновик",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:129"
+      ]
+    },
+    {
+      "en": "Draft JSON Editor",
+      "zh": "草稿 JSON 编辑器",
+      "ru": "Редактор JSON-черновика",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:136"
+      ]
+    },
+    {
+      "en": "Import JSON",
+      "zh": "导入 JSON",
+      "ru": "Импорт JSON",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:141"
+      ]
+    },
+    {
+      "en": "Save Draft",
+      "zh": "保存草稿",
+      "ru": "Сохранить черновик",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:148"
+      ]
+    },
+    {
+      "en": "Config Payload (categories, tags, selection, topics)",
+      "zh": "配置载荷 (categories, tags, selection, topics)",
+      "ru": "Полезная нагрузка конфигурации (categories, tags, selection, topics)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:153"
+      ]
+    },
+    {
+      "en": "Publish Diff Preview",
+      "zh": "发布变更预览",
+      "ru": "Предпросмотр изменений перед публикацией",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:167"
+      ]
+    },
+    {
+      "en": "Rollback Diff Preview",
+      "zh": "回滚变更预览",
+      "ru": "Предпросмотр изменений перед откатом",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:168"
+      ]
+    },
+    {
+      "en": "Confirm Publish",
+      "zh": "确认发布",
+      "ru": "Подтвердить публикацию",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:181",
+        "apps/web/app/routes/admin/config.tsx:334"
+      ]
+    },
+    {
+      "en": "Confirm Rollback",
+      "zh": "确认回滚",
+      "ru": "Подтвердить откат",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:181"
+      ]
+    },
+    {
+      "en": "Version History",
+      "zh": "版本历史",
+      "ru": "История версий",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:197"
+      ]
+    },
+    {
+      "en": "Export Active JSON",
+      "zh": "导出当前 JSON",
+      "ru": "Экспорт активного JSON",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:206"
+      ]
+    },
+    {
+      "en": "Currently using static industry/* fallback; click 'New Draft' to create the first DB version.",
+      "zh": "当前使用静态 industry/* 回退配置；点击“新建草稿”即可创建首个数据库版本。",
+      "ru": "Сейчас используется статический фолбэк industry/*; нажмите «Новый черновик», чтобы создать первую версию в БД.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:213"
+      ]
+    },
+    {
+      "en": "Version",
+      "zh": "版本",
+      "ru": "Версия",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:222",
+        "apps/web/app/routes/admin/source.tsx:173"
+      ]
+    },
+    {
+      "en": "Active",
+      "zh": "生效中",
+      "ru": "Активно",
+      "surfaces": [
+        "admin",
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:226",
+        "apps/web/app/routes/admin/data-api.tsx:192",
+        "apps/web/app/routes/admin/runs.tsx:27",
+        "apps/web/app/routes/admin/tokens.tsx:195",
+        "apps/web/app/routes/stories.tsx:97"
+      ]
+    },
+    {
+      "en": "Status",
+      "zh": "状态",
+      "ru": "Статус",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:232",
+        "apps/web/app/routes/admin/content.tsx:54",
+        "apps/web/app/routes/admin/data-api.tsx:188",
+        "apps/web/app/routes/admin/feedback.tsx:63",
+        "apps/web/app/routes/admin/research-reports.tsx:123",
+        "apps/web/app/routes/admin/runs.tsx:144",
+        "apps/web/app/routes/admin/runs.tsx:168",
+        "apps/web/app/routes/admin/settings.tsx:440",
+        "apps/web/app/routes/admin/source.tsx:268",
+        "apps/web/app/routes/admin/source.tsx:276",
+        "apps/web/app/routes/admin/tokens.tsx:190"
+      ]
+    },
+    {
+      "en": "Validation",
+      "zh": "校验",
+      "ru": "Проверка",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:237"
+      ]
+    },
+    {
+      "en": "Valid",
+      "zh": "通过",
+      "ru": "Валидна",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:242"
+      ]
+    },
+    {
+      "en": "Created By",
+      "zh": "创建者",
+      "ru": "Кем создано",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:246"
+      ]
+    },
+    {
+      "en": "Created",
+      "zh": "创建时间",
+      "ru": "Создано",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:247",
+        "apps/web/app/routes/admin/source.tsx:282"
+      ]
+    },
+    {
+      "en": "Actions",
+      "zh": "操作",
+      "ru": "Действия",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:250",
+        "apps/web/app/routes/admin/data-api.tsx:208",
+        "apps/web/app/routes/admin/research-reports.tsx:146"
+      ]
+    },
+    {
+      "en": "Validate",
+      "zh": "校验",
+      "ru": "Проверить",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:255"
+      ]
+    },
+    {
+      "en": "Preview & Publish",
+      "zh": "预览并发布",
+      "ru": "Предпросмотр и публикация",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:260"
+      ]
+    },
+    {
+      "en": "Rollback",
+      "zh": "回滚",
+      "ru": "Откат",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:265",
+        "apps/web/app/routes/admin/config.tsx:336"
       ]
     },
     {
@@ -4624,7 +5038,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:23"
+        "apps/web/app/routes/admin/config.tsx:284"
       ]
     },
     {
@@ -4635,8 +5049,9 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:26",
-        "apps/web/app/routes/admin/config.tsx:62",
+        "apps/web/app/routes/admin/config.tsx:287",
+        "apps/web/app/routes/admin/config.tsx:325",
+        "apps/web/app/routes/admin/data-api.tsx:135",
         "apps/web/app/routes/admin/source-new.tsx:53",
         "apps/web/app/routes/admin/source.tsx:175"
       ]
@@ -4649,7 +5064,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:28"
+        "apps/web/app/routes/admin/config.tsx:289"
       ]
     },
     {
@@ -4660,7 +5075,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:29"
+        "apps/web/app/routes/admin/config.tsx:290"
       ]
     },
     {
@@ -4671,7 +5086,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:35"
+        "apps/web/app/routes/admin/config.tsx:296"
       ]
     },
     {
@@ -4682,7 +5097,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:46"
+        "apps/web/app/routes/admin/config.tsx:307"
       ]
     },
     {
@@ -4693,7 +5108,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:52"
+        "apps/web/app/routes/admin/config.tsx:314"
       ]
     },
     {
@@ -4704,7 +5119,29 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/config.tsx:63"
+        "apps/web/app/routes/admin/config.tsx:326"
+      ]
+    },
+    {
+      "en": "Confirm Rollback to",
+      "zh": "确认回滚到",
+      "ru": "Подтвердить откат к",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:334"
+      ]
+    },
+    {
+      "en": "This will switch the active taxonomy/selection config and notify all nodes to invalidate caches.",
+      "zh": "此操作将切换线上生效的分类与阈值配置并通知所有节点刷新缓存。",
+      "ru": "Это переключит активную конфигурацию таксономии/отбора и уведомит все узлы о сбросе кэша.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/config.tsx:335"
       ]
     },
     {
@@ -5540,7 +5977,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/content-item.tsx:288",
-        "apps/web/app/routes/admin/source.tsx:311"
+        "apps/web/app/routes/admin/source.tsx:312"
       ]
     },
     {
@@ -6162,7 +6599,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/content.tsx:28",
-        "apps/web/app/routes/admin/layout.tsx:47"
+        "apps/web/app/routes/admin/layout.tsx:48"
       ]
     },
     {
@@ -6232,24 +6669,6 @@
       ]
     },
     {
-      "en": "Status",
-      "zh": "状态",
-      "ru": "Статус",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/content.tsx:54",
-        "apps/web/app/routes/admin/feedback.tsx:63",
-        "apps/web/app/routes/admin/runs.tsx:140",
-        "apps/web/app/routes/admin/runs.tsx:163",
-        "apps/web/app/routes/admin/settings.tsx:142",
-        "apps/web/app/routes/admin/source.tsx:268",
-        "apps/web/app/routes/admin/source.tsx:276",
-        "apps/web/app/routes/admin/tokens.tsx:190"
-      ]
-    },
-    {
       "en": "Enter an ID, URL, or title to search.",
       "zh": "输入 ID、链接或标题开始查找。",
       "ru": "Введите ID, URL или заголовок для поиска.",
@@ -6258,6 +6677,447 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/content.tsx:69"
+      ]
+    },
+    {
+      "en": "Update Plan Limits",
+      "zh": "修改套餐限额",
+      "ru": "Изменить лимиты тарифа",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:46"
+      ]
+    },
+    {
+      "en": "Updates the per-minute rate limit and monthly quota for this plan.",
+      "zh": "将更新该套餐的每分钟请求上限与月度配额。",
+      "ru": "Обновляет лимит запросов в минуту (RPM) и месячную квоту для этого тарифа.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:47"
+      ]
+    },
+    {
+      "en": "Confirm Save",
+      "zh": "确认保存",
+      "ru": "Подтвердить сохранение",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:48",
+        "apps/web/app/routes/admin/settings.tsx:380"
+      ]
+    },
+    {
+      "en": "Plan limits updated",
+      "zh": "套餐限额已更新",
+      "ru": "Лимиты тарифа обновлены",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:58"
+      ]
+    },
+    {
+      "en": "Data API Keys & Quotas",
+      "zh": "Data API 密钥与配额",
+      "ru": "Ключи и квоты Data API",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:87"
+      ]
+    },
+    {
+      "en": "Manage B2B Data API consumer keys, per-minute rate limits, monthly quotas, and usage telemetry.",
+      "zh": "管理 B2B Data API 消费者密钥、套餐 RPM 限流与月度配额。",
+      "ru": "Управление ключами Data API, лимитами RPM, месячными квотами и телеметрией использования.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:88"
+      ]
+    },
+    {
+      "en": "Create API Key",
+      "zh": "新建 API 密钥",
+      "ru": "Создать API-ключ",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:91"
+      ]
+    },
+    {
+      "en": "One-Time API Key (Copy Now)",
+      "zh": "一次性 API 密钥（请立即复制）",
+      "ru": "Одноразовый API-ключ (скопируйте сейчас)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:97"
+      ]
+    },
+    {
+      "en": "API key copied",
+      "zh": "已复制密钥",
+      "ru": "API-ключ скопирован",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:107"
+      ]
+    },
+    {
+      "en": "Copy failed",
+      "zh": "复制失败",
+      "ru": "Не удалось скопировать",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:109"
+      ]
+    },
+    {
+      "en": "Dismiss",
+      "zh": "关闭",
+      "ru": "Скрыть",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:116",
+        "apps/web/app/routes/admin/tokens.tsx:101"
+      ]
+    },
+    {
+      "en": "For security, the plaintext key is shown only once. It cannot be retrieved after dismissing.",
+      "zh": "出于安全原因，明文密钥仅显示这一次。关闭后将无法再次查看。",
+      "ru": "В целях безопасности ключ отображается только один раз. После закрытия его нельзя будет посмотреть снова.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:122"
+      ]
+    },
+    {
+      "en": "Plans & Rate Limits",
+      "zh": "套餐限流与月度配额",
+      "ru": "Тарифы и лимиты",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:129"
+      ]
+    },
+    {
+      "en": "Monthly Quota",
+      "zh": "月度配额",
+      "ru": "Месячная квота",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:137"
+      ]
+    },
+    {
+      "en": "Monthly Usage by Endpoint (UTC)",
+      "zh": "本月端点用量 (UTC)",
+      "ru": "Использование за месяц по эндпоинтам (UTC)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:150"
+      ]
+    },
+    {
+      "en": "No Data API calls this month",
+      "zh": "本月暂无调用记录",
+      "ru": "В этом месяце вызовов Data API ещё не было",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:156"
+      ]
+    },
+    {
+      "en": "Endpoint",
+      "zh": "端点",
+      "ru": "Эндпоинт",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:158"
+      ]
+    },
+    {
+      "en": "Requests",
+      "zh": "请求",
+      "ru": "Запросы",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:159"
+      ]
+    },
+    {
+      "en": "Errors",
+      "zh": "错误",
+      "ru": "Ошибки",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:160",
+        "apps/web/app/routes/admin/data-api.tsx:204",
+        "apps/web/app/routes/admin/selectbench.tsx:80"
+      ]
+    },
+    {
+      "en": "Bound Data API Keys",
+      "zh": "已绑定 Data API 密钥",
+      "ru": "Привязанные ключи Data API",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:166"
+      ]
+    },
+    {
+      "en": "No Data API keys yet. Click 'Create API Key' above.",
+      "zh": "暂无 Data API 密钥，点击右上角创建。",
+      "ru": "Ключей Data API пока нет. Нажмите «Создать API-ключ» выше.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:168"
+      ]
+    },
+    {
+      "en": "Key Label",
+      "zh": "密钥标识",
+      "ru": "Метка ключа",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:177"
+      ]
+    },
+    {
+      "en": "Plan",
+      "zh": "套餐",
+      "ru": "Тариф",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:185",
+        "apps/web/app/routes/admin/data-api.tsx:261"
+      ]
+    },
+    {
+      "en": "Revoked",
+      "zh": "已吊销",
+      "ru": "Отозван",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:190",
+        "apps/web/app/routes/admin/tokens.tsx:192",
+        "apps/web/app/routes/admin/tokens.tsx:262"
+      ]
+    },
+    {
+      "en": "Month Used / Quota",
+      "zh": "本月用量 / 配额",
+      "ru": "За месяц / Квота",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:197"
+      ]
+    },
+    {
+      "en": "Last Used",
+      "zh": "最近使用",
+      "ru": "Последнее использование",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:205",
+        "apps/web/app/routes/admin/tokens.tsx:180"
+      ]
+    },
+    {
+      "en": "Pause",
+      "zh": "暂停",
+      "ru": "Приостановить",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:216",
+        "apps/web/app/routes/admin/source.tsx:123",
+        "apps/web/app/routes/admin/source.tsx:348"
+      ]
+    },
+    {
+      "en": "Enable",
+      "zh": "启用",
+      "ru": "Включить",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:216",
+        "apps/web/app/routes/admin/settings.tsx:114"
+      ]
+    },
+    {
+      "en": "Create Data API Key",
+      "zh": "新建 Data API 密钥",
+      "ru": "Создать ключ Data API",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:227"
+      ]
+    },
+    {
+      "en": "Issues a service token scoped strictly to data:read and bound to the selected Data API plan.",
+      "zh": "将签发一个仅具备 data:read 权限并绑定所选套餐的服务令牌。",
+      "ru": "Выпускает сервисный токен с правом data:read, привязанный к выбранному тарифу Data API.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:228"
+      ]
+    },
+    {
+      "en": "Create Key",
+      "zh": "创建密钥",
+      "ru": "Создать ключ",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:229"
+      ]
+    },
+    {
+      "en": "Data API key created",
+      "zh": "Data API 密钥已创建",
+      "ru": "Ключ Data API создан",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:241"
+      ]
+    },
+    {
+      "en": "Key Label (alphanumeric/dash)",
+      "zh": "密钥标识 (字母/数字/连字符)",
+      "ru": "Метка ключа (буквы/цифры/дефис)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:254"
+      ]
+    },
+    {
+      "en": "Organization Name (optional)",
+      "zh": "组织名称（可选）",
+      "ru": "Организация (необязательно)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:257"
+      ]
+    },
+    {
+      "en": "TTL (days)",
+      "zh": "有效期 (天)",
+      "ru": "Срок действия (дней)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:266",
+        "apps/web/app/routes/admin/tokens.tsx:118"
+      ]
+    },
+    {
+      "en": "Enable Key",
+      "zh": "启用密钥",
+      "ru": "Включить ключ",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:275"
+      ]
+    },
+    {
+      "en": "Pause Key",
+      "zh": "暂停密钥",
+      "ru": "Приостановить ключ",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:275"
+      ]
+    },
+    {
+      "en": "Takes effect immediately and is recorded in the audit log.",
+      "zh": "将立即生效并记录到审计日志。",
+      "ru": "Вступает в силу немедленно и записывается в журнал аудита.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:276"
+      ]
+    },
+    {
+      "en": "Data API key status updated",
+      "zh": "密钥状态已更新",
+      "ru": "Статус ключа Data API обновлён",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/data-api.tsx:287"
       ]
     },
     {
@@ -6633,7 +7493,7 @@
       "sites": [
         "apps/web/app/routes/admin/feedback.tsx:118",
         "apps/web/app/routes/admin/source.tsx:131",
-        "apps/web/app/routes/admin/source.tsx:360"
+        "apps/web/app/routes/admin/source.tsx:361"
       ]
     },
     {
@@ -6822,8 +7682,19 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/index.tsx:32",
-        "apps/web/app/routes/admin/layout.tsx:56",
+        "apps/web/app/routes/admin/layout.tsx:57",
         "apps/web/app/routes/admin/tokens.tsx:85"
+      ]
+    },
+    {
+      "en": "Operator Docs",
+      "zh": "运维文档",
+      "ru": "Документация оператора",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/index.tsx:39"
       ]
     },
     {
@@ -6834,7 +7705,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:38"
+        "apps/web/app/routes/admin/index.tsx:46"
       ]
     },
     {
@@ -6845,7 +7716,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:46"
+        "apps/web/app/routes/admin/index.tsx:54"
       ]
     },
     {
@@ -6856,7 +7727,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:46"
+        "apps/web/app/routes/admin/index.tsx:54"
       ]
     },
     {
@@ -6867,7 +7738,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:49"
+        "apps/web/app/routes/admin/index.tsx:57"
       ]
     },
     {
@@ -6878,8 +7749,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:57",
-        "apps/web/app/routes/admin/layout.tsx:48",
+        "apps/web/app/routes/admin/index.tsx:65",
+        "apps/web/app/routes/admin/layout.tsx:49",
         "apps/web/app/routes/admin/sources.tsx:36"
       ]
     },
@@ -6891,7 +7762,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:60"
+        "apps/web/app/routes/admin/index.tsx:68"
       ]
     },
     {
@@ -6902,7 +7773,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:60"
+        "apps/web/app/routes/admin/index.tsx:68"
       ]
     },
     {
@@ -6913,7 +7784,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:63"
+        "apps/web/app/routes/admin/index.tsx:71"
       ]
     },
     {
@@ -6924,7 +7795,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:66"
+        "apps/web/app/routes/admin/index.tsx:74"
       ]
     },
     {
@@ -6935,7 +7806,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:66"
+        "apps/web/app/routes/admin/index.tsx:74"
       ]
     },
     {
@@ -6946,7 +7817,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:69"
+        "apps/web/app/routes/admin/index.tsx:77"
       ]
     },
     {
@@ -6957,7 +7828,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:72"
+        "apps/web/app/routes/admin/index.tsx:80"
       ]
     },
     {
@@ -6968,7 +7839,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:76"
+        "apps/web/app/routes/admin/index.tsx:84"
       ]
     },
     {
@@ -6979,7 +7850,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:76"
+        "apps/web/app/routes/admin/index.tsx:84"
       ]
     },
     {
@@ -6990,7 +7861,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/index.tsx:80"
+        "apps/web/app/routes/admin/index.tsx:88"
       ]
     },
     {
@@ -7001,7 +7872,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:44"
+        "apps/web/app/routes/admin/layout.tsx:45"
       ]
     },
     {
@@ -7012,7 +7883,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:57",
+        "apps/web/app/routes/admin/layout.tsx:60",
         "apps/web/app/routes/admin/runs.tsx:55"
       ]
     },
@@ -7024,7 +7895,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:58",
+        "apps/web/app/routes/admin/layout.tsx:61",
         "apps/web/app/routes/admin/models.tsx:47"
       ]
     },
@@ -7033,12 +7904,25 @@
       "zh": "设置",
       "ru": "Настройки",
       "surfaces": [
+        "admin",
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/layout.tsx:63",
+        "apps/web/app/routes/admin/settings.tsx:420",
+        "apps/web/app/routes/admin/source.tsx:173",
+        "apps/web/app/routes/more.tsx:167"
+      ]
+    },
+    {
+      "en": "Read-Only Config",
+      "zh": "只读配置",
+      "ru": "Конфигурация (чтение)",
+      "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:60",
-        "apps/web/app/routes/admin/settings.tsx:127",
-        "apps/web/app/routes/admin/source.tsx:173"
+        "apps/web/app/routes/admin/layout.tsx:64"
       ]
     },
     {
@@ -7049,8 +7933,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:133",
-        "apps/web/app/routes/admin/layout.tsx:148"
+        "apps/web/app/routes/admin/layout.tsx:136",
+        "apps/web/app/routes/admin/layout.tsx:151"
       ]
     },
     {
@@ -7058,10 +7942,12 @@
       "zh": "退出登录",
       "ru": "Выйти",
       "surfaces": [
-        "admin"
+        "admin",
+        "public"
       ],
       "sites": [
-        "apps/web/app/routes/admin/layout.tsx:136"
+        "apps/web/app/routes/admin/layout.tsx:139",
+        "apps/web/app/routes/more.tsx:143"
       ]
     },
     {
@@ -7249,7 +8135,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/models.tsx:79",
-        "apps/web/app/routes/admin/models.tsx:170"
+        "apps/web/app/routes/admin/models.tsx:172"
       ]
     },
     {
@@ -7261,8 +8147,8 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/models.tsx:90",
-        "apps/web/app/routes/admin/models.tsx:155",
-        "apps/web/app/routes/admin/models.tsx:177",
+        "apps/web/app/routes/admin/models.tsx:157",
+        "apps/web/app/routes/admin/models.tsx:179",
         "apps/web/app/routes/admin/selectbench.tsx:80"
       ]
     },
@@ -7286,7 +8172,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/models.tsx:92",
-        "apps/web/app/routes/admin/runs.tsx:144"
+        "apps/web/app/routes/admin/runs.tsx:148"
       ]
     },
     {
@@ -7407,7 +8293,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:137"
+        "apps/web/app/routes/admin/models.tsx:138"
       ]
     },
     {
@@ -7418,7 +8304,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:138"
+        "apps/web/app/routes/admin/models.tsx:139"
       ]
     },
     {
@@ -7429,7 +8315,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:144"
+        "apps/web/app/routes/admin/models.tsx:145"
       ]
     },
     {
@@ -7440,7 +8326,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:147"
+        "apps/web/app/routes/admin/models.tsx:148"
       ]
     },
     {
@@ -7451,7 +8337,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:147",
+        "apps/web/app/routes/admin/models.tsx:148",
         "apps/web/app/routes/admin/selectbench-run.tsx:57"
       ]
     },
@@ -7463,7 +8349,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:154"
+        "apps/web/app/routes/admin/models.tsx:156"
       ]
     },
     {
@@ -7474,7 +8360,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:156",
+        "apps/web/app/routes/admin/models.tsx:158",
         "apps/web/app/routes/admin/selectbench-run.tsx:102"
       ]
     },
@@ -7486,7 +8372,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:161"
+        "apps/web/app/routes/admin/models.tsx:163"
       ]
     },
     {
@@ -7497,7 +8383,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:168"
+        "apps/web/app/routes/admin/models.tsx:170"
       ]
     },
     {
@@ -7508,7 +8394,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:169"
+        "apps/web/app/routes/admin/models.tsx:171"
       ]
     },
     {
@@ -7519,7 +8405,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:174"
+        "apps/web/app/routes/admin/models.tsx:176"
       ]
     },
     {
@@ -7530,7 +8416,178 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/models.tsx:186"
+        "apps/web/app/routes/admin/models.tsx:188"
+      ]
+    },
+    {
+      "en": "Archive",
+      "zh": "归档",
+      "ru": "Архив",
+      "surfaces": [
+        "admin",
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:40",
+        "apps/web/app/routes/admin/research-reports.tsx:46",
+        "apps/web/app/routes/daily-archive.tsx:18",
+        "apps/web/app/routes/daily-archive.tsx:43"
+      ]
+    },
+    {
+      "en": "Publish research report",
+      "zh": "发布研报",
+      "ru": "Опубликовать исследование",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:45"
+      ]
+    },
+    {
+      "en": "Archive research report",
+      "zh": "归档研报",
+      "ru": "Архивировать исследование",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:45"
+      ]
+    },
+    {
+      "en": "Research report published",
+      "zh": "研报已发布",
+      "ru": "Исследование опубликовано",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:58"
+      ]
+    },
+    {
+      "en": "Research report archived",
+      "zh": "研报已归档",
+      "ru": "Исследование архивировано",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:58"
+      ]
+    },
+    {
+      "en": "Research report draft generated",
+      "zh": "研报草稿已生成",
+      "ru": "Черновик исследования создан",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:81"
+      ]
+    },
+    {
+      "en": "Research Reports",
+      "zh": "深度研报",
+      "ru": "Исследования",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:89"
+      ]
+    },
+    {
+      "en": "Generate evidence-backed research report drafts and publish after review",
+      "zh": "生成基于核验引文的周度研报草稿，审核后公开发布",
+      "ru": "Генерация черновиков исследований с проверенными источниками и публикация после проверки",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:90"
+      ]
+    },
+    {
+      "en": "Generate Weekly Draft",
+      "zh": "生成本周研报草稿",
+      "ru": "Создать черновик за неделю",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:93"
+      ]
+    },
+    {
+      "en": "Reports",
+      "zh": "研报列表",
+      "ru": "Исследования",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:98"
+      ]
+    },
+    {
+      "en": "No research reports yet",
+      "zh": "暂无研报",
+      "ru": "Исследований пока нет",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:102"
+      ]
+    },
+    {
+      "en": "Title & Period",
+      "zh": "标题与周期",
+      "ru": "Заголовок и период",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:111"
+      ]
+    },
+    {
+      "en": "Citations / Mode",
+      "zh": "引文 / 模式",
+      "ru": "Источники / Режим",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:128"
+      ]
+    },
+    {
+      "en": "Updated",
+      "zh": "更新时间",
+      "ru": "Обновлено",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:137",
+        "apps/web/app/routes/admin/settings.tsx:126"
+      ]
+    },
+    {
+      "en": "View",
+      "zh": "查看",
+      "ru": "Просмотреть",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/research-reports.tsx:152",
+        "apps/web/app/routes/admin/runs.tsx:213"
       ]
     },
     {
@@ -7556,20 +8613,6 @@
       ]
     },
     {
-      "en": "Active",
-      "zh": "执行中",
-      "ru": "Активно",
-      "surfaces": [
-        "admin",
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/runs.tsx:27",
-        "apps/web/app/routes/admin/tokens.tsx:195",
-        "apps/web/app/routes/stories.tsx:97"
-      ]
-    },
-    {
       "en": "Jobs, queues, source delays, and receipts/deliveries needing review. Auto-refreshes every 20s · Last checked",
       "zh": "任务、队列、信源延迟与需要人工核对的回执和投递。每 20 秒自动刷新 · 最近检查",
       "ru": "Задания, очереди, задержки источников и подтверждения получения/доставки, требующие проверки. Автообновление каждые 20 с · Последняя проверка",
@@ -7589,8 +8632,8 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/runs.tsx:59",
-        "apps/web/app/routes/admin/runs.tsx:106",
-        "apps/web/app/routes/admin/runs.tsx:223"
+        "apps/web/app/routes/admin/runs.tsx:108",
+        "apps/web/app/routes/admin/runs.tsx:231"
       ]
     },
     {
@@ -7832,7 +8875,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:86"
+        "apps/web/app/routes/admin/runs.tsx:87"
       ]
     },
     {
@@ -7843,8 +8886,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:88",
-        "apps/web/app/routes/admin/runs.tsx:122"
+        "apps/web/app/routes/admin/runs.tsx:89",
+        "apps/web/app/routes/admin/runs.tsx:125"
       ]
     },
     {
@@ -7855,7 +8898,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:93"
+        "apps/web/app/routes/admin/runs.tsx:94"
       ]
     },
     {
@@ -7866,7 +8909,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:95"
+        "apps/web/app/routes/admin/runs.tsx:96"
       ]
     },
     {
@@ -7877,7 +8920,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:99"
+        "apps/web/app/routes/admin/runs.tsx:100"
       ]
     },
     {
@@ -7888,8 +8931,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:105",
-        "apps/web/app/routes/admin/runs.tsx:222"
+        "apps/web/app/routes/admin/runs.tsx:107",
+        "apps/web/app/routes/admin/runs.tsx:230"
       ]
     },
     {
@@ -7900,7 +8943,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:106"
+        "apps/web/app/routes/admin/runs.tsx:108"
       ]
     },
     {
@@ -7911,9 +8954,9 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:108",
-        "apps/web/app/routes/admin/runs.tsx:224",
-        "apps/web/app/routes/admin/source.tsx:307"
+        "apps/web/app/routes/admin/runs.tsx:110",
+        "apps/web/app/routes/admin/runs.tsx:232",
+        "apps/web/app/routes/admin/source.tsx:308"
       ]
     },
     {
@@ -7924,7 +8967,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:109"
+        "apps/web/app/routes/admin/runs.tsx:111"
       ]
     },
     {
@@ -7935,7 +8978,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:116"
+        "apps/web/app/routes/admin/runs.tsx:118"
       ]
     },
     {
@@ -7946,7 +8989,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:123"
+        "apps/web/app/routes/admin/runs.tsx:126"
       ]
     },
     {
@@ -7957,8 +9000,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:124",
-        "apps/web/app/routes/admin/runs.tsx:207"
+        "apps/web/app/routes/admin/runs.tsx:127",
+        "apps/web/app/routes/admin/runs.tsx:214"
       ]
     },
     {
@@ -7969,7 +9012,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:125"
+        "apps/web/app/routes/admin/runs.tsx:128"
       ]
     },
     {
@@ -7980,7 +9023,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:132"
+        "apps/web/app/routes/admin/runs.tsx:135"
       ]
     },
     {
@@ -7991,7 +9034,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:137"
+        "apps/web/app/routes/admin/runs.tsx:141"
       ]
     },
     {
@@ -8002,7 +9045,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:139"
+        "apps/web/app/routes/admin/runs.tsx:143"
       ]
     },
     {
@@ -8013,8 +9056,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:141",
-        "apps/web/app/routes/admin/settings.tsx:155"
+        "apps/web/app/routes/admin/runs.tsx:145",
+        "apps/web/app/routes/admin/settings.tsx:452"
       ]
     },
     {
@@ -8025,9 +9068,9 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:150",
-        "apps/web/app/routes/admin/runs.tsx:184",
-        "apps/web/app/routes/admin/runs.tsx:204",
+        "apps/web/app/routes/admin/runs.tsx:154",
+        "apps/web/app/routes/admin/runs.tsx:190",
+        "apps/web/app/routes/admin/runs.tsx:211",
         "apps/web/app/routes/admin/selectbench-run.tsx:31",
         "apps/web/app/routes/admin/selectbench-run.tsx:68",
         "apps/web/app/routes/admin/selectbench-run.tsx:83"
@@ -8041,7 +9084,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:151"
+        "apps/web/app/routes/admin/runs.tsx:155"
       ]
     },
     {
@@ -8052,7 +9095,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:155"
+        "apps/web/app/routes/admin/runs.tsx:159"
       ]
     },
     {
@@ -8063,7 +9106,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:160"
+        "apps/web/app/routes/admin/runs.tsx:165"
       ]
     },
     {
@@ -8074,7 +9117,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:162"
+        "apps/web/app/routes/admin/runs.tsx:167"
       ]
     },
     {
@@ -8085,7 +9128,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:166"
+        "apps/web/app/routes/admin/runs.tsx:171"
       ]
     },
     {
@@ -8096,7 +9139,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:173"
+        "apps/web/app/routes/admin/runs.tsx:178"
       ]
     },
     {
@@ -8107,7 +9150,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:173"
+        "apps/web/app/routes/admin/runs.tsx:178"
       ]
     },
     {
@@ -8118,7 +9161,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:178"
+        "apps/web/app/routes/admin/runs.tsx:184"
       ]
     },
     {
@@ -8129,7 +9172,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:181",
+        "apps/web/app/routes/admin/runs.tsx:187",
         "apps/web/app/routes/admin/source.tsx:138",
         "apps/web/app/routes/admin/sources.tsx:104"
       ]
@@ -8142,7 +9185,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:182",
+        "apps/web/app/routes/admin/runs.tsx:188",
         "apps/web/app/routes/admin/source.tsx:280",
         "apps/web/app/routes/admin/sources.tsx:113"
       ]
@@ -8155,7 +9198,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:183"
+        "apps/web/app/routes/admin/runs.tsx:189"
       ]
     },
     {
@@ -8166,7 +9209,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:189"
+        "apps/web/app/routes/admin/runs.tsx:195"
       ]
     },
     {
@@ -8177,7 +9220,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:192"
+        "apps/web/app/routes/admin/runs.tsx:198"
       ]
     },
     {
@@ -8188,7 +9231,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:193"
+        "apps/web/app/routes/admin/runs.tsx:199"
       ]
     },
     {
@@ -8199,7 +9242,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:202"
+        "apps/web/app/routes/admin/runs.tsx:209"
       ]
     },
     {
@@ -8210,7 +9253,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:205"
+        "apps/web/app/routes/admin/runs.tsx:212"
       ]
     },
     {
@@ -8221,18 +9264,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:206"
-      ]
-    },
-    {
-      "en": "View",
-      "zh": "查看",
-      "ru": "Просмотреть",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/runs.tsx:206"
+        "apps/web/app/routes/admin/runs.tsx:213"
       ]
     },
     {
@@ -8243,8 +9275,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:208",
-        "apps/web/app/routes/admin/runs.tsx:283"
+        "apps/web/app/routes/admin/runs.tsx:215",
+        "apps/web/app/routes/admin/runs.tsx:292"
       ]
     },
     {
@@ -8255,7 +9287,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:215"
+        "apps/web/app/routes/admin/runs.tsx:222"
       ]
     },
     {
@@ -8266,7 +9298,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:221"
+        "apps/web/app/routes/admin/runs.tsx:229"
       ]
     },
     {
@@ -8277,7 +9309,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:228"
+        "apps/web/app/routes/admin/runs.tsx:236"
       ]
     },
     {
@@ -8288,7 +9320,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:243"
+        "apps/web/app/routes/admin/runs.tsx:252"
       ]
     },
     {
@@ -8299,7 +9331,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:249"
+        "apps/web/app/routes/admin/runs.tsx:258"
       ]
     },
     {
@@ -8310,7 +9342,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:255"
+        "apps/web/app/routes/admin/runs.tsx:264"
       ]
     },
     {
@@ -8321,7 +9353,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:264"
+        "apps/web/app/routes/admin/runs.tsx:273"
       ]
     },
     {
@@ -8332,7 +9364,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:265"
+        "apps/web/app/routes/admin/runs.tsx:274"
       ]
     },
     {
@@ -8343,7 +9375,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:266"
+        "apps/web/app/routes/admin/runs.tsx:275"
       ]
     },
     {
@@ -8354,7 +9386,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:269"
+        "apps/web/app/routes/admin/runs.tsx:278"
       ]
     },
     {
@@ -8365,7 +9397,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:271"
+        "apps/web/app/routes/admin/runs.tsx:280"
       ]
     },
     {
@@ -8376,7 +9408,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:273"
+        "apps/web/app/routes/admin/runs.tsx:282"
       ]
     },
     {
@@ -8387,7 +9419,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:274"
+        "apps/web/app/routes/admin/runs.tsx:283"
       ]
     },
     {
@@ -8398,7 +9430,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:275"
+        "apps/web/app/routes/admin/runs.tsx:284"
       ]
     },
     {
@@ -8409,7 +9441,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:281"
+        "apps/web/app/routes/admin/runs.tsx:290"
       ]
     },
     {
@@ -8420,7 +9452,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:281"
+        "apps/web/app/routes/admin/runs.tsx:290"
       ]
     },
     {
@@ -8431,7 +9463,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:282"
+        "apps/web/app/routes/admin/runs.tsx:291"
       ]
     },
     {
@@ -8442,7 +9474,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:286"
+        "apps/web/app/routes/admin/runs.tsx:295"
       ]
     },
     {
@@ -8453,7 +9485,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:290"
+        "apps/web/app/routes/admin/runs.tsx:299"
       ]
     },
     {
@@ -8464,7 +9496,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:291"
+        "apps/web/app/routes/admin/runs.tsx:300"
       ]
     },
     {
@@ -8475,7 +9507,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:298"
+        "apps/web/app/routes/admin/runs.tsx:307"
       ]
     },
     {
@@ -8486,7 +9518,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:300"
+        "apps/web/app/routes/admin/runs.tsx:309"
       ]
     },
     {
@@ -8497,7 +9529,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:301"
+        "apps/web/app/routes/admin/runs.tsx:310"
       ]
     },
     {
@@ -8508,7 +9540,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/runs.tsx:302"
+        "apps/web/app/routes/admin/runs.tsx:311"
       ]
     },
     {
@@ -8975,17 +10007,6 @@
       ]
     },
     {
-      "en": "Errors",
-      "zh": "失败",
-      "ru": "Ошибки",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/selectbench.tsx:80"
-      ]
-    },
-    {
       "en": "Avg latency",
       "zh": "平均耗时",
       "ru": "Средняя задержка",
@@ -9059,7 +10080,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:27"
+        "apps/web/app/routes/admin/settings.tsx:37"
       ]
     },
     {
@@ -9070,7 +10091,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:40"
+        "apps/web/app/routes/admin/settings.tsx:50"
       ]
     },
     {
@@ -9081,8 +10102,8 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:50",
-        "apps/web/app/routes/admin/settings.tsx:53"
+        "apps/web/app/routes/admin/settings.tsx:60",
+        "apps/web/app/routes/admin/settings.tsx:63"
       ]
     },
     {
@@ -9093,7 +10114,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:54"
+        "apps/web/app/routes/admin/settings.tsx:64"
       ]
     },
     {
@@ -9104,7 +10125,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:55"
+        "apps/web/app/routes/admin/settings.tsx:65"
       ]
     },
     {
@@ -9115,7 +10136,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:60"
+        "apps/web/app/routes/admin/settings.tsx:70"
       ]
     },
     {
@@ -9126,7 +10147,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:88"
+        "apps/web/app/routes/admin/settings.tsx:98"
       ]
     },
     {
@@ -9137,7 +10158,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:89"
+        "apps/web/app/routes/admin/settings.tsx:99"
       ]
     },
     {
@@ -9148,7 +10169,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:93"
+        "apps/web/app/routes/admin/settings.tsx:103"
       ]
     },
     {
@@ -9159,18 +10180,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:104"
-      ]
-    },
-    {
-      "en": "Enable",
-      "zh": "启用",
-      "ru": "Включить",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/settings.tsx:104"
+        "apps/web/app/routes/admin/settings.tsx:114"
       ]
     },
     {
@@ -9181,7 +10191,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:111"
+        "apps/web/app/routes/admin/settings.tsx:121"
       ]
     },
     {
@@ -9192,18 +10202,307 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:111"
+        "apps/web/app/routes/admin/settings.tsx:121"
       ]
     },
     {
-      "en": "Updated",
-      "zh": "已更新",
-      "ru": "Обновлено",
+      "en": "Page Background",
+      "zh": "页面背景",
+      "ru": "Фон страницы",
       "surfaces": [
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:116"
+        "apps/web/app/routes/admin/settings.tsx:197"
+      ]
+    },
+    {
+      "en": "Card Surface",
+      "zh": "卡片表面",
+      "ru": "Фон карточек",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:198"
+      ]
+    },
+    {
+      "en": "Sidebar",
+      "zh": "侧边栏",
+      "ru": "Боковая панель",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:199"
+      ]
+    },
+    {
+      "en": "Primary Accent",
+      "zh": "主题强调色",
+      "ru": "Основной акцент",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:200"
+      ]
+    },
+    {
+      "en": "Light Theme Colors (4 Tokens)",
+      "zh": "浅色主题颜色 (4 色)",
+      "ru": "Цвета светлой темы (4 токена)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:206"
+      ]
+    },
+    {
+      "en": "Dark Theme Colors (4 Tokens)",
+      "zh": "深色主题颜色 (4 色)",
+      "ru": "Цвета тёмной темы (4 токена)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:213"
+      ]
+    },
+    {
+      "en": "Interface Languages & Site Colors",
+      "zh": "界面语言与站点配色",
+      "ru": "Языки интерфейса и цвета сайта",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:221"
+      ]
+    },
+    {
+      "en": "Public Site UI Languages",
+      "zh": "主站可选界面语言",
+      "ru": "Языки интерфейса на основном сайте",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:225"
+      ]
+    },
+    {
+      "en": "English is the required default and cannot be disabled. Disabling a language hides its button on the public site.",
+      "zh": "English 为默认语言且不可停用；停用后主站隐藏对应按钮。",
+      "ru": "English является обязательным языком по умолчанию. Отключение языка скрывает его кнопку на основном сайте.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:227"
+      ]
+    },
+    {
+      "en": "Default",
+      "zh": "默认必选",
+      "ru": "По умолчанию",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:230",
+        "apps/web/app/routes/admin/settings.tsx:248",
+        "apps/web/app/routes/admin/settings.tsx:279"
+      ]
+    },
+    {
+      "en": "Chinese (zh)",
+      "zh": "中文 (zh)",
+      "ru": "Китайский (zh)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:237",
+        "apps/web/app/routes/admin/settings.tsx:255"
+      ]
+    },
+    {
+      "en": "Admin Panel UI Languages",
+      "zh": "后台可选界面语言",
+      "ru": "Языки интерфейса в админ-панели",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:243"
+      ]
+    },
+    {
+      "en": "Independently controls which UI language buttons are shown inside the Admin Panel.",
+      "zh": "独立控制管理后台的语言切换按钮（不影响主站）。",
+      "ru": "Независимо управляет кнопками переключения языка внутри админ-панели.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:245"
+      ]
+    },
+    {
+      "en": "Save Languages",
+      "zh": "保存语言设置",
+      "ru": "Сохранить языки",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:266"
+      ]
+    },
+    {
+      "en": "Site Colors (4 Tokens)",
+      "zh": "站点颜色配置 (4 色)",
+      "ru": "Цвета сайта (4 токена)",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:272"
+      ]
+    },
+    {
+      "en": "Custom",
+      "zh": "自定义 (Custom)",
+      "ru": "Свои цвета",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:286"
+      ]
+    },
+    {
+      "en": "Showing Default Paper hex codes. Switch to Custom to paste your own #RRGGBB hex codes.",
+      "zh": "当前展示默认纸张配色代码；切换到 Custom 可粘贴任意 #RRGGBB 颜色代码。",
+      "ru": "Показаны стандартные HEX-коды Default Paper. Переключитесь в Custom, чтобы вставить свои коды #RRGGBB.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:292"
+      ]
+    },
+    {
+      "en": "Enter or paste 4 #RRGGBB hex codes directly (or fill Artanovskaya brandbook colors).",
+      "zh": "直接输入或粘贴 4 个 #RRGGBB 颜色代码（或一键填入 Artanovskaya 品牌色）。",
+      "ru": "Введите или вставьте 4 HEX-кода #RRGGBB вручную (или заполните из брендбука Artanovskaya).",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:293"
+      ]
+    },
+    {
+      "en": "Fill Artanovskaya Brandbook",
+      "zh": "填入 Artanovskaya 品牌色",
+      "ru": "Заполнить из брендбука Artanovskaya",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:345"
+      ]
+    },
+    {
+      "en": "Reset to Default",
+      "zh": "恢复默认",
+      "ru": "Сбросить по умолчанию",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:356"
+      ]
+    },
+    {
+      "en": "Apply Colors",
+      "zh": "应用配色",
+      "ru": "Применить цвета",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:366"
+      ]
+    },
+    {
+      "en": "Confirm UI Language Update",
+      "zh": "确认更新界面语言",
+      "ru": "Подтвердить обновление языков интерфейса",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:374"
+      ]
+    },
+    {
+      "en": "Confirm Site Colors Update",
+      "zh": "确认更新站点配色",
+      "ru": "Подтвердить обновление цветов сайта",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:374"
+      ]
+    },
+    {
+      "en": "Updates the visible UI language buttons separately for the public site and admin panel.",
+      "zh": "将分别更新主站与管理后台显示的语言切换按钮。",
+      "ru": "Раздельно обновляет кнопки выбора языка для основного сайта и админ-панели.",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:377"
+      ]
+    },
+    {
+      "en": "Applies the selected Default or Custom #RRGGBB color configuration.",
+      "zh": "将立即应用所选的站点颜色配置。",
+      "ru": "Применяет выбранную конфигурацию цветов Default или Custom (#RRGGBB).",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:378"
+      ]
+    },
+    {
+      "en": "UI language settings updated",
+      "zh": "界面语言设置已更新",
+      "ru": "Настройки языков интерфейса обновлены",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:387"
+      ]
+    },
+    {
+      "en": "Site colors updated",
+      "zh": "站点配色已更新",
+      "ru": "Цвета сайта обновлены",
+      "surfaces": [
+        "admin"
+      ],
+      "sites": [
+        "apps/web/app/routes/admin/settings.tsx:402"
       ]
     },
     {
@@ -9214,7 +10513,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:127"
+        "apps/web/app/routes/admin/settings.tsx:420"
       ]
     },
     {
@@ -9225,7 +10524,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:129"
+        "apps/web/app/routes/admin/settings.tsx:427"
       ]
     },
     {
@@ -9236,7 +10535,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:131"
+        "apps/web/app/routes/admin/settings.tsx:429"
       ]
     },
     {
@@ -9247,7 +10546,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:132"
+        "apps/web/app/routes/admin/settings.tsx:430"
       ]
     },
     {
@@ -9258,7 +10557,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:135"
+        "apps/web/app/routes/admin/settings.tsx:433"
       ]
     },
     {
@@ -9269,7 +10568,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:141"
+        "apps/web/app/routes/admin/settings.tsx:439"
       ]
     },
     {
@@ -9280,7 +10579,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:142"
+        "apps/web/app/routes/admin/settings.tsx:440"
       ]
     },
     {
@@ -9291,7 +10590,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:142"
+        "apps/web/app/routes/admin/settings.tsx:440"
       ]
     },
     {
@@ -9302,7 +10601,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:143"
+        "apps/web/app/routes/admin/settings.tsx:441"
       ]
     },
     {
@@ -9313,7 +10612,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:150"
+        "apps/web/app/routes/admin/settings.tsx:447"
       ]
     },
     {
@@ -9324,7 +10623,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:150"
+        "apps/web/app/routes/admin/settings.tsx:447"
       ]
     },
     {
@@ -9335,7 +10634,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:156"
+        "apps/web/app/routes/admin/settings.tsx:453"
       ]
     },
     {
@@ -9346,7 +10645,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:157"
+        "apps/web/app/routes/admin/settings.tsx:454"
       ]
     },
     {
@@ -9357,7 +10656,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:158"
+        "apps/web/app/routes/admin/settings.tsx:455"
       ]
     },
     {
@@ -9368,7 +10667,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/settings.tsx:159"
+        "apps/web/app/routes/admin/settings.tsx:456"
       ]
     },
     {
@@ -9682,18 +10981,6 @@
       ]
     },
     {
-      "en": "Pause",
-      "zh": "暂停",
-      "ru": "Приостановить",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/source.tsx:123",
-        "apps/web/app/routes/admin/source.tsx:347"
-      ]
-    },
-    {
       "en": "Resume",
       "zh": "恢复",
       "ru": "Возобновить",
@@ -9702,7 +10989,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/source.tsx:123",
-        "apps/web/app/routes/admin/source.tsx:347"
+        "apps/web/app/routes/admin/source.tsx:348"
       ]
     },
     {
@@ -9802,17 +11089,6 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/source.tsx:166"
-      ]
-    },
-    {
-      "en": "Version",
-      "zh": "版本",
-      "ru": "Версия",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/source.tsx:173"
       ]
     },
     {
@@ -9959,17 +11235,6 @@
       ]
     },
     {
-      "en": "Created",
-      "zh": "创建",
-      "ru": "Создано",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/source.tsx:282"
-      ]
-    },
-    {
       "en": "Cursor",
       "zh": "游标",
       "ru": "Курсор",
@@ -9999,7 +11264,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:292"
+        "apps/web/app/routes/admin/source.tsx:293"
       ]
     },
     {
@@ -10010,7 +11275,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:301"
+        "apps/web/app/routes/admin/source.tsx:302"
       ]
     },
     {
@@ -10021,7 +11286,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:301"
+        "apps/web/app/routes/admin/source.tsx:302"
       ]
     },
     {
@@ -10032,7 +11297,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:302"
+        "apps/web/app/routes/admin/source.tsx:303"
       ]
     },
     {
@@ -10043,7 +11308,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:302"
+        "apps/web/app/routes/admin/source.tsx:303"
       ]
     },
     {
@@ -10054,7 +11319,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:306"
+        "apps/web/app/routes/admin/source.tsx:307"
       ]
     },
     {
@@ -10065,7 +11330,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:322"
+        "apps/web/app/routes/admin/source.tsx:323"
       ]
     },
     {
@@ -10076,7 +11341,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:330"
+        "apps/web/app/routes/admin/source.tsx:331"
       ]
     },
     {
@@ -10087,7 +11352,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:331"
+        "apps/web/app/routes/admin/source.tsx:332"
       ]
     },
     {
@@ -10098,7 +11363,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:331"
+        "apps/web/app/routes/admin/source.tsx:332"
       ]
     },
     {
@@ -10109,7 +11374,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:331"
+        "apps/web/app/routes/admin/source.tsx:332"
       ]
     },
     {
@@ -10120,7 +11385,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:344"
+        "apps/web/app/routes/admin/source.tsx:345"
       ]
     },
     {
@@ -10131,7 +11396,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:344"
+        "apps/web/app/routes/admin/source.tsx:345"
       ]
     },
     {
@@ -10142,7 +11407,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:345"
+        "apps/web/app/routes/admin/source.tsx:346"
       ]
     },
     {
@@ -10153,7 +11418,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:345"
+        "apps/web/app/routes/admin/source.tsx:346"
       ]
     },
     {
@@ -10164,7 +11429,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:351"
+        "apps/web/app/routes/admin/source.tsx:352"
       ]
     },
     {
@@ -10175,7 +11440,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:357"
+        "apps/web/app/routes/admin/source.tsx:358"
       ]
     },
     {
@@ -10186,7 +11451,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:358"
+        "apps/web/app/routes/admin/source.tsx:359"
       ]
     },
     {
@@ -10197,7 +11462,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/source.tsx:364"
+        "apps/web/app/routes/admin/source.tsx:365"
       ]
     },
     {
@@ -10399,17 +11664,6 @@
       ]
     },
     {
-      "en": "Dismiss",
-      "zh": "关闭",
-      "ru": "Скрыть",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/tokens.tsx:101"
-      ]
-    },
-    {
       "en": "Automatic copy failed in this browser context. Please select the token above and copy it manually (Ctrl+C / Cmd+C).",
       "zh": "自动复制失败，请手动选中上方密钥复制。",
       "ru": "Автокопирование недоступно в этом браузере. Выделите токен выше и скопируйте вручную (Ctrl+C / Cmd+C).",
@@ -10440,17 +11694,6 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/tokens.tsx:115"
-      ]
-    },
-    {
-      "en": "TTL (days)",
-      "zh": "有效期（天）",
-      "ru": "Срок действия (дней)",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/tokens.tsx:118"
       ]
     },
     {
@@ -10509,17 +11752,6 @@
       ]
     },
     {
-      "en": "Last Used",
-      "zh": "最近使用",
-      "ru": "Последнее использование",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/tokens.tsx:180"
-      ]
-    },
-    {
       "en": "Expires",
       "zh": "到期时间",
       "ru": "Истекает",
@@ -10528,18 +11760,6 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/tokens.tsx:185"
-      ]
-    },
-    {
-      "en": "Revoked",
-      "zh": "已吊销",
-      "ru": "Отозван",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin/tokens.tsx:192",
-        "apps/web/app/routes/admin/tokens.tsx:262"
       ]
     },
     {
@@ -10666,17 +11886,6 @@
       ]
     },
     {
-      "en": "Sign in",
-      "zh": "登录",
-      "ru": "Войти",
-      "surfaces": [
-        "admin"
-      ],
-      "sites": [
-        "apps/web/app/routes/admin-login.tsx:70"
-      ]
-    },
-    {
       "en": "Claude Desktop, Cursor and other remote MCP clients",
       "zh": "Claude 桌面版、Cursor 等远程 MCP 客户端",
       "ru": "Claude Desktop, Cursor и другие удалённые MCP-клиенты",
@@ -10799,7 +12008,7 @@
       ],
       "sites": [
         "apps/web/app/routes/agent.tsx:247",
-        "apps/web/app/routes/changelog.tsx:193",
+        "apps/web/app/routes/changelog.tsx:223",
         "apps/web/app/routes/feedback.tsx:422"
       ]
     },
@@ -10965,8 +12174,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:48",
-        "apps/web/app/routes/story.tsx:349"
+        "apps/web/app/routes/changelog.tsx:74",
+        "apps/web/app/routes/story.tsx:348"
       ]
     },
     {
@@ -10977,7 +12186,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:48"
+        "apps/web/app/routes/changelog.tsx:75"
       ]
     },
     {
@@ -10988,7 +12197,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:48"
+        "apps/web/app/routes/changelog.tsx:76"
       ]
     },
     {
@@ -10999,7 +12208,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:48"
+        "apps/web/app/routes/changelog.tsx:77"
       ]
     },
     {
@@ -11010,7 +12219,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:108"
+        "apps/web/app/routes/changelog.tsx:138"
       ]
     },
     {
@@ -11021,7 +12230,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:161"
+        "apps/web/app/routes/changelog.tsx:191"
       ]
     },
     {
@@ -11032,8 +12241,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:178",
-        "apps/web/app/routes/changelog.tsx:179"
+        "apps/web/app/routes/changelog.tsx:208",
+        "apps/web/app/routes/changelog.tsx:209"
       ]
     },
     {
@@ -11044,7 +12253,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:190"
+        "apps/web/app/routes/changelog.tsx:220"
       ]
     },
     {
@@ -11055,7 +12264,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:191"
+        "apps/web/app/routes/changelog.tsx:221"
       ]
     },
     {
@@ -11066,19 +12275,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/changelog.tsx:205"
-      ]
-    },
-    {
-      "en": "Archive",
-      "zh": "合订本",
-      "ru": "Архив",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/routes/daily-archive.tsx:18",
-        "apps/web/app/routes/daily-archive.tsx:43"
+        "apps/web/app/routes/changelog.tsx:235"
       ]
     },
     {
@@ -11420,7 +12617,7 @@
       ],
       "sites": [
         "apps/web/app/routes/hot.tsx:189",
-        "apps/web/app/routes/story.tsx:333"
+        "apps/web/app/routes/story.tsx:332"
       ]
     },
     {
@@ -11763,7 +12960,7 @@
       ],
       "sites": [
         "apps/web/app/routes/item.tsx:560",
-        "apps/web/app/routes/story.tsx:427"
+        "apps/web/app/routes/story.tsx:426"
       ]
     },
     {
@@ -11774,20 +12971,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/more.tsx:122"
-      ]
-    },
-    {
-      "en": "Terms",
-      "zh": "使用条款",
-      "ru": "Условия использования",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/routes/privacy.tsx:29",
-        "apps/web/app/routes/terms.tsx:21",
-        "apps/web/app/routes/terms.tsx:38"
+        "apps/web/app/routes/more.tsx:181"
       ]
     },
     {
@@ -12120,7 +13304,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:208"
+        "apps/web/app/routes/story.tsx:207"
       ]
     },
     {
@@ -12131,7 +13315,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:210"
+        "apps/web/app/routes/story.tsx:209"
       ]
     },
     {
@@ -12142,7 +13326,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:223"
+        "apps/web/app/routes/story.tsx:222"
       ]
     },
     {
@@ -12153,7 +13337,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:227"
+        "apps/web/app/routes/story.tsx:226"
       ]
     },
     {
@@ -12164,7 +13348,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:230"
+        "apps/web/app/routes/story.tsx:229"
       ]
     },
     {
@@ -12175,7 +13359,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:232"
+        "apps/web/app/routes/story.tsx:231"
       ]
     },
     {
@@ -12186,7 +13370,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:243"
+        "apps/web/app/routes/story.tsx:242"
       ]
     },
     {
@@ -12197,7 +13381,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:252"
+        "apps/web/app/routes/story.tsx:251"
       ]
     },
     {
@@ -12208,7 +13392,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:258"
+        "apps/web/app/routes/story.tsx:257"
       ]
     },
     {
@@ -12219,7 +13403,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:303"
+        "apps/web/app/routes/story.tsx:302"
       ]
     },
     {
@@ -12230,7 +13414,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:309"
+        "apps/web/app/routes/story.tsx:308"
       ]
     },
     {
@@ -12241,7 +13425,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:317"
+        "apps/web/app/routes/story.tsx:316"
       ]
     },
     {
@@ -12252,7 +13436,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:328"
+        "apps/web/app/routes/story.tsx:327"
       ]
     },
     {
@@ -12263,7 +13447,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:350"
+        "apps/web/app/routes/story.tsx:349"
       ]
     },
     {
@@ -12274,8 +13458,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:351",
-        "apps/web/app/routes/story.tsx:381"
+        "apps/web/app/routes/story.tsx:350",
+        "apps/web/app/routes/story.tsx:380"
       ]
     },
     {
@@ -12286,8 +13470,8 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:352",
-        "apps/web/app/routes/story.tsx:382"
+        "apps/web/app/routes/story.tsx:351",
+        "apps/web/app/routes/story.tsx:381"
       ]
     },
     {
@@ -12298,7 +13482,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:366"
+        "apps/web/app/routes/story.tsx:365"
       ]
     },
     {
@@ -12309,7 +13493,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:377"
+        "apps/web/app/routes/story.tsx:376"
       ]
     },
     {
@@ -12320,7 +13504,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:380"
+        "apps/web/app/routes/story.tsx:379"
       ]
     },
     {
@@ -12331,7 +13515,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:390"
+        "apps/web/app/routes/story.tsx:389"
       ]
     },
     {
@@ -12342,7 +13526,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:399"
+        "apps/web/app/routes/story.tsx:398"
       ]
     },
     {
@@ -12353,7 +13537,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:421"
+        "apps/web/app/routes/story.tsx:420"
       ]
     },
     {
@@ -12364,7 +13548,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:433"
+        "apps/web/app/routes/story.tsx:432"
       ]
     },
     {
@@ -12375,7 +13559,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:446"
+        "apps/web/app/routes/story.tsx:445"
       ]
     },
     {
@@ -12386,7 +13570,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:460"
+        "apps/web/app/routes/story.tsx:459"
       ]
     },
     {
@@ -12397,7 +13581,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:476"
+        "apps/web/app/routes/story.tsx:475"
       ]
     },
     {
@@ -12408,7 +13592,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:490"
+        "apps/web/app/routes/story.tsx:489"
       ]
     },
     {
@@ -12419,7 +13603,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:502"
+        "apps/web/app/routes/story.tsx:501"
       ]
     },
     {
@@ -12430,7 +13614,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:506"
+        "apps/web/app/routes/story.tsx:505"
       ]
     },
     {
@@ -12441,7 +13625,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:514"
+        "apps/web/app/routes/story.tsx:513"
       ]
     },
     {
@@ -12452,18 +13636,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/story.tsx:521"
-      ]
-    },
-    {
-      "en": "Privacy",
-      "zh": "隐私说明",
-      "ru": "Конфиденциальность",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/routes/terms.tsx:34"
+        "apps/web/app/routes/story.tsx:520"
       ]
     },
     {
@@ -12485,7 +13658,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/topic.tsx:167"
+        "apps/web/app/routes/topic.tsx:166"
       ]
     },
     {
@@ -12496,7 +13669,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/topic.tsx:205"
+        "apps/web/app/routes/topic.tsx:204"
       ]
     },
     {
@@ -12507,13 +13680,13 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/topics.tsx:119"
+        "apps/web/app/routes/topics.tsx:120"
       ]
     }
   ],
   "fragmentCalls": [
     {
-      "at": "apps/web/app/components/shell/Sidebar.tsx:110",
+      "at": "apps/web/app/components/shell/Sidebar.tsx:109",
       "zh": "<>由 {SITE.poweredBy.name} 驱动</>",
       "en": "<>Powered by {SITE.poweredBy.name}</>",
       "surface": "public"
@@ -12579,97 +13752,97 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:67",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:68",
       "zh": "<>第 {report.issueNumber} 期</>",
       "en": "<>Issue {report.issueNumber}</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:89",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:90",
       "zh": "<>约 {report.readingMinutes} 分钟读完</>",
       "en": "<>{report.readingMinutes} min read</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:151",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:152",
       "zh": "<>另外 {c.otherSources} 家也报道了</>",
       "en": "<>{`Also covered by ${c.otherSources} other ${c.otherSources === 1 ? \"source\" : ",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:292",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:293",
       "zh": "<>图 · {cover.caption}</>",
       "en": "<>Image · {cover.caption}</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:364",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:365",
       "zh": "<>{period}看点</>",
       "en": "<>{period} highlights</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:492",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:493",
       "zh": "<>{before(subjectAfter(\"往期\", label), label)}{label}</>",
       "en": "<>Past issues</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:594",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:595",
       "zh": "<>{`${SITE.name} `}{REPORT_NAMES[report.kind]}根据公开报道自动{daily ? \"整理\" : \"汇总\"}，每条都附",
       "en": "<>{`${SITE.name} ${kindName(report.kind, locale)} is ${daily ? \"compiled\" : \"sum",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:122",
+      "at": "apps/web/app/routes/about.tsx:123",
       "zh": "<>过去 24 小时收进 {stats.day.collected.toLocaleString(\"en-US\")} 条</>",
       "en": "<>{stats.day.collected.toLocaleString(\"en-US\")} collected in the last 24 hours</",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:129",
+      "at": "apps/web/app/routes/about.tsx:130",
       "zh": "<>过去 24 小时 {stats.day.selected} 条进了精选</>",
       "en": "<>{stats.day.selected.toLocaleString(\"en-US\")} picked in the last 24 hours</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:181",
+      "at": "apps/web/app/routes/about.tsx:182",
       "zh": "<>嗨，我是 <span className=\"whitespace-nowrap text-accent\">{maker.name}</span></>",
       "en": "<>Hi, I'm <span className=\"whitespace-nowrap text-accent\">{EN?.maker?.name ?? ma",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:189",
+      "at": "apps/web/app/routes/about.tsx:190",
       "zh": "<>\n                它一直在改，改了什么都写在\n                <Link viewTransition to=\"/chang",
       "en": "<>\n                You can follow what’s changed in the <Link viewTransition to=",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:275",
+      "at": "apps/web/app/routes/about.tsx:276",
       "zh": "<>{\" \"}<span className=\"num font-semibold text-ink\">{stats.sources}</span>{\" \"}<",
       "en": "<span className=\"num font-semibold text-ink\">{stats.sources.toLocaleString(\"en-U",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:284",
+      "at": "apps/web/app/routes/about.tsx:285",
       "zh": "<>看今天的精选 <IconArrowRight size={15} /></>",
       "en": "<>See today's top picks <IconArrowRight size={15} /></>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:330",
+      "at": "apps/web/app/routes/about.tsx:331",
       "zh": "<>\n            {ABOUT.copyright[0]}\n            <Link viewTransition to=\"/feedba",
       "en": "EN && <>{EN.copyright[0]}<a href=\"/about\" className=\"text-accent hover:underline",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:347",
+      "at": "apps/web/app/routes/about.tsx:348",
       "zh": "<Link\n              viewTransition\n              id={ABOUT.termsAnchor ?? undefi",
       "en": "<a id={ABOUT.termsAnchor ?? undefined} href=\"/terms\" className=\"transition-color",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:360",
+      "at": "apps/web/app/routes/about.tsx:361",
       "zh": "<Link viewTransition to=\"/privacy\" className=\"transition-colors hover:text-accen",
       "en": "<a href=\"/privacy\" className=\"transition-colors hover:text-accent\">\n            ",
       "surface": "public"
@@ -12753,19 +13926,19 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/more.tsx:135",
+      "at": "apps/web/app/routes/more.tsx:194",
       "zh": "<Link viewTransition to=\"/terms\" className=\"hover:text-ink-2\">{POLICY.terms.name",
       "en": "<a href=\"/terms\" className=\"hover:text-ink-2\">{ENGLISH?.policyLinks.terms ?? POL",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/more.tsx:136",
+      "at": "apps/web/app/routes/more.tsx:195",
       "zh": "<Link viewTransition to=\"/privacy\" className=\"hover:text-ink-2\">隐私说明</Link>",
       "en": "<a href=\"/privacy\" className=\"hover:text-ink-2\">{ENGLISH?.policyLinks.privacy ??",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/more.tsx:139",
+      "at": "apps/web/app/routes/more.tsx:198",
       "zh": "<>由 {SITE.poweredBy.name} 驱动</>",
       "en": "<>Powered by {SITE.poweredBy.name}</>",
       "surface": "public"
@@ -12807,73 +13980,73 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:274",
+      "at": "apps/web/app/routes/story.tsx:273",
       "zh": "<>\n                  <b className=\"num font-semibold text-ink\">\n                ",
       "en": "<>\n                  First reported\n                  <b className=\"num font-sem",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:293",
+      "at": "apps/web/app/routes/story.tsx:292",
       "zh": "<>{relativeTime(story.latestAt)}更新</>",
-      "en": "<>Updated {relativeTime(story.latestAt, undefined, \"en\")}</>",
+      "en": "<>Updated {relativeTime(story.latestAt, undefined, uiLocale)}</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:415",
+      "at": "apps/web/app/routes/story.tsx:414",
       "zh": "<>显示最近 {story.timeline.length} 篇，共 {story.reportCount} 篇报道。</>",
       "en": "<>Showing the latest {story.timeline.length} of {story.reportCount} reports.</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:448",
+      "at": "apps/web/app/routes/story.tsx:447",
       "zh": "<>\n                    过去 48 小时，有 <b className=\"num font-semibold text-ink\">{sto",
       "en": "<>\n                    In the last 48 hours, <b className=\"num font-semibold tex",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:467",
+      "at": "apps/web/app/routes/story.tsx:466",
       "zh": "<>热点榜第 {story.whyHot.rank} 名</>",
       "en": "<>No. {story.whyHot.rank} on Trending</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:154",
+      "at": "apps/web/app/routes/topic.tsx:153",
       "zh": "<>\n                  {topic.name}{\" \"}\n                  <span className=\"whites",
       "en": "<>{name}</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:170",
+      "at": "apps/web/app/routes/topic.tsx:169",
       "zh": "<>近 30 天 <span className=\"num font-semibold text-ink-2\">{topic.recent.toLocaleSt",
       "en": "<><span className=\"num font-semibold text-ink-2\">{topic.recent.toLocaleString(\"e",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:176",
+      "at": "apps/web/app/routes/topic.tsx:175",
       "zh": "<>共收录 <span className=\"num font-semibold text-ink-2\">{topic.poolTotal.toLocaleSt",
       "en": "<><span className=\"num font-semibold text-ink-2\">{topic.poolTotal.toLocaleString",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:186",
+      "at": "apps/web/app/routes/topic.tsx:185",
       "zh": "<><time dateTime={topic.latest.at} className=\"num\">{monthDayTime(topic.latest.at",
       "en": "<>Updated <time dateTime={topic.latest.at} className=\"num\">{monthDayTime(topic.l",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:208",
+      "at": "apps/web/app/routes/topic.tsx:207",
       "zh": "<>第 {first}–{last} 条<span className=\"hidden sm:inline\"> · 共 {topic.total.toLocal",
       "en": "<>Items {first.toLocaleString(\"en-US\")}–{last.toLocaleString(\"en-US\")}<span clas",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topics.tsx:110",
+      "at": "apps/web/app/routes/topics.tsx:111",
       "zh": "<>\n                  近 30 天 <span className=\"num font-semibold text-ink-3\">{topi",
       "en": "<>\n                  <span className=\"num font-semibold text-ink-3\">{formatCount",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topics.tsx:145",
+      "at": "apps/web/app/routes/topics.tsx:146",
       "zh": "<>\n              {`按${visibleGroups.map((g) => g.name).join(\"、\")}分了 `}\n         ",
       "en": "<>\n              <span className=\"num\">{visible.length}</span> topics across {na",
       "surface": "public"
@@ -12886,23 +14059,23 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/components/shell/Sidebar.tsx:67",
+      "at": "apps/web/app/components/shell/Sidebar.tsx:66",
       "code": "t(`${SITE.name} 首页`, `${SITE.name} home`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/components/shell/Sidebar.tsx:157",
+      "at": "apps/web/app/components/shell/Sidebar.tsx:155",
       "code": "t(`${SITE.name} 首页`, `${SITE.name} home`)",
       "surface": "public"
     },
     {
       "at": "apps/web/app/components/shell/nav.ts:34",
-      "code": "L(subjectAfter(\"全部\", \"动态\"), `All ${SITE.subject} News`)",
+      "code": "L(subjectAfter(\"全部\", \"动态\"), \"All News\")",
       "surface": "public"
     },
     {
       "at": "apps/web/app/components/shell/nav.ts:36",
-      "code": "L(withSubject(\"日报\"), `${SITE.subject} Daily`)",
+      "code": "L(withSubject(\"日报\"), \"Daily\")",
       "surface": "public"
     },
     {
@@ -13141,17 +14314,17 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/FeedItem.tsx:96",
+      "at": "apps/web/app/features/feed/FeedItem.tsx:116",
       "code": "t(`查看 ${item.x!.authorName} 的帖子`, `View ${item.x!.authorName}'s post`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/FeedItem.tsx:130",
+      "at": "apps/web/app/features/feed/FeedItem.tsx:158",
       "code": "t(`《${item.sameEvent.title}》`, `“${item.sameEvent.title}”`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/FeedItem.tsx:142",
+      "at": "apps/web/app/features/feed/FeedItem.tsx:170",
       "code": "t(`${ITEM_COPY.reasonLabel}：`, `${ENGLISH?.reasonLabel ?? ITEM_COPY.reasonLabel}: `)",
       "surface": "public"
     },
@@ -13221,7 +14394,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/feed/parts.tsx:44",
+      "at": "apps/web/app/features/feed/parts.tsx:52",
       "code": "t(`查看图片${m.alt ? `：${m.alt}` : \"\"}`, `View image${m.alt ? `: ${m.alt}` : \"\"}`)",
       "surface": "public"
     },
@@ -13251,7 +14424,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/item/PosterSheet.tsx:57",
+      "at": "apps/web/app/features/item/PosterSheet.tsx:58",
       "code": "t(`${title} · 分享海报`, `${title} · share image`)",
       "surface": "public"
     },
@@ -13266,52 +14439,52 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:56",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:57",
       "code": "t(SEO_TITLES.latestReport(report.kind, dateLine(report.kind, report.key)), (ENGLISH?.seoTitles ?? SE",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:60",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:61",
       "code": "t(REPORTS.imprint, ENGLISH?.reports.imprint ?? REPORTS.imprint)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:115",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:116",
       "code": "t(`阅读${c.sourceName}原文：${c.title}（新标签页）`, `Read the original from ${c.sourceName}: ${c.title} (new t",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:165",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:166",
       "code": "t(`${monthDay(day)}的日报报道过这件事，这里是新进展`, `The ${monthDay(day, undefined, \"en\")} issue covered this stor",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:328",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:329",
       "code": "t(`${p.items.length} 件`, `${p.items.length}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:328",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:329",
       "code": "t(`${report.flashes.length} 条`, `${report.flashes.length}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:497",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:498",
       "code": "t(reportDateLabel(report.kind, e.key), reportDateLabelEn(report.kind, e.key))",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:514",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:515",
       "code": "t(`${p.items.length} 件`, `${p.items.length}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:515",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:516",
       "code": "t(`${report.flashes.length} 条`, `${report.flashes.length}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/report/ReportPaper.tsx:599",
+      "at": "apps/web/app/features/report/ReportPaper.tsx:600",
       "code": "t(`往期${REPORT_NAMES[report.kind]}`, \"Past issues\")",
       "surface": "public"
     },
@@ -13496,37 +14669,37 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/search/SearchOverlay.tsx:223",
+      "at": "apps/web/app/features/search/SearchOverlay.tsx:224",
       "code": "t(`全部 ${more!.topics.length} 个主题`, `All ${more!.topics.length} topics`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/story/HeatChart.tsx:190",
+      "at": "apps/web/app/features/story/HeatChart.tsx:191",
       "code": "t(`热度走势：当前热度 ${Math.round(last.p!.heat)}，最高热度 ${Math.round(peak.p!.heat)}`, `Heat over time: now ${n",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/story/HeatChart.tsx:240",
+      "at": "apps/web/app/features/story/HeatChart.tsx:241",
       "code": "t(cur.p!.heat.toFixed(1), cur.p!.heat.toLocaleString(\"en-US\", { minimumFractionDigits: 1, maximumFra",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/features/story/HeatChart.tsx:242",
+      "at": "apps/web/app/features/story/HeatChart.tsx:243",
       "code": "t(\" 位参与者\", cur.p!.participants === 1 ? \" participant\" : \" participants\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/lib/format.ts:58",
+      "at": "apps/web/app/lib/format.ts:67",
       "code": "t(`${m} 分钟前`, `${m}m ago`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/lib/format.ts:60",
+      "at": "apps/web/app/lib/format.ts:69",
       "code": "t(`${h} 小时前`, `${h}h ago`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/lib/format.ts:62",
+      "at": "apps/web/app/lib/format.ts:71",
       "code": "t(`${d} 天前`, `${d}d ago`)",
       "surface": "public"
     },
@@ -13601,132 +14774,132 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/root.tsx:76",
+      "at": "apps/web/app/root.tsx:108",
       "code": "t(`${SITE.name} — 精选`, `${SITE.name} — Top Picks`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:38",
+      "at": "apps/web/app/routes/about.tsx:39",
       "code": "t(SEO_TITLES.about, ENGLISH?.seoTitles.about ?? SEO_TITLES.about)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:40",
+      "at": "apps/web/app/routes/about.tsx:41",
       "code": "t(ABOUT.description, ENGLISH?.about.description ?? ABOUT.description)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:45",
+      "at": "apps/web/app/routes/about.tsx:46",
       "code": "L(`关于 ${SITE.name}`, `About ${SITE.name}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:59",
+      "at": "apps/web/app/routes/about.tsx:60",
       "code": "t({ value: (n / 10_000).toFixed(1).replace(/\\.0$/, \"\"), unit: \"万\" }, { value: en, unit: \"\" })",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:113",
+      "at": "apps/web/app/routes/about.tsx:114",
       "code": "t(\"个信源\", stats.sources === 1 ? \"source\" : \"sources\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:114",
+      "at": "apps/web/app/routes/about.tsx:115",
       "code": "t(ABOUT.steps.collect, EN?.steps.collect ?? ABOUT.steps.collect)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:120",
+      "at": "apps/web/app/routes/about.tsx:121",
       "code": "t(\"条动态\", stats.items === 1 ? \"item\" : \"items\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:121",
+      "at": "apps/web/app/routes/about.tsx:122",
       "code": "t(ABOUT.steps.store, EN?.steps.store ?? ABOUT.steps.store)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:127",
+      "at": "apps/web/app/routes/about.tsx:128",
       "code": "t(REPORTS.metricUnits.selectedCount, unitEn(stats.selected, units?.selectedCount, REPORTS.metricUnit",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:128",
+      "at": "apps/web/app/routes/about.tsx:129",
       "code": "t(ABOUT.steps.select, EN?.steps.select ?? ABOUT.steps.select)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:134",
+      "at": "apps/web/app/routes/about.tsx:135",
       "code": "t(REPORTS.metricUnits.reportsCovered, unitEn(stats.dailies, units?.reportsCovered, REPORTS.metricUni",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:135",
+      "at": "apps/web/app/routes/about.tsx:136",
       "code": "t(ABOUT.steps.publish, EN?.steps.publish ?? ABOUT.steps.publish)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:146",
+      "at": "apps/web/app/routes/about.tsx:147",
       "code": "t(`${ABOUT.maker?.name ?? \"\"}的头像`, `${EN?.maker?.name ?? ABOUT.maker?.name ?? \"\"}'s photo`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:153",
+      "at": "apps/web/app/routes/about.tsx:154",
       "code": "t(`${kind}二维码`, `${kind} QR code`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:170",
+      "at": "apps/web/app/routes/about.tsx:171",
       "code": "t([\n    contact?.wechatQr && maker.wechat ? <QrCard key=\"wechat\" src={contact.wechatQr} kind={maker.",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:185",
+      "at": "apps/web/app/routes/about.tsx:186",
       "code": "t(maker.greeting, EN?.maker?.greeting ?? maker.greeting)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:249",
+      "at": "apps/web/app/routes/about.tsx:250",
       "code": "t(ABOUT.headline, EN?.headline ?? ABOUT.headline)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:261",
+      "at": "apps/web/app/routes/about.tsx:262",
       "code": "t(`关于 ${SITE.name}`, `About ${SITE.name}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:264",
+      "at": "apps/web/app/routes/about.tsx:265",
       "code": "t(ABOUT.kicker, EN?.kicker ?? ABOUT.kicker)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:272",
+      "at": "apps/web/app/routes/about.tsx:273",
       "code": "t(ABOUT.lead, EN?.lead ?? ABOUT.lead)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:276",
+      "at": "apps/web/app/routes/about.tsx:277",
       "code": "t(ABOUT.sourcesFallback, EN?.sourcesFallback ?? ABOUT.sourcesFallback)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:287",
+      "at": "apps/web/app/routes/about.tsx:288",
       "code": "t(\"读最新日报\", `Read the latest ${SITE.subject} Daily`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:294",
+      "at": "apps/web/app/routes/about.tsx:295",
       "code": "t(`${SITE.name} 怎么工作`, `How ${SITE.name} works`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:299",
+      "at": "apps/web/app/routes/about.tsx:300",
       "code": "t(\n          `示意图：每条线是一个信源；线汇成一束束，代表同一件事的多篇报道；经过精选的闸门，只有少数几束通过，${subjectAfter(\"汇入每天的\", \"日报\")}。`,\n   ",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/about.tsx:344",
+      "at": "apps/web/app/routes/about.tsx:345",
       "code": "t<string | null>(SITE.footerNote, ENGLISH ? ENGLISH.footerNote : SITE.footerNote)",
       "surface": "public"
     },
@@ -13866,12 +15039,12 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/changelog.tsx:184",
+      "at": "apps/web/app/routes/changelog.tsx:214",
       "code": "t(`${y} 年 ${mo} 月`, longDateEn(month))",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/changelog.tsx:184",
+      "at": "apps/web/app/routes/changelog.tsx:214",
       "code": "t(`${m.count} 条`, String(m.count))",
       "surface": "public"
     },
@@ -14006,7 +15179,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/more.tsx:128",
+      "at": "apps/web/app/routes/more.tsx:187",
       "code": "L(`关于 ${SITE.name}`, `About ${SITE.name}`)",
       "surface": "public"
     },
@@ -14141,42 +15314,42 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:226",
+      "at": "apps/web/app/routes/story.tsx:225",
       "code": "t(`AI 根据报道生成 · ${relativeTime(story.digestUpdatedAt)}更新`, `Written by AI from the coverage · updated",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:232",
+      "at": "apps/web/app/routes/story.tsx:231",
       "code": "t(`摘自 ${story.excerpt.sourceName}`, `From ${story.excerpt.sourceName}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:265",
-      "code": "tc(\" 篇报道\", story.reportCount === 1 ? \" report\" : \" reports\")",
+      "at": "apps/web/app/routes/story.tsx:264",
+      "code": "t(\" 篇报道\", story.reportCount === 1 ? \" report\" : \" reports\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:269",
-      "code": "tc(\" 个报道来源\", story.sourceCount === 1 ? \" source\" : \" sources\")",
+      "at": "apps/web/app/routes/story.tsx:268",
+      "code": "t(\" 个报道来源\", story.sourceCount === 1 ? \" source\" : \" sources\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:349",
+      "at": "apps/web/app/routes/story.tsx:348",
       "code": "t(`${story.developments.length} 个进展`, `${story.developments.length} updates`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:360",
+      "at": "apps/web/app/routes/story.tsx:359",
       "code": "t(\" 篇报道\", d.reportCount === 1 ? \" report\" : \" reports\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:462",
+      "at": "apps/web/app/routes/story.tsx:461",
       "code": "t(\" 篇近期报道\", story.whyHot.recentReports24h === 1 ? \" recent report\" : \" recent reports\")",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/story.tsx:475",
+      "at": "apps/web/app/routes/story.tsx:474",
       "code": "t(`${officialCount} 篇`, `${officialCount} ${officialCount === 1 ? \"report\" : \"reports\"}`)",
       "surface": "public"
     },
@@ -14206,27 +15379,27 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:147",
+      "at": "apps/web/app/routes/topic.tsx:146",
       "code": "t(`返回${t(UP.back)}`, `Back to ${t(UP.name)}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:150",
+      "at": "apps/web/app/routes/topic.tsx:149",
       "code": "t(topic.groupName, TOPIC_GROUP_EN[topic.group]?.name ?? topic.groupName)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:167",
+      "at": "apps/web/app/routes/topic.tsx:166",
       "code": "t(` ${REPORTS.metricUnits.selectedCount}`, ` ${selectedEn ? (topic.total === 1 ? selectedEn.one : se",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:201",
+      "at": "apps/web/app/routes/topic.tsx:200",
       "code": "t(`${topic.name}的精选`, `Top picks on ${name}`)",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topic.tsx:201",
+      "at": "apps/web/app/routes/topic.tsx:200",
       "code": "t(`精选归档 · 第 ${page} 页`, `Top picks archive · Page ${page}`)",
       "surface": "public"
     },
@@ -14251,7 +15424,7 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/topics.tsx:143",
+      "at": "apps/web/app/routes/topics.tsx:144",
       "code": "t(subjectAfter(\"按主题看\"), `Browse ${SITE.subject} by Topic`)",
       "surface": "public"
     }
@@ -14264,6 +15437,11 @@
     },
     {
       "at": "apps/web/app/components/shell/LanguageSwitch.tsx:65",
+      "text": "中文",
+      "surface": "public"
+    },
+    {
+      "at": "apps/web/app/components/shell/LanguageSwitch.tsx:90",
       "text": "中文",
       "surface": "public"
     },
@@ -14335,6 +15513,26 @@
     {
       "at": "apps/web/app/lib/markdown.ts:109",
       "text": "项",
+      "surface": "public"
+    },
+    {
+      "at": "apps/web/app/routes/changelog.tsx:47",
+      "text": "更新",
+      "surface": "public"
+    },
+    {
+      "at": "apps/web/app/routes/changelog.tsx:51",
+      "text": "优化",
+      "surface": "public"
+    },
+    {
+      "at": "apps/web/app/routes/changelog.tsx:55",
+      "text": "公告",
+      "surface": "public"
+    },
+    {
+      "at": "apps/web/app/routes/changelog.tsx:59",
+      "text": "下线",
       "surface": "public"
     },
     {
@@ -14453,22 +15651,22 @@
       "surface": "contracts"
     },
     {
-      "at": "packages/contracts/src/site.ts:372",
+      "at": "packages/contracts/src/site.ts:415",
       "text": "更新",
       "surface": "contracts"
     },
     {
-      "at": "packages/contracts/src/site.ts:372",
+      "at": "packages/contracts/src/site.ts:415",
       "text": "优化",
       "surface": "contracts"
     },
     {
-      "at": "packages/contracts/src/site.ts:372",
+      "at": "packages/contracts/src/site.ts:415",
       "text": "公告",
       "surface": "contracts"
     },
     {
-      "at": "packages/contracts/src/site.ts:372",
+      "at": "packages/contracts/src/site.ts:415",
       "text": "下线",
       "surface": "contracts"
     },

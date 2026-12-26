@@ -14,6 +14,7 @@ import { SameEventBadge, SelectedBadge } from "../../components/ui/Badge";
 import { ScoreLabel } from "../../components/ui/Score";
 import { beijingTime } from "@aihot/contracts/time";
 import { MediaThumbs, SourceLine, StarButton, readTone } from "./parts";
+import { TopicCover } from "./TopicCover";
 import { GroupButton, GroupSources, showsSources } from "./ReadingGroup";
 import { QuotedLine } from "../item/QuotedPost";
 import { rememberPreview } from "../item/preview";
@@ -22,9 +23,9 @@ import { useT } from "../../lib/i18n";
 import { useUiLocale } from "../../lib/ui-locale";
 import { failedBeforeHydration } from "../../lib/hydration";
 
-function FeedCover({ cover }: { cover: NonNullable<FeedItemSummary["cover"]> }) {
+function FeedCover({ cover, fallbackCategory }: { cover: NonNullable<FeedItemSummary["cover"]>; fallbackCategory?: string | null }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return null;
+  if (failed) return <TopicCover category={fallbackCategory} />;
   return (
     <img
       src={cover.src}
@@ -123,7 +124,12 @@ export const FeedItem = memo(function FeedItem({ item, group, developments, filt
             </h3>
             {item.summary && <p className="mt-1 line-clamp-2 text-ui-body-sm-plus leading-[1.7] text-ink-3 lg:mt-2 lg:line-clamp-3 lg:text-ui-body lg:leading-[1.75]">{shortAddresses(item.summary)}</p>}
           </div>
-          {item.cover?.src && <FeedCover key={item.cover.src} cover={item.cover} />}
+          {(() => {
+            const fallbackCategory = item.tags?.some((tag) => /layoff/i.test(tag)) ? "layoffs" : item.category;
+            return item.cover?.src
+              ? <FeedCover key={item.cover.src} cover={item.cover} fallbackCategory={fallbackCategory} />
+              : <TopicCover category={fallbackCategory} />;
+          })()}
         </div>
       )}
 

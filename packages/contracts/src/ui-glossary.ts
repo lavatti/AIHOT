@@ -25,7 +25,6 @@ export const UI_GLOSSARY: readonly GlossaryEntry[] = [
   { english: "Site font", russian: "Шрифт сайта", context: "Option: the site's own typeface.", critical: false },
   { english: "Browser font", russian: "Шрифт браузера", context: "Option: the browser's default typeface.", critical: false },
   { english: "Language", russian: "Язык", context: "Menu row for the interface language (the reader's choice of words).", avoid: ["Локаль", "Lang"], critical: true },
-  { english: "Edition", russian: "Выпуск", context: "Menu row for the English edition's address; shown only on a site that has one.", critical: false },
   { english: "Back", russian: "Назад", context: "Navigation back to the previous page.", avoid: ["Обратно"], critical: true },
   { english: "Back to top", russian: "Наверх", context: "Button that scrolls to the top of an article or page.", critical: true },
   { english: "Close", russian: "Закрыть", context: "Button that closes a sheet, dialog or image viewer.", avoid: ["Выход"], critical: true },

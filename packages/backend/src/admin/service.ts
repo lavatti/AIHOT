@@ -955,7 +955,10 @@ export const AdminService = {
     assertScope(principal, "settings:write");
     if (!reason?.trim()) throw new ValidationError("reason is required");
     if (input.mode === "custom") {
-      const errs = validateThemePalette(input.light);
+      const errs = [
+        ...validateThemePalette(input.light),
+        ...(input.dark !== undefined ? validateThemePalette(input.dark) : []),
+      ];
       if (errs.length > 0) throw new ValidationError(errs.join("; "));
     }
     return saveSiteAppearance(input, reason, principal.actor);

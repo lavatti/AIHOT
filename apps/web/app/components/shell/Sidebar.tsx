@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useLocation, useRouteLoaderData } from "react-router";
 import { IntentLink } from "../ui/IntentLink";
 import { useContainedScroll } from "../ui/Page";
@@ -8,7 +8,6 @@ import { useHydrated } from "../../lib/hydration";
 import { getReadIds, setChangelogSeen, useChangelogSeen } from "../../lib/local-state";
 import { activeSidebarItem, rail, railIsActive, sidebar, type NavItem } from "./nav";
 import { useScreen } from "./screens";
-import { MoreMenu } from "./MoreMenu";
 import { Filings } from "./Filings";
 import { IconGithub } from "../icons";
 import { Link } from "../../lib/link";
@@ -146,7 +145,6 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
   const t = useT();
   const [columnRef, columnOverscroll] = useContainedScroll<HTMLElement>();
   const [navRef, navOverscroll] = useContainedScroll<HTMLElement>();
-  const footRef = useRef<HTMLDivElement>(null);
   // The links scroll between the wordmark and the footer; in a short window the footer would leave them
   // only a few rows, so the whole column scrolls instead. Sticky makes the column its own layer: z-30 puts it
   // over the page's sticky day bars (z-20), so the 更多 panel it opens covers the timeline, not the other way round.
@@ -178,8 +176,8 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
           })}
         </nav>
         <div className="mt-2 space-y-2.5 px-1 pt-1">
-          {/* GitHub keeps its mark on the left; the account and the settings sit under 更多 beside it. */}
-          <div ref={footRef} className="mx-1 flex items-center gap-2">
+          {/* GitHub keeps its mark on the left; More links directly to /more. */}
+          <div className="mx-1 flex items-center gap-2">
             {SITE.github && (
               <a
                 href={SITE.github}
@@ -192,7 +190,15 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
                 <IconGithub size={15} />
               </a>
             )}
-            <MoreMenu anchor={() => footRef.current} />
+            <Link
+              to="/more"
+              aria-current={pathname === "/more" ? "page" : undefined}
+              className={`flex h-[34px] min-w-0 flex-1 items-center justify-center rounded-full border border-line text-ui-caption-lg transition-colors touch:h-11 ${
+                pathname === "/more" ? "bg-bg-sunk text-ink" : "text-ink-3 hover:bg-bg-sunk hover:text-ink"
+              }`}
+            >
+              {t("更多", "More")}
+            </Link>
           </div>
           {/* Legal and feed links, plus version and filings centred under the buttons. */}
           <div className="-mx-1 flex flex-col items-center gap-1.5">

@@ -113,8 +113,13 @@ export function registerAdmin(app: FastifyInstance) {
     return AdminService.updateUiLocales(humanPrincipal(admin), { public: pub, admin: adm }, String(b.reason ?? ""));
   }));
   app.put("/api/admin/settings/appearance", adminHandler(async (req, _reply, admin) => {
-    const b = body<{ mode?: "default" | "custom"; light?: { bg: string; surface: string; sidebar: string; accent: string }; reason?: string }>(req);
-    return AdminService.updateSiteAppearance(humanPrincipal(admin), { mode: b.mode, light: b.light }, String(b.reason ?? ""));
+    const b = body<{
+      mode?: "default" | "custom";
+      light?: { bg: string; surface: string; sidebar: string; accent: string };
+      dark?: { bg: string; surface: string; sidebar: string; accent: string };
+      reason?: string;
+    }>(req);
+    return AdminService.updateSiteAppearance(humanPrincipal(admin), { mode: b.mode, light: b.light, dark: b.dark }, String(b.reason ?? ""));
   }));
   app.post("/api/admin/settings/contact-qr", adminHandler(async (req, _reply, admin) => {
     const b = body<{ slot: "wechatQr" | "feishuQr"; image: string }>(req);

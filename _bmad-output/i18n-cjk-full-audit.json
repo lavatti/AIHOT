@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-20T05:00:30.184Z",
-  "totalFilesScanned": 205,
-  "filesWithCjkCount": 100,
-  "totalCjkLines": 1519,
+  "generatedAt": "2026-12-26T09:46:41.965Z",
+  "totalFilesScanned": 212,
+  "filesWithCjkCount": 102,
+  "totalCjkLines": 1660,
   "byCategory": {
-    "t-call": 1418,
+    "t-call": 1569,
     "site-config": 2,
     "industry-pack": 0,
     "admin-hardcoded": 6,
-    "public-hardcoded": 75,
+    "public-hardcoded": 65,
     "contracts": 18
   },
   "findings": [
@@ -68,117 +68,135 @@
     },
     {
       "file": "apps/web/app/components/shell/LanguageSwitch.tsx",
-      "line": 77,
+      "line": 90,
+      "category": "public-hardcoded",
+      "snippet": "const shortLabel = (key: string) => (key === \"en\" ? \"EN\" : key === \"ru\" ? \"RU\" : zh(\"中文\"));"
+    },
+    {
+      "file": "apps/web/app/components/shell/LanguageSwitch.tsx",
+      "line": 94,
       "category": "t-call",
-      "snippet": "<div role=\"group\" aria-label={t(\"语言\", \"Language\")} className={`relative grid ${compact ? \"h-7\" : \"h-[34px]\"} grid-cols-3 rounded-full border"
+      "snippet": "aria-label={t(\"语言\", \"Language\")}"
+    },
+    {
+      "file": "apps/web/app/components/shell/LanguageSwitch.tsx",
+      "line": 129,
+      "category": "t-call",
+      "snippet": "<div role=\"group\" aria-label={t(\"语言\", \"Language\")} className={`relative grid ${compact ? \"h-7\" : \"h-[34px]\"} ${colsClass} rounded-full borde"
     },
     {
       "file": "apps/web/app/components/shell/MoreMenu.tsx",
-      "line": 87,
+      "line": 83,
       "category": "t-call",
       "snippet": "{t(\"更多\", \"More\")}"
     },
     {
       "file": "apps/web/app/components/shell/MoreMenu.tsx",
-      "line": 94,
+      "line": 90,
       "category": "t-call",
       "snippet": "aria-label={t(\"更多\", \"More\")}"
     },
     {
       "file": "apps/web/app/components/shell/MoreMenu.tsx",
-      "line": 111,
+      "line": 107,
       "category": "t-call",
       "snippet": "<Row label={t(\"外观\", \"Appearance\")}>"
     },
     {
       "file": "apps/web/app/components/shell/MoreMenu.tsx",
-      "line": 114,
+      "line": 110,
       "category": "t-call",
       "snippet": "<Row label={t(\"字体\", \"Font\")}>"
     },
     {
-      "file": "apps/web/app/components/shell/MoreMenu.tsx",
-      "line": 118,
-      "category": "t-call",
-      "snippet": "<Row label={t(\"语言\", \"Language\")}>"
-    },
-    {
-      "file": "apps/web/app/components/shell/MoreMenu.tsx",
-      "line": 123,
-      "category": "t-call",
-      "snippet": "<Row label={t(\"版本\", \"Edition\")}>"
-    },
-    {
       "file": "apps/web/app/components/shell/PhoneBar.tsx",
-      "line": 70,
+      "line": 73,
       "category": "t-call",
       "snippet": "setText(behind ? t(behind) : t(\"返回\", \"Back\"));"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 49,
+      "line": 48,
       "category": "t-call",
       "snippet": "{dot && item.changelog && <span className=\"ml-auto size-1.5 shrink-0 rounded-full bg-hot\" aria-label={t(\"有新的更新\", \"New updates\")} />}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 67,
+      "line": 66,
       "category": "t-call",
       "snippet": "<Link to=\"/\" className=\"mb-3 flex size-11 shrink-0 items-center justify-center text-accent short:mb-1\" aria-label={t(`${SITE.name} 首页`, `${S"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 70,
+      "line": 69,
       "category": "t-call",
       "snippet": "<nav className=\"flex w-full flex-col gap-1\" aria-label={t(\"主导航\", \"Main\")}>"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 87,
+      "line": 86,
       "category": "t-call",
       "snippet": "{dot && tab.changelog && <span className=\"absolute right-2 top-2 size-1.5 rounded-full bg-hot\" aria-label={t(\"有新的更新\", \"New updates\")} />}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 110,
+      "line": 109,
       "category": "t-call",
       "snippet": "{t(<>由 {SITE.poweredBy.name} 驱动</>, <>Powered by {SITE.poweredBy.name}</>)}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 123,
+      "line": 122,
       "category": "t-call",
       "snippet": "title={`${t(\"有新版本\", \"Update available\")}: ${update.sha}`}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 127,
+      "line": 126,
       "category": "t-call",
       "snippet": "{t(\"有新版本\", \"Update available\")}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 157,
+      "line": 155,
       "category": "t-call",
       "snippet": "<Link to=\"/\" className=\"mb-4 flex h-[50px] shrink-0 items-center px-1 text-ink\" aria-label={t(`${SITE.name} 首页`, `${SITE.name} home`)}>"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 160,
+      "line": 158,
       "category": "t-call",
       "snippet": "<nav ref={navRef} className={`scrollbar-thin -mx-1 flex-1 overflow-y-auto px-1 short:flex-none short:overflow-visible ${navOverscroll}`} ari"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 188,
+      "line": 186,
       "category": "t-call",
       "snippet": "aria-label={t(\"GitHub 开源\", \"Open source on GitHub\")}"
     },
     {
       "file": "apps/web/app/components/shell/Sidebar.tsx",
-      "line": 189,
+      "line": 187,
       "category": "t-call",
       "snippet": "title={t(\"GitHub 开源\", \"Open source on GitHub\")}"
+    },
+    {
+      "file": "apps/web/app/components/shell/Sidebar.tsx",
+      "line": 200,
+      "category": "t-call",
+      "snippet": "{t(\"更多\", \"More\")}"
+    },
+    {
+      "file": "apps/web/app/components/shell/Sidebar.tsx",
+      "line": 206,
+      "category": "t-call",
+      "snippet": "<Link viewTransition to=\"/terms\" className=\"whitespace-nowrap hover:text-ink-3\">{t(\"使用条款\", \"Terms\")}</Link>"
+    },
+    {
+      "file": "apps/web/app/components/shell/Sidebar.tsx",
+      "line": 207,
+      "category": "t-call",
+      "snippet": "<Link viewTransition to=\"/privacy\" className=\"whitespace-nowrap hover:text-ink-3\">{t(\"隐私说明\", \"Privacy\")}</Link>"
     },
     {
       "file": "apps/web/app/components/shell/TabBar.tsx",
@@ -188,7 +206,7 @@
     },
     {
       "file": "apps/web/app/components/shell/TabBar.tsx",
-      "line": 71,
+      "line": 72,
       "category": "t-call",
       "snippet": "{dot && tab.changelog && <span className=\"absolute left-[calc(50%+9px)] top-[7px] size-1.5 rounded-full bg-hot\" aria-label={t(\"有新的更新\", \"New "
     },
@@ -232,7 +250,7 @@
       "file": "apps/web/app/components/shell/nav.ts",
       "line": 34,
       "category": "t-call",
-      "snippet": "{ to: \"/all\", label: L(subjectAfter(\"全部\", \"动态\"), `All ${SITE.subject} News`), icon: IconList },"
+      "snippet": "{ to: \"/all\", label: L(subjectAfter(\"全部\", \"动态\"), \"All News\"), icon: IconList },"
     },
     {
       "file": "apps/web/app/components/shell/nav.ts",
@@ -244,7 +262,7 @@
       "file": "apps/web/app/components/shell/nav.ts",
       "line": 36,
       "category": "t-call",
-      "snippet": "{ to: \"/daily\", label: L(withSubject(\"日报\"), `${SITE.subject} Daily`), icon: IconDoc, covers: [\"/weekly\", \"/monthly\"] },"
+      "snippet": "{ to: \"/daily\", label: L(withSubject(\"日报\"), \"Daily\"), icon: IconDoc, covers: [\"/weekly\", \"/monthly\"] },"
     },
     {
       "file": "apps/web/app/components/shell/nav.ts",
@@ -818,49 +836,49 @@
     },
     {
       "file": "apps/web/app/features/admin/ui.tsx",
-      "line": 254,
+      "line": 255,
       "category": "t-call",
       "snippet": "{page > 1 && <ButtonLink to={to(page - 1)} size=\"sm\">{t(\"上一页\", \"Previous\")}</ButtonLink>}"
     },
     {
       "file": "apps/web/app/features/admin/ui.tsx",
-      "line": 255,
+      "line": 256,
       "category": "t-call",
       "snippet": "<span className=\"num px-2 text-ink-3\">{t(\"第 {page} 页\", \"Page {page}\", { page })}</span>"
     },
     {
       "file": "apps/web/app/features/admin/ui.tsx",
-      "line": 256,
+      "line": 257,
       "category": "t-call",
       "snippet": "{hasMore && <ButtonLink to={to(page + 1)} size=\"sm\">{t(\"下一页\", \"Next\")}</ButtonLink>}"
     },
     {
       "file": "apps/web/app/features/admin/ui.tsx",
-      "line": 266,
+      "line": 267,
       "category": "t-call",
       "snippet": "<summary className=\"cursor-pointer select-none px-3 py-1.5 text-ui-caption text-ink-3 hover:text-ink-2\">{label ?? t(\"原始数据\", \"Raw data\")}</su"
     },
     {
       "file": "apps/web/app/features/admin/ui.tsx",
-      "line": 335,
+      "line": 336,
       "category": "t-call",
       "snippet": "<Field label={t(\"原因（写进审计记录）\", \"Reason (logged to audit)\")}>"
     },
     {
       "file": "apps/web/app/features/admin/ui.tsx",
-      "line": 336,
+      "line": 337,
       "category": "t-call",
       "snippet": "<Textarea ref={ref} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t(\"为什么做这个改动\", \"Why are you making this change?\")"
     },
     {
       "file": "apps/web/app/features/admin/ui.tsx",
-      "line": 341,
+      "line": 342,
       "category": "t-call",
       "snippet": "<Button tone=\"ghost\" onClick={onClose}>{t(\"取消\", \"Cancel\")}</Button>"
     },
     {
       "file": "apps/web/app/features/admin/ui.tsx",
-      "line": 343,
+      "line": 344,
       "category": "t-call",
       "snippet": "{confirmLabel ?? t(\"确认\", \"Confirm\")}"
     },
@@ -1490,13 +1508,13 @@
     },
     {
       "file": "apps/web/app/features/feed/FeedItem.tsx",
-      "line": 96,
+      "line": 116,
       "category": "t-call",
       "snippet": "</p> : <IntentLink viewTransition to={`/items/${item.id}`} onClick={open} aria-label={t(`查看 ${item.x!.authorName} 的帖子`, `View ${item.x!.auth"
     },
     {
       "file": "apps/web/app/features/feed/FeedItem.tsx",
-      "line": 128,
+      "line": 156,
       "category": "t-call",
       "snippet": "{t(\"同一件事，精选收录的是\", \"Same story in Top Picks: \")}"
     },
@@ -1516,7 +1534,7 @@
       "file": "apps/web/app/features/feed/Filters.tsx",
       "line": 66,
       "category": "t-call",
-      "snippet": "<Link to=\"/\" aria-label={t(`${SITE.name} 首页`, `${SITE.name} home`)} className=\"flex h-11 items-center pl-2.5 pr-2 text-ink\">"
+      "snippet": "<Link to=\"/\" aria-label={t(`${SITE.name} 首页`, `${SITE.name} home`)} className=\"flex h-11 items-center pl-2.5 pr-2 text-ink max-[319px]:hidde"
     },
     {
       "file": "apps/web/app/features/feed/Filters.tsx",
@@ -1784,13 +1802,13 @@
     },
     {
       "file": "apps/web/app/features/feed/parts.tsx",
-      "line": 44,
+      "line": 52,
       "category": "t-call",
       "snippet": "<Wrapper key={`${m.url}#${i}`} {...(m.kind === \"image\" ? { type: \"button\" as const, \"aria-label\": t(`查看图片${m.alt ? `：${m.alt}` : \"\"}`, `View"
     },
     {
       "file": "apps/web/app/features/feed/parts.tsx",
-      "line": 81,
+      "line": 89,
       "category": "t-call",
       "snippet": "const label = on ? t(\"取消收藏\", \"Remove from Saved\") : t(\"收藏\", \"Save\");"
     },
@@ -1970,37 +1988,37 @@
     },
     {
       "file": "apps/web/app/features/item/PosterSheet.tsx",
-      "line": 48,
+      "line": 49,
       "category": "t-call",
       "snippet": "<Sheet open={open} onClose={onClose} title={t(\"分享海报\", \"Share as image\")} centered>"
     },
     {
       "file": "apps/web/app/features/item/PosterSheet.tsx",
-      "line": 53,
+      "line": 54,
       "category": "t-call",
       "snippet": "<p className=\"absolute inset-0 grid place-items-center px-6 text-center text-ui-label text-ink-3\">{t(\"海报生成失败，请稍后再试。\", \"Couldn't create the i"
     },
     {
       "file": "apps/web/app/features/item/PosterSheet.tsx",
-      "line": 57,
+      "line": 58,
       "category": "t-call",
       "snippet": "alt={t(`${title} · 分享海报`, `${title} · share image`)}"
     },
     {
       "file": "apps/web/app/features/item/PosterSheet.tsx",
-      "line": 65,
+      "line": 66,
       "category": "t-call",
       "snippet": "{wechat ? t(\"长按图片保存或分享\", \"Long-press the image to save or share it.\") : t(\"长按或右键图片可复制\", \"Long-press or right-click the image to copy it.\")}"
     },
     {
       "file": "apps/web/app/features/item/PosterSheet.tsx",
-      "line": 76,
+      "line": 77,
       "category": "t-call",
       "snippet": "<IconDownload size={15} />{t(\" 保存图片\", \" Save image\")}"
     },
     {
       "file": "apps/web/app/features/item/PosterSheet.tsx",
-      "line": 81,
+      "line": 82,
       "category": "t-call",
       "snippet": "<IconShare size={15} />{t(\" 分享\", \" Share\")}"
     },
@@ -2144,175 +2162,175 @@
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 67,
+      "line": 68,
       "category": "t-call",
       "snippet": "<span className={`text-ui-caption-sm ${t(\"tracking-[0.2em]\", \"uppercase tracking-[0.08em]\")} text-ink-4`}>{t(<>第 {report.issueNumber} 期</>, "
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 89,
+      "line": 90,
       "category": "t-call",
       "snippet": "<span className=\"ml-auto whitespace-nowrap text-ui-caption text-ink-4\">{t(<>约 {report.readingMinutes} 分钟读完</>, <>{report.readingMinutes} min"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 103,
+      "line": 104,
       "category": "t-call",
       "snippet": "{c.firstParty && <Badge tone=\"accent\">{t(\"一手\", \"Official\")}</Badge>}"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 115,
+      "line": 116,
       "category": "t-call",
       "snippet": "<a href={c.sourceUrl} target=\"_blank\" rel=\"noopener noreferrer\" aria-label={t(`阅读${c.sourceName}原文：${c.title}（新标签页）`, `Read the original fro"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 116,
+      "line": 117,
       "category": "t-call",
       "snippet": "{t(\"原文 \", \"Original \")}<IconArrowUpRight size={12} />"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 151,
+      "line": 152,
       "category": "t-call",
       "snippet": "const others = t(<>另外 {c.otherSources} 家也报道了</>, <>{`Also covered by ${c.otherSources} other ${c.otherSources === 1 ? \"source\" : \"sources\"}`"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 165,
+      "line": 166,
       "category": "t-call",
       "snippet": "return <Badge className={className} title={t(`${monthDay(day)}的日报报道过这件事，这里是新进展`, `The ${monthDay(day, undefined, \"en\")} issue covered this s"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 239,
+      "line": 240,
       "category": "t-call",
       "snippet": "const WITHDRAWN_NOTE = L(\"该内容已下架或调整展示方式。\", \"This item has been taken down or is now shown differently.\");"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 292,
+      "line": 293,
       "category": "t-call",
       "snippet": "{cover.caption && <figcaption className=\"mt-2.5 line-clamp-2 text-ui-caption-lg leading-[1.6] text-ink-4\">{t(<>图 · {cover.caption}</>, <>Ima"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 304,
+      "line": 305,
       "category": "t-call",
       "snippet": "<section aria-label={t(\"本期导读\", \"Overview\")} className=\"border-b border-line py-7 @[880px]:py-9\">"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 305,
+      "line": 306,
       "category": "t-call",
       "snippet": "<Kicker>{t(\"本期导读\", \"Overview\")}</Kicker>"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 327,
+      "line": 328,
       "category": "t-call",
       "snippet": "const period = daily ? t(\"今日\", \"Today's\") : report.kind === \"weekly\" ? t(\"本周\", \"This week's\") : t(\"本月\", \"This month's\");"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 328,
+      "line": 329,
       "category": "t-call",
       "snippet": "const index = [...pages.map((p) => ({ id: p.id, label: p.label, n: t(`${p.items.length} 件`, `${p.items.length}`) })), ...(report.flashes.len"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 331,
+      "line": 332,
       "category": "t-call",
       "snippet": "<section aria-label={t(\"头版\", \"Front page\")} className=\"grid @[880px]:grid-cols-[minmax(0,1fr)_300px] @[1040px]:grid-cols-[minmax(0,1fr)_340p"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 334,
+      "line": 335,
       "category": "t-call",
       "snippet": "<Kicker>{byEvent ? t(\"头条\", \"Lead story\") : t(\"本期导读\", \"Overview\")}</Kicker>"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 364,
+      "line": 365,
       "category": "t-call",
       "snippet": "<Kicker>{t(<>{period}看点</>, <>{period} highlights</>)}</Kicker>"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 396,
+      "line": 397,
       "category": "t-call",
       "snippet": "<nav aria-label={t(\"本期版面\", \"Sections\")} className={highlights.length > 0 ? \"mt-8\" : \"\"}>"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 397,
+      "line": 398,
       "category": "t-call",
       "snippet": "<Kicker>{t(\"本期版面\", \"Sections\")}</Kicker>"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 423,
+      "line": 424,
       "category": "t-call",
       "snippet": "<section aria-label={t(\"头版\", \"Front page\")} className=\"pt-10 @[880px]:pt-16\">"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 458,
+      "line": 459,
       "category": "t-call",
       "snippet": "<nav aria-label={report.kind === \"daily\" ? t(\"前后日报\", \"Previous and next issues\") : t(\"前后各期\", \"Previous and next issues\")} className=\"mt-16 g"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 492,
+      "line": 493,
       "category": "t-call",
       "snippet": "<Kicker>{t(<>{before(subjectAfter(\"往期\", label), label)}{label}</>, <>Past issues</>)}</Kicker>"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 513,
+      "line": 514,
       "category": "t-call",
       "snippet": "{ id: \"report-start\", text: t(\"头版\", \"Front page\"), level: 2, mark: \"\" },"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 514,
+      "line": 515,
       "category": "t-call",
       "snippet": "...pages.map((p, i) => ({ id: p.id, text: p.label, level: 2, mark: pad(i + 1), note: t(`${p.items.length} 件`, `${p.items.length}`) })),"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 515,
+      "line": 516,
       "category": "t-call",
       "snippet": "...(report.flashes.length > 0 ? [{ id: \"s-flash\", text: t(\"快讯\", \"Briefs\"), level: 2, mark: pad(pages.length + 1), note: t(`${report.flashes."
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 553,
+      "line": 554,
       "category": "t-call",
       "snippet": "<span className=\"mr-2 font-semibold text-accent\">{t(\"本版导读\", \"In this section\")}</span>"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 562,
+      "line": 563,
       "category": "t-call",
       "snippet": "<SectionPage id=\"s-flash\" no={pages.length + 1} label={t(\"快讯\", \"Briefs\")}>"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 592,
+      "line": 593,
       "category": "t-call",
       "snippet": "<div className={`text-ui-label font-semibold ${t(\"tracking-[0.6em]\", \"uppercase tracking-[0.08em]\")} text-ink-4`}>{t(\"（本期完）\", \"— End of issu"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 595,
+      "line": 596,
       "category": "public-hardcoded",
       "snippet": "<>{`${SITE.name} `}{REPORT_NAMES[report.kind]}根据公开报道自动{daily ? \"整理\" : \"汇总\"}，每条都附原文 ·{\" \"}</>,"
     },
     {
       "file": "apps/web/app/features/report/ReportPaper.tsx",
-      "line": 599,
+      "line": 600,
       "category": "t-call",
       "snippet": "{daily ? t(\"日报合订本\", \"Daily archive\") : t(`往期${REPORT_NAMES[report.kind]}`, \"Past issues\")}"
     },
@@ -2486,133 +2504,133 @@
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 135,
+      "line": 136,
       "category": "t-call",
       "snippet": "aria-label={t(\"搜索\", \"Search\")}"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 156,
+      "line": 157,
       "category": "t-call",
       "snippet": "<span className=\"sr-only\">{t(\"搜索标题和摘要\", \"Search titles and summaries\")}</span>"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 164,
+      "line": 165,
       "category": "t-call",
       "snippet": "placeholder={t(\"搜索标题、摘要…\", \"Search titles, summaries…\")}"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 173,
+      "line": 174,
       "category": "t-call",
       "snippet": "aria-label={t(\"清空\", \"Clear\")}"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 187,
+      "line": 188,
       "category": "t-call",
       "snippet": "{t(\"取消\", \"Cancel\")}"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 197,
+      "line": 198,
       "category": "t-call",
       "snippet": "<h2 className=\"text-ui-label font-semibold text-ink-3\">{t(\"最近搜索\", \"Recent searches\")}</h2>"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 199,
+      "line": 200,
       "category": "t-call",
       "snippet": "{t(\"清除\", \"Clear\")}"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 214,
+      "line": 215,
       "category": "t-call",
       "snippet": "<h2 className=\"text-ui-label font-semibold text-ink-3\">{t(\"按主题找\", \"Browse by topic\")}</h2>"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 223,
+      "line": 224,
       "category": "t-call",
       "snippet": "{t(`全部 ${more!.topics.length} 个主题`, `All ${more!.topics.length} topics`)}"
     },
     {
       "file": "apps/web/app/features/search/SearchOverlay.tsx",
-      "line": 232,
+      "line": 233,
       "category": "t-call",
       "snippet": "<h2 className=\"text-ui-label font-semibold text-ink-3\">{t(\"当前热点\", \"Trending now\")}</h2>"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 26,
+      "line": 27,
       "category": "t-call",
       "snippet": "{ hours: 24, label: L(\"24 小时\", \"24 hours\") },"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 27,
+      "line": 28,
       "category": "t-call",
       "snippet": "{ hours: 72, label: L(\"3 天\", \"3 days\") },"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 28,
+      "line": 29,
       "category": "t-call",
       "snippet": "{ hours: 168, label: L(\"7 天\", \"7 days\") },"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 134,
+      "line": 135,
       "category": "t-call",
       "snippet": "return <p className=\"rounded-tile bg-bg-sunk px-4 py-8 text-center text-ui-label text-ink-4\">{t(\"数据还在积累中，暂时画不出趋势。\", \"Not enough data yet to "
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 152,
+      "line": 153,
       "category": "t-call",
       "snippet": "<Stat label={t(\"当前热度\", \"Now\")}>"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 155,
+      "line": 156,
       "category": "t-call",
       "snippet": "<Stat label={t(\"最高热度\", \"Peak\")}>"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 159,
+      "line": 160,
       "category": "t-call",
       "snippet": "<Stat label={t(\"近 24 小时变化\", \"24-hour change\")}>"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 169,
+      "line": 170,
       "category": "t-call",
       "snippet": "label={t(\"时间范围\", \"Time range\")}"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 190,
+      "line": 191,
       "category": "t-call",
       "snippet": "aria-label={t(`热度走势：当前热度 ${Math.round(last.p!.heat)}，最高热度 ${Math.round(peak.p!.heat)}`, `Heat over time: now ${num(Math.round(last.p!.heat),"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 240,
+      "line": 241,
       "category": "t-call",
       "snippet": "{t(\"热度 \", \"Heat \")}<b className=\"num font-semibold text-ink\">{t(cur.p!.heat.toFixed(1), cur.p!.heat.toLocaleString(\"en-US\", { minimumFractio"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 242,
+      "line": 243,
       "category": "t-call",
       "snippet": "<span className=\"num\">{num(cur.p!.participants, locale)}</span>{t(\" 位参与者\", cur.p!.participants === 1 ? \" participant\" : \" participants\")}"
     },
     {
       "file": "apps/web/app/features/story/HeatChart.tsx",
-      "line": 264,
+      "line": 265,
       "category": "public-hardcoded",
       "snippet": "\"曲线仅统计同一批持续追踪的来源，数值可能与实时总热度不同。\","
     },
@@ -2624,25 +2642,25 @@
     },
     {
       "file": "apps/web/app/lib/format.ts",
-      "line": 56,
+      "line": 65,
       "category": "t-call",
       "snippet": "if (s < 60) return t(\"刚刚\", \"just now\");"
     },
     {
       "file": "apps/web/app/lib/format.ts",
-      "line": 58,
+      "line": 67,
       "category": "t-call",
       "snippet": "if (m < 60) return t(`${m} 分钟前`, `${m}m ago`);"
     },
     {
       "file": "apps/web/app/lib/format.ts",
-      "line": 60,
+      "line": 69,
       "category": "t-call",
       "snippet": "if (h < 24) return t(`${h} 小时前`, `${h}h ago`);"
     },
     {
       "file": "apps/web/app/lib/format.ts",
-      "line": 62,
+      "line": 71,
       "category": "t-call",
       "snippet": "return d < 30 ? t(`${d} 天前`, `${d}d ago`) : null;"
     },
@@ -2768,285 +2786,309 @@
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 76,
+      "line": 108,
       "category": "t-call",
-      "snippet": "<link rel=\"alternate\" type=\"application/rss+xml\" title={t(`${SITE.name} — 精选`, `${SITE.name} — Top Picks`)} href={feedPath(\"/feed.xml\", loca"
+      "snippet": "<link rel=\"alternate\" type=\"application/rss+xml\" title={SITE.locale === \"en\" ? `${SITE.name} — Top Picks` : t(`${SITE.name} — 精选`, `${SITE.n"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 93,
+      "line": 125,
       "category": "t-call",
       "snippet": "? t(\"页面已下架\", \"Page removed\")"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 95,
+      "line": 127,
       "category": "t-call",
       "snippet": "? t(\"页面不存在\", \"Page not found\")"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 96,
+      "line": 128,
       "category": "t-call",
       "snippet": ": t(\"暂时无法加载\", \"Can't load this page\");"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 115,
+      "line": 171,
+      "category": "t-call",
+      "snippet": "<span className=\"max-w-[120px] truncate\">{session.user.name || session.user.email || t(\"账号\", \"Account\")}</span>"
+    },
+    {
+      "file": "apps/web/app/root.tsx",
+      "line": 179,
+      "category": "t-call",
+      "snippet": "{t(\"登录\", \"Sign in\")}"
+    },
+    {
+      "file": "apps/web/app/root.tsx",
+      "line": 203,
       "category": "t-call",
       "snippet": "{t(\"跳到正文\", \"Skip to content\")}"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 181,
+      "line": 270,
       "category": "t-call",
       "snippet": "{gone ? t(\"这条内容已下架\", \"This page has been removed\") : missing ? t(\"找不到这个页面\", \"Page not found\") : t(\"暂时无法加载\", \"Can't load this page\")}"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 185,
+      "line": 274,
       "category": "t-call",
       "snippet": "? t(\"这条内容已经下架或撤回，可以去看看最新动态。\", \"This page has been removed or withdrawn. Browse the latest news instead.\")"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 187,
+      "line": 276,
       "category": "t-call",
       "snippet": "? t(\"链接可能有误，或者这条内容已经下架。\", \"The link may be wrong, or this page has been taken down.\")"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 188,
+      "line": 277,
       "category": "t-call",
       "snippet": ": t(\"页面暂时无法显示，请重新加载后再试。\", \"Something went wrong while loading this page. Reload and try again.\")}"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 192,
+      "line": 281,
       "category": "t-call",
       "snippet": "{t(\"重新加载\", \"Reload\")}"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 195,
+      "line": 284,
       "category": "t-call",
       "snippet": "{t(\"回到精选\", \"Back to Top Picks\")}"
     },
     {
       "file": "apps/web/app/root.tsx",
-      "line": 198,
+      "line": 287,
       "category": "t-call",
       "snippet": "{t(\"浏览全部动态\", \"Browse all news\")}"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 21,
+      "line": 22,
       "category": "t-call",
       "snippet": "export const handle: Screen = { tab: \"me\", name: L(\"关于\", \"About\") };"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 45,
+      "line": 46,
       "category": "t-call",
       "snippet": "breadcrumbLd([{ name: SITE.name, path: \"/\" }, { name: L(`关于 ${SITE.name}`, `About ${SITE.name}`), path: \"/about\" }], locale),"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 54,
+      "line": 55,
       "category": "t-call",
       "snippet": "const BACK = { to: \"/more\", label: L(\"我的\", \"Me\") };"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 59,
+      "line": 60,
       "category": "t-call",
       "snippet": "return n >= 10_000 ? t({ value: (n / 10_000).toFixed(1).replace(/\\.0$/, \"\"), unit: \"万\" }, { value: en, unit: \"\" }) : { value: n.toLocaleStri"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 79,
+      "line": 80,
       "category": "t-call",
       "snippet": "[\"web_list\", L(\"网页\", \"Web\")],"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 80,
+      "line": 81,
       "category": "t-call",
       "snippet": "[\"mp_account\", L(\"公众号\", \"WeChat\")],"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 81,
+      "line": 82,
       "category": "t-call",
       "snippet": "[\"json_list\", L(\"接口\", \"API\")],"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 112,
+      "line": 113,
       "category": "t-call",
       "snippet": "title: t(\"采集\", \"Collect\"),"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 113,
+      "line": 114,
       "category": "t-call",
       "snippet": "figure: stats && <Figure n={stats.sources} unit={t(\"个信源\", stats.sources === 1 ? \"source\" : \"sources\")} />,"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 119,
+      "line": 120,
       "category": "t-call",
       "snippet": "title: t(\"收录\", \"Store\"),"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 120,
+      "line": 121,
       "category": "t-call",
       "snippet": "figure: stats && <Figure n={stats.items} unit={t(\"条动态\", stats.items === 1 ? \"item\" : \"items\")} />,"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 122,
+      "line": 123,
       "category": "t-call",
       "snippet": "note: stats && t(<>过去 24 小时收进 {stats.day.collected.toLocaleString(\"en-US\")} 条</>, <>{stats.day.collected.toLocaleString(\"en-US\")} collected "
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 126,
+      "line": 127,
       "category": "t-call",
       "snippet": "title: t(\"精选\", \"Pick\"),"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 129,
+      "line": 130,
       "category": "t-call",
       "snippet": "note: stats && t(<>过去 24 小时 {stats.day.selected} 条进了精选</>, <>{stats.day.selected.toLocaleString(\"en-US\")} picked in the last 24 hours</>),"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 133,
+      "line": 134,
       "category": "t-call",
       "snippet": "title: t(\"成刊\", \"Publish\"),"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 136,
+      "line": 137,
       "category": "t-call",
       "snippet": "note: t(\"也可以用 RSS、API、MCP 订阅\", \"Also available via RSS, API and MCP\"),"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 146,
+      "line": 147,
       "category": "t-call",
       "snippet": "return <img src={src} alt={t(`${ABOUT.maker?.name ?? \"\"}的头像`, `${EN?.maker?.name ?? ABOUT.maker?.name ?? \"\"}'s photo`)} width={48} height={4"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 153,
+      "line": 154,
       "category": "t-call",
       "snippet": "<img src={src} alt={t(`${kind}二维码`, `${kind} QR code`)} width={112} height={112} loading=\"lazy\" className=\"size-[104px] shrink-0 rounded-til"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 177,
+      "line": 178,
       "category": "t-call",
       "snippet": "<Kicker>{t(\"做这个站的人\", \"Who's behind this\")}</Kicker>"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 181,
+      "line": 182,
       "category": "t-call",
       "snippet": "{t(<>嗨，我是 <span className=\"whitespace-nowrap text-accent\">{maker.name}</span></>, <>Hi, I'm <span className=\"whitespace-nowrap text-accent\">"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 191,
+      "line": 192,
       "category": "public-hardcoded",
       "snippet": "它一直在改，改了什么都写在"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 193,
+      "line": 194,
       "category": "public-hardcoded",
       "snippet": "更新日志"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 195,
+      "line": 196,
       "category": "public-hardcoded",
       "snippet": "里；有想法、遇到问题，去"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 197,
+      "line": 198,
       "category": "public-hardcoded",
       "snippet": "反馈页"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 199,
+      "line": 200,
       "category": "public-hardcoded",
       "snippet": "告诉我。"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 214,
+      "line": 215,
       "category": "t-call",
       "snippet": "<h3 className=\"text-ui-body font-semibold text-ink\">{t(\"如果觉得有点用，欢迎加入\", \"If you find it useful, come join us\")}</h3>"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 230,
+      "line": 231,
       "category": "t-call",
       "snippet": "<span className=\"text-ui-caption-sm font-semibold tracking-[0.2em] text-accent\">{t(\"最近精选\", \"Latest top pick\")}</span>"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 261,
+      "line": 262,
       "category": "t-call",
       "snippet": "<PhoneBar back={BACK} title={t(`关于 ${SITE.name}`, `About ${SITE.name}`)} />"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 284,
+      "line": 285,
       "category": "t-call",
       "snippet": "{t(<>看今天的精选 <IconArrowRight size={15} /></>, <>See today's top picks <IconArrowRight size={15} /></>)}"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 287,
+      "line": 288,
       "category": "t-call",
       "snippet": "{t(\"读最新日报\", `Read the latest ${SITE.subject} Daily`)}"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 294,
+      "line": 295,
       "category": "t-call",
       "snippet": "{t(`${SITE.name} 怎么工作`, `How ${SITE.name} works`)}"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 300,
+      "line": 301,
       "category": "public-hardcoded",
       "snippet": "`示意图：每条线是一个信源；线汇成一束束，代表同一件事的多篇报道；经过精选的闸门，只有少数几束通过，${subjectAfter(\"汇入每天的\", \"日报\")}。`,"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 334,
+      "line": 335,
       "category": "public-hardcoded",
       "snippet": "反馈页"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 345,
+      "line": 346,
       "category": "t-call",
       "snippet": "<nav className=\"flex gap-5\" aria-label={t(\"规则与隐私\", \"Terms and privacy\")}>"
     },
     {
       "file": "apps/web/app/routes/about.tsx",
-      "line": 362,
+      "line": 363,
       "category": "public-hardcoded",
       "snippet": "隐私说明"
+    },
+    {
+      "file": "apps/web/app/routes/about.tsx",
+      "line": 375,
+      "category": "t-call",
+      "snippet": "{t(\"文档中心\", \"Documentation\")}"
+    },
+    {
+      "file": "apps/web/app/routes/about.tsx",
+      "line": 383,
+      "category": "t-call",
+      "snippet": "{t(\"产品路线图\", \"Roadmap\")}"
     },
     {
       "file": "apps/web/app/routes/admin/approvals.tsx",
@@ -3296,81 +3338,273 @@
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 19,
+      "line": 63,
       "category": "t-call",
-      "snippet": "title={t(\"只读配置\", \"Read-Only Config\")}"
+      "snippet": "{ success: t(\"已创建配置草稿\", \"Config draft created\") },"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 20,
+      "line": 76,
       "category": "t-call",
-      "snippet": "subtitle={t(\"当前站点参数、分类、主题与精选阈值（Stage 2A 只读）。\", \"Active site parameters, categories, topics, and selection thresholds (Stage 2A read-only).\")"
+      "snippet": "{ success: t(\"已完成配置校验\", \"Config validation completed\") },"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 23,
+      "line": 105,
+      "category": "t-call",
+      "snippet": "{ success: mode === \"publish\" ? t(\"配置版本已发布\", \"Config version published\") : t(\"配置已回滚\", \"Config rolled back\") },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 118,
+      "category": "t-call",
+      "snippet": "title={t(\"配置与分类注册表\", \"Config & Taxonomy Registry\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 119,
+      "category": "t-call",
+      "snippet": "subtitle={t(\"管理站点参数、版本化行业分类、主题与精选阈值。\", \"Manage site parameters, versioned taxonomy, topics, and selection thresholds.\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 123,
+      "category": "t-call",
+      "snippet": "{reg?.source === \"db\" ? `DB v${reg.activeVersionNum}` : t(\"静态回退\", \"Static Fallback\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 126,
+      "category": "t-call",
+      "snippet": "{t(\"编辑 JSON 草稿\", \"Edit JSON Draft\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 129,
+      "category": "t-call",
+      "snippet": "{t(\"新建草稿\", \"New Draft\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 136,
+      "category": "t-call",
+      "snippet": "title={t(\"草稿 JSON 编辑器\", \"Draft JSON Editor\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 141,
+      "category": "t-call",
+      "snippet": "{t(\"导入 JSON\", \"Import JSON\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 145,
+      "category": "t-call",
+      "snippet": "{t(\"取消\", \"Cancel\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 148,
+      "category": "t-call",
+      "snippet": "{t(\"保存草稿\", \"Save Draft\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 153,
+      "category": "t-call",
+      "snippet": "<Field label={t(\"配置载荷 (categories, tags, selection, topics)\", \"Config Payload (categories, tags, selection, topics)\")}>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 167,
+      "category": "t-call",
+      "snippet": "? `${t(\"发布变更预览\", \"Publish Diff Preview\")} · v${diffPreview.versionNum}`"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 168,
+      "category": "t-call",
+      "snippet": ": `${t(\"回滚变更预览\", \"Rollback Diff Preview\")} · v${diffPreview.versionNum}`"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 174,
+      "category": "t-call",
+      "snippet": "{t(\"关闭\", \"Close\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 181,
+      "category": "t-call",
+      "snippet": "{diffPreview.mode === \"publish\" ? t(\"确认发布\", \"Confirm Publish\") : t(\"确认回滚\", \"Confirm Rollback\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 197,
+      "category": "t-call",
+      "snippet": "title={t(\"版本历史\", \"Version History\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 206,
+      "category": "t-call",
+      "snippet": "{t(\"导出当前 JSON\", \"Export Active JSON\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 213,
+      "category": "t-call",
+      "snippet": "{t(\"当前使用静态 industry/* 回退配置；点击“新建草稿”即可创建首个数据库版本。\", \"Currently using static industry/* fallback; click 'New Draft' to create the first DB vers"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 222,
+      "category": "t-call",
+      "snippet": "label: t(\"版本\", \"Version\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 226,
+      "category": "t-call",
+      "snippet": "{v.id === reg.activeVersionId ? <Badge tone=\"ok\">{t(\"生效中\", \"Active\")}</Badge> : null}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 232,
+      "category": "t-call",
+      "snippet": "label: t(\"状态\", \"Status\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 237,
+      "category": "t-call",
+      "snippet": "label: t(\"校验\", \"Validation\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 242,
+      "category": "t-call",
+      "snippet": "? <span className=\"text-ui-caption text-ok\">{t(\"通过\", \"Valid\")}</span>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 246,
+      "category": "t-call",
+      "snippet": "{ key: \"by\", label: t(\"创建者\", \"Created By\"), render: (v) => <span className=\"text-ui-caption\">{v.created_by}</span> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 247,
+      "category": "t-call",
+      "snippet": "{ key: \"at\", label: t(\"创建时间\", \"Created\"), render: (v) => <Time at={v.created_at} /> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 250,
+      "category": "t-call",
+      "snippet": "label: t(\"操作\", \"Actions\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 255,
+      "category": "t-call",
+      "snippet": "{t(\"校验\", \"Validate\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 260,
+      "category": "t-call",
+      "snippet": "{t(\"预览并发布\", \"Preview & Publish\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 265,
+      "category": "t-call",
+      "snippet": "{t(\"回滚\", \"Rollback\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 284,
       "category": "t-call",
       "snippet": "<Card title={t(\"站点参数\", \"Site Settings\")}>"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 26,
+      "line": 287,
       "category": "t-call",
       "snippet": "[t(\"站点名称\", \"Name\"), c.site.name],"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 27,
+      "line": 288,
       "category": "t-call",
       "snippet": "[t(\"主题\", \"Subject\"), c.site.subject],"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 28,
+      "line": 289,
       "category": "t-call",
       "snippet": "[t(\"时区\", \"Timezone\"), c.site.timezone],"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 29,
+      "line": 290,
       "category": "t-call",
       "snippet": "[t(\"接口版本\", \"Interface Version\"), c.site.interfaceVersion],"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 35,
+      "line": 296,
       "category": "t-call",
       "snippet": "<Card title={t(\"精选阈值\", \"Selection Thresholds\")}>"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 46,
+      "line": 307,
       "category": "t-call",
       "snippet": "<Card title={t(\"分类\", \"Categories\")} pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 52,
+      "line": 314,
       "category": "t-call",
       "snippet": "{ key: \"l\", label: t(\"名称\", \"Label\"), render: (r) => r.label },"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 56,
+      "line": 318,
       "category": "t-call",
       "snippet": "<Card title={t(\"主题\", \"Topics\")} pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 62,
+      "line": 325,
       "category": "t-call",
       "snippet": "{ key: \"n\", label: t(\"名称\", \"Name\"), render: (r) => r.name },"
     },
     {
       "file": "apps/web/app/routes/admin/config.tsx",
-      "line": 63,
+      "line": 326,
       "category": "t-call",
       "snippet": "{ key: \"g\", label: t(\"分组\", \"Group\"), render: (r) => r.group },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 334,
+      "category": "t-call",
+      "snippet": "title={confirmAction?.mode === \"publish\" ? `${t(\"确认发布配置\", \"Confirm Publish\")} v${confirmAction.versionNum}` : `${t(\"确认回滚到\", \"Confirm Rollbac"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 335,
+      "category": "t-call",
+      "snippet": "description={t(\"此操作将切换线上生效的分类与阈值配置并通知所有节点刷新缓存。\", \"This will switch the active taxonomy/selection config and notify all nodes to invalidate c"
+    },
+    {
+      "file": "apps/web/app/routes/admin/config.tsx",
+      "line": 336,
+      "category": "t-call",
+      "snippet": "confirmLabel={confirmAction?.mode === \"publish\" ? t(\"发布\", \"Publish\") : t(\"回滚\", \"Rollback\")}"
     },
     {
       "file": "apps/web/app/routes/admin/content-item.tsx",
@@ -4183,6 +4417,288 @@
       "snippet": "{!q && <Empty>{t(\"输入 ID、链接或标题开始查找。\", \"Enter an ID, URL, or title to search.\")}</Empty>}"
     },
     {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 42,
+      "category": "t-call",
+      "snippet": "{t(\"保存\", \"Save\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 46,
+      "category": "t-call",
+      "snippet": "title={`${t(\"修改套餐限额\", \"Update Plan Limits\")}: ${plan.slug}`}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 47,
+      "category": "t-call",
+      "snippet": "description={t(\"将更新该套餐的每分钟请求上限与月度配额。\", \"Updates the per-minute rate limit and monthly quota for this plan.\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 48,
+      "category": "t-call",
+      "snippet": "confirmLabel={t(\"确认保存\", \"Confirm Save\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 58,
+      "category": "t-call",
+      "snippet": "success: t(\"套餐限额已更新\", \"Plan limits updated\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 87,
+      "category": "t-call",
+      "snippet": "title={t(\"Data API 密钥与配额\", \"Data API Keys & Quotas\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 88,
+      "category": "t-call",
+      "snippet": "subtitle={t(\"管理 B2B Data API 消费者密钥、套餐 RPM 限流与月度配额。\", \"Manage B2B Data API consumer keys, per-minute rate limits, monthly quotas, and usage t"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 91,
+      "category": "t-call",
+      "snippet": "{t(\"新建 API 密钥\", \"Create API Key\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 97,
+      "category": "t-call",
+      "snippet": "title={t(\"一次性 API 密钥（请立即复制）\", \"One-Time API Key (Copy Now)\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 107,
+      "category": "t-call",
+      "snippet": "toast(t(\"已复制密钥\", \"API key copied\"));"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 109,
+      "category": "t-call",
+      "snippet": "toast(t(\"复制失败\", \"Copy failed\"), \"error\");"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 113,
+      "category": "t-call",
+      "snippet": "{t(\"复制\", \"Copy\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 116,
+      "category": "t-call",
+      "snippet": "{t(\"关闭\", \"Dismiss\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 122,
+      "category": "t-call",
+      "snippet": "{t(\"出于安全原因，明文密钥仅显示这一次。关闭后将无法再次查看。\", \"For security, the plaintext key is shown only once. It cannot be retrieved after dismissing.\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 129,
+      "category": "t-call",
+      "snippet": "<Card title={t(\"套餐限流与月度配额\", \"Plans & Rate Limits\")} className=\"xl:col-span-2\" pad={false}>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 135,
+      "category": "t-call",
+      "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"名称\", \"Name\")}</th>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 137,
+      "category": "t-call",
+      "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"月度配额\", \"Monthly Quota\")}</th>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 150,
+      "category": "t-call",
+      "snippet": "<Card title={t(\"本月端点用量 (UTC)\", \"Monthly Usage by Endpoint (UTC)\")} pad={false}>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 156,
+      "category": "t-call",
+      "snippet": "empty={t(\"本月暂无调用记录\", \"No Data API calls this month\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 158,
+      "category": "t-call",
+      "snippet": "{ key: \"e\", label: t(\"端点\", \"Endpoint\"), render: (u) => <span className=\"font-mono text-ui-caption\">{u.endpoint}</span> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 159,
+      "category": "t-call",
+      "snippet": "{ key: \"r\", label: t(\"请求\", \"Requests\"), align: \"right\", render: (u) => num(u.requests_month) },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 160,
+      "category": "t-call",
+      "snippet": "{ key: \"err\", label: t(\"错误\", \"Errors\"), align: \"right\", render: (u) => <span className={u.errors_month > 0 ? \"text-hot\" : \"\"}>{num(u.errors_"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 166,
+      "category": "t-call",
+      "snippet": "<Card title={t(\"已绑定 Data API 密钥\", \"Bound Data API Keys\")} pad={false}>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 168,
+      "category": "t-call",
+      "snippet": "<Empty>{t(\"暂无 Data API 密钥，点击右上角创建。\", \"No Data API keys yet. Click 'Create API Key' above.\")}</Empty>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 177,
+      "category": "t-call",
+      "snippet": "label: t(\"密钥标识\", \"Key Label\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 185,
+      "category": "t-call",
+      "snippet": "{ key: \"p\", label: t(\"套餐\", \"Plan\"), render: (k) => <Badge tone=\"accent\">{k.plan_slug}</Badge> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 188,
+      "category": "t-call",
+      "snippet": "label: t(\"状态\", \"Status\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 190,
+      "category": "t-call",
+      "snippet": "? <Badge tone=\"bad\">{t(\"已吊销\", \"Revoked\")}</Badge>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 192,
+      "category": "t-call",
+      "snippet": "? <Badge tone=\"ok\">{t(\"启用\", \"Active\")}</Badge>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 193,
+      "category": "t-call",
+      "snippet": ": <Badge tone=\"warn\">{t(\"已暂停\", \"Paused\")}</Badge>,"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 197,
+      "category": "t-call",
+      "snippet": "label: t(\"本月用量 / 配额\", \"Month Used / Quota\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 204,
+      "category": "t-call",
+      "snippet": "{ key: \"err\", label: t(\"错误\", \"Errors\"), align: \"right\", render: (k) => num(k.errors_month) },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 205,
+      "category": "t-call",
+      "snippet": "{ key: \"last\", label: t(\"最近使用\", \"Last Used\"), render: (k) => <Time at={k.last_used_at} /> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 208,
+      "category": "t-call",
+      "snippet": "label: t(\"操作\", \"Actions\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 216,
+      "category": "t-call",
+      "snippet": "{k.enabled ? t(\"暂停\", \"Pause\") : t(\"启用\", \"Enable\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 227,
+      "category": "t-call",
+      "snippet": "title={t(\"新建 Data API 密钥\", \"Create Data API Key\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 228,
+      "category": "t-call",
+      "snippet": "description={t(\"将签发一个仅具备 data:read 权限并绑定所选套餐的服务令牌。\", \"Issues a service token scoped strictly to data:read and bound to the selected Data API"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 229,
+      "category": "t-call",
+      "snippet": "confirmLabel={t(\"创建密钥\", \"Create Key\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 241,
+      "category": "t-call",
+      "snippet": "success: t(\"Data API 密钥已创建\", \"Data API key created\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 254,
+      "category": "t-call",
+      "snippet": "<Field label={t(\"密钥标识 (字母/数字/连字符)\", \"Key Label (alphanumeric/dash)\")}>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 257,
+      "category": "t-call",
+      "snippet": "<Field label={t(\"组织名称（可选）\", \"Organization Name (optional)\")}>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 261,
+      "category": "t-call",
+      "snippet": "<Field label={t(\"套餐\", \"Plan\")}>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 266,
+      "category": "t-call",
+      "snippet": "<Field label={t(\"有效期 (天)\", \"TTL (days)\")}>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 275,
+      "category": "t-call",
+      "snippet": "title={toggleTarget?.nextEnabled ? `${t(\"启用密钥\", \"Enable Key\")}: ${toggleTarget.label}` : `${t(\"暂停密钥\", \"Pause Key\")}: ${toggleTarget?.label ?"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 276,
+      "category": "t-call",
+      "snippet": "description={t(\"将立即生效并记录到审计日志。\", \"Takes effect immediately and is recorded in the audit log.\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 277,
+      "category": "t-call",
+      "snippet": "confirmLabel={t(\"确认\", \"Confirm\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/data-api.tsx",
+      "line": 287,
+      "category": "t-call",
+      "snippet": "success: t(\"密钥状态已更新\", \"Data API key status updated\"),"
+    },
+    {
       "file": "apps/web/app/routes/admin/feedback.tsx",
       "line": 41,
       "category": "t-call",
@@ -4484,205 +5000,211 @@
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 38,
+      "line": 39,
+      "category": "t-call",
+      "snippet": "{t(\"运维文档\", \"Operator Docs\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/index.tsx",
+      "line": 46,
       "category": "t-call",
       "snippet": "label={t(\"数据库与 MCP\", \"DB & Admin MCP\")}"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 46,
+      "line": 54,
       "category": "t-call",
       "snippet": "<span>· {t(\"上游内核\", \"Upstream\")}: {t(\"最新\", \"latest\")} ({d.upstreamUpdate.sha})</span>"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 49,
+      "line": 57,
       "category": "t-call",
       "snippet": "· {t(\"上游有更新\", \"Upstream update\")} ({d.upstreamUpdate.sha})"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 57,
+      "line": 65,
       "category": "t-call",
       "snippet": "label={t(\"信源状态\", \"Sources\")}"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 60,
+      "line": 68,
       "category": "t-call",
       "snippet": "hint={`${d.sources.failing} ${t(\"失败\", \"failing\")} · ${d.sources.degraded} ${t(\"异常\", \"degraded\")}`}"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 63,
+      "line": 71,
       "category": "t-call",
       "snippet": "label={t(\"待处理运行\", \"Runs & Recovery\")}"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 66,
+      "line": 74,
       "category": "t-call",
       "snippet": "hint={`${d.runs.stuckReceipts} ${t(\"凭据\", \"receipts\")} · ${d.runs.unknownDeliveries} ${t(\"投递\", \"deliveries\")}`}"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 69,
+      "line": 77,
       "category": "t-call",
       "snippet": "label={t(\"审批与令牌\", \"Approvals & Tokens\")}"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 72,
+      "line": 80,
       "category": "t-call",
       "snippet": "hint={t(\"待审批 L2 / 活跃令牌\", \"Pending L2 / Active tokens\")}"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 76,
+      "line": 84,
       "category": "t-call",
       "snippet": "<Card title={t(\"近期审计记录\", \"Recent Audit Log\")} right={<ButtonLink to=\"/admin/audit\" size=\"sm\">{t(\"查看全部\", \"View all\")}</ButtonLink>} pad={fals"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 80,
+      "line": 88,
       "category": "t-call",
       "snippet": "empty={t(\"暂无审计记录\", \"No audit records yet\")}"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 82,
+      "line": 90,
       "category": "t-call",
       "snippet": "{ key: \"t\", label: t(\"时间\", \"Time\"), render: (r) => <span className=\"num whitespace-nowrap\">{bj(r.created_at, true)}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 83,
+      "line": 91,
       "category": "t-call",
       "snippet": "{ key: \"who\", label: t(\"操作人\", \"Actor\"), render: (r) => <span className=\"font-mono text-ui-caption\">{r.actor}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 84,
+      "line": 92,
       "category": "t-call",
       "snippet": "{ key: \"type\", label: t(\"主体\", \"Type\"), render: (r) => <Badge tone={r.actor_type === \"agent\" ? \"accent\" : \"muted\"}>{r.actor_type ?? \"human\"}<"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 85,
+      "line": 93,
       "category": "t-call",
       "snippet": "{ key: \"a\", label: t(\"操作\", \"Action\"), render: (r) => <span className=\"font-mono text-ui-caption-lg text-ink\">{r.action}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/index.tsx",
-      "line": 86,
+      "line": 94,
       "category": "t-call",
       "snippet": "{ key: \"res\", label: t(\"结果\", \"Result\"), render: (r) => <Badge tone={r.result === \"rejected\" || r.result === \"failed\" ? \"bad\" : \"ok\"}>{r.resu"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 44,
+      "line": 45,
       "category": "t-call",
       "snippet": "group: t(\"内容\", \"Content\"),"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 46,
+      "line": 47,
       "category": "t-call",
       "snippet": "{ to: \"/admin\", label: t(\"系统概览\", \"Overview\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 47,
+      "line": 48,
       "category": "t-call",
       "snippet": "{ to: \"/admin/content\", label: t(\"内容诊断\", \"Content Diagnostics\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 48,
+      "line": 49,
       "category": "t-call",
       "snippet": "{ to: \"/admin/sources\", label: t(\"信源\", \"Sources\"), count: \"sources\", tone: \"bad\" },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 49,
+      "line": 50,
       "category": "t-call",
       "snippet": "{ to: \"/admin/feedback\", label: t(\"反馈\", \"Feedback\"), count: \"feedback\", tone: \"accent\" },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 53,
+      "line": 54,
       "category": "t-call",
       "snippet": "group: t(\"系统\", \"System\"),"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 55,
+      "line": 56,
       "category": "t-call",
       "snippet": "{ to: \"/admin/approvals\", label: t(\"审批队列\", \"Approvals Queue\"), count: \"approvals\", tone: \"accent\" },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 56,
+      "line": 57,
       "category": "t-call",
       "snippet": "{ to: \"/admin/iam/tokens\", label: t(\"服务令牌\", \"Service Tokens\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 57,
+      "line": 60,
       "category": "t-call",
       "snippet": "{ to: \"/admin/runs\", label: t(\"运行\", \"Runs\"), count: \"runs\", tone: \"bad\" },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 58,
+      "line": 61,
       "category": "t-call",
       "snippet": "{ to: \"/admin/models\", label: t(\"模型与评测\", \"Models & Eval\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 60,
+      "line": 63,
       "category": "t-call",
       "snippet": "{ to: \"/admin/settings\", label: t(\"设置\", \"Settings\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 61,
+      "line": 64,
       "category": "t-call",
       "snippet": "{ to: \"/admin/config\", label: t(\"只读配置\", \"Read-Only Config\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 62,
+      "line": 65,
       "category": "t-call",
       "snippet": "{ to: \"/admin/audit\", label: t(\"审计记录\", \"Audit Log\") },"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 115,
+      "line": 118,
       "category": "t-call",
       "snippet": "<span className=\"text-ui-body font-semibold tracking-tight text-ink\">{`${SITE.name} ${t(\"后台\", \"Admin\")}`}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 133,
+      "line": 136,
       "category": "t-call",
       "snippet": "{me.dev && <span className=\"rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber\">{t(\"开发\", \"Dev\")}</span>}"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 136,
+      "line": 139,
       "category": "t-call",
       "snippet": "<Button type=\"submit\" tone=\"ghost\" size=\"sm\">{t(\"退出登录\", \"Sign out\")}</Button>"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 147,
+      "line": 150,
       "category": "t-call",
       "snippet": "<span className=\"text-ui-body-sm font-semibold text-ink\">{`${SITE.name} ${t(\"后台\", \"Admin\")}`}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/layout.tsx",
-      "line": 148,
+      "line": 151,
       "category": "t-call",
       "snippet": "{me.dev && <span className=\"rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber\">{t(\"开发\", \"Dev\")}</span>}"
     },
@@ -4838,109 +5360,109 @@
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 136,
+      "line": 137,
       "category": "t-call",
       "snippet": "{ key: \"at\", label: t(\"时间\", \"Time\"), render: (h) => <span className=\"num whitespace-nowrap\">{bj(h.at)}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 137,
+      "line": 138,
       "category": "t-call",
       "snippet": "{ key: \"c\", label: t(\"能力\", \"Capability\"), render: (h) => labelOf(h.subject) },"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 138,
+      "line": 139,
       "category": "t-call",
       "snippet": "{ key: \"m\", label: t(\"变化\", \"Change\"), render: (h) => <span className=\"font-mono text-ui-caption\">{h.before?.model ?? \"—\"} → {h.after?.model "
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 139,
+      "line": 140,
       "category": "t-call",
       "snippet": "{ key: \"r\", label: t(\"原因\", \"Reason\"), render: (h) => <span className=\"text-ink-3\">{h.reason}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 140,
+      "line": 141,
       "category": "t-call",
       "snippet": "{ key: \"a\", label: t(\"操作人\", \"Actor\"), render: (h) => h.actor },"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 144,
+      "line": 145,
       "category": "t-call",
       "snippet": "<Empty>{t(\"还没有在后台切换过模型\", \"No model switches yet\")}</Empty>"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 147,
+      "line": 148,
       "category": "t-call",
       "snippet": "<Card title={t(\"同批样本对比（SelectBench）\", \"SelectBench comparison\")} right={<Link to=\"/admin/selectbench\" className=\"text-accent\">{t(\"全部运行\", \"Al"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 154,
+      "line": 156,
       "category": "t-call",
       "snippet": "{ key: \"l\", label: t(\"运行\", \"Run\"), render: (b) => <Link to={`/admin/selectbench/${b.id}`} className=\"text-ink hover:text-accent\">{b.label}</"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 155,
+      "line": 157,
       "category": "t-call",
       "snippet": "{ key: \"m\", label: t(\"模型\", \"Model\"), render: (b) => <span className=\"font-mono text-ui-caption-md text-ink-3\">{b.models.join(\", \")}</span> }"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 156,
+      "line": 158,
       "category": "t-call",
       "snippet": "{ key: \"n\", label: t(\"样本\", \"Sample\"), align: \"right\", render: (b) => num(b.sample_size) },"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 157,
+      "line": 159,
       "category": "t-call",
       "snippet": "{ key: \"at\", label: t(\"时间\", \"Time\"), render: (b) => <span className=\"num whitespace-nowrap\">{bj(b.created_at)}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 161,
+      "line": 163,
       "category": "t-call",
       "snippet": "<Empty>{t(\"还没有导入对比运行\", \"No benchmark runs imported yet\")}</Empty>"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 168,
+      "line": 170,
       "category": "t-call",
       "snippet": "title={t(\"切换模型：{label}\", \"Switch model: {label}\", { label: target ? labelOf(target.key) : \"\" })}"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 169,
+      "line": 171,
       "category": "t-call",
       "snippet": "description={t(\"只影响之后的新任务。选“恢复默认”会回到环境变量或代码默认。\", \"Affects only new jobs. \\\"Restore default\\\" reverts to the env var or code default.\")}"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 170,
+      "line": 172,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"切换\", \"Switch\")}"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 174,
+      "line": 176,
       "category": "t-call",
       "snippet": "(await run(\"POST\", `/api/admin/models/${target!.key}`, { model: choice === \"__default\" ? null : choice, reason }, { label: \"switch\", success"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 177,
+      "line": 179,
       "category": "t-call",
       "snippet": "<Field label={t(\"模型\", \"Model\")}>"
     },
     {
       "file": "apps/web/app/routes/admin/models.tsx",
-      "line": 186,
+      "line": 188,
       "category": "t-call",
       "snippet": "<option value=\"__default\">{t(\"恢复默认（{env} 或 {def}）\", \"Restore default ({env} or {def})\", { env: target?.env ?? \"—\", def: target?.defaultModel"
     },
@@ -4949,6 +5471,108 @@
       "line": 39,
       "category": "t-call",
       "snippet": "const back = t(`回到 ${SITE.name}`, `Back to ${SITE.name}`);"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 35,
+      "category": "t-call",
+      "snippet": "{t(\"发布\", \"Publish\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 40,
+      "category": "t-call",
+      "snippet": "{t(\"归档\", \"Archive\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 45,
+      "category": "t-call",
+      "snippet": "title={confirmKind === \"publish\" ? t(\"发布研报\", \"Publish research report\") : t(\"归档研报\", \"Archive research report\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 46,
+      "category": "t-call",
+      "snippet": "confirmLabel={confirmKind === \"publish\" ? t(\"发布\", \"Publish\") : t(\"归档\", \"Archive\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 58,
+      "category": "t-call",
+      "snippet": "success: action === \"publish\" ? t(\"研报已发布\", \"Research report published\") : t(\"研报已归档\", \"Research report archived\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 81,
+      "category": "t-call",
+      "snippet": "success: t(\"研报草稿已生成\", \"Research report draft generated\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 89,
+      "category": "t-call",
+      "snippet": "title={t(\"深度研报\", \"Research Reports\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 90,
+      "category": "t-call",
+      "snippet": "subtitle={t(\"生成基于核验引文的周度研报草稿，审核后公开发布\", \"Generate evidence-backed research report drafts and publish after review\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 93,
+      "category": "t-call",
+      "snippet": "{t(\"生成本周研报草稿\", \"Generate Weekly Draft\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 98,
+      "category": "t-call",
+      "snippet": "title={t(\"研报列表\", \"Reports\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 102,
+      "category": "t-call",
+      "snippet": "<Empty>{t(\"暂无研报\", \"No research reports yet\")}</Empty>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 111,
+      "category": "t-call",
+      "snippet": "label: t(\"标题与周期\", \"Title & Period\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 123,
+      "category": "t-call",
+      "snippet": "label: t(\"状态\", \"Status\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 128,
+      "category": "t-call",
+      "snippet": "label: t(\"引文 / 模式\", \"Citations / Mode\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 137,
+      "category": "t-call",
+      "snippet": "label: t(\"更新时间\", \"Updated\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 146,
+      "category": "t-call",
+      "snippet": "label: t(\"操作\", \"Actions\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/research-reports.tsx",
+      "line": 152,
+      "category": "t-call",
+      "snippet": "{t(\"查看\", \"View\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
@@ -5050,485 +5674,485 @@
       "file": "apps/web/app/routes/admin/runs.tsx",
       "line": 81,
       "category": "t-call",
-      "snippet": "<Card title={t(\"队列\", \"Queues\")} pad={false} scrollable>"
+      "snippet": "<Card title={t(\"队列\", \"Queues\")} pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 86,
+      "line": 87,
       "category": "t-call",
       "snippet": "empty={t(\"队列是空的\", \"Queue is empty\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 88,
+      "line": 89,
       "category": "t-call",
       "snippet": "{ key: \"n\", label: t(\"队列\", \"Queue\"), render: ([name]) => <span className=\"font-mono text-ui-caption-lg\">{name}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 93,
+      "line": 94,
       "category": "t-call",
       "snippet": "render: ([, v]: [string, Record<string, { n: number; oldest: string }>]) => (v[st] ? <span title={t(\"最早 {time}\", \"Oldest {time}\", { time: bj"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 95,
+      "line": 96,
       "category": "t-call",
       "snippet": "{ key: \"old\", label: t(\"最早排队\", \"Oldest queued\"), render: ([, v]) => <Time at={v.created?.oldest ?? v.retry?.oldest ?? null} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 99,
+      "line": 100,
       "category": "t-call",
       "snippet": "<Card title={t(\"定时任务\", \"Scheduled jobs\")} pad={false} scrollable>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 105,
+      "line": 107,
       "category": "t-call",
       "snippet": "{ key: \"j\", label: t(\"任务\", \"Job\"), render: (j) => <span className=\"font-mono text-ui-caption-lg\">{j.job}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 106,
+      "line": 108,
       "category": "t-call",
       "snippet": "{ key: \"s\", label: t(\"上次\", \"Last\"), render: (j) => <Badge tone={j.status === \"ok\" ? \"ok\" : j.status === \"failed\" ? \"bad\" : \"muted\"} title={j"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 107,
+      "line": 109,
       "category": "t-call",
       "snippet": "{ key: \"at\", label: t(\"时间\", \"Time\"), render: (j) => <Time at={j.started_at} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 108,
+      "line": 110,
       "category": "t-call",
       "snippet": "{ key: \"d\", label: t(\"耗时\", \"Duration\"), align: \"right\", render: (j) => duration(j.started_at, j.finished_at) },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 109,
+      "line": 111,
       "category": "t-call",
       "snippet": "{ key: \"f\", label: t(\"24h 失败\", \"24h Failed\"), align: \"right\", render: (j) => (j.failed_24h ? <span className=\"text-hot\">{j.failed_24h}/{j.ru"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 116,
+      "line": 118,
       "category": "t-call",
-      "snippet": "<Card className=\"mt-5\" title={t(\"24 小时内失败的队列任务\", \"Failed queue jobs (24h)\")} pad={false} scrollable>"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 122,
-      "category": "t-call",
-      "snippet": "{ key: \"n\", label: t(\"队列\", \"Queue\"), render: (j) => <span className=\"font-mono text-ui-caption-lg\">{j.name}</span> },"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 123,
-      "category": "t-call",
-      "snippet": "{ key: \"c\", label: t(\"失败\", \"Failed\"), align: \"right\", render: (j) => num(j.failed) },"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 124,
-      "category": "t-call",
-      "snippet": "{ key: \"l\", label: t(\"最近\", \"Latest\"), render: (j) => <Time at={j.last} /> },"
+      "snippet": "<Card className=\"mt-5\" title={t(\"24 小时内失败的队列任务\", \"Failed queue jobs (24h)\")} pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
       "line": 125,
       "category": "t-call",
+      "snippet": "{ key: \"n\", label: t(\"队列\", \"Queue\"), render: (j) => <span className=\"font-mono text-ui-caption-lg\">{j.name}</span> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 126,
+      "category": "t-call",
+      "snippet": "{ key: \"c\", label: t(\"失败\", \"Failed\"), align: \"right\", render: (j) => num(j.failed) },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 127,
+      "category": "t-call",
+      "snippet": "{ key: \"l\", label: t(\"最近\", \"Latest\"), render: (j) => <Time at={j.last} /> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 128,
+      "category": "t-call",
       "snippet": "{ key: \"o\", label: t(\"最近错误\", \"Last error\"), render: (j) => <span className=\"line-clamp-2 font-mono text-ui-caption-md text-ink-3\">{j.last_ou"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 132,
+      "line": 135,
       "category": "t-call",
       "snippet": "<Card title={t(\"需要核对的付费回执\", \"Paid receipts needing review\")} right={<span>{Object.entries(r.receipts.counts).map(([k, v]) => `${k} ${v}`).jo"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 137,
+      "line": 141,
       "category": "t-call",
       "snippet": "empty={t(\"没有待处理的回执\", \"No pending receipts\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 139,
+      "line": 143,
       "category": "t-call",
       "snippet": "{ key: \"id\", label: t(\"回执\", \"Receipt\"), render: (x) => <span className=\"num\">#{x.id}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 140,
+      "line": 144,
       "category": "t-call",
       "snippet": "{ key: \"s\", label: t(\"状态\", \"Status\"), render: (x) => <Badge tone={x.status === \"unknown\" ? \"bad\" : \"warn\"}>{x.status}</Badge> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 141,
+      "line": 145,
       "category": "t-call",
-      "snippet": "{ key: \"w\", label: t(\"服务\", \"Service\"), render: (x) => <span className=\"whitespace-nowrap\">{x.service}{x.model ? ` · ${x.model}` : \"\"}</span>"
+      "snippet": "{ key: \"w\", label: t(\"服务\", \"Service\"), render: (x) => <span className=\"break-words\">{x.service}{x.model ? ` · ${x.model}` : \"\"}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 144,
+      "line": 148,
       "category": "t-call",
       "snippet": "label: t(\"用途\", \"Purpose\"),"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 150,
+      "line": 154,
       "category": "t-call",
-      "snippet": "{ key: \"e\", label: t(\"错误\", \"Error\"), render: (x) => <span className=\"line-clamp-2 text-ui-caption text-ink-3\" title={x.error ?? \"\"}>{x.error"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 151,
-      "category": "t-call",
-      "snippet": "{ key: \"a\", label: \"\", render: (x) => (x.status === \"unknown\" ? <Button size=\"sm\" onClick={() => setReceipt(x)}>{t(\"核对\", \"Review\")}</Button>"
+      "snippet": "{ key: \"e\", label: t(\"错误\", \"Error\"), render: (x) => <span className=\"line-clamp-2 break-words text-ui-caption text-ink-3\" title={x.error ?? "
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
       "line": 155,
       "category": "t-call",
-      "snippet": "<Card title={t(\"需要核实的投递\", \"Deliveries needing review\")} pad={false} scrollable>"
+      "snippet": "{ key: \"a\", label: \"\", render: (x) => (x.status === \"unknown\" ? <Button size=\"sm\" onClick={() => setReceipt(x)}>{t(\"核对\", \"Review\")}</Button>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 160,
+      "line": 159,
       "category": "t-call",
-      "snippet": "empty={t(\"没有待核实的投递\", \"No pending deliveries\")}"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 162,
-      "category": "t-call",
-      "snippet": "{ key: \"t\", label: t(\"目标\", \"Target\"), render: (d) => <Link className=\"text-accent hover:underline\" to=\"/admin/settings\">{d.target_key}</Link"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 163,
-      "category": "t-call",
-      "snippet": "{ key: \"s\", label: t(\"状态\", \"Status\"), render: (d) => <Badge tone={d.status === \"unknown\" ? \"bad\" : \"warn\"}>{d.status}</Badge> },"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 164,
-      "category": "t-call",
-      "snippet": "{ key: \"sub\", label: t(\"内容\", \"Subject\"), render: (d) => (d.subject_kind === \"selected\" ? <Link className=\"text-accent\" to={`/admin/content/$"
+      "snippet": "<Card title={t(\"需要核实的投递\", \"Deliveries needing review\")} pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
       "line": 165,
       "category": "t-call",
+      "snippet": "empty={t(\"没有待核实的投递\", \"No pending deliveries\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 167,
+      "category": "t-call",
+      "snippet": "{ key: \"t\", label: t(\"目标\", \"Target\"), render: (d) => <Link className=\"text-accent hover:underline\" to=\"/admin/settings\">{d.target_key}</Link"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 168,
+      "category": "t-call",
+      "snippet": "{ key: \"s\", label: t(\"状态\", \"Status\"), render: (d) => <Badge tone={d.status === \"unknown\" ? \"bad\" : \"warn\"}>{d.status}</Badge> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 169,
+      "category": "t-call",
+      "snippet": "{ key: \"sub\", label: t(\"内容\", \"Subject\"), render: (d) => (d.subject_kind === \"selected\" ? <Link className=\"text-accent\" to={`/admin/content/$"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 170,
+      "category": "t-call",
       "snippet": "{ key: \"at\", label: t(\"时间\", \"Time\"), render: (d) => <Time at={d.updated_at} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 166,
+      "line": 171,
       "category": "t-call",
       "snippet": "{ key: \"a\", label: \"\", render: (d) => <Button size=\"sm\" onClick={() => setDelivery(d)}>{t(\"处理\", \"Resolve\")}</Button> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 173,
+      "line": 178,
       "category": "t-call",
       "snippet": "<Card title={t(\"延迟或失败的信源\", \"Lagging or failing sources\")} right={<Link className=\"text-accent\" to=\"/admin/sources?health=failing\">{t(\"全部失败信源"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 178,
+      "line": 184,
       "category": "t-call",
       "snippet": "empty={t(\"信源都按时采集\", \"All sources on schedule\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 180,
+      "line": 186,
       "category": "t-call",
       "snippet": "{ key: \"n\", label: t(\"信源\", \"Source\"), render: (s) => <Link className=\"text-ink hover:text-accent\" to={`/admin/sources/${encodeURIComponent(s"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 181,
+      "line": 187,
       "category": "t-call",
       "snippet": "{ key: \"h\", label: t(\"健康\", \"Health\"), render: (s) => <Badge tone={s.health === \"failing\" ? \"bad\" : s.health === \"degraded\" ? \"warn\" : \"muted"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 182,
+      "line": 188,
       "category": "t-call",
       "snippet": "{ key: \"ok\", label: t(\"上次成功\", \"Last OK\"), render: (s) => <Time at={s.last_ok_at} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 183,
+      "line": 189,
       "category": "t-call",
       "snippet": "{ key: \"nx\", label: t(\"应抓\", \"Next due\"), render: (s) => <Time at={s.next_fetch_at} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 184,
+      "line": 190,
       "category": "t-call",
-      "snippet": "{ key: \"e\", label: t(\"错误\", \"Error\"), render: (s) => <span className=\"line-clamp-1 text-ui-caption text-ink-3\" title={s.last_error ?? \"\"}>{s."
+      "snippet": "{ key: \"e\", label: t(\"错误\", \"Error\"), render: (s) => <span className=\"line-clamp-1 break-words text-ui-caption text-ink-3\" title={s.last_erro"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 189,
+      "line": 195,
       "category": "t-call",
       "snippet": "title={t(\"处理失败（30 天，按错误归类）\", \"Processing failures (30d, by error)\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 192,
+      "line": 198,
       "category": "t-call",
       "snippet": "{r.retrying.count > 0 && <span>{t(\"等待重试 {n} 条\", \"Retrying {n}\", { n: num(r.retrying.count) })} · {t(\"下一次\", \"Next\")} <Time at={r.retrying.nex"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 193,
+      "line": 199,
       "category": "t-call",
       "snippet": "{r.errors.length > 0 && <Button size=\"sm\" onClick={() => setRequeue(\"\")}>{t(\"全部重新处理\", \"Requeue all\")}</Button>}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 202,
+      "line": 209,
       "category": "t-call",
       "snippet": "empty={t(\"没有处理失败\", \"No processing failures\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 204,
+      "line": 211,
       "category": "t-call",
-      "snippet": "{ key: \"e\", label: t(\"错误\", \"Error\"), render: (e) => <span className=\"font-mono text-ui-caption-md text-ink-2\">{e.error}</span> },"
+      "snippet": "{ key: \"e\", label: t(\"错误\", \"Error\"), render: (e) => <span className=\"break-words font-mono text-ui-caption-md text-ink-2\">{e.error}</span> }"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 205,
+      "line": 212,
       "category": "t-call",
       "snippet": "{ key: \"n\", label: t(\"条数\", \"Count\"), align: \"right\", render: (e) => num(e.n) },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 206,
+      "line": 213,
       "category": "t-call",
       "snippet": "{ key: \"x\", label: t(\"示例\", \"Example\"), render: (e) => <Link className=\"text-accent\" to={`/admin/content/${e.example}`}>{t(\"查看\", \"View\")}</Li"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 207,
+      "line": 214,
       "category": "t-call",
       "snippet": "{ key: \"l\", label: t(\"最近\", \"Latest\"), render: (e) => <Time at={e.last} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 208,
+      "line": 215,
       "category": "t-call",
       "snippet": "{ key: \"a\", label: \"\", align: \"right\", render: (e) => <Button size=\"sm\" onClick={() => setRequeue(e.error)}>{t(\"重新处理\", \"Requeue\")}</Button> "
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 215,
-      "category": "t-call",
-      "snippet": "<Card title={t(\"任务时间线\", \"Job timeline\")} pad={false} scrollable>"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 221,
-      "category": "t-call",
-      "snippet": "{ key: \"at\", label: t(\"开始\", \"Started\"), render: (jobRow) => <span className=\"num whitespace-nowrap\">{bj(jobRow.started_at)}</span> },"
-    },
-    {
-      "file": "apps/web/app/routes/admin/runs.tsx",
       "line": 222,
       "category": "t-call",
-      "snippet": "{ key: \"j\", label: t(\"任务\", \"Job\"), render: (jobRow) => <span className=\"font-mono text-ui-caption\">{jobRow.job}</span> },"
+      "snippet": "<Card title={t(\"任务时间线\", \"Job timeline\")} pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 223,
+      "line": 229,
+      "category": "t-call",
+      "snippet": "{ key: \"at\", label: t(\"开始\", \"Started\"), render: (jobRow) => <span className=\"num\">{bj(jobRow.started_at)}</span> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 230,
+      "category": "t-call",
+      "snippet": "{ key: \"j\", label: t(\"任务\", \"Job\"), render: (jobRow) => <span className=\"break-words font-mono text-ui-caption\">{jobRow.job}</span> },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/runs.tsx",
+      "line": 231,
       "category": "t-call",
       "snippet": "{ key: \"s\", label: t(\"结果\", \"Result\"), render: (jobRow) => <Badge tone={jobRow.status === \"ok\" ? \"ok\" : jobRow.status === \"failed\" ? \"bad\" : "
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 224,
+      "line": 232,
       "category": "t-call",
       "snippet": "{ key: \"d\", label: t(\"耗时\", \"Duration\"), align: \"right\", render: (jobRow) => duration(jobRow.started_at, jobRow.finished_at) },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 228,
+      "line": 236,
       "category": "t-call",
-      "snippet": "<Card title={t(\"外部上报\", \"External ingest\")} pad={false} scrollable>"
+      "snippet": "<Card title={t(\"外部上报\", \"External ingest\")} pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 235,
+      "line": 244,
       "category": "t-call",
       "snippet": "{ key: \"at\", label: t(\"时间\", \"Time\"), render: (e) => <Time at={e.created_at} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 236,
+      "line": 245,
       "category": "t-call",
       "snippet": "{ key: \"c\", label: t(\"客户端\", \"Client\"), render: (e) => e.client },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 237,
+      "line": 246,
       "category": "t-call",
       "snippet": "{ key: \"k\", label: t(\"类型\", \"Type\"), render: (e) => e.kind },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 238,
+      "line": 247,
       "category": "t-call",
       "snippet": "{ key: \"s\", label: t(\"结果\", \"Result\"), render: (e) => <Badge tone={e.status === \"ok\" ? \"ok\" : e.status === \"error\" ? \"bad\" : \"muted\"} title={"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 239,
+      "line": 248,
       "category": "t-call",
       "snippet": "{ key: \"x\", label: t(\"摘要\", \"Summary\"), render: (e) => <Json value={e.summary} label={t(\"摘要\", \"Summary\")} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 243,
+      "line": 252,
       "category": "t-call",
       "snippet": "<Empty>{t(\"还没有外部上报（采集脚本）\", \"No external ingest reports yet\")}</Empty>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 249,
+      "line": 258,
       "category": "t-call",
       "snippet": "<Card className=\"mt-5\" title={t(\"进程\", \"Processes\")}>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 255,
+      "line": 264,
       "category": "t-call",
       "snippet": "<span className=\"text-ink-3\">{p.host} · pid {p.pid} · {p.release} · {t(\"启动于 {time}\", \"Started {time}\", { time: bj(p.startedAt) })}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 264,
+      "line": 273,
       "category": "t-call",
       "snippet": "title={t(\"核对回执 #{id}\", \"Review receipt #{id}\", { id: receipt?.id ?? \"\" })}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 265,
+      "line": 274,
       "category": "t-call",
       "snippet": "description={t(\"自动恢复后仍未知的请求需要人工放行。核对计费情况；暂时无法核对但已获准恢复时，选择计费未知并写明授权。放行后会再次调用，可能重复计费。\", \"Requests still unknown after auto-recovery require ma"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 266,
+      "line": 275,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"记录并放行\", \"Record & release\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 269,
+      "line": 278,
       "category": "t-call",
       "snippet": "onSubmit={async (note) => (await run(\"POST\", `/api/admin/receipts/${receipt!.id}/release`, { billed: billed === \"unknown\" ? null : billed =="
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 271,
+      "line": 280,
       "category": "t-call",
       "snippet": "<Field label={t(\"供应商是否计费\", \"Was provider billed?\")}>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 273,
+      "line": 282,
       "category": "t-call",
       "snippet": "<option value=\"false\">{t(\"未计费（请求没有被接受）\", \"Not billed (request rejected)\")}</option>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 274,
+      "line": 283,
       "category": "t-call",
       "snippet": "<option value=\"true\">{t(\"已计费（结果没有取回）\", \"Billed (response not retrieved)\")}</option>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 275,
+      "line": 284,
       "category": "t-call",
       "snippet": "<option value=\"unknown\">{t(\"计费未知（已获准恢复）\", \"Billing unknown (approved to recover)\")}</option>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 281,
+      "line": 290,
       "category": "t-call",
       "snippet": "title={requeue ? t(\"重新处理这一类失败\", \"Requeue this failure group\") : t(\"重新处理全部失败\", \"Requeue all failures\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 282,
+      "line": 291,
       "category": "t-call",
       "snippet": "description={t(\"这些文章会重新进入处理队列（正文、判断、发布）。模型调用会重新计费；供应商拒绝的内容可能再次失败。\", \"These items will re-enter the processing queue (body, selection, publis"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 283,
+      "line": 292,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"重新处理\", \"Requeue\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 286,
+      "line": 295,
       "category": "t-call",
       "snippet": "onSubmit={async (reason) => (await run(\"POST\", \"/api/admin/processing/requeue\", { group: requeue || null, reason }, { label: \"requeue\", succ"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 290,
+      "line": 299,
       "category": "t-call",
       "snippet": "title={t(\"处理投递\", \"Resolve delivery\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 291,
+      "line": 300,
       "category": "t-call",
       "snippet": "description={t(\"先到对应飞书群确认有没有收到。确认没收到再重发；开发环境不会真的发出。\", \"Check the target Feishu group first. Resend only if confirmed missing; dev environmen"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 292,
+      "line": 301,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"确认\", \"Confirm\")}"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 296,
+      "line": 305,
       "category": "t-call",
       "snippet": "onSubmit={async (note) => (await run(\"POST\", `/api/admin/deliveries/${delivery!.id}/resolve`, { outcome, note }, { label: \"delivery\", succes"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 298,
+      "line": 307,
       "category": "t-call",
       "snippet": "<Field label={t(\"结果\", \"Outcome\")}>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 300,
+      "line": 309,
       "category": "t-call",
       "snippet": "<option value=\"sent\">{t(\"群里已收到，标记为已送达\", \"Received in group; mark delivered\")}</option>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 301,
+      "line": 310,
       "category": "t-call",
       "snippet": "<option value=\"drop\">{t(\"不再发送\", \"Do not send\")}</option>"
     },
     {
       "file": "apps/web/app/routes/admin/runs.tsx",
-      "line": 302,
+      "line": 311,
       "category": "t-call",
       "snippet": "<option value=\"resend\">{t(\"群里没有，重新发送\", \"Missing in group; resend\")}</option>"
     },
@@ -5768,175 +6392,355 @@
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 27,
+      "line": 37,
       "category": "t-call",
       "snippet": "{src ? <img src={src} alt={label} className=\"size-28 rounded-card bg-white object-contain p-1.5 ring-1 ring-line\" /> : <div className=\"flex "
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 40,
+      "line": 50,
       "category": "t-call",
       "snippet": "if (file.size > 2 * 1024 * 1024) return toast(t(\"图片最大 2MB\", \"Image must be 2 MB or smaller\"), \"error\");"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 50,
+      "line": 60,
       "category": "t-call",
       "snippet": "<Button className=\"mt-2\" size=\"sm\" busy={pending === `qr-${slot}`} onClick={() => input.current?.click()}>{t(\"更换图片\", \"Replace image\")}</Butt"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 53,
+      "line": 63,
       "category": "t-call",
       "snippet": "title={`${t(\"更换图片\", \"Replace image\")}: ${label}`}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 54,
+      "line": 64,
       "category": "t-call",
       "snippet": "description={t(\"确认更新关于页展示的联系二维码。\", \"Confirm updating the contact QR image shown on the About page.\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 55,
+      "line": 65,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"确认更换\", \"Confirm replace\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 60,
+      "line": 70,
       "category": "t-call",
       "snippet": "const r = await run(\"POST\", \"/api/admin/settings/contact-qr\", { slot, image: pendingImage, reason }, { label: `qr-${slot}`, success: t(\"{lab"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 85,
+      "line": 95,
       "category": "t-call",
       "snippet": "<Button size=\"sm\" tone=\"primary\" disabled={!changed} onClick={() => setOpen(true)}>{t(\"保存\", \"Save\")}</Button>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 88,
+      "line": 98,
       "category": "t-call",
       "snippet": "title={t(\"调整 {service} 的请求上限\", \"Adjust rate limit for {service}\", { service: b.service })}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 89,
+      "line": 99,
       "category": "t-call",
       "snippet": "description={t(\"上限是付费请求的熔断：超过后请求暂停并按窗口重试。填 0 表示立即停用这个服务。\", \"Rate limits act as a circuit breaker for paid requests: once exceeded, calls pau"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 90,
+      "line": 100,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"保存\", \"Save\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 93,
+      "line": 103,
       "category": "t-call",
       "snippet": "onSubmit={async (reason) => (await run(\"PUT\", `/api/admin/budgets/${encodeURIComponent(b.service)}`, { ...v, reason }, { label: \"budget\", su"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 104,
+      "line": 114,
       "category": "t-call",
       "snippet": "const actionLabel = target.enabled ? t(\"停用\", \"Disable\") : t(\"启用\", \"Enable\");"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 111,
+      "line": 121,
       "category": "t-call",
       "snippet": "description={target.enabled ? t(\"停用后新的推送不再发往这个群。\", \"Once disabled, new notifications will no longer be sent to this destination.\") : t(\"启用时间"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 116,
+      "line": 126,
       "category": "t-call",
       "snippet": "onSubmit={async (reason) => (await run(\"POST\", `/api/admin/notify-targets/${encodeURIComponent(target.key)}`, { enabled: !target.enabled, re"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 127,
+      "line": 197,
+      "category": "t-call",
+      "snippet": "{ key: \"bg\", label: t(\"页面背景\", \"Page Background\") },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 198,
+      "category": "t-call",
+      "snippet": "{ key: \"surface\", label: t(\"卡片表面\", \"Card Surface\") },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 199,
+      "category": "t-call",
+      "snippet": "{ key: \"sidebar\", label: t(\"侧边栏\", \"Sidebar\") },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 200,
+      "category": "t-call",
+      "snippet": "{ key: \"accent\", label: t(\"主题强调色\", \"Primary Accent\") },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 206,
+      "category": "t-call",
+      "snippet": "title: t(\"浅色主题颜色 (4 色)\", \"Light Theme Colors (4 Tokens)\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 213,
+      "category": "t-call",
+      "snippet": "title: t(\"深色主题颜色 (4 色)\", \"Dark Theme Colors (4 Tokens)\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 221,
+      "category": "t-call",
+      "snippet": "<Card title={t(\"界面语言与站点配色\", \"Interface Languages & Site Colors\")} className=\"mb-5\">"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 225,
+      "category": "t-call",
+      "snippet": "<div className=\"text-ui-body-sm font-medium text-ink\">{t(\"主站可选界面语言\", \"Public Site UI Languages\")}</div>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 227,
+      "category": "t-call",
+      "snippet": "{t(\"English 为默认语言且不可停用；停用后主站隐藏对应按钮。\", \"English is the required default and cannot be disabled. Disabling a language hides its button on the "
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 230,
+      "category": "t-call",
+      "snippet": "<Badge tone=\"ok\">English (en) · {t(\"默认必选\", \"Default\")}</Badge>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 237,
+      "category": "t-call",
+      "snippet": "<span>{t(\"中文 (zh)\", \"Chinese (zh)\")}</span>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 243,
+      "category": "t-call",
+      "snippet": "<div className=\"text-ui-body-sm font-medium text-ink\">{t(\"后台可选界面语言\", \"Admin Panel UI Languages\")}</div>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 245,
+      "category": "t-call",
+      "snippet": "{t(\"独立控制管理后台的语言切换按钮（不影响主站）。\", \"Independently controls which UI language buttons are shown inside the Admin Panel.\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 248,
+      "category": "t-call",
+      "snippet": "<Badge tone=\"ok\">English (en) · {t(\"默认必选\", \"Default\")}</Badge>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 255,
+      "category": "t-call",
+      "snippet": "<span>{t(\"中文 (zh)\", \"Chinese (zh)\")}</span>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 266,
+      "category": "t-call",
+      "snippet": "{t(\"保存语言设置\", \"Save Languages\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 272,
+      "category": "t-call",
+      "snippet": "<div className=\"text-ui-body-sm font-medium text-ink\">{t(\"站点颜色配置 (4 色)\", \"Site Colors (4 Tokens)\")}</div>"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 279,
+      "category": "t-call",
+      "snippet": "{t(\"默认 (Default)\", \"Default\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 286,
+      "category": "t-call",
+      "snippet": "{t(\"自定义 (Custom)\", \"Custom\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 292,
+      "category": "t-call",
+      "snippet": "? t(\"当前展示默认纸张配色代码；切换到 Custom 可粘贴任意 #RRGGBB 颜色代码。\", \"Showing Default Paper hex codes. Switch to Custom to paste your own #RRGGBB hex codes.\")"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 293,
+      "category": "t-call",
+      "snippet": ": t(\"直接输入或粘贴 4 个 #RRGGBB 颜色代码（或一键填入 Artanovskaya 品牌色）。\", \"Enter or paste 4 #RRGGBB hex codes directly (or fill Artanovskaya brandbook colors"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 345,
+      "category": "t-call",
+      "snippet": "{t(\"填入 Artanovskaya 品牌色\", \"Fill Artanovskaya Brandbook\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 356,
+      "category": "t-call",
+      "snippet": "{t(\"恢复默认\", \"Reset to Default\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 366,
+      "category": "t-call",
+      "snippet": "{t(\"应用配色\", \"Apply Colors\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 374,
+      "category": "t-call",
+      "snippet": "title={confirmMode === \"locales\" ? t(\"确认更新界面语言\", \"Confirm UI Language Update\") : t(\"确认更新站点配色\", \"Confirm Site Colors Update\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 377,
+      "category": "t-call",
+      "snippet": "? t(\"将分别更新主站与管理后台显示的语言切换按钮。\", \"Updates the visible UI language buttons separately for the public site and admin panel.\")"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 378,
+      "category": "t-call",
+      "snippet": ": t(\"将立即应用所选的站点颜色配置。\", \"Applies the selected Default or Custom #RRGGBB color configuration.\")"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 380,
+      "category": "t-call",
+      "snippet": "confirmLabel={t(\"确认保存\", \"Confirm Save\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 387,
+      "category": "t-call",
+      "snippet": "success: t(\"界面语言设置已更新\", \"UI language settings updated\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 402,
+      "category": "t-call",
+      "snippet": "success: t(\"站点配色已更新\", \"Site colors updated\"),"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 420,
       "category": "t-call",
       "snippet": "<AdminPage title={t(\"设置\", \"Settings\")} subtitle={t(\"不改代码即可替换的运营设置。每次修改都写入审计记录。\", \"Operational settings configurable without code changes. Ev"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 129,
+      "line": 427,
       "category": "t-call",
-      "snippet": "<Card title={t(\"关于页二维码\", \"About page QR codes\")}>"
+      "snippet": "<Card title={t(\"关于页二维码\", \"About page QR codes\")} className=\"xl:col-span-1\">"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 131,
+      "line": 429,
       "category": "t-call",
       "snippet": "<QrSlot slot=\"wechatQr\" label={t(\"微信公众号二维码\", \"WeChat Official Account QR\")} src={s.contact.wechatQr} />"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 132,
+      "line": 430,
       "category": "t-call",
       "snippet": "<QrSlot slot=\"feishuQr\" label={t(\"飞书群二维码\", \"Feishu group QR\")} src={s.contact.feishuQr} />"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 135,
+      "line": 433,
       "category": "t-call",
-      "snippet": "<Card title={t(\"通知目的地\", \"Notification destinations\")} pad={false}>"
+      "snippet": "<Card title={t(\"通知目的地\", \"Notification destinations\")} className=\"xl:col-span-2\" pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 141,
+      "line": 439,
       "category": "t-call",
       "snippet": "{ key: \"k\", label: t(\"目的地\", \"Destination\"), render: (target) => <div><div className=\"font-medium text-ink\">{targetLabel(target)}</div><div c"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 142,
+      "line": 440,
       "category": "t-call",
       "snippet": "{ key: \"e\", label: t(\"状态\", \"Status\"), render: (target) => (target.enabled ? <Badge tone=\"ok\">{t(\"启用于 {time}\", \"Enabled at {time}\", { time: b"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 143,
+      "line": 441,
       "category": "t-call",
       "snippet": "{ key: \"d\", label: t(\"7 天投递\", \"7d Deliveries\"), align: \"right\", render: (target) => num(target.deliveries_7d) },"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 150,
+      "line": 447,
       "category": "t-call",
       "snippet": "<Card className=\"mt-5\" title={t(\"付费请求上限\", \"Paid request limits\")} right={<span>{t(\"已用：近 1 小时 / 近 24 小时\", \"Used: last 1h / last 24h\")}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 155,
+      "line": 452,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"服务\", \"Service\")}</th>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 156,
+      "line": 453,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"每分钟\", \"Per minute\")}</th>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 157,
+      "line": 454,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"每小时\", \"Per hour\")}</th>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 158,
+      "line": 455,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"每天\", \"Per day\")}</th>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 159,
+      "line": 456,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 text-right font-medium\">{t(\"已用\", \"Used\")}</th>"
     },
@@ -6356,121 +7160,121 @@
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 292,
+      "line": 293,
       "category": "t-call",
       "snippet": "empty={t(\"还没有采集记录\", \"No fetch runs yet\")}"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 294,
+      "line": 295,
       "category": "t-call",
       "snippet": "{ key: \"at\", label: t(\"时间\", \"Time\"), render: (r) => <span className=\"num whitespace-nowrap\">{bj(r.started_at)}</span> },"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 297,
+      "line": 298,
       "category": "t-call",
       "snippet": "label: t(\"结果\", \"Result\"),"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 301,
+      "line": 302,
       "category": "t-call",
       "snippet": "{!!r.detail?.dropped && <Badge tone=\"bad\" title={t(\"有一段更早的帖子没能读完，其中的内容可能漏采\", \"An earlier stretch of posts could not be read; some items may "
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 302,
+      "line": 303,
       "category": "t-call",
       "snippet": "{!r.detail?.dropped && !!r.detail?.backlog && <Badge tone=\"warn\" title={t(\"帖子多于一轮能读的页数，余下的在后面几轮接着读\", \"More posts than one run can read; the "
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 306,
+      "line": 307,
       "category": "t-call",
       "snippet": "{ key: \"n\", label: t(\"发现/新增\", \"Found/New\"), align: \"right\", render: (r) => `${r.found_count ?? \"—\"}/${r.new_count ?? \"—\"}` },"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 307,
+      "line": 308,
       "category": "t-call",
       "snippet": "{ key: \"ms\", label: t(\"耗时\", \"Duration\"), align: \"right\", render: (r) => duration(r.started_at, r.finished_at) },"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 311,
+      "line": 312,
       "category": "t-call",
       "snippet": "<Card title={t(\"修改记录\", \"Change history\")}>"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 322,
+      "line": 323,
       "category": "t-call",
       "snippet": "<Empty>{t(\"没有人工修改\", \"No manual changes\")}</Empty>"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 330,
+      "line": 331,
       "category": "t-call",
       "snippet": "title={t(\"保存信源设置\", \"Save source settings\")}"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 331,
+      "line": 332,
       "category": "t-call",
       "snippet": "description={`${draft.kind !== s.kind ? t(\"采集方式由 {from} 调整为 {to}，保留历史内容。\", \"Fetch method changed from {from} to {to}; history kept.\", { from"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 338,
+      "line": 339,
       "category": "t-call",
       "snippet": "const r = await run(\"PATCH\", base, body, { label: \"save\", success: t(\"已保存\", \"Saved\") });"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 344,
+      "line": 345,
       "category": "t-call",
       "snippet": "title={s.enabled ? t(\"暂停这个信源\", \"Pause this source\") : t(\"恢复这个信源\", \"Resume this source\")}"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 345,
+      "line": 346,
       "category": "t-call",
       "snippet": "description={s.enabled ? t(\"暂停后不再采集，已有内容和历史保留。\", \"Stops fetching while keeping existing items and history.\") : t(\"恢复后会立即排队采集一次。\", \"Queues an"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 347,
+      "line": 348,
       "category": "t-call",
       "snippet": "confirmLabel={s.enabled ? t(\"暂停\", \"Pause\") : t(\"恢复\", \"Resume\")}"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 351,
+      "line": 352,
       "category": "t-call",
       "snippet": "const r = await run(\"PATCH\", base, { patch: { enabled: !s.enabled }, version: new Date(s.updated_at).toISOString(), reason }, { label: \"togg"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 357,
+      "line": 358,
       "category": "t-call",
       "snippet": "title={t(\"删除这个信源\", \"Delete this source\")}"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 358,
+      "line": 359,
       "category": "t-call",
       "snippet": "description={t(\"仅可删除尚无采集内容的信源；删除后将移除其运行记录并写入审计日志。\", \"Only sources without collected articles can be deleted. Removes fetch runs and records "
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 360,
+      "line": 361,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"删除\", \"Delete\")}"
     },
     {
       "file": "apps/web/app/routes/admin/source.tsx",
-      "line": 364,
+      "line": 365,
       "category": "t-call",
       "snippet": "const r = await run(\"DELETE\", base, { reason }, { label: \"delete\", success: t(\"已删除\", \"Deleted\"), revalidate: false });"
     },
@@ -7160,103 +7964,121 @@
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 42,
+      "line": 47,
       "category": "public-hardcoded",
-      "snippet": "更新: \"bg-accent\","
+      "snippet": "case zh(\"更新\"):"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 43,
+      "line": 51,
       "category": "public-hardcoded",
-      "snippet": "优化: \"bg-ok\","
+      "snippet": "case zh(\"优化\"):"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 44,
+      "line": 55,
       "category": "public-hardcoded",
-      "snippet": "公告: \"bg-amber\","
+      "snippet": "case zh(\"公告\"):"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 45,
+      "line": 59,
       "category": "public-hardcoded",
-      "snippet": "下线: \"bg-ink-4\","
+      "snippet": "case zh(\"下线\"):"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 48,
+      "line": 74,
       "category": "t-call",
-      "snippet": "const KIND_NAMES = { 更新: L(\"更新\", \"Updates\"), 优化: L(\"优化\", \"Improvements\"), 公告: L(\"公告\", \"Announcements\"), 下线: L(\"下线\", \"Retirements\") };"
+      "snippet": "update: L(\"更新\", \"Updates\"),"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 108,
+      "line": 75,
+      "category": "t-call",
+      "snippet": "improvement: L(\"优化\", \"Improvements\"),"
+    },
+    {
+      "file": "apps/web/app/routes/changelog.tsx",
+      "line": 76,
+      "category": "t-call",
+      "snippet": "announcement: L(\"公告\", \"Announcements\"),"
+    },
+    {
+      "file": "apps/web/app/routes/changelog.tsx",
+      "line": 77,
+      "category": "t-call",
+      "snippet": "retirement: L(\"下线\", \"Retirements\"),"
+    },
+    {
+      "file": "apps/web/app/routes/changelog.tsx",
+      "line": 138,
       "category": "t-call",
       "snippet": "{r.urgent && <span className=\"mb-2 inline-flex rounded-full bg-hot px-2.5 py-0.5 text-ui-caption font-semibold text-white\">{t(\"重要\", \"Importa"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 161,
+      "line": 191,
       "category": "t-call",
       "snippet": "<AsideCard title={t(\"按类型看\", \"Filter by type\")} className=\"hidden side:block\">"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 172,
+      "line": 202,
       "category": "t-call",
       "snippet": "<span className=\"flex-1\">{k ? t(KIND_NAMES[k]) : t(\"全部\", \"All\")}</span>"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 178,
+      "line": 208,
       "category": "t-call",
       "snippet": "<AsideCard title={t(\"按月份\", \"By month\")} className=\"hidden side:block\">"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 179,
+      "line": 209,
       "category": "t-call",
       "snippet": "<nav aria-label={t(\"按月份\", \"By month\")} className=\"-mx-2 -mb-1\">"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 184,
+      "line": 214,
       "category": "t-call",
       "snippet": "{t(`${y} 年 ${mo} 月`, longDateEn(month))}<span className=\"num text-ui-caption text-ink-4\">{t(`${m.count} 条`, String(m.count))}</span>"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 190,
+      "line": 220,
       "category": "t-call",
       "snippet": "<AsideCard title={t(\"有想法或遇到问题\", \"Ideas or problems?\")}>"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 191,
+      "line": 221,
       "category": "t-call",
       "snippet": "<p className=\"text-ui-label leading-[1.75] text-ink-3\">{t(\"想要的功能、用着不顺的地方，都可以在反馈页告诉我们。\", \"Tell us what you’d like to see or what isn’t workin"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 193,
+      "line": 223,
       "category": "t-call",
       "snippet": "{t(\"去反馈\", \"Send feedback\")}"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 201,
+      "line": 231,
       "category": "t-call",
       "snippet": "<PhoneBar back={{ to: \"/more\", label: t(\"我的\", \"Me\") }} title={t(\"更新日志\", \"Changelog\")} />"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 204,
+      "line": 234,
       "category": "t-call",
       "snippet": "<h1 data-page-title=\"\" className=\"text-ui-heading-lg font-semibold leading-[1.3] text-ink\">{t(\"更新日志\", \"Changelog\")}</h1>"
     },
     {
       "file": "apps/web/app/routes/changelog.tsx",
-      "line": 205,
+      "line": 235,
       "category": "t-call",
       "snippet": "<p className=\"mt-1.5 text-ui-label text-ink-3\">{t(\"新功能、调整、下线，都写在这里。\", \"New features, improvements and retirements.\")}</p>"
     },
@@ -7538,19 +8360,19 @@
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 18,
+      "line": 19,
       "category": "t-call",
       "snippet": "export const handle: Screen = { tab: \"featured\", name: L(\"精选\", \"Top Picks\") };"
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 40,
+      "line": 47,
       "category": "t-call",
       "snippet": "const jsonLd = path === \"/\" ? [...siteLd(locale), itemListLd(\"/\", t(\"精选\", \"Top Picks\"), titles, locale)] : undefined;"
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 65,
+      "line": 74,
       "category": "t-call",
       "snippet": "{shownTag ? `#${shownTag}` : t(\"精选\", \"Top Picks\")}"
     },
@@ -7840,7 +8662,7 @@
       "file": "apps/web/app/routes/item.tsx",
       "line": 251,
       "category": "t-call",
-      "snippet": "const bodyLabel = !item.body ? null : lang === \"zh\" && item.body.zhKind === \"translation\" ? tc(\"正文 · AI 翻译\", \"Full text · AI translation\") :"
+      "snippet": "const bodyLabel = !item.body ? null : lang === \"zh\" && item.body.zhKind === \"translation\" ? t(\"正文 · AI 翻译\", \"Full text · AI translation\") : "
     },
     {
       "file": "apps/web/app/routes/item.tsx",
@@ -7899,8 +8721,8 @@
     {
       "file": "apps/web/app/routes/item.tsx",
       "line": 353,
-      "category": "public-hardcoded",
-      "snippet": "<RailSection title={tc(\"来源\", \"Source\")}>"
+      "category": "t-call",
+      "snippet": "<RailSection title={t(\"来源\", \"Source\")}>"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
@@ -7911,20 +8733,20 @@
     {
       "file": "apps/web/app/routes/item.tsx",
       "line": 379,
-      "category": "public-hardcoded",
-      "snippet": "<RailSection title={tc(\"收录于\", \"Featured in\")}>"
+      "category": "t-call",
+      "snippet": "<RailSection title={t(\"收录于\", \"Featured in\")}>"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
       "line": 388,
-      "category": "public-hardcoded",
-      "snippet": "<RailSection title={tc(\"主题\", \"Topics\")}>"
+      "category": "t-call",
+      "snippet": "<RailSection title={t(\"主题\", \"Topics\")}>"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
       "line": 395,
-      "category": "public-hardcoded",
-      "snippet": "<RailSection title={tc(\"标签\", \"Tags\")}>"
+      "category": "t-call",
+      "snippet": "<RailSection title={t(\"标签\", \"Tags\")}>"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
@@ -7983,14 +8805,14 @@
     {
       "file": "apps/web/app/routes/item.tsx",
       "line": 517,
-      "category": "public-hardcoded",
-      "snippet": "{ key: \"zh\", label: tc(\"中文\", \"Chinese\"), prefetchOnPress: true, replace: true, to: `/items/${item.id}` },"
+      "category": "t-call",
+      "snippet": "{ key: \"zh\", label: t(\"中文\", \"Chinese\"), prefetchOnPress: true, replace: true, to: `/items/${item.id}` },"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
       "line": 518,
-      "category": "public-hardcoded",
-      "snippet": "{ key: \"original\", label: tc(\"原文\", \"Original\"), prefetchOnPress: true, replace: true, to: `/items/${item.id}/original`, rel: \"nofollow\" },"
+      "category": "t-call",
+      "snippet": "{ key: \"original\", label: t(\"原文\", \"Original\"), prefetchOnPress: true, replace: true, to: `/items/${item.id}/original`, rel: \"nofollow\" },"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
@@ -8007,8 +8829,8 @@
     {
       "file": "apps/web/app/routes/item.tsx",
       "line": 548,
-      "category": "public-hardcoded",
-      "snippet": "{tc(<>收录于 {daily.name}</>, <>Featured in {daily.name}</>)}"
+      "category": "t-call",
+      "snippet": "{t(<>收录于 {daily.name}</>, <>Featured in {daily.name}</>)}"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
@@ -8024,115 +8846,139 @@
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 24,
+      "line": 23,
       "category": "t-call",
-      "snippet": "export const handle: Screen = { tab: \"me\", name: L(\"我的\", \"Me\") };"
+      "snippet": "export const handle: Screen = { tab: \"me\", name: L(\"更多\", \"More\") };"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 33,
+      "line": 32,
       "category": "t-call",
-      "snippet": "return pageMeta({ locale, title: t(\"我的\", \"Me\"), path: \"/more\", noindex: true });"
+      "snippet": "return pageMeta({ locale, title: t(\"更多\", \"More\"), path: \"/more\", noindex: true });"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 51,
+      "line": 50,
       "category": "t-call",
       "snippet": "...(topicsInNav ? [{ to: \"/topics\", label: L(\"主题\", \"Topics\"), icon: <IconGrid size={20} /> }] : []),"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 52,
+      "line": 51,
       "category": "t-call",
       "snippet": "{ to: \"/agent\", label: L(\"Agent 接入\", \"For Agents\"), icon: <IconPlug size={20} />, detail: agentWays().slice(0, 3).join(\" · \") },"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 74,
+      "line": 73,
       "category": "t-call",
       "snippet": "{dot && <span className=\"size-[7px] rounded-full bg-hot\" aria-label={t(\"有新的更新\", \"New updates\")} />}"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 94,
+      "line": 116,
       "category": "t-call",
-      "snippet": "<PhoneBar title={t(\"我的\", \"Me\")} />"
-    },
-    {
-      "file": "apps/web/app/routes/more.tsx",
-      "line": 95,
-      "category": "t-call",
-      "snippet": "<h1 data-page-title=\"\" className=\"pb-3 pt-0.5 text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:pb-4 lg:pt-1 lg:text-u"
-    },
-    {
-      "file": "apps/web/app/routes/more.tsx",
-      "line": 99,
-      "category": "t-call",
-      "snippet": "<RowLink row={{ to: \"/starred\", label: L(\"收藏\", \"Saved\"), icon: <IconBookmark size={20} />, detail: here && starred.length > 0 ? <span classN"
-    },
-    {
-      "file": "apps/web/app/routes/more.tsx",
-      "line": 104,
-      "category": "t-call",
-      "snippet": "<span className=\"flex-1\">{t(\"外观\", \"Appearance\")}</span>"
-    },
-    {
-      "file": "apps/web/app/routes/more.tsx",
-      "line": 109,
-      "category": "t-call",
-      "snippet": "<span className=\"flex-1\">{t(\"字体\", \"Font\")}</span>"
+      "snippet": "<PhoneBar title={t(\"更多\", \"More\")} />"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
       "line": 117,
       "category": "t-call",
-      "snippet": "<span className=\"flex-1\">{t(\"版本\", \"Edition\")}</span>"
+      "snippet": "<h1 data-page-title=\"\" className=\"mb-4 pb-1 pt-0.5 text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mb-6 lg:pt-1 lg:t"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 122,
+      "line": 132,
+      "category": "t-call",
+      "snippet": "{session.user.name || session.user.email || t(\"账号\", \"Account\")}"
+    },
+    {
+      "file": "apps/web/app/routes/more.tsx",
+      "line": 143,
+      "category": "t-call",
+      "snippet": "{t(\"退出登录\", \"Sign out\")}"
+    },
+    {
+      "file": "apps/web/app/routes/more.tsx",
+      "line": 155,
+      "category": "t-call",
+      "snippet": "<span className=\"flex-1\">{t(\"账号\", \"Account\")}</span>"
+    },
+    {
+      "file": "apps/web/app/routes/more.tsx",
+      "line": 156,
+      "category": "t-call",
+      "snippet": "<span className=\"text-ui-body-sm font-medium text-accent\">{t(\"登录\", \"Sign in\")}</span>"
+    },
+    {
+      "file": "apps/web/app/routes/more.tsx",
+      "line": 165,
+      "category": "t-call",
+      "snippet": "<RowLink row={{ to: \"/starred\", label: L(\"收藏\", \"Saved\"), icon: <IconBookmark size={20} />, detail: here && starred.length > 0 ? <span classN"
+    },
+    {
+      "file": "apps/web/app/routes/more.tsx",
+      "line": 167,
+      "category": "t-call",
+      "snippet": "<Group title={t(\"设置\", \"Settings\")}>"
+    },
+    {
+      "file": "apps/web/app/routes/more.tsx",
+      "line": 172,
+      "category": "t-call",
+      "snippet": "<span className=\"flex-1\">{t(\"外观\", \"Appearance\")}</span>"
+    },
+    {
+      "file": "apps/web/app/routes/more.tsx",
+      "line": 177,
+      "category": "t-call",
+      "snippet": "<span className=\"flex-1\">{t(\"字体\", \"Font\")}</span>"
+    },
+    {
+      "file": "apps/web/app/routes/more.tsx",
+      "line": 181,
       "category": "t-call",
       "snippet": "<Group title={t(\"工具\", \"Tools\")}>"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 127,
+      "line": 186,
       "category": "t-call",
       "snippet": "<Group title={t(\"关于\", \"About\")}>"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 128,
+      "line": 187,
       "category": "t-call",
       "snippet": "<RowLink row={{ to: \"/about\", label: L(`关于 ${SITE.name}`, `About ${SITE.name}`), icon: <IconHeart size={20} /> }} />"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 129,
+      "line": 188,
       "category": "t-call",
       "snippet": "<RowLink row={{ to: \"/changelog\", label: L(\"更新日志\", \"Changelog\"), icon: <IconSparkles size={20} /> }} dot={changelogDot} />"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 130,
+      "line": 189,
       "category": "t-call",
       "snippet": "<RowLink row={{ to: \"/feedback\", label: L(\"反馈\", \"Feedback\"), icon: <IconMessage size={20} />, nofollow: true }} />"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 136,
+      "line": 195,
       "category": "t-call",
       "snippet": "{t(<Link viewTransition to=\"/privacy\" className=\"hover:text-ink-2\">隐私说明</Link>, <a href=\"/privacy\" className=\"hover:text-ink-2\">{ENGLISH?.po"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 138,
+      "line": 197,
       "category": "t-call",
       "snippet": "{SITE.github && <a href={SITE.github} target=\"_blank\" rel=\"noopener noreferrer\" className=\"hover:text-ink-2\">{t(\"GitHub 开源\", \"Open source on"
     },
     {
       "file": "apps/web/app/routes/more.tsx",
-      "line": 139,
+      "line": 198,
       "category": "t-call",
       "snippet": "{SITE.poweredBy && <a href={SITE.poweredBy.url} target=\"_blank\" rel=\"noopener\" className=\"hover:text-ink-2\">{t(<>由 {SITE.poweredBy.name} 驱动<"
     },
@@ -8528,313 +9374,313 @@
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 208,
+      "line": 207,
       "category": "t-call",
       "snippet": "{ key: \"all\", label: t(\"全部报道\", \"All reports\"), count: counts.all },"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 209,
+      "line": 208,
       "category": "t-call",
       "snippet": "{ key: \"official\", label: t(\"官方一手\", \"Official\"), count: counts.official },"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 210,
+      "line": 209,
       "category": "t-call",
       "snippet": "{ key: \"selected\", label: t(\"精选报道\", \"Top picks\"), count: counts.selected },"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 223,
+      "line": 222,
       "category": "t-call",
       "snippet": "label: t(\"AI 综述\", \"AI summary\"),"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 226,
+      "line": 225,
       "category": "t-call",
       "snippet": "? t(`AI 根据报道生成 · ${relativeTime(story.digestUpdatedAt)}更新`, `Written by AI from the coverage · updated ${relativeTime(story.digestUpdatedAt,"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 227,
+      "line": 226,
       "category": "t-call",
       "snippet": ": t(\"AI 根据报道生成\", \"Written by AI from the coverage\"),"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 230,
+      "line": 229,
       "category": "t-call",
       "snippet": "? { label: t(\"事件摘要\", \"Story summary\"), text: story.summary, note: null }"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 232,
+      "line": 231,
       "category": "t-call",
       "snippet": "? { label: t(\"报道摘要\", \"Report excerpt\"), text: story.excerpt.text, note: t(`摘自 ${story.excerpt.sourceName}`, `From ${story.excerpt.sourceName"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 243,
+      "line": 242,
       "category": "t-call",
       "snippet": "<nav aria-label={t(\"位置\", \"Breadcrumb\")} className=\"hidden items-center gap-2.5 pb-5 pt-4 text-ui-caption text-ink-4 lg:flex\">"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 252,
+      "line": 251,
       "category": "t-call",
       "snippet": "<span>{t(\"事件详情\", \"Story details\")}</span>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 258,
+      "line": 257,
       "category": "t-call",
       "snippet": "{story.status !== \"settled\" && t(\"热点事件\", \"Trending story\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 265,
-      "category": "public-hardcoded",
-      "snippet": "<b className=\"num font-semibold text-ink\">{story.reportCount}</b>{tc(\" 篇报道\", story.reportCount === 1 ? \" report\" : \" reports\")}"
+      "line": 264,
+      "category": "t-call",
+      "snippet": "<b className=\"num font-semibold text-ink\">{story.reportCount}</b>{t(\" 篇报道\", story.reportCount === 1 ? \" report\" : \" reports\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 269,
-      "category": "public-hardcoded",
-      "snippet": "<b className=\"num font-semibold text-ink\">{story.sourceCount}</b>{tc(\" 个报道来源\", story.sourceCount === 1 ? \" source\" : \" sources\")}"
+      "line": 268,
+      "category": "t-call",
+      "snippet": "<b className=\"num font-semibold text-ink\">{story.sourceCount}</b>{t(\" 个报道来源\", story.sourceCount === 1 ? \" source\" : \" sources\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 279,
+      "line": 278,
       "category": "public-hardcoded",
       "snippet": "首报"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 293,
-      "category": "public-hardcoded",
-      "snippet": "{tc(<>{relativeTime(story.latestAt)}更新</>, <>Updated {relativeTime(story.latestAt, undefined, \"en\")}</>)}"
+      "line": 292,
+      "category": "t-call",
+      "snippet": "{t(<>{relativeTime(story.latestAt)}更新</>, <>Updated {relativeTime(story.latestAt, undefined, uiLocale)}</>)}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 303,
+      "line": 302,
       "category": "t-call",
       "snippet": "label={t(\"事件内容导航\", \"Story sections\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 307,
+      "line": 306,
       "category": "t-call",
       "snippet": "{ key: SECTIONS.overview, label: t(\"事件概览\", \"Overview\") },"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 308,
+      "line": 307,
       "category": "t-call",
       "snippet": "{ key: SECTIONS.reports, label: t(\"报道时间线\", \"Coverage timeline\"), count: story.reportCount },"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 309,
+      "line": 308,
       "category": "t-call",
       "snippet": "...(observed ? [{ key: SECTIONS.heat, label: t(\"热度走势\", \"Heat\") }] : []),"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 317,
+      "line": 316,
       "category": "t-call",
       "snippet": "<Panel id={SECTIONS.overview} title={t(\"先了解这件事\", \"The story so far\")} right={overview?.label} className=\"order-1\">"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 328,
+      "line": 327,
       "category": "t-call",
       "snippet": "<p className=\"text-ui-label-lg text-ink-4\">{t(\"暂时还没有综述，先看下面的报道时间线。\", \"No summary yet. Start with the coverage timeline below.\")}</p>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 333,
+      "line": 332,
       "category": "t-call",
       "snippet": "<span className=\"font-semibold text-ink\">{t(\"最新进展\", \"Latest update\")}</span>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 349,
+      "line": 348,
       "category": "t-call",
       "snippet": "<Panel title={t(\"事件进展\", \"Updates\")} sub={t(`${story.developments.length} 个进展`, `${story.developments.length} updates`)} className=\"order-3\" "
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 350,
+      "line": 349,
       "category": "t-call",
       "snippet": "<Select value={order} onChange={(e) => setOrder(e.target.value as \"desc\" | \"asc\")} aria-label={t(\"事件进展排序\", \"Sort updates\")}>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 351,
+      "line": 350,
       "category": "t-call",
       "snippet": "<option value=\"desc\">{t(\"最新在前\", \"Newest first\")}</option>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 352,
+      "line": 351,
       "category": "t-call",
       "snippet": "<option value=\"asc\">{t(\"最早在前\", \"Oldest first\")}</option>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 360,
+      "line": 359,
       "category": "t-call",
-      "snippet": "{monthDayTime(d.firstReportAt, locale)} · {d.reportCount}{t(\" 篇报道\", d.reportCount === 1 ? \" report\" : \" reports\")}"
+      "snippet": "{monthDayTime(d.firstReportAt, uiLocale)} · {d.reportCount}{t(\" 篇报道\", d.reportCount === 1 ? \" report\" : \" reports\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 376,
+      "line": 375,
       "category": "t-call",
       "snippet": "title={t(\"报道时间线\", \"Coverage timeline\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 377,
+      "line": 376,
       "category": "t-call",
       "snippet": "sub={t(\"沿着报道，了解事件的不同侧面。\", \"Follow the coverage to see the story from different sides.\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 380,
+      "line": 379,
       "category": "t-call",
       "snippet": "<Select value={order} onChange={(e) => setOrder(e.target.value as \"desc\" | \"asc\")} aria-label={t(\"报道时间线排序\", \"Sort coverage timeline\")}>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 381,
+      "line": 380,
       "category": "t-call",
       "snippet": "<option value=\"desc\">{t(\"最新在前\", \"Newest first\")}</option>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 382,
+      "line": 381,
       "category": "t-call",
       "snippet": "<option value=\"asc\">{t(\"最早在前\", \"Oldest first\")}</option>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 390,
+      "line": 389,
       "category": "t-call",
       "snippet": "label={t(\"报道筛选\", \"Filter reports\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 399,
+      "line": 398,
       "category": "t-call",
       "snippet": "<p className=\"py-10 text-center text-ui-label text-ink-4\">{t(\"这个筛选下没有报道。\", \"No reports match this filter.\")}</p>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 415,
+      "line": 414,
       "category": "t-call",
       "snippet": "{t(<>显示最近 {story.timeline.length} 篇，共 {story.reportCount} 篇报道。</>, <>Showing the latest {story.timeline.length} of {story.reportCount} repor"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 421,
+      "line": 420,
       "category": "t-call",
       "snippet": "<Panel id={SECTIONS.heat} title={t(\"本事件热度走势\", \"Heat over time\")} className=\"order-5\">"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 427,
+      "line": 426,
       "category": "t-call",
       "snippet": "<Panel title={t(\"相关事件\", \"Related stories\")} className=\"order-6\">"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 433,
+      "line": 432,
       "category": "t-call",
       "snippet": "{r.relation === \"storyline\" && <span className=\"shrink-0 text-ui-caption text-ink-4\">{t(\"同一故事线\", \"Same storyline\")}</span>}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 446,
+      "line": 445,
       "category": "t-call",
       "snippet": "<RailCard title={t(\"为什么热\", \"Why it's trending\")}>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 450,
+      "line": 449,
       "category": "public-hardcoded",
       "snippet": "过去 48 小时，有 <b className=\"num font-semibold text-ink\">{story.whyHot.participants48h}</b> 个账号或机构报道、讨论了这件事，最近 6 小时新增{\" \"}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 451,
+      "line": 450,
       "category": "public-hardcoded",
       "snippet": "<b className=\"num font-semibold text-ink\">{story.whyHot.newParticipants6h}</b> 个。"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 460,
+      "line": 459,
       "category": "t-call",
       "snippet": "{!story.whyHot.observationComplete && <p className=\"mt-2 text-ui-caption leading-relaxed text-ink-4\">{t(\"部分来源近期更新不完整，实际讨论范围可能更大。\", \"Some sou"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 462,
+      "line": 461,
       "category": "t-call",
       "snippet": "<span className=\"num\">{story.whyHot.recentReports24h}</span>{t(\" 篇近期报道\", story.whyHot.recentReports24h === 1 ? \" recent report\" : \" recent r"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 467,
+      "line": 466,
       "category": "t-call",
       "snippet": "{t(<>热点榜第 {story.whyHot.rank} 名</>, <>No. {story.whyHot.rank} on Trending</>)}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 475,
+      "line": 474,
       "category": "t-call",
       "snippet": "<RailCard title={t(\"官方一手\", \"Official\")} right={t(`${officialCount} 篇`, `${officialCount} ${officialCount === 1 ? \"report\" : \"reports\"}`)}>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 476,
+      "line": 475,
       "category": "t-call",
       "snippet": "<p className=\"text-ui-caption text-ink-4\">{t(\"直接了解当事方的说法\", \"Straight from those involved\")}</p>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 490,
+      "line": 489,
       "category": "t-call",
       "snippet": "{t(\"在时间线筛选全部官方报道\", \"Show all official reports in the timeline\")}"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 496,
+      "line": 495,
       "category": "t-call",
       "snippet": "<RailCard title={t(\"主题\", \"Topics\")}>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 502,
+      "line": 501,
       "category": "t-call",
       "snippet": "<RailCard title={t(\"事件记录\", \"About this story\")} className=\"hidden side:block\">"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 506,
-      "category": "public-hardcoded",
-      "snippet": "<dt className=\"text-ink-4\">{tc(\"最早报道\", \"First reported\")}</dt>"
+      "line": 505,
+      "category": "t-call",
+      "snippet": "<dt className=\"text-ink-4\">{t(\"最早报道\", \"First reported\")}</dt>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 514,
+      "line": 513,
       "category": "t-call",
       "snippet": "<dt className=\"text-ink-4\">{t(\"最近更新\", \"Last updated\")}</dt>"
     },
     {
       "file": "apps/web/app/routes/story.tsx",
-      "line": 521,
+      "line": 520,
       "category": "t-call",
       "snippet": "<p className=\"mt-3 border-t border-line-soft pt-3 text-ui-caption leading-relaxed text-ink-4\">{t(\"同一事件的报道集中在这里，新的进展会继续补充。\", \"All the reports"
     },
@@ -8894,49 +9740,49 @@
     },
     {
       "file": "apps/web/app/routes/topic.tsx",
-      "line": 147,
+      "line": 146,
       "category": "t-call",
       "snippet": "<BackLink to={UP.to} label={t(`返回${t(UP.back)}`, `Back to ${t(UP.name)}`)} showPrevious={false} />"
     },
     {
       "file": "apps/web/app/routes/topic.tsx",
-      "line": 157,
+      "line": 156,
       "category": "public-hardcoded",
       "snippet": "<span className=\"whitespace-nowrap font-semibold text-ink-4\">最新动态</span>"
     },
     {
       "file": "apps/web/app/routes/topic.tsx",
-      "line": 171,
+      "line": 170,
       "category": "public-hardcoded",
       "snippet": "<>近 30 天 <span className=\"num font-semibold text-ink-2\">{topic.recent.toLocaleString(\"zh-CN\")}</span> 条</>,"
     },
     {
       "file": "apps/web/app/routes/topic.tsx",
-      "line": 177,
+      "line": 176,
       "category": "public-hardcoded",
       "snippet": "<>共收录 <span className=\"num font-semibold text-ink-2\">{topic.poolTotal.toLocaleString(\"zh-CN\")}</span> 条</>,"
     },
     {
       "file": "apps/web/app/routes/topic.tsx",
-      "line": 187,
+      "line": 186,
       "category": "public-hardcoded",
       "snippet": "<><time dateTime={topic.latest.at} className=\"num\">{monthDayTime(topic.latest.at)}</time> 更新</>,"
     },
     {
       "file": "apps/web/app/routes/topic.tsx",
-      "line": 201,
+      "line": 200,
       "category": "t-call",
       "snippet": "<h2 className=\"sr-only\">{page === 1 ? t(`${topic.name}的精选`, `Top picks on ${name}`) : t(`精选归档 · 第 ${page} 页`, `Top picks archive · Page ${pa"
     },
     {
       "file": "apps/web/app/routes/topic.tsx",
-      "line": 205,
+      "line": 204,
       "category": "t-call",
       "snippet": "<EmptyState title={t(\"这个主题暂时还没有精选内容\", \"No top picks on this topic yet\")} />"
     },
     {
       "file": "apps/web/app/routes/topic.tsx",
-      "line": 209,
+      "line": 208,
       "category": "public-hardcoded",
       "snippet": "<>第 {first}–{last} 条<span className=\"hidden sm:inline\"> · 共 {topic.total.toLocaleString(\"zh-CN\")} 条</span></>,"
     },
@@ -8972,37 +9818,37 @@
     },
     {
       "file": "apps/web/app/routes/topics.tsx",
-      "line": 112,
+      "line": 113,
       "category": "public-hardcoded",
       "snippet": "近 30 天 <span className=\"num font-semibold text-ink-3\">{topic.recent}</span> 条"
     },
     {
       "file": "apps/web/app/routes/topics.tsx",
-      "line": 119,
+      "line": 120,
       "category": "t-call",
       "snippet": "t(\"近 30 天暂无新精选\", \"No new top picks in the last 30 days\")"
     },
     {
       "file": "apps/web/app/routes/topics.tsx",
-      "line": 141,
+      "line": 142,
       "category": "t-call",
       "snippet": "<PhoneBar back={BACK} title={t(\"主题\", \"Topics\")} />"
     },
     {
       "file": "apps/web/app/routes/topics.tsx",
-      "line": 143,
+      "line": 144,
       "category": "t-call",
       "snippet": "<h1 data-page-title=\"\" className=\"text-ui-heading-lg font-semibold leading-[1.3] text-ink\">{t(subjectAfter(\"按主题看\"), `Browse ${SITE.subject} "
     },
     {
       "file": "apps/web/app/routes/topics.tsx",
-      "line": 147,
+      "line": 148,
       "category": "public-hardcoded",
       "snippet": "{`按${visibleGroups.map((g) => g.name).join(\"、\")}分了 `}"
     },
     {
       "file": "apps/web/app/routes/topics.tsx",
-      "line": 148,
+      "line": 149,
       "category": "public-hardcoded",
       "snippet": "<span className=\"num\">{visible.length}</span> 个主题，挑关心的方向看最新动态。"
     },
@@ -9086,9 +9932,9 @@
     },
     {
       "file": "packages/contracts/src/site.ts",
-      "line": 372,
+      "line": 415,
       "category": "contracts",
-      "snippet": "kind: \"更新\" | \"优化\" | \"公告\" | \"下线\";"
+      "snippet": "kind: \"update\" | \"improvement\" | \"announcement\" | \"retirement\" | \"Update\" | \"Improvement\" | \"Announcement\" | \"Retirement\" | \"更新\" | \"优化\" | \"公"
     },
     {
       "file": "packages/contracts/src/taxonomy.ts",

@@ -20,7 +20,6 @@ export const RU_UI: Readonly<Record<string, string>> = {
   "Browser font": "Шрифт браузера",
   "More": "Ещё",
   "Language": "Язык",
-  "Edition": "Выпуск",
   "Tabs": "Вкладки",
   "New updates": "Новые обновления",
   "Back": "Назад",

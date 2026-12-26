@@ -378,6 +378,13 @@ export const DEFAULT_LIGHT_PALETTE: ThemePalette = {
   accent: "#176b75",
 };
 
+export const DEFAULT_DARK_PALETTE: ThemePalette = {
+  bg: "#13191c",
+  surface: "#1a2226",
+  sidebar: "#161e21",
+  accent: "#12ccd8",
+};
+
 export const ARTANOVSKAYA_LIGHT_PALETTE: ThemePalette = {
   bg: "#F8F7F4",
   surface: "#FFFFFF",
@@ -388,6 +395,7 @@ export const ARTANOVSKAYA_LIGHT_PALETTE: ThemePalette = {
 export interface SiteAppearance {
   mode: "default" | "custom";
   light: ThemePalette;
+  dark?: ThemePalette;
 }
 
 /** Site-wide facts for the web shell: the changelog red-dot anchor, enabled UI languages, and site appearance. */

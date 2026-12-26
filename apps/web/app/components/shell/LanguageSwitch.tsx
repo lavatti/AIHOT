@@ -76,7 +76,45 @@ export function useVisibleUiOptions() {
   const enabled = pathname.startsWith("/admin")
     ? (root?.adminUiLocales ?? [...UI_LOCALES])
     : (root?.enabledUiLocales ?? [...UI_LOCALES]);
-  return UI_OPTIONS.filter((o) => o.key === "en" || enabled.includes(o.key));
+  return UI_OPTIONS.filter((o) => {
+    if (o.key === "zh" && SITE.locale === "en") return false;
+    return o.key === "en" || enabled.includes(o.key);
+  });
+}
+
+export function CompactLanguageSwitch() {
+  const t = useT();
+  const uiLocale = useUiLocale();
+  const options = useVisibleUiOptions();
+  if (options.length <= 1) return null;
+  const shortLabel = (key: string) => (key === "en" ? "EN" : key === "ru" ? "RU" : zh("中文"));
+  return (
+    <div
+      role="group"
+      aria-label={t("语言", "Language")}
+      className="inline-flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5 shadow-[var(--shadow-card)]"
+    >
+      {options.map((o) => {
+        const active = o.key === uiLocale;
+        return (
+          <button
+            key={o.key}
+            type="button"
+            lang={o.lang}
+            aria-pressed={active}
+            onClick={() => setUiLocale(o.key)}
+            className={`rounded-full px-2 py-0.5 text-ui-caption-sm font-medium leading-tight transition-colors ${
+              active
+                ? "bg-accent-soft text-accent"
+                : "text-ink-3 hover:bg-bg-sunk hover:text-ink"
+            }`}
+          >
+            {shortLabel(o.key)}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 export function UiLanguageSwitch({ className = "", compact = false }: { className?: string; compact?: boolean }) {

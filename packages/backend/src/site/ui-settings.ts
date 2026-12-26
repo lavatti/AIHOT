@@ -1,4 +1,4 @@
-import { DEFAULT_LIGHT_PALETTE, type SiteAppearance, type ThemePalette } from "@aihot/contracts/site";
+import { DEFAULT_DARK_PALETTE, DEFAULT_LIGHT_PALETTE, type SiteAppearance, type ThemePalette } from "@aihot/contracts/site";
 import { UI_LOCALES, type UiLocale } from "@aihot/contracts/ui-locale";
 import { audit } from "../audit.ts";
 import { sql } from "../db.ts";
@@ -19,14 +19,17 @@ export function normalizeEnabledUiLocales(input: readonly string[] | null | unde
   return UI_LOCALES.filter((l) => set.has(l));
 }
 
-export function normalizeThemePalette(input: Partial<ThemePalette> | null | undefined): ThemePalette {
-  const pick = (val: unknown, fallback: string) =>
-    typeof val === "string" && HEX_COLOR_RE.test(val.trim()) ? val.trim().toLowerCase() : fallback;
+export function normalizeThemePalette(
+  input: Partial<ThemePalette> | null | undefined,
+  fallback: ThemePalette = DEFAULT_LIGHT_PALETTE,
+): ThemePalette {
+  const pick = (val: unknown, def: string) =>
+    typeof val === "string" && HEX_COLOR_RE.test(val.trim()) ? val.trim().toLowerCase() : def;
   return {
-    bg: pick(input?.bg, DEFAULT_LIGHT_PALETTE.bg),
-    surface: pick(input?.surface, DEFAULT_LIGHT_PALETTE.surface),
-    sidebar: pick(input?.sidebar, DEFAULT_LIGHT_PALETTE.sidebar),
-    accent: pick(input?.accent, DEFAULT_LIGHT_PALETTE.accent),
+    bg: pick(input?.bg, fallback.bg),
+    surface: pick(input?.surface, fallback.surface),
+    sidebar: pick(input?.sidebar, fallback.sidebar),
+    accent: pick(input?.accent, fallback.accent),
   };
 }
 
@@ -43,13 +46,14 @@ export function validateThemePalette(input: Partial<ThemePalette> | null | undef
 
 export function normalizeSiteAppearance(input: unknown): SiteAppearance {
   if (!input || typeof input !== "object") {
-    return { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE } };
+    return { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } };
   }
-  const obj = input as { mode?: unknown; light?: Partial<ThemePalette> };
+  const obj = input as { mode?: unknown; light?: Partial<ThemePalette>; dark?: Partial<ThemePalette> };
   const mode = obj.mode === "custom" ? "custom" : "default";
   return {
     mode,
-    light: mode === "custom" ? normalizeThemePalette(obj.light) : { ...DEFAULT_LIGHT_PALETTE },
+    light: mode === "custom" ? normalizeThemePalette(obj.light, DEFAULT_LIGHT_PALETTE) : { ...DEFAULT_LIGHT_PALETTE },
+    dark: mode === "custom" ? normalizeThemePalette(obj.dark, DEFAULT_DARK_PALETTE) : { ...DEFAULT_DARK_PALETTE },
   };
 }
 
@@ -82,7 +86,7 @@ export async function loadSiteAppearance(): Promise<SiteAppearance> {
     `;
     return normalizeSiteAppearance(row?.value);
   } catch {
-    return { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE } };
+    return { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } };
   }
 }
 
@@ -117,12 +121,16 @@ export async function saveSiteAppearance(
   const before = await loadSiteAppearance();
   const mode = input.mode === "custom" ? "custom" : "default";
   if (mode === "custom") {
-    const errors = validateThemePalette(input.light);
+    const errors = [
+      ...validateThemePalette(input.light),
+      ...(input.dark !== undefined ? validateThemePalette(input.dark) : []),
+    ];
     if (errors.length > 0) throw new Error(errors.join("; "));
   }
   const next: SiteAppearance = {
     mode,
-    light: mode === "custom" ? normalizeThemePalette(input.light) : { ...DEFAULT_LIGHT_PALETTE },
+    light: mode === "custom" ? normalizeThemePalette(input.light, DEFAULT_LIGHT_PALETTE) : { ...DEFAULT_LIGHT_PALETTE },
+    dark: mode === "custom" ? normalizeThemePalette(input.dark, DEFAULT_DARK_PALETTE) : { ...DEFAULT_DARK_PALETTE },
   };
   await sql`
     INSERT INTO settings (key, value, updated_by, updated_at)

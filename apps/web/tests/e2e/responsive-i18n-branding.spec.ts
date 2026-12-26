@@ -2,7 +2,11 @@ import { test, expect } from "@playwright/test";
 import { FIXTURE_AT, feedItem, fakeApi, startWebServer, type WebServer } from "../web-server.ts";
 
 let web: WebServer;
-let customAppearance: { mode: "default" | "custom"; light: { bg: string; surface: string; sidebar: string; accent: string } } | undefined;
+let customAppearance: {
+  mode: "default" | "custom";
+  light: { bg: string; surface: string; sidebar: string; accent: string };
+  dark?: { bg: string; surface: string; sidebar: string; accent: string };
+} | undefined;
 
 test.beforeAll(async () => {
   const api = fakeApi((url, res, req) => {
@@ -353,6 +357,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await page.context().addCookies([{ name: "aihot_admin", value: "1", url: web.origin }]);
   await page.goto(`${web.origin}/admin/sources`, { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { name: "Источники" })).toBeVisible();
+  await expect(page.getByTestId("admin-lang-bar")).toBeVisible();
   await expect(page.getByRole("button", { name: "Ещё" })).toBeVisible();
   await page.getByRole("button", { name: "Ещё" }).click();
   await expect(page.getByRole("dialog", { name: "Ещё" })).toBeVisible();
@@ -418,18 +423,17 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   }
 });
 
-test("custom light palette overrides CSS variables after stylesheet links in Light mode", async ({ page }) => {
+test("custom light and dark palettes override CSS variables after stylesheet links in both modes", async ({ page }) => {
   customAppearance = {
     mode: "custom",
     light: { bg: "#f4f1ea", surface: "#ffffff", sidebar: "#e8dfd5", accent: "#9a3412" },
+    dark: { bg: "#101418", surface: "#182026", sidebar: "#13191f", accent: "#38bdf8" },
   };
   try {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(web.origin, { waitUntil: "networkidle" });
-    await page.evaluate(() => localStorage.setItem("aihot-theme", "light"));
-    await page.reload({ waitUntil: "networkidle" });
 
-    const result = await page.evaluate(() => {
+    const readVars = () => page.evaluate(() => {
       const headChildren = Array.from(document.head.children);
       const lastStylesheetIdx = headChildren.reduce((max, el, idx) => (
         el.tagName === "LINK" && el.getAttribute("rel") === "stylesheet" ? idx : max
@@ -447,13 +451,27 @@ test("custom light palette overrides CSS variables after stylesheet links in Lig
       };
     });
 
-    expect(result.theme).toBe("light");
-    expect(result.lastStylesheetIdx).toBeGreaterThan(-1);
-    expect(result.customStyleIdx).toBeGreaterThan(result.lastStylesheetIdx);
-    expect(result.bg).toBe("#f4f1ea");
-    expect(result.surface).toBe("#ffffff");
-    expect(result.sidebar).toBe("#e8dfd5");
-    expect(result.accent).toBe("#9a3412");
+    await page.evaluate(() => localStorage.setItem("aihot-theme", "light"));
+    await page.reload({ waitUntil: "networkidle" });
+    const lightResult = await readVars();
+    expect(lightResult.theme).toBe("light");
+    expect(lightResult.lastStylesheetIdx).toBeGreaterThan(-1);
+    expect(lightResult.customStyleIdx).toBeGreaterThan(lightResult.lastStylesheetIdx);
+    expect(lightResult.bg).toBe("#f4f1ea");
+    expect(lightResult.surface).toBe("#ffffff");
+    expect(lightResult.sidebar).toBe("#e8dfd5");
+    expect(lightResult.accent).toBe("#9a3412");
+
+    await page.evaluate(() => localStorage.setItem("aihot-theme", "dark"));
+    await page.reload({ waitUntil: "networkidle" });
+    const darkResult = await readVars();
+    expect(darkResult.theme).toBe("dark");
+    expect(darkResult.lastStylesheetIdx).toBeGreaterThan(-1);
+    expect(darkResult.customStyleIdx).toBeGreaterThan(darkResult.lastStylesheetIdx);
+    expect(darkResult.bg).toBe("#101418");
+    expect(darkResult.surface).toBe("#182026");
+    expect(darkResult.sidebar).toBe("#13191f");
+    expect(darkResult.accent).toBe("#38bdf8");
   } finally {
     customAppearance = undefined;
   }
