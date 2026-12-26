@@ -296,7 +296,18 @@ function InterfaceAndThemeCard({
           <div className="mt-3 space-y-4">
             {themeSections.map(({ id, title, defaults, shown, setPalette }) => (
               <div key={id} data-testid={`theme-palette-${id}`}>
-                <div className="mb-2 text-ui-caption font-medium text-ink-2">{title}</div>
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <div className="text-ui-caption font-medium text-ink-2">{title}</div>
+                  {mode === "custom" && (
+                    <Button
+                      tone="ghost"
+                      size="sm"
+                      onClick={() => setPalette({ ...defaults })}
+                    >
+                      {t("恢复默认", "Reset to Default")}
+                    </Button>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {tokenLabels.map(({ key, label }) => {
                     const def = defaults[key];
@@ -336,26 +347,13 @@ function InterfaceAndThemeCard({
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {mode === "custom" && (
-              <>
-                <Button
-                  tone="ghost"
-                  size="sm"
-                  onClick={() => setLightPalette({ ...ARTANOVSKAYA_LIGHT_PALETTE })}
-                >
-                  {t("填入 Artanovskaya 品牌色", "Fill Artanovskaya Brandbook")}
-                </Button>
-                <Button
-                  tone="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setMode("default");
-                    setLightPalette({ ...DEFAULT_LIGHT_PALETTE });
-                    setDarkPalette({ ...DEFAULT_DARK_PALETTE });
-                  }}
-                >
-                  {t("恢复默认", "Reset to Default")}
-                </Button>
-              </>
+              <Button
+                tone="ghost"
+                size="sm"
+                onClick={() => setLightPalette({ ...ARTANOVSKAYA_LIGHT_PALETTE })}
+              >
+                {t("填入 Artanovskaya 品牌色", "Fill Artanovskaya Brandbook")}
+              </Button>
             )}
             <Button
               size="sm"
