@@ -19,3 +19,7 @@ fontsource-noto-sans-sc-*.tgz
 allure-results/
 allure-report/
 allure-history/
+
+# Playwright & test artifacts
+test-results/
+apps/web/test-results/

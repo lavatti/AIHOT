@@ -1,13 +1,19 @@
-# 安全问题报告
+# Security Policy
 
-如果你发现权限绕过、密钥泄露、注入或其他可能影响部署安全的问题，请通过 [GitHub 私密漏洞报告](https://github.com/KKKKhazix/AIHOT/security/advisories/new) 联系维护者。
+## Reporting a Vulnerability
 
-请提供：
+If you discover an authorization bypass, secret exposure, injection flaw, or other security issue affecting **LabourLens by Artanovskaya**, please report it privately via [GitHub Security Advisories](https://github.com/lavatti/AIHOT/security/advisories/new) or directly to the Artanovskaya engineering maintainers.
 
-- 受影响的提交版本、部署方式和必要环境信息；
-- 在你有权测试的环境中复现问题的最少步骤；
-- 可能造成的影响，以及已移除敏感信息的日志或截图。
+Please include:
+- The affected commit SHA, deployment mode, and relevant environment details (sanitized);
+- Minimal reproduction steps in an environment you are authorized to test;
+- Potential impact and redacted logs or screenshots.
 
-不要在公开 Issue、讨论区或 PR 中提前披露可利用的漏洞细节，也不要上传真实密钥、密码、Cookie、用户数据或完整数据库。普通使用问题和非安全 Bug 请使用 [讨论区](https://github.com/KKKKhazix/AIHOT/discussions/categories/q-a) 或 [Issue](https://github.com/KKKKhazix/AIHOT/issues/new/choose)。
+**Do not** disclose exploitable vulnerability details in public issues, discussions, or pull requests, and never attach live secrets, tokens, cookies, user records, or database dumps.
 
-目前优先在公开仓库最新的 `main` 上验证和修复安全问题，没有单独维护的长期支持分支。维护者会确认影响范围、准备修复，并在适当时机发布说明；暂不承诺固定响应时间。
+## Secrets & Credentials Hygiene
+
+- **No secrets in git:** Never commit `.env`, `.env.*` (other than `.env.example`), `Portainer/.env`, API keys, `SESSION_SECRET`, `IMG_PROXY_SIGN_SECRET`, or OIDC client secrets.
+- **Admin MSP & MCP tokens:** Operator tokens created in `/admin/iam/tokens` are scoped and shown only once. Store them outside the repository (e.g., `~/.config/aihot-admin-mcp.env` with `chmod 600`) and never print or commit them.
+- **Logto OIDC authentication:** Public user authentication uses Logto OIDC (`LOGTO_*` environment variables). Keep `LOGTO_APP_SECRET` and session signing keys strictly in runtime environment configuration.
+- **External pushes & model calls:** Keep `COLLECT_ENABLED`, `MODEL_CALLS_ENABLED`, and notification push flags disabled during local development and automated tests.
