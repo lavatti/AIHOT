@@ -31,12 +31,15 @@ test("finalizeCopy never appends CJK period to English summaries under SITE.loca
       discoveredAt: new Date("2026-12-18T01:00:00Z"),
     },
     {
-      titleZh: "UK Hiring Slows in Q4",
-      summaryZh: "UK active job postings dropped 10.9% to 1,591,797 in November 2026, with new vacancies falling 10.1% to 693. Employers paused expansion.",
+      titleZh: "UK Hiring Slows in Q4。",
+      summaryZh: "One in five UK employers expect to dismiss more staff within the first six months of employment than before。Employers paused expansion！",
     },
   );
+  assert.equal(out.titleZh.includes("。"), false);
   assert.equal(out.summaryZh.includes("。"), false);
-  assert.ok(out.summaryZh.endsWith("."));
+  assert.equal(out.summaryZh.includes("！"), false);
+  assert.ok(out.summaryZh.endsWith("!"));
+  assert.ok(out.summaryZh.includes("before. Employers"));
 });
 
 test("fitted splits English report prose on sentence-ending periods without breaking decimals", () => {

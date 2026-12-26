@@ -1,10 +1,6 @@
 name: Publish Test Server Image
 
 on:
-  workflow_run:
-    workflows: ["Check"]
-    types: [completed]
-    branches: [test-server]
   workflow_dispatch:
 
 permissions:
@@ -13,18 +9,13 @@ permissions:
 
 jobs:
   publish:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push' &&
-       github.event.workflow_run.head_branch == 'test-server')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Resolve commit SHA
         id: meta
         run: |
-          SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
+          SHA="${{ github.sha }}"
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

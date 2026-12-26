@@ -191,3 +191,34 @@ export function guessLanguage(s: string): "zh" | "en" | "other" {
   if (/[a-z]/i.test(s)) return "en";
   return "other";
 }
+
+const CJK_PUNCT_MAP: Readonly<Record<string, string>> = {
+  "。": ".",
+  "！": "!",
+  "？": "?",
+  "；": ";",
+  "：": ":",
+  "、": ",",
+  "，": ",",
+  "「": '"',
+  "」": '"',
+  "『": '"',
+  "』": '"',
+  "（": "(",
+  "）": ")",
+  "【": "[",
+  "】": "]",
+};
+
+/**
+ * Replaces stray CJK fullwidth punctuation in English-site copy (e.g. `before。` -> `before.`)
+ * and normalizes whitespace before ASCII sentence/clause marks.
+ */
+export function sanitizeEnPunctuation(text: string): string {
+  if (!text) return text;
+  const mapped = text.replace(/[。！？；：、，「」『』（）【】]/g, (ch) => CJK_PUNCT_MAP[ch] ?? ch);
+  return mapped
+    .replace(/\s+([.!?;:,])/g, "$1")
+    .replace(/([.!?])(?=[A-Za-z0-9])/g, "$1 ")
+    .replace(/(?<!\.)\.\.(?!\.)/g, ".");
+}

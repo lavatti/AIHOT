@@ -5,7 +5,7 @@ import { describePublicationTime } from "../sources/dates.ts";
 // title/summary prompts for everything else, the output parsing and the deterministic guards. The
 // wording lives in the industry pack (industry/prompts/); a failed guard falls back without a repair call.
 import { IDENTITY_CONTEXT_ALIASES, IDENTITY_LEXICON, PUBLISHER_DOMAINS } from "@aihot/industry/taxonomy";
-import { stripTagMarkup, isChineseText as looksZh } from "../lib/text.ts";
+import { stripTagMarkup, isChineseText as looksZh, sanitizeEnPunctuation } from "../lib/text.ts";
 export { isChineseText as looksZh } from "../lib/text.ts";
 import { onlyXArticleLink } from "../sources/x.ts";
 import type { AnalyzeInputArticle } from "./input.ts";
@@ -300,9 +300,14 @@ export const isShortTweetInput = (input: TranslateInput) => input.sourceKind ===
 
 /** The length rule (compacted without another call) and the identity guard, for any writing model. */
 export function finalizeCopy(input: TranslateInput, copy: { titleZh: string; summaryZh: string }) {
-  let summaryZh = copy.summaryZh;
-  if (!isShortTweetInput(input) && summaryZh && !answerFirstSummaryLengthOk(summaryZh, input)) summaryZh = compactAnswerFirstSummary(summaryZh);
-  return enforceIdentity(input, { titleZh: copy.titleZh, summaryZh });
+  const en = isEnSite();
+  const titleZh = en ? sanitizeEnPunctuation(copy.titleZh) : copy.titleZh;
+  let summaryZh = en ? sanitizeEnPunctuation(copy.summaryZh) : copy.summaryZh;
+  if (!isShortTweetInput(input) && summaryZh && !answerFirstSummaryLengthOk(summaryZh, input)) {
+    summaryZh = compactAnswerFirstSummary(summaryZh);
+  }
+  if (en && summaryZh) summaryZh = sanitizeEnPunctuation(summaryZh);
+  return enforceIdentity(input, { titleZh, summaryZh });
 }
 
 // Title/summary prompts for items the content understanding does not write

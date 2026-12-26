@@ -18,6 +18,9 @@ export const COUNTRY_SEED: readonly CountryInfo[] = [
   { code: "JP", name: "Japan", region: "Asia-Pacific", currency: "JPY" },
   { code: "IN", name: "India", region: "Asia-Pacific", currency: "INR" },
   { code: "SG", name: "Singapore", region: "Asia-Pacific", currency: "SGD" },
+  { code: "EG", name: "Egypt", region: "MENA", currency: "EGP" },
+  { code: "AE", name: "United Arab Emirates", region: "MENA", currency: "AED" },
+  { code: "SA", name: "Saudi Arabia", region: "MENA", currency: "SAR" },
   { code: "GLOBAL", name: "Global / Multi-Country", region: "Global", currency: "USD" },
 ];
 
@@ -32,6 +35,9 @@ const COUNTRY_PATTERNS: ReadonlyArray<{ code: string; pattern: RegExp; confidenc
   { code: "JP", pattern: /\b(japan|japanese|tokyo)\b/i, confidence: 0.85 },
   { code: "IN", pattern: /\b(india|indian|bengaluru|bangalore|mumbai)\b/i, confidence: 0.85 },
   { code: "SG", pattern: /\b(singapore)\b/i, confidence: 0.85 },
+  { code: "EG", pattern: /\b(egypt|egyptian|cairo|alexandria|capmas|central bank of egypt|egp)\b/i, confidence: 0.9 },
+  { code: "AE", pattern: /\b(uae|united arab emirates|dubai|abu dhabi|sharjah|aed)\b/i, confidence: 0.9 },
+  { code: "SA", pattern: /\b(saudi arabia|saudi|riyadh|jeddah|neom|sar)\b/i, confidence: 0.9 },
 ];
 
 export function detectCountriesFromText(title: string, summary = "", tags: readonly string[] = []): Array<{ code: string; confidence: number }> {
