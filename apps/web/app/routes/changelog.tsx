@@ -2,7 +2,7 @@ import { longDateEn } from "@aihot/contracts/time";
 import { useEffect, useState, type ComponentType } from "react";
 import type { ChangelogRelease, ChangelogResponse } from "@aihot/contracts/site";
 import { SITE } from "@aihot/site";
-import { apiIn, L, localeOf, useT, useUiLocale, metaT } from "../lib/i18n";
+import { apiIn, L, localeOf, useT, useUiLocale, metaT, zh } from "../lib/i18n";
 import { useLoaderData, type MetaFunction } from "react-router";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
@@ -44,20 +44,22 @@ function normalizeKind(kind: Release["kind"]): CanonicalKind {
   switch (kind) {
     case "update":
     case "Update":
-    case "更新":
+    case zh("更新"):
       return "update";
     case "improvement":
     case "Improvement":
-    case "优化":
+    case zh("优化"):
       return "improvement";
     case "announcement":
     case "Announcement":
-    case "公告":
+    case zh("公告"):
       return "announcement";
     case "retirement":
     case "Retirement":
-    case "下线":
+    case zh("下线"):
       return "retirement";
+    default:
+      return "update";
   }
 }
 

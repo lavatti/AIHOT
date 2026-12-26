@@ -112,7 +112,7 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
             to={`/reports/${encodeURIComponent(latestReport.slug)}`}
             className="inline-flex min-w-0 items-center gap-2 rounded-control border border-accent/30 bg-bg px-3 py-1.5 text-ui-caption font-medium text-ink transition-colors hover:border-accent"
           >
-            <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-white">
+            <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-ui-micro-7 font-semibold text-white">
               {isRu ? "Отчёт" : "Report"}
             </span>
             <span className="truncate">{latestReport.title_en}</span>

@@ -1,22 +1,56 @@
 {
-  "upstreamBase": "4d5010305c3b7c62aaaf4a15c7b27ac7fd4f15aa",
-  "updatedAt": "2026-12-20",
+  "upstreamBase": "ade467cff5cd9b5bf71c60c375e8174d3e85b742",
+  "updatedAt": "2026-12-26",
   "adopted": [
     { "sha": "58bc37f", "summary": "Firefox 100-101 ReadableStream/TransformStream streaming compat (stream-compat.ts)" },
     { "sha": "9577f42", "summary": "Lockfile entry for web-streams-polyfill@4.5.1" },
     { "sha": "842f1ef", "summary": "Pre-hydration broken-image fallback (failedBeforeHydration) and llms.ts topicsTitle fix" },
     { "sha": "d92458f", "summary": "Narrow-screen (<360px) PhoneBar/Sidebar/TabBar/Tabs/Filters layout fixes" },
     { "sha": "4d50103", "summary": "Safari 13 MediaQueryList.addListener fallback (media-query.ts)" },
-    { "sha": "c2a92eb", "summary": "Caddyfile header_up X-Real-IP {client_ip} + .env.example SITE_DOMAIN/PORT parity" }
+    { "sha": "c2a92eb", "summary": "Caddyfile header_up X-Real-IP {client_ip} + .env.example SITE_DOMAIN/PORT parity" },
+    { "sha": "761c233", "summary": "Extraction give-up with nothing to judge on fails the article instead of stranding it" },
+    { "sha": "694e491", "summary": "Only a judged article fails without a basis; unreadable pages do not hold an incident open" },
+    { "sha": "d1b852b", "summary": "Extraction give-up after broken fetch keeps the fetch's own error" },
+    { "sha": "a6573db", "summary": "同步引擎: verify pg_dump backup by unpacking rows with pg_restore" },
+    { "sha": "50d5da0", "summary": "Bump sanitize-html from 2.18.1 to 2.19.0" },
+    { "sha": "f1b7087", "summary": "Sync package-lock.json with pinned sanitize-html 2.19.0" },
+    { "sha": "04a7aa7", "summary": "同步引擎: sanitize-html CDATA/noscript/nesting regression test in sources.standalone.test.ts" },
+    { "sha": "71c3388", "summary": "Make subjectsCompatible bilingual stem matching symmetric" },
+    { "sha": "16986d2", "summary": "Add subjectsCompatible bilingual stem symmetry regression test" },
+    { "sha": "6be548e", "summary": "Keep same-named institutes of two countries apart in event matching" },
+    { "sha": "f2cbf65", "summary": "Read country in traditional script and other common names in event matching" },
+    { "sha": "90b4a15", "summary": "Read country only from what stands before shared institution name" },
+    { "sha": "3a1e048", "summary": "Read 'The UK' and 'UK government' as the country in event matching" },
+    { "sha": "921f59f", "summary": "同步引擎: warm public share cards before first push & ranking comparison improvements" },
+    { "sha": "03f60e9", "summary": "同步引擎: year-prefix regex in navigation-performance test & randomInt in tests/setup.ts" },
+    { "sha": "9f9827f", "summary": "Keep quoted attributes out of htmlBlockText" },
+    { "sha": "ade467c", "summary": "Keep words after a bare < in htmlBlockText" }
   ],
   "deferred": [
     { "sha": "bac8245", "reason": "Single-process Web SSR + API merge; requires adapting /admin and modules/* mounts before adopting" },
     { "sha": "f1f8f7f", "reason": "l0-snapshots.ts depends on single-process web topology" },
-    { "sha": "785c432", "reason": "apps/api/src/http/web.ts depends on single-process web topology" }
+    { "sha": "785c432", "reason": "apps/api/src/http/web.ts depends on single-process web topology" },
+    { "sha": "b31602d", "reason": "Depends on single-process web topology (apps/api/src/http/origin-cache.ts, apps/api/src/main.ts)" },
+    { "sha": "099a9e4", "reason": "extract.ts menuOnly/skipPaidFallback conflicts with LabourLens extraction changes; needs manual rebase" },
+    { "sha": "a15073f", "reason": "sources/health.ts conflicts with deferred 5c40098/5cf6b6a health/alerts changes" },
+    { "sha": "5744633", "reason": "events/index.ts conflicts with LabourLens event changes; needs manual rebase" },
+    { "sha": "a4ed63b", "reason": "Quiet scrollbars; apps/web/tests/page-width.test.ts conflicts with LabourLens layout tests" },
+    { "sha": "0bd571f", "reason": "notify/agent.ts & operations/alerts.ts build on deferred 5c40098/5cf6b6a alerts refactoring" },
+    { "sha": "8dfcc3a", "reason": "operations/alerts.ts, rss.ts, contracts/modules.ts build on deferred 5c40098/5cf6b6a" },
+    { "sha": "5c40098", "reason": "Cross-cutting alerts/circuit/socialdata/x/web layout sync; depends on prior deferred UI/alerts changes" },
+    { "sha": "5cf6b6a", "reason": "Cross-cutting schedules/alerts/reports/source-health sync; depends on 5c40098" },
+    { "sha": "8f24477", "reason": "lib/alerts.ts, backend/modules.ts, operations/alerts.ts; depends on 5c40098/5cf6b6a" },
+    { "sha": "5ab210b", "reason": "Depends on single-process web / apps/web/app/modules.ts topology" },
+    { "sha": "704279f", "reason": "Depends on single-process web / apps/web/app/modules.ts & nav.ts topology" },
+    { "sha": "8008265", "reason": "Depends on single-process web / apps/web/app/modules.ts & nav.ts topology" },
+    { "sha": "95cbd9d", "reason": "Mixes core editorial/ figure mending with Chinese industry/prompts/mend-figures.md; requires LabourLens prompt adaptation" },
+    { "sha": "7cf9a7c", "reason": "Mixes core editorial/ changes with industry/selection.ts; requires LabourLens selection adaptation" }
   ],
   "skipped": [
     { "sha": "721fba8", "reason": "Upstream removed /admin UI and ADMIN_PASSWORD; LabourLens retains Admin MSP" },
     { "sha": "d5b3c40", "reason": "Upstream removed /admin UI and ADMIN_PASSWORD; LabourLens retains Admin MSP" },
-    { "sha": "b62184c", "reason": "Upstream Chinese AIHOT editorial/taxonomy/site content must not overwrite LabourLens" }
+    { "sha": "b62184c", "reason": "Upstream Chinese AIHOT editorial/taxonomy/site content must not overwrite LabourLens" },
+    { "sha": "8dc3c73", "reason": "Upstream Chinese AIHOT industry/selection.ts rule must not overwrite LabourLens" },
+    { "sha": "aa94e1d", "reason": "Upstream Chinese AIHOT docs/selection.md editorial documentation" }
   ]
 }

@@ -128,3 +128,67 @@ test("resolveUpstreamBaseSha reads .aihot-upstream-base and checkUpstreamUpdate 
     url: "https://github.com/KKKKhazix/AIHOT/commit/abcdef1234567890",
   });
 });
+
+test("checkAvailableUpdate sends GITHUB_TOKEN when set and degrades cleanly on private repo 404/401", async () => {
+  const prevToken = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = "ghp_test_token_123";
+  try {
+    let authHeader: string | null = null;
+    const authed = await checkAvailableUpdate("1c5ac40", {
+      enabled: true,
+      repo: "artanovskaya/LabourLens",
+      branch: "main",
+      now: 5_000_000,
+      fetchImpl: async (_url, init) => {
+        authHeader = new Headers(init?.headers).get("authorization");
+        return new Response("2222222abcdef", { status: 200 });
+      },
+    });
+    assert.equal(authHeader, "Bearer ghp_test_token_123");
+    assert.deepEqual(authed, {
+      status: "update-available",
+      sha: "2222222",
+      url: "https://github.com/artanovskaya/LabourLens/commit/2222222abcdef",
+    });
+
+    resetUpdateCheckCache();
+    let calls = 0;
+    const notFound = await checkAvailableUpdate("1c5ac40", {
+      enabled: true,
+      repo: "artanovskaya/LabourLens",
+      branch: "main",
+      now: 6_000_000,
+      fetchImpl: async () => {
+        calls++;
+        return new Response("Not Found", { status: 404 });
+      },
+    });
+    assert.equal(notFound, null);
+    // Cached null avoids repeated requests within TTL
+    const cachedNotFound = await checkAvailableUpdate("1c5ac40", {
+      enabled: true,
+      repo: "artanovskaya/LabourLens",
+      branch: "main",
+      now: 6_005_000,
+      fetchImpl: async () => {
+        calls++;
+        return new Response("2222222abcdef", { status: 200 });
+      },
+    });
+    assert.equal(cachedNotFound, null);
+    assert.equal(calls, 1);
+
+    resetUpdateCheckCache();
+    const unauthorized = await checkAvailableUpdate("1c5ac40", {
+      enabled: true,
+      repo: "artanovskaya/LabourLens",
+      branch: "main",
+      now: 7_000_000,
+      fetchImpl: async () => new Response("Bad credentials", { status: 401 }),
+    });
+    assert.equal(unauthorized, null);
+  } finally {
+    if (prevToken === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = prevToken;
+  }
+});

@@ -6,11 +6,25 @@
 |---|---|---|---|
 | **Upstream** | `upstream/main` (`KKKKhazix/AIHOT`) | Author's upstream engine | Read-only reference. Never push here. |
 | **Core Mirror** | `origin/main` (`lavatti/AIHOT`) | Clean core engine + shared platform features (i18n/RU, `.env` branding, `SEED_SOURCES=false`, Docker SHA) | **Never** merge LabourLens `industry/`, `site/`, `modules/*`, or Admin MSP here. |
+| **Standalone Private Repo** | `artanovskaya/LabourLens` (`main` / `test-server`) | Private LabourLens product repository | Keeps `upstream` remote (`https://github.com/KKKKhazix/AIHOT.git`) for `npm run upstream:triage`. |
 | **Staging / Product** | `test-server` (`AIHOT-productization/`) | Active LabourLens product branch (modules, Admin MSP, `industry/`, `site/`, EN/RU) | All product work lands here and is verified locally before pushing once. |
 | **Live Staging Runtime** | `../Portainer/` (`docker-compose.yml`, `.env`) | ASUSTOR NAS Portainer stack (`network_mode: host`, port `3080`) | Outside git. Secrets stay only in `Portainer/.env`. Must stay in parity with `.env.example` runtime keys. |
 
 > **Why `origin/main` is not a blind fast-forward of `upstream/main`:**
 > Upstream removed `/admin` and `ADMIN_PASSWORD` (`721fba8`, `d5b3c40`), merged Web SSR into API (`bac8245`), and ships Chinese AIHOT content (`b62184c`). Blindly merging `upstream/main` would break LabourLens Admin MSP and overwrite product content.
+
+### Standalone Private Repo (`artanovskaya/LabourLens`) Upstream Sync & Update Checks
+
+When operating from the standalone private repository `artanovskaya/LabourLens`:
+1. Keep the read-only `upstream` remote configured:
+   ```bash
+   git remote add upstream https://github.com/KKKKhazix/AIHOT.git   # if missing
+   git fetch upstream
+   npm run upstream:triage -- --write
+   ```
+2. **Private-repo Docker & update checks:**
+   - Pass `AIHOT_COMMIT_SHA` at Docker build time (`--build-arg AIHOT_COMMIT_SHA=$(git rev-parse HEAD)`) or keep `.git` in the build context; if `AIHOT_UPDATE_REPO` returns `404`/`401` from GitHub API without auth, `Dockerfile` skips gracefully without failing the build.
+   - In runtime `.env`, set `GITHUB_TOKEN` (fine-grained read-only token for `artanovskaya/LabourLens`) if in-app update checks in `apps/web/app/lib/update-check.server.ts` should query the private repo; without `GITHUB_TOKEN`, `404`/`401` responses degrade cleanly to `null`.
 
 ---
 

@@ -68,27 +68,42 @@ export async function checkUpstreamUpdate(opts?: {
   }
 
   const fetchFn = opts?.fetchImpl ?? fetch;
+  const token = process.env.GITHUB_TOKEN?.trim();
+  const value = await fetchBranchUpdate(repo, branch, shortBase, fetchFn, token);
+  upstreamCached = { key, at: now, value };
+  return value;
+}
+
+async function fetchBranchUpdate(
+  repo: string,
+  branch: string,
+  shortBase: string,
+  fetchFn: typeof fetch,
+  token?: string,
+): Promise<UpdateInfo | null> {
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github.sha",
+    "User-Agent": SITE.crawlerName,
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   try {
     const res = await fetchFn(`https://api.github.com/repos/${repo}/commits/${encodeURIComponent(branch)}`, {
-      headers: { Accept: "application/vnd.github.sha", "User-Agent": SITE.crawlerName },
+      headers,
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!res.ok) {
-      upstreamCached = { key, at: now, value: null };
+      // Private repos without GITHUB_TOKEN return 404/401; degrade cleanly without throwing or logging noise.
+      await res.body?.cancel().catch(() => {});
       return null;
     }
     const remoteSha = (await res.text()).trim().toLowerCase();
     const shortRemote = remoteSha.slice(0, 7);
-    let value: UpdateInfo | null = null;
-    if (/^[0-9a-f]{7,40}$/.test(remoteSha)) {
-      value = shortRemote === shortBase
-        ? { status: "latest", sha: shortRemote }
-        : { status: "update-available", sha: shortRemote, url: `https://github.com/${repo}/commit/${remoteSha}` };
-    }
-    upstreamCached = { key, at: now, value };
-    return value;
+    if (!/^[0-9a-f]{7,40}$/.test(remoteSha)) return null;
+    return shortRemote === shortBase
+      ? { status: "latest", sha: shortRemote }
+      : { status: "update-available", sha: shortRemote, url: `https://github.com/${repo}/commit/${remoteSha}` };
   } catch {
-    upstreamCached = { key, at: now, value: null };
     return null;
   }
 }
@@ -125,27 +140,8 @@ export async function checkAvailableUpdate(
   }
 
   const fetchFn = opts?.fetchImpl ?? fetch;
-  try {
-    const res = await fetchFn(`https://api.github.com/repos/${repo}/commits/${encodeURIComponent(branch)}`, {
-      headers: { Accept: "application/vnd.github.sha", "User-Agent": SITE.crawlerName },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-    if (!res.ok) {
-      cached = { key, at: now, value: null };
-      return null;
-    }
-    const remoteSha = (await res.text()).trim().toLowerCase();
-    const shortRemote = remoteSha.slice(0, 7);
-    let value: UpdateInfo | null = null;
-    if (/^[0-9a-f]{7,40}$/.test(remoteSha)) {
-      value = shortRemote === shortCurrent
-        ? { status: "latest", sha: shortRemote }
-        : { status: "update-available", sha: shortRemote, url: `https://github.com/${repo}/commit/${remoteSha}` };
-    }
-    cached = { key, at: now, value };
-    return value;
-  } catch {
-    cached = { key, at: now, value: null };
-    return null;
-  }
+  const token = process.env.GITHUB_TOKEN?.trim();
+  const value = await fetchBranchUpdate(repo, branch, shortCurrent, fetchFn, token);
+  cached = { key, at: now, value };
+  return value;
 }
