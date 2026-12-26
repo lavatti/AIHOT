@@ -76,10 +76,7 @@ export function useVisibleUiOptions() {
   const enabled = pathname.startsWith("/admin")
     ? (root?.adminUiLocales ?? [...UI_LOCALES])
     : (root?.enabledUiLocales ?? [...UI_LOCALES]);
-  return UI_OPTIONS.filter((o) => {
-    if (o.key === "zh" && SITE.locale === "en") return false;
-    return o.key === "en" || enabled.includes(o.key);
-  });
+  return UI_OPTIONS.filter((o) => o.key === "en" || enabled.includes(o.key));
 }
 
 export function CompactLanguageSwitch() {
