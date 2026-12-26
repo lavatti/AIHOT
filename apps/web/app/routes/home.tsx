@@ -1,6 +1,7 @@
-import { redirect, useLoaderData } from "react-router";
+import { redirect, useLoaderData, useRouteLoaderData } from "react-router";
 import { SITE } from "@aihot/site";
 import type { Route } from "./+types/home";
+import type { loader as rootLoader } from "../root";
 import type { TimelineResponse } from "@aihot/contracts/site";
 import { displayTagUi } from "@aihot/contracts/taxonomy";
 import { RU_TAXONOMY } from "@aihot/contracts/locales/ru-taxonomy";
@@ -60,11 +61,13 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 
 export default function Home() {
   const { data, filters, indices, latestReport } = useLoaderData<typeof loader>();
+  const root = useRouteLoaderData<typeof rootLoader>("root");
   const t = useT();
   const shownTag = filters.tag ? displayTagUi(filters.tag, useUiLocale(), RU_TAXONOMY) : null;
-  const showHero = !hasFeedFilters(filters);
+  const layoutTheme = root?.appearance?.layout ?? "editorial-hero";
+  const showHero = layoutTheme === "editorial-hero" && !hasFeedFilters(filters);
   return (
-    <div className="pb-6">
+    <div className="pb-6" data-layout-theme={layoutTheme}>
       {/* Phones: the bar (精选 | 全部, filter, search), the filter in use, today's hot topics, the feed. */}
       <FeedBar base="/" category={filters.category} channel={filters.channel} />
       <ActiveFilters base="/" category={filters.category} channel={filters.channel} tag={filters.tag} />

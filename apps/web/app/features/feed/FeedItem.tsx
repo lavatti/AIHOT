@@ -23,9 +23,21 @@ import { useT } from "../../lib/i18n";
 import { useUiLocale } from "../../lib/ui-locale";
 import { failedBeforeHydration } from "../../lib/hydration";
 
-function FeedCover({ cover, fallbackCategory }: { cover: NonNullable<FeedItemSummary["cover"]>; fallbackCategory?: string | null }) {
+function FeedCover({
+  id,
+  cover,
+  fallbackCategory,
+  tags,
+  sourceName,
+}: {
+  id?: string | null;
+  cover: NonNullable<FeedItemSummary["cover"]>;
+  fallbackCategory?: string | null;
+  tags?: string[] | null;
+  sourceName?: string | null;
+}) {
   const [failed, setFailed] = useState(false);
-  if (failed) return <TopicCover category={fallbackCategory} />;
+  if (failed) return <TopicCover id={id} category={fallbackCategory} tags={tags} sourceName={sourceName} />;
   return (
     <img
       src={cover.src}
@@ -127,8 +139,8 @@ export const FeedItem = memo(function FeedItem({ item, group, developments, filt
           {(() => {
             const fallbackCategory = item.tags?.some((tag) => /layoff/i.test(tag)) ? "layoffs" : item.category;
             return item.cover?.src
-              ? <FeedCover key={item.cover.src} cover={item.cover} fallbackCategory={fallbackCategory} />
-              : <TopicCover category={fallbackCategory} />;
+              ? <FeedCover key={item.cover.src} id={item.id} cover={item.cover} fallbackCategory={fallbackCategory} tags={item.tags} sourceName={item.source?.name} />
+              : <TopicCover id={item.id} category={fallbackCategory} tags={item.tags} sourceName={item.source?.name} />;
           })()}
         </div>
       )}

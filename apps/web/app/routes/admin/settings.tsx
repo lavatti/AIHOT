@@ -8,16 +8,19 @@ import { useAdminAction } from "../../features/admin/action";
 import { bj, num } from "../../features/admin/format";
 import { adminLabels } from "../../features/admin/labels";
 import {
-  ARTANOVSKAYA_LIGHT_PALETTE,
   DEFAULT_DARK_PALETTE,
   DEFAULT_LIGHT_PALETTE,
+  SITE_COLOR_PRESETS,
+  SITE_LAYOUT_THEMES,
   type SiteAppearance,
+  type SiteLayoutThemeId,
   type ThemePalette,
 } from "@aihot/contracts/site";
 import type { UiLocale } from "@aihot/contracts/ui-locale";
 import { AdminPage, Badge, Button, Card, DataTable, Input, ReasonDialog } from "../../features/admin/ui";
 import { toast } from "../../features/admin/toast";
 import { useT } from "../../lib/i18n";
+import { useUiLocale } from "../../lib/ui-locale";
 import { HEX_COLOR_RE, normalizePalette, syncCustomThemeStyle } from "../../lib/appearance";
 
 
@@ -159,12 +162,15 @@ function InterfaceAndThemeCard({
   const { run, pending } = useAdminAction();
   const revalidator = useRevalidator();
   const t = useT();
+  const uiLocale = useUiLocale();
 
   const [pubRu, setPubRu] = useState(initialPublicLocales.includes("ru"));
   const [pubZh, setPubZh] = useState(initialPublicLocales.includes("zh"));
   const [admRu, setAdmRu] = useState(initialAdminLocales.includes("ru"));
   const [admZh, setAdmZh] = useState(initialAdminLocales.includes("zh"));
 
+  const initialLayout: SiteLayoutThemeId = initialAppearance.layout ?? "editorial-hero";
+  const [layout, setLayout] = useState<SiteLayoutThemeId>(initialLayout);
   const [mode, setMode] = useState<"default" | "custom">(initialAppearance.mode);
   const [lightPalette, setLightPalette] = useState<ThemePalette>(
     initialAppearance.mode === "custom" ? initialAppearance.light : { ...DEFAULT_LIGHT_PALETTE },
@@ -187,6 +193,7 @@ function InterfaceAndThemeCard({
   const paletteValid = mode === "default" || (isPaletteValid(lightPalette) && isPaletteValid(darkPalette));
   const initialDark = initialAppearance.dark ?? DEFAULT_DARK_PALETTE;
   const appearanceChanged =
+    layout !== initialLayout ||
     mode !== initialAppearance.mode ||
     (mode === "custom" && (
       !palettesEqual(lightPalette, initialAppearance.light) ||
@@ -265,6 +272,67 @@ function InterfaceAndThemeCard({
           >
             {t("保存语言设置", "Save Languages")}
           </Button>
+
+          <div className="border-t border-line pt-4">
+            <div className="text-ui-body-sm font-medium text-ink">
+              {t("页面布局主题", "Page Layout Theme")}
+            </div>
+            <p className="mt-1 text-ui-caption text-ink-3">
+              {t(
+                "选择首页与模块区块的排版结构（独立于颜色配置，可随时扩展新主题）。",
+                "Choose the homepage and block arrangement independently of colors. Additional layout themes can be registered over time.",
+              )}
+            </p>
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2" data-testid="layout-theme-selector">
+              {SITE_LAYOUT_THEMES.map((theme) => {
+                const selected = layout === theme.id;
+                const title = uiLocale === "ru" ? theme.labelRu : uiLocale === "zh" ? theme.labelZh : theme.label;
+                const desc = uiLocale === "ru" ? theme.descriptionRu : uiLocale === "zh" ? theme.descriptionZh : theme.description;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    data-testid={`layout-theme-${theme.id}`}
+                    aria-pressed={selected}
+                    onClick={() => setLayout(theme.id)}
+                    className={`rounded-card border p-3 text-left transition-colors ${
+                      selected
+                        ? "border-accent bg-accent-softer ring-1 ring-accent/40"
+                        : "border-line bg-surface hover:border-line-strong"
+                    }`}
+                  >
+                    <div className="mb-2 flex h-12 w-full flex-col gap-1 rounded border border-line-soft bg-bg p-1.5" aria-hidden="true">
+                      <div className="flex h-1.5 w-full items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent/80" />
+                        <span className="h-1 flex-1 rounded bg-line" />
+                      </div>
+                      {theme.id === "editorial-hero" ? (
+                        <div className="grid flex-1 grid-cols-5 gap-1">
+                          <div className="col-span-3 rounded bg-accent/18" />
+                          <div className="col-span-2 grid grid-cols-2 gap-0.5">
+                            <span className="rounded bg-line" />
+                            <span className="rounded bg-line" />
+                            <span className="rounded bg-line" />
+                            <span className="rounded bg-line" />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex flex-1 flex-col gap-1">
+                          <span className="h-2.5 w-full rounded bg-surface ring-1 ring-line-soft" />
+                          <span className="h-2.5 w-full rounded bg-surface ring-1 ring-line-soft" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-ui-body-sm font-semibold text-ink">{title}</span>
+                      {selected && <Badge tone="ok">{t("当前", "Active")}</Badge>}
+                    </div>
+                    <p className="mt-1 text-ui-caption leading-snug text-ink-3">{desc}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         <div>
@@ -289,9 +357,57 @@ function InterfaceAndThemeCard({
           </div>
           <p className="mt-1 text-ui-caption text-ink-3">
             {mode === "default"
-              ? t("当前展示默认纸张配色代码；切换到 Custom 可粘贴任意 #RRGGBB 颜色代码。", "Showing Default Paper hex codes. Switch to Custom to paste your own #RRGGBB hex codes.")
-              : t("直接输入或粘贴 4 个 #RRGGBB 颜色代码（或一键填入 Artanovskaya 品牌色）。", "Enter or paste 4 #RRGGBB hex codes directly (or fill Artanovskaya brandbook colors).")}
+              ? t("当前展示默认纸张配色代码；选择下方预设或切换到 Custom 可同时定制浅色与深色。", "Showing Default Paper hex codes. Pick a color preset below or switch to Custom to edit both Light and Dark.")
+              : t("直接输入或粘贴 4 个 #RRGGBB 颜色代码，或点击预设一键填入浅色和深色。", "Enter or paste 4 #RRGGBB hex codes, or pick a preset to fill both Light and Dark palettes.")}
           </p>
+
+          <div className="mt-2.5 flex flex-wrap gap-1.5" data-testid="color-presets">
+            {SITE_COLOR_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                data-testid={`color-preset-${preset.id}`}
+                onClick={() => {
+                  setMode("custom");
+                  setLightPalette({ ...preset.light });
+                  setDarkPalette({ ...preset.dark });
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-ui-caption text-ink-2 transition-colors hover:border-accent/50 hover:text-ink"
+              >
+                <span className="flex overflow-hidden rounded-full border border-line-soft">
+                  <span className="h-2.5 w-2.5" style={{ backgroundColor: preset.light.accent }} />
+                  <span className="h-2.5 w-2.5" style={{ backgroundColor: preset.dark.bg }} />
+                </span>
+                <span>{uiLocale === "ru" ? preset.labelRu : preset.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 gap-2.5" data-testid="theme-live-preview">
+            {(
+              [
+                { label: t("浅色预览", "Light preview"), pal: shownLight, ink: "#1f2933" },
+                { label: t("深色预览", "Dark preview"), pal: shownDark, ink: "#e6edf0" },
+              ] as const
+            ).map(({ label, pal, ink }) => (
+              <div
+                key={label}
+                className="rounded-control border border-line p-2"
+                style={{ backgroundColor: pal.bg, color: ink }}
+              >
+                <div className="mb-1.5 flex items-center justify-between text-ui-micro-7 opacity-80">
+                  <span>{label}</span>
+                  <span className="h-2 w-6 rounded-full" style={{ backgroundColor: pal.accent }} />
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <div className="h-7 rounded border border-black/10" style={{ backgroundColor: pal.sidebar }} />
+                  <div className="col-span-2 flex h-7 items-center px-1.5 rounded border border-black/10" style={{ backgroundColor: pal.surface }}>
+                    <span className="h-1.5 w-10 rounded-full" style={{ backgroundColor: pal.accent }} />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
 
           <div className="mt-3 space-y-4">
             {themeSections.map(({ id, title, defaults, shown, setPalette }) => (
@@ -346,22 +462,13 @@ function InterfaceAndThemeCard({
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            {mode === "custom" && (
-              <Button
-                tone="ghost"
-                size="sm"
-                onClick={() => setLightPalette({ ...ARTANOVSKAYA_LIGHT_PALETTE })}
-              >
-                {t("填入 Artanovskaya 品牌色", "Fill Artanovskaya Brandbook")}
-              </Button>
-            )}
             <Button
               size="sm"
               disabled={!appearanceChanged || !paletteValid}
               busy={pending === "site-appearance"}
               onClick={() => setConfirmMode("appearance")}
             >
-              {t("应用配色", "Apply Colors")}
+              {t("应用主题与配色", "Apply Theme & Colors")}
             </Button>
           </div>
         </div>
@@ -388,6 +495,7 @@ function InterfaceAndThemeCard({
             return res !== null;
           }
           const nextAppearance: SiteAppearance = {
+            layout,
             mode,
             light: mode === "custom" ? normalizePalette(lightPalette, DEFAULT_LIGHT_PALETTE) : { ...DEFAULT_LIGHT_PALETTE },
             dark: mode === "custom" ? normalizePalette(darkPalette, DEFAULT_DARK_PALETTE) : { ...DEFAULT_DARK_PALETTE },

@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-26T13:08:21.979Z",
+  "generatedAt": "2026-12-26T13:58:38.956Z",
   "totalFilesScanned": 213,
   "filesWithCjkCount": 104,
-  "totalCjkLines": 1672,
+  "totalCjkLines": 1680,
   "byCategory": {
-    "t-call": 1566,
+    "t-call": 1569,
     "site-config": 2,
     "industry-pack": 0,
-    "admin-hardcoded": 6,
+    "admin-hardcoded": 7,
     "public-hardcoded": 80,
-    "contracts": 18
+    "contracts": 22
   },
   "findings": [
     {
@@ -1508,13 +1508,13 @@
     },
     {
       "file": "apps/web/app/features/feed/FeedItem.tsx",
-      "line": 116,
+      "line": 128,
       "category": "t-call",
       "snippet": "</p> : <IntentLink viewTransition to={`/items/${item.id}`} onClick={open} aria-label={t(`查看 ${item.x!.authorName} 的帖子`, `View ${item.x!.auth"
     },
     {
       "file": "apps/web/app/features/feed/FeedItem.tsx",
-      "line": 156,
+      "line": 168,
       "category": "t-call",
       "snippet": "{t(\"同一件事，精选收录的是\", \"Same story in Top Picks: \")}"
     },
@@ -6464,355 +6464,379 @@
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 37,
+      "line": 40,
       "category": "t-call",
       "snippet": "{src ? <img src={src} alt={label} className=\"size-28 rounded-card bg-white object-contain p-1.5 ring-1 ring-line\" /> : <div className=\"flex "
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 50,
+      "line": 53,
       "category": "t-call",
       "snippet": "if (file.size > 2 * 1024 * 1024) return toast(t(\"图片最大 2MB\", \"Image must be 2 MB or smaller\"), \"error\");"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 60,
+      "line": 63,
       "category": "t-call",
       "snippet": "<Button className=\"mt-2\" size=\"sm\" busy={pending === `qr-${slot}`} onClick={() => input.current?.click()}>{t(\"更换图片\", \"Replace image\")}</Butt"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 63,
+      "line": 66,
       "category": "t-call",
       "snippet": "title={`${t(\"更换图片\", \"Replace image\")}: ${label}`}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 64,
+      "line": 67,
       "category": "t-call",
       "snippet": "description={t(\"确认更新关于页展示的联系二维码。\", \"Confirm updating the contact QR image shown on the About page.\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 65,
+      "line": 68,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"确认更换\", \"Confirm replace\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 70,
+      "line": 73,
       "category": "t-call",
       "snippet": "const r = await run(\"POST\", \"/api/admin/settings/contact-qr\", { slot, image: pendingImage, reason }, { label: `qr-${slot}`, success: t(\"{lab"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 95,
+      "line": 98,
       "category": "t-call",
       "snippet": "<Button size=\"sm\" tone=\"primary\" disabled={!changed} onClick={() => setOpen(true)}>{t(\"保存\", \"Save\")}</Button>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 98,
+      "line": 101,
       "category": "t-call",
       "snippet": "title={t(\"调整 {service} 的请求上限\", \"Adjust rate limit for {service}\", { service: b.service })}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 99,
+      "line": 102,
       "category": "t-call",
       "snippet": "description={t(\"上限是付费请求的熔断：超过后请求暂停并按窗口重试。填 0 表示立即停用这个服务。\", \"Rate limits act as a circuit breaker for paid requests: once exceeded, calls pau"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 100,
+      "line": 103,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"保存\", \"Save\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 103,
+      "line": 106,
       "category": "t-call",
       "snippet": "onSubmit={async (reason) => (await run(\"PUT\", `/api/admin/budgets/${encodeURIComponent(b.service)}`, { ...v, reason }, { label: \"budget\", su"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 114,
+      "line": 117,
       "category": "t-call",
       "snippet": "const actionLabel = target.enabled ? t(\"停用\", \"Disable\") : t(\"启用\", \"Enable\");"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 121,
+      "line": 124,
       "category": "t-call",
       "snippet": "description={target.enabled ? t(\"停用后新的推送不再发往这个群。\", \"Once disabled, new notifications will no longer be sent to this destination.\") : t(\"启用时间"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 126,
+      "line": 129,
       "category": "t-call",
       "snippet": "onSubmit={async (reason) => (await run(\"POST\", `/api/admin/notify-targets/${encodeURIComponent(target.key)}`, { enabled: !target.enabled, re"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 197,
+      "line": 204,
       "category": "t-call",
       "snippet": "{ key: \"bg\", label: t(\"页面背景\", \"Page Background\") },"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 198,
+      "line": 205,
       "category": "t-call",
       "snippet": "{ key: \"surface\", label: t(\"卡片表面\", \"Card Surface\") },"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 199,
+      "line": 206,
       "category": "t-call",
       "snippet": "{ key: \"sidebar\", label: t(\"侧边栏\", \"Sidebar\") },"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 200,
+      "line": 207,
       "category": "t-call",
       "snippet": "{ key: \"accent\", label: t(\"主题强调色\", \"Primary Accent\") },"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 206,
+      "line": 213,
       "category": "t-call",
       "snippet": "title: t(\"浅色主题颜色 (4 色)\", \"Light Theme Colors (4 Tokens)\"),"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 213,
+      "line": 220,
       "category": "t-call",
       "snippet": "title: t(\"深色主题颜色 (4 色)\", \"Dark Theme Colors (4 Tokens)\"),"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 221,
+      "line": 228,
       "category": "t-call",
       "snippet": "<Card title={t(\"界面语言与站点配色\", \"Interface Languages & Site Colors\")} className=\"mb-5\">"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 225,
+      "line": 232,
       "category": "t-call",
       "snippet": "<div className=\"text-ui-body-sm font-medium text-ink\">{t(\"主站可选界面语言\", \"Public Site UI Languages\")}</div>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 227,
+      "line": 234,
       "category": "t-call",
       "snippet": "{t(\"English 为默认语言且不可停用；停用后主站隐藏对应按钮。\", \"English is the required default and cannot be disabled. Disabling a language hides its button on the "
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 230,
+      "line": 237,
       "category": "t-call",
       "snippet": "<Badge tone=\"ok\">English (en) · {t(\"默认必选\", \"Default\")}</Badge>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 237,
+      "line": 244,
       "category": "t-call",
       "snippet": "<span>{t(\"中文 (zh)\", \"Chinese (zh)\")}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 243,
+      "line": 250,
       "category": "t-call",
       "snippet": "<div className=\"text-ui-body-sm font-medium text-ink\">{t(\"后台可选界面语言\", \"Admin Panel UI Languages\")}</div>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 245,
+      "line": 252,
       "category": "t-call",
       "snippet": "{t(\"独立控制管理后台的语言切换按钮（不影响主站）。\", \"Independently controls which UI language buttons are shown inside the Admin Panel.\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 248,
+      "line": 255,
       "category": "t-call",
       "snippet": "<Badge tone=\"ok\">English (en) · {t(\"默认必选\", \"Default\")}</Badge>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 255,
+      "line": 262,
       "category": "t-call",
       "snippet": "<span>{t(\"中文 (zh)\", \"Chinese (zh)\")}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 266,
+      "line": 273,
       "category": "t-call",
       "snippet": "{t(\"保存语言设置\", \"Save Languages\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 272,
+      "line": 278,
+      "category": "t-call",
+      "snippet": "{t(\"页面布局主题\", \"Page Layout Theme\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 282,
+      "category": "admin-hardcoded",
+      "snippet": "\"选择首页与模块区块的排版结构（独立于颜色配置，可随时扩展新主题）。\","
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 328,
+      "category": "t-call",
+      "snippet": "{selected && <Badge tone=\"ok\">{t(\"当前\", \"Active\")}</Badge>}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 340,
       "category": "t-call",
       "snippet": "<div className=\"text-ui-body-sm font-medium text-ink\">{t(\"站点颜色配置 (4 色)\", \"Site Colors (4 Tokens)\")}</div>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 279,
+      "line": 347,
       "category": "t-call",
       "snippet": "{t(\"默认 (Default)\", \"Default\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 286,
+      "line": 354,
       "category": "t-call",
       "snippet": "{t(\"自定义 (Custom)\", \"Custom\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 292,
+      "line": 360,
       "category": "t-call",
-      "snippet": "? t(\"当前展示默认纸张配色代码；切换到 Custom 可粘贴任意 #RRGGBB 颜色代码。\", \"Showing Default Paper hex codes. Switch to Custom to paste your own #RRGGBB hex codes.\")"
+      "snippet": "? t(\"当前展示默认纸张配色代码；选择下方预设或切换到 Custom 可同时定制浅色与深色。\", \"Showing Default Paper hex codes. Pick a color preset below or switch to Custom to edit bo"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 293,
+      "line": 361,
       "category": "t-call",
-      "snippet": ": t(\"直接输入或粘贴 4 个 #RRGGBB 颜色代码（或一键填入 Artanovskaya 品牌色）。\", \"Enter or paste 4 #RRGGBB hex codes directly (or fill Artanovskaya brandbook colors"
+      "snippet": ": t(\"直接输入或粘贴 4 个 #RRGGBB 颜色代码，或点击预设一键填入浅色和深色。\", \"Enter or paste 4 #RRGGBB hex codes, or pick a preset to fill both Light and Dark palettes.\""
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 307,
+      "line": 389,
+      "category": "t-call",
+      "snippet": "{ label: t(\"浅色预览\", \"Light preview\"), pal: shownLight, ink: \"#1f2933\" },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 390,
+      "category": "t-call",
+      "snippet": "{ label: t(\"深色预览\", \"Dark preview\"), pal: shownDark, ink: \"#e6edf0\" },"
+    },
+    {
+      "file": "apps/web/app/routes/admin/settings.tsx",
+      "line": 423,
       "category": "t-call",
       "snippet": "{t(\"恢复默认\", \"Reset to Default\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 355,
+      "line": 471,
       "category": "t-call",
-      "snippet": "{t(\"填入 Artanovskaya 品牌色\", \"Fill Artanovskaya Brandbook\")}"
+      "snippet": "{t(\"应用主题与配色\", \"Apply Theme & Colors\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 364,
-      "category": "t-call",
-      "snippet": "{t(\"应用配色\", \"Apply Colors\")}"
-    },
-    {
-      "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 372,
+      "line": 479,
       "category": "t-call",
       "snippet": "title={confirmMode === \"locales\" ? t(\"确认更新界面语言\", \"Confirm UI Language Update\") : t(\"确认更新站点配色\", \"Confirm Site Colors Update\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 375,
+      "line": 482,
       "category": "t-call",
       "snippet": "? t(\"将分别更新主站与管理后台显示的语言切换按钮。\", \"Updates the visible UI language buttons separately for the public site and admin panel.\")"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 376,
+      "line": 483,
       "category": "t-call",
       "snippet": ": t(\"将立即应用所选的站点颜色配置。\", \"Applies the selected Default or Custom #RRGGBB color configuration.\")"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 378,
+      "line": 485,
       "category": "t-call",
       "snippet": "confirmLabel={t(\"确认保存\", \"Confirm Save\")}"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 385,
+      "line": 492,
       "category": "t-call",
       "snippet": "success: t(\"界面语言设置已更新\", \"UI language settings updated\"),"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 400,
+      "line": 508,
       "category": "t-call",
       "snippet": "success: t(\"站点配色已更新\", \"Site colors updated\"),"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 418,
+      "line": 526,
       "category": "t-call",
       "snippet": "<AdminPage title={t(\"设置\", \"Settings\")} subtitle={t(\"不改代码即可替换的运营设置。每次修改都写入审计记录。\", \"Operational settings configurable without code changes. Ev"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 425,
+      "line": 533,
       "category": "t-call",
       "snippet": "<Card title={t(\"关于页二维码\", \"About page QR codes\")} className=\"xl:col-span-1\">"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 427,
+      "line": 535,
       "category": "t-call",
       "snippet": "<QrSlot slot=\"wechatQr\" label={t(\"微信公众号二维码\", \"WeChat Official Account QR\")} src={s.contact.wechatQr} />"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 428,
+      "line": 536,
       "category": "t-call",
       "snippet": "<QrSlot slot=\"feishuQr\" label={t(\"飞书群二维码\", \"Feishu group QR\")} src={s.contact.feishuQr} />"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 431,
+      "line": 539,
       "category": "t-call",
       "snippet": "<Card title={t(\"通知目的地\", \"Notification destinations\")} className=\"xl:col-span-2\" pad={false}>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 437,
+      "line": 545,
       "category": "t-call",
       "snippet": "{ key: \"k\", label: t(\"目的地\", \"Destination\"), render: (target) => <div><div className=\"font-medium text-ink\">{targetLabel(target)}</div><div c"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 438,
+      "line": 546,
       "category": "t-call",
       "snippet": "{ key: \"e\", label: t(\"状态\", \"Status\"), render: (target) => (target.enabled ? <Badge tone=\"ok\">{t(\"启用于 {time}\", \"Enabled at {time}\", { time: b"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 439,
+      "line": 547,
       "category": "t-call",
       "snippet": "{ key: \"d\", label: t(\"7 天投递\", \"7d Deliveries\"), align: \"right\", render: (target) => num(target.deliveries_7d) },"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 445,
+      "line": 553,
       "category": "t-call",
       "snippet": "<Card className=\"mt-5\" title={t(\"付费请求上限\", \"Paid request limits\")} right={<span>{t(\"已用：近 1 小时 / 近 24 小时\", \"Used: last 1h / last 24h\")}</span>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 450,
+      "line": 558,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"服务\", \"Service\")}</th>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 451,
+      "line": 559,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"每分钟\", \"Per minute\")}</th>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 452,
+      "line": 560,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"每小时\", \"Per hour\")}</th>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 453,
+      "line": 561,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 font-medium\">{t(\"每天\", \"Per day\")}</th>"
     },
     {
       "file": "apps/web/app/routes/admin/settings.tsx",
-      "line": 454,
+      "line": 562,
       "category": "t-call",
       "snippet": "<th className=\"px-3 py-2 text-right font-medium\">{t(\"已用\", \"Used\")}</th>"
     },
@@ -8432,19 +8456,19 @@
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 19,
+      "line": 20,
       "category": "t-call",
       "snippet": "export const handle: Screen = { tab: \"featured\", name: L(\"精选\", \"Top Picks\") };"
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 47,
+      "line": 48,
       "category": "t-call",
       "snippet": "const jsonLd = path === \"/\" ? [...siteLd(locale), itemListLd(\"/\", t(\"精选\", \"Top Picks\"), titles, locale)] : undefined;"
     },
     {
       "file": "apps/web/app/routes/home.tsx",
-      "line": 74,
+      "line": 77,
       "category": "t-call",
       "snippet": "{shownTag ? `#${shownTag}` : t(\"精选\", \"Top Picks\")}"
     },
@@ -10004,7 +10028,31 @@
     },
     {
       "file": "packages/contracts/src/site.ts",
-      "line": 417,
+      "line": 393,
+      "category": "contracts",
+      "snippet": "labelZh: \"默认信息流\","
+    },
+    {
+      "file": "packages/contracts/src/site.ts",
+      "line": 396,
+      "category": "contracts",
+      "snippet": "descriptionZh: \"简洁经典的顶部信息流布局，无头图横幅。\","
+    },
+    {
+      "file": "packages/contracts/src/site.ts",
+      "line": 402,
+      "category": "contracts",
+      "snippet": "labelZh: \"编辑精选头图\","
+    },
+    {
+      "file": "packages/contracts/src/site.ts",
+      "line": 405,
+      "category": "contracts",
+      "snippet": "descriptionZh: \"交互式点阵头图与 2×2 实时指数卡片布局。\","
+    },
+    {
+      "file": "packages/contracts/src/site.ts",
+      "line": 497,
       "category": "contracts",
       "snippet": "kind: \"update\" | \"improvement\" | \"announcement\" | \"retirement\" | \"Update\" | \"Improvement\" | \"Announcement\" | \"Retirement\" | \"更新\" | \"优化\" | \"公"
     },

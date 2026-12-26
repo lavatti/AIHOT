@@ -508,3 +508,33 @@ test("3-language UI switcher updates home heading and IntelligenceHero live on c
   await expect(page.locator("h1")).toHaveText("Top Picks");
   await expect(page.locator("section h2").first()).toContainText("Labour markets shift daily");
 });
+
+test("admin settings exposes layout theme presets, dual Light/Dark color presets, and live preview", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.context().addCookies([{ name: "aihot_admin", value: "1", url: web.origin }]);
+  await page.goto(`${web.origin}/admin/settings`, { waitUntil: "networkidle" });
+
+  await expect(page.getByTestId("layout-theme-selector")).toBeVisible();
+  await expect(page.getByTestId("layout-theme-default")).toBeVisible();
+  await expect(page.getByTestId("layout-theme-editorial-hero")).toBeVisible();
+  await expect(page.getByTestId("theme-live-preview")).toBeVisible();
+
+  await page.getByTestId("color-preset-artanovskaya").click();
+  await expect(page.getByTestId("theme-palette-light").locator('input[value="#F8F7F4"]')).toBeVisible();
+  await expect(page.getByTestId("theme-palette-dark").locator('input[value="#14161A"]')).toBeVisible();
+
+  await page.getByTestId("layout-theme-default").click();
+  await expect(page.getByTestId("layout-theme-default")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("imageless cards on /all render distinct TopicCover compositions", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${web.origin}/all`, { waitUntil: "networkidle" });
+
+  const variants = await page.evaluate(() =>
+    Array.from(document.querySelectorAll("[data-cover-variant]")).map((el) => el.getAttribute("data-cover-variant")),
+  );
+  if (variants.length >= 2) {
+    expect(new Set(variants).size, `Expected distinct cover variants on /all, got: ${variants.join(", ")}`).toBeGreaterThan(1);
+  }
+});

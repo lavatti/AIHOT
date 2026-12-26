@@ -1,4 +1,4 @@
-import { DEFAULT_DARK_PALETTE, DEFAULT_LIGHT_PALETTE, type SiteAppearance, type ThemePalette } from "@aihot/contracts/site";
+import { DEFAULT_DARK_PALETTE, DEFAULT_LIGHT_PALETTE, type SiteAppearance, type SiteLayoutThemeId, type ThemePalette } from "@aihot/contracts/site";
 import { UI_LOCALES, type UiLocale } from "@aihot/contracts/ui-locale";
 import { audit } from "../audit.ts";
 import { sql } from "../db.ts";
@@ -7,6 +7,10 @@ import { notifyPublicCache } from "../lib/cache-notify.ts";
 const UI_LOCALES_KEY = "ui_locales";
 const APPEARANCE_KEY = "site_appearance";
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+
+export function normalizeLayoutTheme(input: unknown): SiteLayoutThemeId {
+  return input === "default" ? "default" : "editorial-hero";
+}
 
 /** Normalize enabled UI locales: "en" is mandatory default and cannot be disabled. */
 export function normalizeEnabledUiLocales(input: readonly string[] | null | undefined): UiLocale[] {
@@ -46,11 +50,13 @@ export function validateThemePalette(input: Partial<ThemePalette> | null | undef
 
 export function normalizeSiteAppearance(input: unknown): SiteAppearance {
   if (!input || typeof input !== "object") {
-    return { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } };
+    return { layout: "editorial-hero", mode: "default", light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } };
   }
-  const obj = input as { mode?: unknown; light?: Partial<ThemePalette>; dark?: Partial<ThemePalette> };
+  const obj = input as { layout?: unknown; mode?: unknown; light?: Partial<ThemePalette>; dark?: Partial<ThemePalette> };
+  const layout = normalizeLayoutTheme(obj.layout);
   const mode = obj.mode === "custom" ? "custom" : "default";
   return {
+    layout,
     mode,
     light: mode === "custom" ? normalizeThemePalette(obj.light, DEFAULT_LIGHT_PALETTE) : { ...DEFAULT_LIGHT_PALETTE },
     dark: mode === "custom" ? normalizeThemePalette(obj.dark, DEFAULT_DARK_PALETTE) : { ...DEFAULT_DARK_PALETTE },
@@ -86,7 +92,7 @@ export async function loadSiteAppearance(): Promise<SiteAppearance> {
     `;
     return normalizeSiteAppearance(row?.value);
   } catch {
-    return { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } };
+    return { layout: "editorial-hero", mode: "default", light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } };
   }
 }
 
@@ -119,6 +125,7 @@ export async function saveSiteAppearance(
   actor: string,
 ): Promise<SiteAppearance> {
   const before = await loadSiteAppearance();
+  const layout = input.layout !== undefined ? normalizeLayoutTheme(input.layout) : normalizeLayoutTheme(before.layout);
   const mode = input.mode === "custom" ? "custom" : "default";
   if (mode === "custom") {
     const errors = [
@@ -128,6 +135,7 @@ export async function saveSiteAppearance(
     if (errors.length > 0) throw new Error(errors.join("; "));
   }
   const next: SiteAppearance = {
+    layout,
     mode,
     light: mode === "custom" ? normalizeThemePalette(input.light, DEFAULT_LIGHT_PALETTE) : { ...DEFAULT_LIGHT_PALETTE },
     dark: mode === "custom" ? normalizeThemePalette(input.dark, DEFAULT_DARK_PALETTE) : { ...DEFAULT_DARK_PALETTE },

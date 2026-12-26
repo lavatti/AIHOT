@@ -373,6 +373,47 @@ export interface ThemePalette {
   accent: string;
 }
 
+export type SiteLayoutThemeId = "default" | "editorial-hero";
+
+export interface SiteLayoutThemeMeta {
+  id: SiteLayoutThemeId;
+  label: string;
+  labelRu: string;
+  labelZh: string;
+  description: string;
+  descriptionRu: string;
+  descriptionZh: string;
+}
+
+export const SITE_LAYOUT_THEMES: readonly SiteLayoutThemeMeta[] = [
+  {
+    id: "default",
+    label: "Default Feed",
+    labelRu: "Классическая лента",
+    labelZh: "默认信息流",
+    description: "Clean classic feed immediately at the top with category tabs and no hero banner.",
+    descriptionRu: "Классическая лента сразу сверху страницы с вкладками категорий без hero-баннера.",
+    descriptionZh: "简洁经典的顶部信息流布局，无头图横幅。",
+  },
+  {
+    id: "editorial-hero",
+    label: "Editorial Hero",
+    labelRu: "Редакционный Hero",
+    labelZh: "编辑精选头图",
+    description: "Interactive dot-matrix hero with 2×2 live indices grid above the feed.",
+    descriptionRu: "Интерактивный dot-matrix Hero с сеткой 2×2 живых индексов над лентой.",
+    descriptionZh: "交互式点阵头图与 2×2 实时指数卡片布局。",
+  },
+];
+
+export interface ColorPreset {
+  id: string;
+  label: string;
+  labelRu: string;
+  light: ThemePalette;
+  dark: ThemePalette;
+}
+
 export const DEFAULT_LIGHT_PALETTE: ThemePalette = {
   bg: "#faf9f6",
   surface: "#ffffff",
@@ -394,7 +435,46 @@ export const ARTANOVSKAYA_LIGHT_PALETTE: ThemePalette = {
   accent: "#A65011",
 };
 
+export const ARTANOVSKAYA_DARK_PALETTE: ThemePalette = {
+  bg: "#14161A",
+  surface: "#1C2026",
+  sidebar: "#171A1F",
+  accent: "#D97A32",
+};
+
+export const SITE_COLOR_PRESETS: readonly ColorPreset[] = [
+  {
+    id: "default-paper",
+    label: "Default Paper",
+    labelRu: "Бумага (по умолчанию)",
+    light: DEFAULT_LIGHT_PALETTE,
+    dark: DEFAULT_DARK_PALETTE,
+  },
+  {
+    id: "artanovskaya",
+    label: "Artanovskaya Brandbook",
+    labelRu: "Брендбук Artanovskaya",
+    light: ARTANOVSKAYA_LIGHT_PALETTE,
+    dark: ARTANOVSKAYA_DARK_PALETTE,
+  },
+  {
+    id: "slate-editorial",
+    label: "Slate Editorial",
+    labelRu: "Графит и синий",
+    light: { bg: "#F4F6F9", surface: "#FFFFFF", sidebar: "#EBEEF3", accent: "#2563EB" },
+    dark: { bg: "#0F172A", surface: "#172033", sidebar: "#11192C", accent: "#60A5FA" },
+  },
+  {
+    id: "warm-sand",
+    label: "Warm Sand",
+    labelRu: "Тёплый песок",
+    light: { bg: "#F6F1EA", surface: "#FFFDF9", sidebar: "#ECE4D9", accent: "#7C4A2D" },
+    dark: { bg: "#1A1613", surface: "#241E1A", sidebar: "#1E1916", accent: "#D4A373" },
+  },
+];
+
 export interface SiteAppearance {
+  layout?: SiteLayoutThemeId;
   mode: "default" | "custom";
   light: ThemePalette;
   dark?: ThemePalette;

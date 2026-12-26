@@ -66,4 +66,11 @@ export const RU_UI_EXTENDED: Readonly<Record<string, string>> = {
   "Reset to Default": "Сбросить по умолчанию",
   "Terms": "Условия использования",
   "Privacy": "Конфиденциальность",
+  "Page Layout Theme": "Тема макета страниц",
+  "Choose the homepage and block arrangement independently of colors. Additional layout themes can be registered over time.": "Выберите структуру главной страницы и расстановку блоков независимо от цветов. Новые темы можно добавлять со временем.",
+  "Showing Default Paper hex codes. Pick a color preset below or switch to Custom to edit both Light and Dark.": "Показаны цвета по умолчанию. Выберите пресет ниже или переключитесь на Custom для настройки светлой и тёмной палитр.",
+  "Enter or paste 4 #RRGGBB hex codes, or pick a preset to fill both Light and Dark palettes.": "Введите 4 HEX-кода #RRGGBB или выберите пресет, чтобы заполнить сразу светлую и тёмную темы.",
+  "Light preview": "Превью (светлая)",
+  "Dark preview": "Превью (тёмная)",
+  "Apply Theme & Colors": "Применить тему и цвета",
 };
