@@ -85,4 +85,13 @@ describe("systemic CJK leak prevention across exports, posters, and module UI", 
     const fnBody = compose.slice(fnStart, compose.indexOf("}", fnStart) + 1);
     assert.ok(fnBody.includes('SITE.locale.startsWith("en")'), "windowPoint() must format English dates when SITE.locale is en");
   });
+
+  it("IntelligenceHero reads real /api/indices fields (name, latest.value, latest.delta_7d) and never uses name_en or latest_score", () => {
+    const hero = readFileSync(path.join(ROOT, "apps/web/app/features/feed/IntelligenceHero.tsx"), "utf8");
+    assert.ok(hero.includes("idx.name"), "IntelligenceHero must read idx.name");
+    assert.ok(hero.includes("idx.latest?.value"), "IntelligenceHero must read idx.latest?.value");
+    assert.ok(hero.includes("idx.latest?.delta_7d"), "IntelligenceHero must read idx.latest?.delta_7d");
+    assert.equal(hero.includes("name_en"), false, "IntelligenceHero must not reference name_en");
+    assert.equal(hero.includes("latest_score"), false, "IntelligenceHero must not reference latest_score");
+  });
 });

@@ -19,7 +19,7 @@ import { PhoneBar } from "../components/shell/PhoneBar";
 import type { Screen } from "../components/shell/screens";
 import { useNavigate } from "../lib/link";
 import { scrollBehavior, useSwapped } from "../lib/motion";
-import {L, localeOf, localizePath, shownIn, translator, useLocale, useT, type Locale, type Text, metaT } from "../lib/i18n";
+import {L, localeOf, localizePath, shownIn, useLocale, useT, type Locale, type Text, metaT } from "../lib/i18n";
 
 export const handle: Screen = { tab: "me", name: L("Agent 接入", "For Agents") };
 
@@ -76,7 +76,7 @@ export const { clientLoader, shouldRevalidate } = pageReuse<typeof loader>((url)
 });
 
 function tabMeta(tab: string, track: AgentTrack | undefined, locale: Locale): { title: string; description: string } {
-  const t = translator(locale);
+  const t = metaT(locale);
   const title = t(SEO_TITLES.agent, ENGLISH?.seoTitles.agent ?? SEO_TITLES.agent);
   if (tab === FIRST) {
     return {

@@ -391,15 +391,22 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
     }
     for (const publicPath of ["/", "/hot", "/all", "/about", "/agent", "/topics", "/daily", "/weekly", "/monthly", "/more", "/feedback", "/privacy", "/terms", "/changelog", "/indices", "/countries", "/industries", "/developers", "/reports", "/reports/2026-12-20-weekly-pulse-test"]) {
       await page.goto(`${web.origin}${publicPath}`, { waitUntil: "networkidle" });
+      await expect(page.getByTestId("public-lang-bar")).toBeVisible();
       const check = await page.evaluate(() => ({
         text: document.body.innerText.replace(/中文/g, ""),
         title: document.title,
+        metaDescription: document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "",
+        rssTitle: document.querySelector('link[rel="alternate"][type="application/rss+xml"]')?.getAttribute("title") ?? "",
         overflow: document.documentElement.scrollWidth > window.innerWidth,
       }));
       expect(check.overflow, `Horizontal overflow on ${publicPath} (${uiLocale})`).toBe(false);
       expect(check.text, `Unexpected 404 on ${publicPath} (${uiLocale})`).not.toMatch(/Not found|404/i);
       expect(check.text, `Leaked Chinese on ${publicPath} (${uiLocale})`).not.toMatch(/[\u4e00-\u9fff]/);
       expect(check.title, `Chinese browser <title> on ${publicPath} (${uiLocale})`).not.toMatch(/[\u4e00-\u9fff]/);
+      if (uiLocale === "en") {
+        expect(check.metaDescription, `Chinese <meta name="description"> on ${publicPath} (en)`).not.toMatch(/[\u4e00-\u9fff]/);
+        expect(check.rssTitle, `Chinese RSS <link title> on ${publicPath} (en)`).not.toMatch(/[\u4e00-\u9fff]/);
+      }
       expect(check.text, `Leftover '(in Chinese)' on ${publicPath} (${uiLocale})`).not.toMatch(/in Chinese/i);
     }
   }

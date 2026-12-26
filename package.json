@@ -32,7 +32,9 @@
     "upstream:triage": "node scripts/upstream-triage.mjs",
     "verify:portainer": "node scripts/check-portainer-parity.mjs",
     "i18n:sync": "node scripts/i18n-sync.mjs",
-    "verify:local": "bash scripts/verify-local.sh"
+    "verify:local": "bash scripts/verify-local.sh",
+    "allure:report": "npx allure generate allure-results --config allurerc.mjs --output allure-report --clean",
+    "allure:gate": "node scripts/run-allure-gate.mjs"
   },
   "devDependencies": {
     "@babel/parser": "7.29.9",
@@ -41,6 +43,8 @@
     "@types/node": "26.6.3",
     "@types/sanitize-html": "2.16.1",
     "@types/turndown": "5.0.6",
+    "allure": "^3.34.1",
+    "allure-js-commons": "^3.16.0",
     "opentype.js": "1.3.4",
     "typescript": "7.0.2"
   }
