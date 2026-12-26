@@ -72,8 +72,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const uiLocale = useUiLocale();
   const enabledUiLocales = site?.enabledUiLocales ?? [...UI_LOCALES];
   const adminUiLocales = site?.adminUiLocales ?? [...UI_LOCALES];
-  const activeAllowedLocales = (pathname.startsWith("/admin") ? adminUiLocales : enabledUiLocales)
-    .filter((l) => !(l === "zh" && SITE.locale === "en"));
+  const activeAllowedLocales = pathname.startsWith("/admin") ? adminUiLocales : enabledUiLocales;
   const appearance = site?.appearance;
   // The feed's title names the site's content, so it follows the address, not the interface language.
   const t = useContentT();
