@@ -15,9 +15,8 @@ import { pageMeta } from "../lib/seo";
 import { useStarred } from "../lib/local-state";
 import { FontSelect } from "../components/shell/FontSelect";
 import { ThemeSwitch } from "../components/shell/ThemeSwitch";
-import { LanguageSwitch } from "../components/shell/LanguageSwitch";
 import { Filings } from "../components/shell/Filings";
-import { IconBookmark, IconChevronRight, IconGlobe, IconGrid, IconHeart, IconMessage, IconMoon, IconPlug, IconSparkles } from "../components/icons";
+import { IconBookmark, IconChevronRight, IconGrid, IconHeart, IconMessage, IconMoon, IconPlug, IconSparkles } from "../components/icons";
 import { Link } from "../lib/link";
 import {feedPath, hasEnglish, L, localeOf, useLocale, useT, type Locale, type Text, metaT } from "../lib/i18n";
 
@@ -90,13 +89,15 @@ export default function MorePage() {
   const here = useHydrated();
   const Account = webModules().find((m) => m.account)?.account;
   return (
-    <div className="mx-auto max-w-[var(--page-max-reading)] pb-8">
+    <div className="mx-auto max-w-[var(--page-max-reading)] pb-8 lg:max-w-[640px] lg:pt-3">
       <PhoneBar title={t("我的", "Me")} />
-      <h1 data-page-title="" className="pb-3 pt-0.5 text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:pb-4 lg:pt-1 lg:text-ui-heading-lg-sm">{t("我的", "Me")}</h1>
-      <div className="wide:grid wide:grid-cols-2 wide:items-start wide:gap-x-4 2xl:grid-cols-3">
+      <h1 data-page-title="" className="mb-4 pb-1 pt-0.5 text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mb-6 lg:pt-1 lg:text-ui-heading-lg-sm">{t("我的", "Me")}</h1>
+      <div className="space-y-1">
         <Group>
           {Account && <Account place="me" />}
           <RowLink row={{ to: "/starred", label: L("收藏", "Saved"), icon: <IconBookmark size={20} />, detail: here && starred.length > 0 ? <span className="num">{starred.length}</span> : undefined, nofollow: true }} />
+        </Group>
+        <Group title={t("设置", "Settings")}>
           <li className="flex min-h-[56px] items-center gap-3 px-4 text-ui-body-lg font-medium text-ink">
             <span className="text-ink-3">
               <IconMoon size={20} />
@@ -109,15 +110,6 @@ export default function MorePage() {
             <span className="flex-1">{t("字体", "Font")}</span>
             <FontSelect />
           </li>
-          {ENGLISH && (
-            <li className="flex min-h-[56px] items-center gap-3 px-4 text-ui-body-lg font-medium text-ink">
-              <span className="text-ink-3">
-                <IconGlobe size={20} />
-              </span>
-              <span className="flex-1">{t("版本", "Edition")}</span>
-              <LanguageSwitch page="/more" className="w-[148px]" />
-            </li>
-          )}
         </Group>
         <Group title={t("工具", "Tools")}>
           {tools().map((r) => (
@@ -130,7 +122,7 @@ export default function MorePage() {
           <RowLink row={{ to: "/feedback", label: L("反馈", "Feedback"), icon: <IconMessage size={20} />, nofollow: true }} />
         </Group>
       </div>
-      <div className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-ui-caption leading-[2] text-ink-4">
+      <div className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-ui-caption leading-[2] text-ink-4 lg:justify-start">
         {/* The terms and the privacy notice have no English edition: English links to the Chinese pages. */}
         {t(<Link viewTransition to="/terms" className="hover:text-ink-2">{POLICY.terms.name}</Link>, <a href="/terms" className="hover:text-ink-2">{ENGLISH?.policyLinks.terms ?? POLICY.terms.name}</a>)}
         {t(<Link viewTransition to="/privacy" className="hover:text-ink-2">隐私说明</Link>, <a href="/privacy" className="hover:text-ink-2">{ENGLISH?.policyLinks.privacy ?? "Privacy"}</a>)}

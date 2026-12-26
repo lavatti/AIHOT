@@ -318,6 +318,8 @@ test("English UI has no leaked Chinese characters and shows Powered by Artanovsk
   }
 
   await page.goto(`${web.origin}/more`, { waitUntil: "networkidle" });
+  await expect(page.getByTestId("public-lang-bar")).toBeVisible();
+  await expect(page.locator('main nav[aria-label="Language"], main nav[aria-label="语言"]')).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Powered by Artanovskaya/i }).first()).toBeVisible();
 });
 
