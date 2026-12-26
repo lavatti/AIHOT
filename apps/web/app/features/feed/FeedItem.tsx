@@ -32,11 +32,11 @@ function FeedCover({ cover, fallbackCategory }: { cover: NonNullable<FeedItemSum
       alt={cover.alt ?? ""}
       loading="lazy"
       decoding="async"
-      width={88}
-      height={64}
+      width={140}
+      height={84}
       ref={failedBeforeHydration(() => setFailed(true))}
       onError={() => setFailed(true)}
-      className="h-16 w-[88px] shrink-0 rounded-control border border-line-soft bg-bg-sunk object-cover lg:h-[72px] lg:w-24"
+      className="h-20 w-[124px] shrink-0 rounded-control border border-line-soft bg-bg-sunk object-cover lg:h-[84px] lg:w-[140px]"
     />
   );
 }
@@ -81,7 +81,7 @@ export const FeedItem = memo(function FeedItem({ item, group, developments, filt
     : [];
 
   return (
-    <article className="relative min-w-0 lg:card lg:card-hover lg:px-[18px] lg:pb-[14px] lg:pt-[15px]" data-item-id={item.id}>
+    <article className="relative min-w-0 transition-all duration-150 lg:card lg:px-[18px] lg:pb-[14px] lg:pt-[15px] hover:border-accent/40 hover:bg-surface/80" data-item-id={item.id}>
       <header className="flex min-h-[22px] items-center gap-1.5 text-ui-caption-lg leading-[18px] text-ink-4 lg:min-h-[18px] lg:gap-2">
         <SourceLine item={item} className="text-ink-4" />
         {at && (

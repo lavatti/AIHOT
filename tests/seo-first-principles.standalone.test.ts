@@ -471,11 +471,14 @@ test("Gate 7: utility links are nofollow, sidebar omits unsolicited language foo
   if (ENGLISH) {
     assert.equal($zhHome('aside a[href="/en"]').length, 0, "sidebar footer must not inject visible English link");
   }
+  assert.ok($zhHome('aside a[href="/more"]').length >= 1, "sidebar should link to /more");
+  const $more = cheerio.load(await (await fetch(`${web.origin}/more`)).text());
   for (const utility of ["/starred", "/feedback"]) {
-    const links = $zhHome(`aside a[href="${utility}"]`);
-    assert.ok(links.length >= 1, `sidebar should link to ${utility}`);
+    assert.equal($zhHome(`aside a[href="${utility}"]`).length, 0, `sidebar should not duplicate ${utility} from /more`);
+    const links = $more(`a[href="${utility}"]`);
+    assert.ok(links.length >= 1, `/more should link to ${utility}`);
     links.each((_, el) => {
-      assert.match($zhHome(el).attr("rel") ?? "", /\bnofollow\b/, `sidebar ${utility} must carry rel="nofollow"`);
+      assert.match($more(el).attr("rel") ?? "", /\bnofollow\b/, `/more ${utility} must carry rel="nofollow"`);
     });
   }
 

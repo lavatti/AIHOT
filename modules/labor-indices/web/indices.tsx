@@ -1,6 +1,6 @@
 import { useLoaderData } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
-import { useT } from "@aihot/web/lib/i18n";
+import { L, metaT, useT } from "@aihot/web/lib/i18n";
 import { Link } from "@aihot/web/lib/link";
 import { pageMeta } from "@aihot/web/lib/seo";
 
@@ -25,11 +25,15 @@ export async function loader() {
   return loadOr404<IndicesResponse>("/api/indices");
 }
 
-export function meta() {
+export function meta({ location }: { location: { pathname: string } }) {
+  const mt = metaT(location.pathname.startsWith("/en") ? "en" : "zh");
   return pageMeta({
     locale: "en",
-    title: "Labour Market Indices",
-    description: "Deterministic 0-100 rolling indices computed from verified labour-market publications and fact signals.",
+    title: mt(L("劳动力市场指数", "Labour Market Indices")),
+    description: mt(L(
+      "基于已核验劳动力新闻与事实信号计算的 0-100 滚动指数。",
+      "Deterministic 0-100 rolling indices computed from verified labour-market publications and fact signals.",
+    )),
     path: "/indices",
   });
 }

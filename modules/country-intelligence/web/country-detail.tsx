@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
 import { copyText } from "@aihot/web/lib/clipboard";
-import { useT } from "@aihot/web/lib/i18n";
+import { L, metaT, useT } from "@aihot/web/lib/i18n";
 import { Link } from "@aihot/web/lib/link";
 import { pageMeta, siteUrl } from "@aihot/web/lib/seo";
 
@@ -26,12 +26,15 @@ export async function loader({ params }: LoaderFunctionArgs) {
   return { ...data, publicOrigin };
 }
 
-export function meta({ data }: { data?: CountryDossierResponse }) {
+export function meta({ data, location }: { data?: CountryDossierResponse; location: { pathname: string } }) {
+  const mt = metaT(location.pathname.startsWith("/en") ? "en" : "zh");
   const code = data?.country.code ?? "";
   return pageMeta({
     locale: "en",
-    title: data?.country.name ?? "Country Intelligence",
-    description: data?.country.region ? `${data.country.name} (${data.country.region}) labour-market signals.` : "Country labour-market intelligence.",
+    title: data?.country.name ?? mt(L("国家洞察", "Country Intelligence")),
+    description: data?.country.region
+      ? `${data.country.name} (${data.country.region})`
+      : mt(L("按国家与地区聚合的招聘、薪酬、政策与裁员信号。", "Hiring, compensation, labour policy, and layoff signals grouped by country and region.")),
     path: `/countries/${code}`,
   });
 }
@@ -107,7 +110,7 @@ export default function CountryDetailPage() {
             >
               <div className="flex items-center justify-between gap-3 text-ui-caption text-ink-3">
                 <span className="font-mono">{a.timeline_at.slice(0, 10)}</span>
-                {a.score !== null ? <span>Score {a.score}</span> : null}
+                {a.score !== null ? <span>{t("评分", "Score")} {a.score}</span> : null}
               </div>
               <h3 className="mt-1 font-medium text-ink-1">{a.title}</h3>
               {a.summary ? <p className="mt-1 text-ui-caption text-ink-2">{a.summary}</p> : null}

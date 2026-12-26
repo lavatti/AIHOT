@@ -17,7 +17,7 @@ import { useDisclosureMotion } from "./lib/disclosure";
 import { SearchOverlay } from "./features/search/SearchOverlay";
 import { BackToTop, NavigationProgress, refreshAsked } from "./components/shell/Chrome";
 import { EnglishHint } from "./components/shell/EnglishHint";
-import { CompactLanguageSwitch, useVisibleUiOptions } from "./components/shell/LanguageSwitch";
+import { TopHeader } from "./components/shell/TopHeader";
 import { buttonClass } from "./components/ui/Controls";
 import { rememberPage, APPEARANCE_BOOT_SCRIPT, THEME_COLOR, useAppearanceSync } from "./lib/local-state";
 import { buildCustomThemeCss, CUSTOM_THEME_STYLE_ID } from "./lib/appearance";
@@ -128,62 +128,6 @@ export function meta({ error, location }: Route.MetaArgs) {
   return [{ title: titled(label) }, { name: "robots", content: "noindex" }];
 }
 
-type PublicAuthSession = {
-  enabled: boolean;
-  user: { sub: string; name: string | null; email: string | null; picture: string | null } | null;
-};
-
-/** Compact always-visible public UI language switcher and optional OIDC Sign in (top-right). */
-function PublicLanguageBar() {
-  const t = useT();
-  const options = useVisibleUiOptions();
-  const [session, setSession] = useState<PublicAuthSession | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/auth/oidc/session", { signal: controller.signal })
-      .then((res) => (res.ok ? (res.json() as Promise<PublicAuthSession>) : null))
-      .then((data) => {
-        if (data && typeof data.enabled === "boolean") setSession(data);
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, []);
-
-  if (options.length <= 1 && !session?.enabled) return null;
-  return (
-    <div className="mb-2 flex items-center justify-end gap-2 lg:mb-3" data-testid="public-lang-bar">
-      {session?.enabled && (
-        session.user ? (
-          <Link
-            to="/more"
-            data-testid="public-auth-user"
-            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-ui-caption-sm font-medium leading-tight text-ink-2 shadow-[var(--shadow-card)] transition-colors hover:bg-bg-sunk hover:text-ink"
-          >
-            {session.user.picture ? (
-              <img src={session.user.picture} alt="" className="size-4 shrink-0 rounded-full object-cover" />
-            ) : (
-              <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-accent-soft text-ui-micro-7 font-semibold text-accent">
-                {(session.user.name || session.user.email || "U").slice(0, 1).toUpperCase()}
-              </span>
-            )}
-            <span className="max-w-[120px] truncate">{session.user.name || session.user.email || t("账号", "Account")}</span>
-          </Link>
-        ) : (
-          <a
-            href="/api/auth/oidc/login"
-            data-testid="public-sign-in"
-            className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1 text-ui-caption-sm font-medium leading-tight text-ink-2 shadow-[var(--shadow-card)] transition-colors hover:bg-bg-sunk hover:text-ink"
-          >
-            {t("登录", "Sign in")}
-          </a>
-        )
-      )}
-      {options.length > 1 && <CompactLanguageSwitch />}
-    </div>
-  );
-}
-
 /** Sidebar, main column and phone tab bar around a page (or an error). */
 function SiteShell({ changelogVersion, children }: { changelogVersion: string | null; children: ReactNode }) {
   const navigation = useNavigation();
@@ -196,21 +140,23 @@ function SiteShell({ changelogVersion, children }: { changelogVersion: string | 
   return (
     // The desktop shell also opens on large phones held sideways, where the notch takes a side: the whole
     // shell keeps clear of it (the phone shell does so through its gutters).
-    <div lang={uiLocale} className="flex min-h-dvh lg:pl-[env(safe-area-inset-left)] lg:pr-[env(safe-area-inset-right)]">
+    <div lang={uiLocale} className="flex min-h-dvh flex-col lg:pl-[env(safe-area-inset-left)] lg:pr-[env(safe-area-inset-right)]">
       <NavigationProgress active={navigation.state === "loading" || asked} immediate={asked} />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-control focus:bg-surface focus:px-3 focus:py-2">
         {t("跳到正文", "Skip to content")}
       </a>
-      <Sidebar changelogVersion={changelogVersion} />
-      {/* Phone shell (≤ 699px): each page's top bar (PhoneBar), one centred column, the tab bar below.
-          Desktop: the page fills the main area up to the list width (--page-max-wide), centred beyond it. */}
-      <main id="main" className="min-w-0 flex-1 pb-[calc(72px+env(safe-area-inset-bottom))] lg:px-5 lg:pb-[72px] lg:pt-6 wide:px-7">
-        <div className="mx-auto w-full max-w-[640px] pl-[var(--gutter-l)] pr-[var(--gutter-r)] lg:max-w-[var(--page-max-wide)] lg:px-0">
-          <PublicLanguageBar />
-          {webModules().map((m) => m.root?.Top && <m.root.Top key={m.name} />)}
-          {children}
-        </div>
-      </main>
+      <TopHeader />
+      <div className="mx-auto flex w-full max-w-[1380px] min-w-0 flex-1">
+        <Sidebar changelogVersion={changelogVersion} />
+        {/* Phone shell (≤ 699px): each page's top bar (PhoneBar), one centred column, the tab bar below.
+            Desktop: the page sits cleanly beside the sidebar inside the centered 1380px workspace. */}
+        <main id="main" className="min-w-0 flex-1 pb-[calc(72px+env(safe-area-inset-bottom))] lg:px-5 lg:pb-[72px] lg:pt-6 wide:px-7">
+          <div className="mx-auto w-full max-w-[640px] pl-[var(--gutter-l)] pr-[var(--gutter-r)] lg:max-w-none lg:px-0">
+            {webModules().map((m) => m.root?.Top && <m.root.Top key={m.name} />)}
+            {children}
+          </div>
+        </main>
+      </div>
       <TabBar changelogVersion={changelogVersion} />
       {interactive && <SearchOverlay />}
       {interactive && <PullToRefresh />}

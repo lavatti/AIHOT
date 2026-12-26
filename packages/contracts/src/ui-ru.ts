@@ -49,6 +49,4 @@ export const RU_UI: Readonly<Record<string, string>> = {
   "Approvals Queue": "Очередь одобрений",
   "Service Tokens": "Сервисные токены",
   "Read-Only Config": "Конфигурация (чтение)",
-  "Terms": "Условия использования",
-  "Privacy": "Конфиденциальность",
 };

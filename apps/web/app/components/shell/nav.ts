@@ -5,7 +5,7 @@ import { NAV, subjectAfter, withSubject } from "@aihot/site";
 import { webModules } from "../../site-modules";
 import { L, hasEnglish, type Locale, type Phrase, type Text } from "../../lib/i18n";
 import {
-  IconBolt, IconBookmark, IconDoc, IconFlame, IconGrid, IconHeart, IconList, IconMessage, IconPlug, IconSparkles, IconUser,
+  IconBolt, IconDoc, IconFlame, IconGrid, IconList, IconUser,
 } from "../icons";
 
 export interface NavItem {
@@ -35,16 +35,6 @@ const SECTIONS: Section[] = [
       { to: "/hot", label: L("热点榜", "Trending"), icon: IconFlame },
       { to: "/daily", label: L(withSubject("日报"), "Daily"), icon: IconDoc, covers: ["/weekly", "/monthly"] },
       { to: "/topics", label: L("主题", "Topics"), icon: IconGrid },
-      { to: "/starred", label: L("收藏", "Saved"), icon: IconBookmark, nofollow: true },
-    ],
-  },
-  {
-    key: "more",
-    items: [
-      { to: "/agent", label: L("Agent 接入", "For Agents"), icon: IconPlug },
-      { to: "/about", label: L("关于", "About"), icon: IconHeart },
-      { to: "/changelog", label: L("更新日志", "Changelog"), icon: IconSparkles, changelog: true },
-      { to: "/feedback", label: L("反馈", "Feedback"), icon: IconMessage, nofollow: true },
     ],
   },
 ];
@@ -81,9 +71,7 @@ export function navUp(entry: keyof typeof UP): { to: string; name: Phrase; back:
  */
 export function sidebar(locale: Locale): Section[] {
   const shown = (items: readonly NavItem[]) => items.filter((i) => inNav(i.to) && inLanguage(i.to, locale));
-  const [content, ...rest] = SECTIONS;
-  const more = rest.pop()!;
-  const sections = [content!, ...rest].map((s) => ({ ...s, items: shown(s.items) }));
+  const sections = SECTIONS.map((s) => ({ ...s, items: shown(s.items) }));
   for (const m of webModules()) {
     if (!m.sidebar) continue;
     const items = shown(m.sidebar.items);
@@ -94,7 +82,7 @@ export function sidebar(locale: Locale): Section[] {
     if (section) section.items.push(...items);
     else sections.push({ key: sectionKey, title: m.sidebar.section, items });
   }
-  return [...sections, { ...more, items: shown(more.items) }];
+  return sections;
 }
 
 /** A sidebar entry is lit on its pages and the ones it covers (日报 also covers weekly and monthly reports). */
@@ -142,7 +130,7 @@ const ENGINE_TABS: Tab[] = [
   { key: "featured", to: "/", label: L("精选", "Top Picks"), icon: IconBolt },
   { key: "hot", to: "/hot", label: L("热点", "Trending"), icon: IconFlame },
   { key: "daily", to: "/daily", label: L("日报", "Daily"), icon: IconDoc, covers: ["/weekly", "/monthly"] },
-  { key: "me", to: "/more", label: L("我的", "Me"), icon: IconUser, changelog: true },
+  { key: "me", to: "/more", label: L("更多", "More"), icon: IconUser, changelog: true },
 ];
 
 /** The tab bar: the engine's, the modules' before 我的. */

@@ -6,12 +6,12 @@ import { displayTagUi } from "@aihot/contracts/taxonomy";
 import { RU_TAXONOMY } from "@aihot/contracts/locales/ru-taxonomy";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
-import { filterKeep, filterParams, hasFeedFilters, itemListLd, listPath, pageMeta, readFilters, siteLd } from "../lib/seo";
+import { filterParams, hasFeedFilters, itemListLd, listPath, pageMeta, readFilters, siteLd } from "../lib/seo";
 import { hotInNav } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
 import { Timeline } from "../features/feed/Timeline";
 import { HotTopics } from "../features/feed/HotTopics";
-import { ActiveFilters, CategoryTabs, FeedBar, SearchField, TagClear } from "../features/feed/Filters";
+import { ActiveFilters, CategoryTabs, FeedBar, TagClear } from "../features/feed/Filters";
 import { IntelligenceHero, type HomeIndexItem, type HomeReportItem } from "../features/feed/IntelligenceHero";
 import {apiIn, L, localeOf, localizePath, useT, metaT } from "../lib/i18n";
 import { useUiLocale } from "../lib/ui-locale";
@@ -75,9 +75,8 @@ export default function Home() {
         </h1>
         {filters.tag && <TagClear base="/" tag={filters.tag} />}
       </div>
-      <div className="mb-5 mt-4 hidden items-center justify-between gap-4 lg:flex">
+      <div className="mb-5 mt-4 hidden items-center lg:flex">
         <CategoryTabs base="/" category={filters.category} channel={filters.channel} layoutId="home-cat-desk" className="min-w-0" />
-        <SearchField keep={filterKeep(filters)} />
       </div>
 
       {data.hot && hotInNav && <HotTopics entries={data.hot} />}

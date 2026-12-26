@@ -138,7 +138,7 @@ function CoverPattern({ variant }: { variant: CoverVariant }) {
 export const TopicCover = memo(function TopicCover({
   category,
   tags,
-  className = "h-16 w-[88px] rounded-control lg:h-[72px] lg:w-24",
+  className = "h-20 w-[124px] rounded-control lg:h-[84px] lg:w-[140px]",
 }: {
   category?: string | null;
   tags?: string[] | null;
@@ -151,7 +151,7 @@ export const TopicCover = memo(function TopicCover({
       data-topic-cover={variant}
       className={`shrink-0 overflow-hidden border border-line-soft bg-[#faf9f6] dark:bg-[#1d272b] ${className}`}
     >
-      <svg viewBox="0 0 96 72" width="96" height="72" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="0 0 96 72" width="140" height="84" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
         <CoverPattern variant={variant} />
         <rect x="0" y="69" width="96" height="3" fill="#176b75" fillOpacity="0.72" />
       </svg>

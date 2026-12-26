@@ -64,4 +64,6 @@ export const RU_UI_EXTENDED: Readonly<Record<string, string>> = {
   "Light Theme Colors (4 Tokens)": "Цвета светлой темы (4 токена)",
   "Dark Theme Colors (4 Tokens)": "Цвета тёмной темы (4 токена)",
   "Reset to Default": "Сбросить по умолчанию",
+  "Terms": "Условия использования",
+  "Privacy": "Конфиденциальность",
 };

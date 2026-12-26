@@ -11,7 +11,7 @@ import { useScreen } from "./screens";
 import { Filings } from "./Filings";
 import { IconGithub } from "../icons";
 import { Link } from "../../lib/link";
-import { feedPath, pagePath, useLocale, useT } from "../../lib/i18n";
+import { pagePath, useLocale, useT } from "../../lib/i18n";
 
 /**
  * True while the changelog has an entry newer than the one this reader last opened. A first visit (nothing read in
@@ -200,13 +200,8 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
               {t("更多", "More")}
             </Link>
           </div>
-          {/* Legal and feed links, plus version and filings centred under the buttons. */}
+          {/* Version and filings centred under the button. */}
           <div className="-mx-1 flex flex-col items-center gap-1.5">
-            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-ui-micro-6 leading-[1.3] text-ink-4">
-              <Link viewTransition to="/terms" className="whitespace-nowrap hover:text-ink-3">{t("使用条款", "Terms")}</Link>
-              <Link viewTransition to="/privacy" className="whitespace-nowrap hover:text-ink-3">{t("隐私说明", "Privacy")}</Link>
-              <a href={feedPath("/feed.xml", locale)} className="whitespace-nowrap hover:text-ink-3">RSS</a>
-            </div>
             <VersionStamp />
             <Filings className="whitespace-nowrap text-ui-micro-6 leading-[1.3] text-ink-4 hover:text-ink-3" badgeSize={10} />
           </div>

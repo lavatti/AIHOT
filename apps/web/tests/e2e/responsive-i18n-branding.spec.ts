@@ -371,7 +371,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
       await expect(page.getByText(/Artanovskaya/).first()).toBeVisible();
     }
     const check = await page.evaluate(() => ({
-      text: document.body.innerText,
+      text: document.body.innerText.replace(/中文/g, ""),
       overflow: document.documentElement.scrollWidth > window.innerWidth,
     }));
     expect(check.overflow, `Horizontal overflow on ${adminPath}`).toBe(false);
@@ -382,7 +382,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await page.evaluate(() => localStorage.setItem("aihot-ui-locale", "en"));
   for (const adminPath of ["/admin/settings", "/admin/models"]) {
     await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
-    const check = await page.evaluate(() => ({ text: document.body.innerText, title: document.title }));
+    const check = await page.evaluate(() => ({ text: document.body.innerText.replace(/中文/g, ""), title: document.title }));
     expect(check.text, `Leaked Chinese on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
     expect(check.title, `Chinese browser <title> on ${adminPath} (EN)`).not.toMatch(/[\u4e00-\u9fff]/);
   }
@@ -475,4 +475,36 @@ test("custom light and dark palettes override CSS variables after stylesheet lin
   } finally {
     customAppearance = undefined;
   }
+});
+
+test("desktop left sidebar keeps /more without duplicated utility links", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(web.origin, { waitUntil: "networkidle" });
+
+  const leftAside = page.locator("aside:visible").first();
+  await expect(leftAside.locator('a[href="/more"]')).toBeVisible();
+
+  for (const href of ["/agent", "/about", "/changelog", "/feedback", "/starred", "/terms", "/privacy"]) {
+    await expect(leftAside.locator(`a[href="${href}"]`), `Unexpected duplicated sidebar link ${href}`).toHaveCount(0);
+  }
+});
+
+test("3-language UI switcher updates home heading and IntelligenceHero live on click", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(web.origin, { waitUntil: "networkidle" });
+
+  const langBar = page.getByTestId("public-lang-bar");
+  await expect(langBar).toBeVisible();
+
+  await langBar.getByRole("button", { name: "RU", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("Главное");
+  await expect(page.locator("section h2").first()).toContainText("Рынок труда");
+
+  await langBar.getByRole("button", { name: "中文", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("精选");
+  await expect(page.locator("section h2").first()).toContainText("全球劳动力市场");
+
+  await langBar.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("Top Picks");
+  await expect(page.locator("section h2").first()).toContainText("Labour markets shift daily");
 });

@@ -1,6 +1,6 @@
 import { useLoaderData } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
-import { useT } from "@aihot/web/lib/i18n";
+import { L, metaT, useT } from "@aihot/web/lib/i18n";
 import { pageMeta } from "@aihot/web/lib/seo";
 
 interface PlansResponse {
@@ -11,11 +11,15 @@ export async function loader() {
   return loadOr404<PlansResponse>("/api/data/v1/plans");
 }
 
-export function meta() {
+export function meta({ location }: { location: { pathname: string } }) {
+  const mt = metaT(location.pathname.startsWith("/en") ? "en" : "zh");
   return pageMeta({
     locale: "en",
-    title: "Data API",
-    description: "Normalized labour-market signals, indices, and country intelligence over authenticated JSON endpoints.",
+    title: mt(L("数据接口", "Data API")),
+    description: mt(L(
+      "通过认证的 JSON 接口获取标准化劳动力市场信号、指数与国家洞察。",
+      "Normalized labour-market signals, indices, and country intelligence over authenticated JSON endpoints.",
+    )),
     path: "/developers",
   });
 }
@@ -69,7 +73,7 @@ export default function DevelopersPage() {
           <div key={p.slug} className="rounded-card border border-line bg-surface-1 p-5">
             <h3 className="text-base font-semibold text-ink-1">{p.name}</h3>
             <div className="mt-2 text-ui-caption text-ink-3">
-              {p.rate_limit_rpm} req/min · {p.monthly_quota.toLocaleString()} req/mo
+              {p.rate_limit_rpm} {t("次/分钟", "req/min")} · {p.monthly_quota.toLocaleString()} {t("次/月", "req/mo")}
             </div>
           </div>
         ))}

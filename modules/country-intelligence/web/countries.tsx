@@ -1,6 +1,6 @@
 import { useLoaderData } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
-import { useT } from "@aihot/web/lib/i18n";
+import { L, metaT, useT } from "@aihot/web/lib/i18n";
 import { Link } from "@aihot/web/lib/link";
 import { pageMeta } from "@aihot/web/lib/seo";
 
@@ -12,11 +12,15 @@ export async function loader() {
   return loadOr404<CountriesResponse>("/api/countries");
 }
 
-export function meta() {
+export function meta({ location }: { location: { pathname: string } }) {
+  const mt = metaT(location.pathname.startsWith("/en") ? "en" : "zh");
   return pageMeta({
     locale: "en",
-    title: "Country Intelligence",
-    description: "Hiring, compensation, labour policy, and layoff signals grouped by country and region.",
+    title: mt(L("国家洞察", "Country Intelligence")),
+    description: mt(L(
+      "按国家与地区聚合的招聘、薪酬、政策与裁员信号。",
+      "Hiring, compensation, labour policy, and layoff signals grouped by country and region.",
+    )),
     path: "/countries",
   });
 }
