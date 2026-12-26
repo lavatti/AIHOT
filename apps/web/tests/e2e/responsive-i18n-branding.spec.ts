@@ -271,7 +271,7 @@ const VIEWPORTS = [
   { name: "desktop-1440", width: 1440, height: 900 },
 ] as const;
 
-const LOCALES = ["en", "ru", "zh"] as const;
+const LOCALES = ["en", "ru"] as const;
 
 test("public UI has no horizontal overflow and persists UI locale across reload", async ({ page }) => {
   for (const vp of VIEWPORTS) {

@@ -22,6 +22,7 @@ import { PillTabs } from "../components/ui/Tabs";
 import { ArticleLayout, RailSection, useContainedScroll } from "../components/ui/Page";
 import { Menu, MenuItem } from "../components/ui/Menu";
 import { StarButton } from "../features/feed/parts";
+import { TopicCover } from "../features/feed/TopicCover";
 import { GroupButton, GroupSources } from "../features/feed/ReadingGroup";
 import { StoryFollowups } from "../features/item/StoryFollowups";
 import { MediaGallery } from "../features/item/MediaGallery";
@@ -449,6 +450,13 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
           </div>
         </div>
         <article className="pb-6 pt-3 lg:pt-2 2xl:pt-1">
+          {!isX && !item.cover?.src && (
+            <TopicCover
+              category={item.category}
+              tags={item.tags}
+              className="mb-5 h-36 w-full rounded-card sm:h-44"
+            />
+          )}
           <div className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-ui-label text-ink-3 2xl:hidden ${isPost ? "" : "mb-3"}`}>
             <span className="font-semibold text-ink-2">{isX ? item.x!.authorName : item.source.name}</span>
             {isX && <span>· @{item.x!.handle} · X</span>}
@@ -479,8 +487,8 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
           )}
 
           {item.reason && !summaryOnly && (
-            <section className="mt-6 border-t border-line pt-4 side:hidden">
-              <div className="mb-1 text-ui-caption font-semibold text-ink-3">{reasonLabel}</div>
+            <section className="mt-6 rounded-control border border-line-soft bg-surface/60 px-4 py-3.5 side:hidden">
+              <div className="mb-1 text-ui-caption font-semibold text-accent">{reasonLabel}</div>
               <p className="text-ui-body leading-[1.75] text-ink-2">{item.reason}</p>
             </section>
           )}

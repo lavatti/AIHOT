@@ -23,7 +23,8 @@ const VARIANT_MAP: Record<string, CoverVariant> = {
   opinion: "skills",
 };
 
-function resolveVariant(category?: string | null): CoverVariant {
+function resolveVariant(category?: string | null, tags?: string[] | null): CoverVariant {
+  if (tags?.some((tag) => /layoff/i.test(tag))) return "layoffs";
   if (!category) return "default";
   return VARIANT_MAP[category.trim().toLowerCase()] ?? "default";
 }
@@ -134,13 +135,21 @@ function CoverPattern({ variant }: { variant: CoverVariant }) {
   }
 }
 
-export const TopicCover = memo(function TopicCover({ category, className = "" }: { category?: string | null; className?: string }) {
-  const variant = resolveVariant(category);
+export const TopicCover = memo(function TopicCover({
+  category,
+  tags,
+  className = "h-16 w-[88px] rounded-control lg:h-[72px] lg:w-24",
+}: {
+  category?: string | null;
+  tags?: string[] | null;
+  className?: string;
+}) {
+  const variant = resolveVariant(category, tags);
   return (
     <div
       aria-hidden="true"
       data-topic-cover={variant}
-      className={`h-16 w-[88px] shrink-0 overflow-hidden rounded-control border border-line-soft bg-[#faf9f6] dark:bg-[#1d272b] lg:h-[72px] lg:w-24 ${className}`}
+      className={`shrink-0 overflow-hidden border border-line-soft bg-[#faf9f6] dark:bg-[#1d272b] ${className}`}
     >
       <svg viewBox="0 0 96 72" width="96" height="72" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
         <CoverPattern variant={variant} />

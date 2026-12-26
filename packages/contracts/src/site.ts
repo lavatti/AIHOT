@@ -179,6 +179,8 @@ export interface OutlineEntry {
  * unless …/original asks for the original. Only the body shown is sent, with its outline.
  */
 export interface SiteItemDetail extends ItemSummary {
+  /** Optional proxied cover/lead image if present. */
+  cover?: { src: string; alt?: string } | null;
   /** The source supplied a calendar day without a time. */
   publishedDay: string | null;
   /** The post with all its media; its text is the body, and the post it quotes is set as that body is. */

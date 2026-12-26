@@ -15,7 +15,7 @@ export const SELECTION = {
     leaderboard: { label: "Benchmarks & Indices", threshold: 60 },
   } as Record<string, { label: string; threshold: number }>,
   /** Minimum average score for full editorial understanding on non-Top-Pick items. */
-  understandFloor: 40,
+  understandFloor: 30,
   /** Minimum average score shown in public "All" browsing feeds. */
   browseFloor: 30,
 } as const;

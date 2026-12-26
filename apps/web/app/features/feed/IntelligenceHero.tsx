@@ -44,40 +44,39 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
   return (
     <section
       aria-label={isRu ? "Обзор LabourLens" : "LabourLens overview"}
-      className="relative mb-6 overflow-hidden rounded-sheet border border-line bg-surface bg-[radial-gradient(110%_95%_at_100%_0%,var(--accent-soft),transparent_60%),radial-gradient(80%_70%_at_0%_100%,var(--accent-softer),transparent_55%)] p-4 shadow-[var(--shadow-card)] sm:p-5 lg:p-6"
+      className="mb-7 pb-1"
     >
-      {/* Top editorial masthead */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-softer px-2.5 py-1 text-ui-micro-8 font-semibold uppercase tracking-[0.08em] text-accent">
-            <span className="live-dot text-accent" aria-hidden="true" />
-            <span>{isRu ? "МОНИТОРИНГ РЫНКА ТРУДА" : "LIVE LABOUR INTELLIGENCE"}</span>
-          </div>
-          <h2 className="text-ui-heading-lg font-bold leading-[1.18] tracking-[-0.02em] text-ink sm:text-ui-title-2">
+      {/* Open-canvas editorial masthead */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0 space-y-1.5">
+          <p className="text-ui-label font-medium text-accent">
+            {isRu ? "LabourLens · Мониторинг рынка труда" : "LabourLens · Live intelligence"}
+          </p>
+          <h2 className="text-ui-heading-lg font-bold leading-[1.12] tracking-[-0.025em] text-ink sm:text-ui-title-5">
             {isRu
               ? "Сигналы мирового рынка труда"
               : "Global labour-market signals"}
           </h2>
-          <p className="max-w-[60ch] text-ui-body-sm leading-[1.55] text-ink-3">
+          <p className="max-w-[60ch] text-ui-body-sm leading-[1.5] text-ink-3">
             {isRu
-              ? "Оперативные индексы, страновые сводки, отрасли и отчёты с проверяемыми источниками."
-              : "Live workforce indices, country briefs, sector shifts, and citation-backed reports."}
+              ? "Индексы занятости, страновые сводки, отраслевые сдвиги и отчёты с источниками."
+              : "Workforce indices, country briefs, sector shifts, and citation-backed reports."}
           </p>
         </div>
 
         <Link
           to="/indices"
-          className="group inline-flex shrink-0 items-center gap-1 self-start rounded-full border border-line bg-bg/90 px-3 py-1.5 text-ui-caption font-medium text-ink-2 transition-colors hover:border-accent/60 hover:text-accent"
+          className="group inline-flex shrink-0 items-center gap-1 self-start text-ui-label font-medium text-ink-2 transition-colors hover:text-accent sm:self-end"
         >
           <span>{isRu ? "Все индексы" : "All indices"}</span>
-          <IconArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+          <IconArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
 
-      {/* Elevated 4-index pulse grid */}
+      {/* Hairline-divided 4-index pulse row */}
       {shownIndices.length > 0 && (
-        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:gap-3">
-          {shownIndices.map((idx) => {
+        <div className="mt-5 grid grid-cols-2 border-t border-b border-line sm:grid-cols-4">
+          {shownIndices.map((idx, i) => {
             const val = idx.latest?.value;
             const hasScore = typeof val === "number" && Number.isFinite(val);
             const score = hasScore ? val.toFixed(1) : "—";
@@ -98,22 +97,26 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
               <Link
                 key={idx.slug}
                 to={`/indices/${encodeURIComponent(idx.slug)}`}
-                className="group flex min-w-0 flex-col justify-between gap-2.5 rounded-control border border-line bg-bg/85 p-3 transition-colors hover:border-accent/55 hover:bg-surface"
+                className={`group flex min-w-0 flex-col justify-between gap-2.5 py-3.5 transition-colors hover:bg-surface/60 ${
+                  i % 2 === 1 ? "pl-3.5 sm:pl-4" : "pr-3.5 sm:pr-4"
+                } ${i >= 2 ? "border-t border-line-soft sm:border-t-0" : ""} ${
+                  i > 0 ? "sm:border-l sm:border-line-soft sm:pl-4" : ""
+                } ${i < shownIndices.length - 1 ? "sm:pr-4" : ""}`}
               >
-                <span className="truncate text-ui-caption font-medium text-ink-3 transition-colors group-hover:text-ink-2">
+                <span className="truncate text-ui-label font-medium text-ink-3 transition-colors group-hover:text-ink">
                   {idx.name}
                 </span>
                 <div className="flex flex-wrap items-baseline justify-between gap-1.5">
-                  <span className="num text-ui-heading-lg-sm font-bold leading-none tracking-[-0.02em] text-ink">
+                  <span className="num text-ui-heading-lg font-bold leading-none tracking-[-0.02em] text-ink">
                     {score}
                   </span>
                   {deltaText && (
-                    <span className={`num inline-flex items-center rounded-full px-1.5 py-0.5 text-ui-caption-sm font-semibold leading-none ${deltaClass}`}>
+                    <span className={`num inline-flex items-center rounded-full px-1.5 py-0.5 text-ui-label font-semibold leading-none ${deltaClass}`}>
                       {deltaText} {isRu ? "7д" : "7d"}
                     </span>
                   )}
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg-muted" aria-hidden="true">
+                <div className="h-[3px] w-full overflow-hidden rounded-full bg-bg-muted" aria-hidden="true">
                   <div
                     className="h-full rounded-full bg-accent transition-[width] duration-300"
                     style={{ width: `${barWidth}%` }}
@@ -126,13 +129,13 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
       )}
 
       {/* Bottom chips & featured report row */}
-      <div className="mt-4 flex flex-col gap-3 border-t border-line-soft pt-3.5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-1.5">
           {COUNTRY_CHIPS.map((c) => (
             <Link
               key={c.code}
               to={c.to}
-              className="rounded-full border border-line bg-bg/90 px-2.5 py-1 text-ui-caption font-medium text-ink-2 transition-colors hover:border-accent/60 hover:text-accent"
+              className="rounded-full border border-line bg-surface px-2.5 py-1 text-ui-label font-medium text-ink-2 transition-colors hover:border-accent/60 hover:text-accent"
             >
               {c.label}
             </Link>
@@ -142,7 +145,7 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
             <Link
               key={chip.key}
               to={chip.to}
-              className="rounded-full border border-line bg-bg/90 px-2.5 py-1 text-ui-caption font-medium text-ink-2 transition-colors hover:border-accent/60 hover:text-accent"
+              className="rounded-full border border-line bg-surface px-2.5 py-1 text-ui-label font-medium text-ink-2 transition-colors hover:border-accent/60 hover:text-accent"
             >
               {isRu ? chip.labelRu : chip.labelEn}
             </Link>
@@ -152,13 +155,13 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
         {latestReport && (
           <Link
             to={`/reports/${encodeURIComponent(latestReport.slug)}`}
-            className="group inline-flex min-w-0 max-w-full items-center gap-2 rounded-control border border-accent/30 bg-accent-softer px-3 py-2 text-ui-caption font-medium text-ink transition-colors hover:border-accent hover:bg-accent-soft lg:max-w-[380px]"
+            className="group inline-flex min-w-0 max-w-full items-center gap-2 border-b border-transparent py-1 text-ui-label font-medium text-ink transition-colors hover:border-accent hover:text-accent lg:max-w-[400px]"
           >
-            <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-ui-micro-7 font-semibold uppercase tracking-[0.04em] text-accent-contrast">
+            <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-ui-label font-semibold leading-tight text-accent-contrast">
               {isRu ? "Отчёт" : "Report"}
             </span>
             <span className="min-w-0 flex-1 truncate">{latestReport.title_en}</span>
-            <IconArrowRight size={13} className="shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
+            <IconArrowRight size={14} className="shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
           </Link>
         )}
       </div>
