@@ -10,6 +10,7 @@ import { notifyServerError, serverModules } from "@aihot/backend/modules";
 import { registerSite } from "./routes/site.ts";
 import { registerOg } from "./routes/og.ts";
 import { registerAdminAuth } from "./routes/admin-auth.ts";
+import { registerUserAuth } from "./routes/auth.ts";
 import { config } from "@aihot/backend/config";
 import { registerAdmin } from "./routes/admin.ts";
 import { registerAdminMcp } from "./routes/admin-mcp.ts";
@@ -159,6 +160,7 @@ export async function buildApp(options: { originCache?: boolean | OriginCacheOpt
   registerSite(app);
   registerOg(app);
   registerAdminAuth(app);
+  registerUserAuth(app);
   // Admin pages and sign-in are site-dependent; preview identity is available on every site.
   if (ADMIN) {
     registerAdmin(app);

@@ -20,6 +20,7 @@ export const RU_UI_EXTENDED: Readonly<Record<string, string>> = {
   "Admin password": "Пароль администратора",
   "Sign in": "Войти",
   "Sign out": "Выйти",
+  "Account": "Аккаунт",
   "Dev": "Разработчик",
   "Total": "Всего",
   "Enabled": "Включено",

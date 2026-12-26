@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRouteLoaderData } from "react-router";
 import { POLICY, SITE } from "@aihot/site";
 import { ENGLISH } from "@aihot/contracts/english";
@@ -16,7 +16,7 @@ import { useStarred } from "../lib/local-state";
 import { FontSelect } from "../components/shell/FontSelect";
 import { ThemeSwitch } from "../components/shell/ThemeSwitch";
 import { Filings } from "../components/shell/Filings";
-import { IconBookmark, IconChevronRight, IconGrid, IconHeart, IconMessage, IconMoon, IconPlug, IconSparkles } from "../components/icons";
+import { IconBookmark, IconChevronRight, IconGrid, IconHeart, IconMessage, IconMoon, IconPlug, IconSparkles, IconUser } from "../components/icons";
 import { Link } from "../lib/link";
 import {feedPath, hasEnglish, L, localeOf, useLocale, useT, type Locale, type Text, metaT } from "../lib/i18n";
 
@@ -79,6 +79,11 @@ function RowLink({ row, dot = false }: { row: Row; dot?: boolean }) {
   );
 }
 
+type AuthSession = {
+  enabled: boolean;
+  user: { sub: string; name: string | null; email: string | null; picture: string | null } | null;
+};
+
 export default function MorePage() {
   const t = useT();
   const locale = useLocale();
@@ -88,11 +93,73 @@ export default function MorePage() {
   // The count is this browser's: shown once the page runs here, never in the shared server copy.
   const here = useHydrated();
   const Account = webModules().find((m) => m.account)?.account;
+  const [session, setSession] = useState<AuthSession | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/auth/oidc/session", { signal: controller.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<AuthSession>) : null))
+      .then((data) => {
+        if (data && typeof data.enabled === "boolean") setSession(data);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  async function handleSignOut() {
+    await fetch("/api/auth/oidc/logout", { method: "POST" }).catch(() => {});
+    setSession((prev) => (prev ? { ...prev, user: null } : prev));
+  }
+
   return (
     <div className="mx-auto max-w-[var(--page-max-reading)] pb-8 lg:max-w-[640px] lg:pt-3">
       <PhoneBar title={t("我的", "Me")} />
       <h1 data-page-title="" className="mb-4 pb-1 pt-0.5 text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mb-6 lg:pt-1 lg:text-ui-heading-lg-sm">{t("我的", "Me")}</h1>
       <div className="space-y-1">
+        {session?.enabled && (
+          <Group>
+            {session.user ? (
+              <li className="flex min-h-[56px] items-center gap-3 px-4 py-2 text-ui-body-lg font-medium text-ink">
+                {session.user.picture ? (
+                  <img src={session.user.picture} alt="" className="size-8 shrink-0 rounded-full object-cover" />
+                ) : (
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-bg-sunk text-ink-3">
+                    <IconUser size={18} />
+                  </span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-ui-body-lg font-medium text-ink">
+                    {session.user.name || session.user.email || t("账号", "Account")}
+                  </div>
+                  {session.user.name && session.user.email && (
+                    <div className="truncate text-ui-caption text-ink-3">{session.user.email}</div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="shrink-0 rounded-full border border-line-strong px-3 py-1.5 text-ui-label font-medium text-ink-2 transition-colors hover:bg-bg-sunk"
+                >
+                  {t("退出登录", "Sign out")}
+                </button>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="/api/auth/oidc/login"
+                  className="flex min-h-[52px] items-center gap-3 px-4 text-ui-body-lg font-medium text-ink transition-colors active:bg-bg-sunk lg:hover:bg-bg-sunk"
+                >
+                  <span className="text-ink-3">
+                    <IconUser size={20} />
+                  </span>
+                  <span className="flex-1">{t("账号", "Account")}</span>
+                  <span className="text-ui-body-sm font-medium text-accent">{t("登录", "Sign in")}</span>
+                  <IconChevronRight size={16} className="text-ink-4" />
+                </a>
+              </li>
+            )}
+          </Group>
+        )}
         <Group>
           {Account && <Account place="me" />}
           <RowLink row={{ to: "/starred", label: L("收藏", "Saved"), icon: <IconBookmark size={20} />, detail: here && starred.length > 0 ? <span className="num">{starred.length}</span> : undefined, nofollow: true }} />
