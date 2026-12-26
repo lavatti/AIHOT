@@ -2,7 +2,7 @@
 // the time in the source line, the bookmark at hand, the reason in one line and duplicate reports
 // behind one button that opens a sheet. One markup, two presentations. The card is a link as a whole, so
 // addresses in its text read short as plain words.
-import { memo } from "react";
+import { memo, useState } from "react";
 import { shortAddresses } from "@aihot/contracts/addresses";
 import { IntentLink } from "../../components/ui/IntentLink";
 import type { GroupInfo, GroupReport, FeedItemSummary, TimelineFilters } from "@aihot/contracts/site";
@@ -20,6 +20,25 @@ import { rememberPreview } from "../item/preview";
 import { Link } from "../../lib/link";
 import { useT } from "../../lib/i18n";
 import { useUiLocale } from "../../lib/ui-locale";
+import { failedBeforeHydration } from "../../lib/hydration";
+
+function FeedCover({ cover }: { cover: NonNullable<FeedItemSummary["cover"]> }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <img
+      src={cover.src}
+      alt={cover.alt ?? ""}
+      loading="lazy"
+      decoding="async"
+      width={88}
+      height={64}
+      ref={failedBeforeHydration(() => setFailed(true))}
+      onError={() => setFailed(true)}
+      className="h-16 w-[88px] shrink-0 rounded-control border border-line-soft bg-bg-sunk object-cover lg:h-[72px] lg:w-24"
+    />
+  );
+}
 
 export interface FeedItemProps {
   item: FeedItemSummary;
@@ -95,14 +114,17 @@ export const FeedItem = memo(function FeedItem({ item, group, developments, filt
           </IntentLink>
         </p> : <IntentLink viewTransition to={`/items/${item.id}`} onClick={open} aria-label={t(`查看 ${item.x!.authorName} 的帖子`, `View ${item.x!.authorName}'s post`)} className="absolute inset-0" />
       ) : (
-        <>
-          <h3 className={`mt-1.5 line-clamp-2 text-ui-subheading-sm font-[650] leading-[1.5] lg:mt-2 lg:line-clamp-none lg:leading-[1.55] ${readTone(read, "text-ink")}`}>
-            <IntentLink viewTransition to={`/items/${item.id}`} onClick={open} className="after:absolute after:inset-0 after:content-['']">
-              {item.title}
-            </IntentLink>
-          </h3>
-          {item.summary && <p className="mt-1 line-clamp-2 text-ui-body-sm-plus leading-[1.7] text-ink-3 lg:mt-2 lg:line-clamp-3 lg:text-ui-body lg:leading-[1.75]">{shortAddresses(item.summary)}</p>}
-        </>
+        <div className="mt-1.5 flex items-start gap-3 lg:mt-2 lg:gap-4">
+          <div className="min-w-0 flex-1">
+            <h3 className={`line-clamp-2 text-ui-subheading-sm font-[650] leading-[1.5] lg:line-clamp-none lg:leading-[1.55] ${readTone(read, "text-ink")}`}>
+              <IntentLink viewTransition to={`/items/${item.id}`} onClick={open} className="after:absolute after:inset-0 after:content-['']">
+                {item.title}
+              </IntentLink>
+            </h3>
+            {item.summary && <p className="mt-1 line-clamp-2 text-ui-body-sm-plus leading-[1.7] text-ink-3 lg:mt-2 lg:line-clamp-3 lg:text-ui-body lg:leading-[1.75]">{shortAddresses(item.summary)}</p>}
+          </div>
+          {item.cover?.src && <FeedCover key={item.cover.src} cover={item.cover} />}
+        </div>
       )}
 
       {isX && item.x!.media.length > 0 && <MediaThumbs media={item.x!.media} className="mt-2.5" />}

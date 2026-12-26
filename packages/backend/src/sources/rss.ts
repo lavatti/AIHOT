@@ -94,6 +94,76 @@ function imagesFrom(html: string, base: string): Array<{ kind: "image"; url: str
   return out;
 }
 
+const IMAGE_EXT_RE = /\.(?:jpe?g|png|webp|gif|avif)(?:[?#]|$)/i;
+
+function positiveInt(v: unknown): number | undefined {
+  const n = Number(v);
+  return Number.isInteger(n) && n > 0 ? n : undefined;
+}
+
+function collectMediaImages(
+  entry: Record<string, any>,
+  baseUrl: string,
+  bodyHtml: string | null,
+): Array<{ kind: "image"; url: string; width?: number; height?: number }> {
+  const out: Array<{ kind: "image"; url: string; width?: number; height?: number }> = [];
+  const seen = new Set<string>();
+  const add = (rawUrl: unknown, width?: number, height?: number) => {
+    if (typeof rawUrl !== "string" || !rawUrl.trim()) return;
+    const resolved = URL.parse(rawUrl.trim(), baseUrl);
+    if (!resolved || !/^https?:$/.test(resolved.protocol)) return;
+    const url = resolved.toString();
+    if (seen.has(url)) return;
+    seen.add(url);
+    out.push({ kind: "image", url, ...(width ? { width } : {}), ...(height ? { height } : {}) });
+  };
+
+  for (const enc of arr(entry.enclosure as Record<string, string> | Array<Record<string, string>>)) {
+    const type = enc?.["@type"] ?? "";
+    const rawUrl = enc?.["@url"];
+    if (/^image\//i.test(type) || (!type && typeof rawUrl === "string" && IMAGE_EXT_RE.test(rawUrl))) {
+      add(rawUrl);
+    }
+  }
+  for (const link of arr(entry.link as Record<string, string> | Array<Record<string, string>>)) {
+    if (link && typeof link === "object" && link["@rel"] === "enclosure" && /^image\//i.test(link["@type"] ?? "")) {
+      add(link["@href"]);
+    }
+  }
+
+  const groups = arr<Record<string, any>>(entry["media:group"]);
+  const mediaContents = [
+    ...arr<Record<string, any>>(entry["media:content"]),
+    ...groups.flatMap((g) => arr<Record<string, any>>(g["media:content"])),
+  ];
+  for (const mc of mediaContents) {
+    if (!mc || typeof mc !== "object") continue;
+    const medium = String(mc["@medium"] ?? "").toLowerCase();
+    const type = String(mc["@type"] ?? "").toLowerCase();
+    const rawUrl = mc["@url"];
+    if (medium === "image" || type.startsWith("image/") || (!medium && !type && typeof rawUrl === "string" && IMAGE_EXT_RE.test(rawUrl))) {
+      add(rawUrl, positiveInt(mc["@width"]), positiveInt(mc["@height"]));
+    }
+  }
+
+  const thumbnails = [
+    ...arr<Record<string, any>>(entry["media:thumbnail"]),
+    ...groups.flatMap((g) => arr<Record<string, any>>(g["media:thumbnail"])),
+    ...mediaContents.flatMap((mc) => arr<Record<string, any>>(mc?.["media:thumbnail"])),
+  ];
+  for (const thumb of thumbnails) {
+    if (!thumb || typeof thumb !== "object") continue;
+    add(thumb["@url"], positiveInt(thumb["@width"]), positiveInt(thumb["@height"]));
+  }
+
+  if (bodyHtml) {
+    for (const img of imagesFrom(bodyHtml, baseUrl)) {
+      add(img.url);
+    }
+  }
+  return out.slice(0, 6);
+}
+
 /**
  * Feed text of a source read whole (uses.ts readsWhole) that only teases the article: short and ending in a "read more"
  * mark (a news site's "Read the full story at <its name>."). Treated as a summary, so extraction fetches
@@ -215,11 +285,7 @@ export async function fetchRss(source: SourceRow, opts: { force?: boolean } = {}
       const videoExcerpt = video ? mediaDescription(it) : null;
       const bodyHtmlRaw = contentEncoded || (summaryIsBody && !video ? description : "");
       const bodyHtml = bodyHtmlRaw ? sanitizeBody(bodyHtmlRaw, link) : null;
-      const enclosure = enclosures.find((e) => /^image\//.test(e?.["@type"] ?? ""));
-      const media = [
-        ...(enclosure ? [{ kind: "image" as const, url: enclosure["@url"]! }] : []),
-        ...(bodyHtml ? imagesFrom(bodyHtml, link) : []),
-      ];
+      const media = collectMediaImages(it, link, bodyHtml);
       out.push({
         url: link,
         ...(mediaFile ? { identityKey: identityKeyFor({ sourceId: source.id, url: guid, title, via: "fetch" }) } : {}),
@@ -228,7 +294,7 @@ export async function fetchRss(source: SourceRow, opts: { force?: boolean } = {}
         ...readPublicationDate((text(it.pubDate) || text(it["dc:date"]) || text(it.published)).replace(/星期[一二三四五六日天]/, ""), source.config.publishedAtUtcOffset),
         ...feedText(title, bodyHtml, description ? stripTags(description) : null, source, !mediaFile && !video),
         ...(videoExcerpt ? { excerpt: videoExcerpt } : {}),
-        media: media.slice(0, 6),
+        media,
         categories: arr(it.category).map((c) => text(c)).filter(Boolean),
         raw: { guid: guid || null },
       });
@@ -261,7 +327,7 @@ export async function fetchRss(source: SourceRow, opts: { force?: boolean } = {}
         sourceUpdatedAt: parseDate(text(e.updated)),
         ...feedText(title, bodyHtml, summary, source, !video, plainBody),
         ...(videoExcerpt ? { excerpt: videoExcerpt } : {}),
-        media: bodyHtml ? imagesFrom(bodyHtml, entryUrl) : [],
+        media: collectMediaImages(e, entryUrl, bodyHtml),
         categories: arr(e.category).map((c: any) => c?.["@term"] ?? text(c)).filter(Boolean),
         raw: { id: text(e.id) || null },
       });

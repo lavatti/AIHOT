@@ -22,6 +22,14 @@ export function SourceLine({ item, className = "" }: { item: Pick<FeedItemSummar
       </span>
     );
   }
+  if (item.source.iconUrl) {
+    return (
+      <span className={`flex min-w-0 items-center gap-1.5 ${className}`}>
+        <SourceAvatar id={item.source.id} name={item.source.name} iconUrl={item.source.iconUrl} size={16} />
+        <span className="truncate">{item.source.name}</span>
+      </span>
+    );
+  }
   return <span className={`min-w-0 truncate ${className}`}>{item.source.name}</span>;
 }
 

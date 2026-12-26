@@ -7,7 +7,7 @@ import { POLICY, SITE } from "@aihot/site";
 import { sql, type Db } from "../db.ts";
 import { isChineseText } from "../lib/text.ts";
 import { isEmptyOrLinkOnly, quotedTweetIdSql, withXArticle } from "../content/posts.ts";
-import { filterMediaItems, proxiedImage, proxiedImageSet } from "../media/imgproxy.ts";
+import { filterCover, filterMediaItems, proxiedImage, proxiedImageSet } from "../media/imgproxy.ts";
 import { sourceOwnsPost } from "../sources/account.ts";
 import { displayTags, publicSourceName } from "./rules.ts";
 import { foldableSelectionCondition, seatedCondition, storyReportCondition } from "./scope.ts";
@@ -44,6 +44,9 @@ export interface ItemRow {
   x_article: { title?: string; text?: string; html?: string | null } | null;
   /** Current source icon only when that account is this post's author. */
   author_avatar_url?: string | null;
+  source_icon_url?: string | null;
+  cover?: { url: string; width?: number | null; height?: number | null; alt?: string | null } | null;
+  media?: Array<{ kind?: string; url?: string; width?: number | null; height?: number | null; alt?: string | null }> | null;
   author: string | null;
   language: string | null;
   story_public_id: string | null;
@@ -65,6 +68,9 @@ export const ITEM_COLUMNS = sql`
   CASE WHEN p.body_mode = 'full' THEN a.x_article - 'html' END AS x_article,
   a.author, a.language,
   CASE WHEN NOT p.suppress_original AND s.kind = 'x_search' AND ${sourceOwnsPost(sql`s.config`, sql`a.x_post`)} THEN s.icon_url END AS author_avatar_url,
+  s.icon_url AS source_icon_url,
+  CASE WHEN p.channel = 'news' AND p.body_mode = 'full' AND NOT p.suppress_original THEN a.cover END AS cover,
+  CASE WHEN p.channel = 'news' AND p.body_mode = 'full' AND NOT p.suppress_original THEN a.media END AS media,
   st.public_id::text AS story_public_id, st.title AS story_title,
   CASE WHEN p.channel = 'x' AND NOT p.suppress_original THEN tr.body_text END AS zh_text,
   CASE WHEN NOT p.suppress_original THEN qt.text_zh END AS quoted_zh`;
@@ -242,13 +248,14 @@ export function eventPageCondition(now: Date) {
 
 /** The shared public article; its X post is added as each answer shows it. */
 export function toItemSummary(row: ItemRow): ItemSummary {
+  const iconUrl = proxiedImage(row.source_icon_url, "avatar");
   return {
     id: row.id,
     title: row.title,
     originalTitle: row.original_title,
     summary: row.summary,
     reason: row.selected ? row.reason : null,
-    source: { id: row.source_id, name: publicSourceName(row.source_name) },
+    source: { id: row.source_id, name: publicSourceName(row.source_name), ...(iconUrl ? { iconUrl } : {}) },
     links: { original: row.url },
     publishedAt: row.published_at?.toISOString() ?? null,
     discoveredAt: row.discovered_at.toISOString(),
@@ -262,14 +269,34 @@ export function toItemSummary(row: ItemRow): ItemSummary {
   };
 }
 
+function feedCover(row: ItemRow): FeedItemSummary["cover"] | undefined {
+  if (row.channel !== "news" || row.body_mode !== "full" || row.suppress_original) return undefined;
+  const media = filterMediaItems(row.media, row.stripped_images);
+  for (const m of media) {
+    if (m.kind !== "image" || typeof m.url !== "string") continue;
+    if (typeof m.width === "number" && m.width < 120) continue;
+    if (typeof m.height === "number" && m.height < 80) continue;
+    const src = proxiedImage(m.url, "card");
+    if (src) return { src, ...(typeof m.alt === "string" && m.alt.trim() ? { alt: m.alt.trim() } : {}) };
+  }
+  const cover = filterCover(row.cover, row.stripped_images);
+  if (cover) {
+    const src = proxiedImage(cover.url, "card");
+    if (src) return { src, ...(typeof cover.alt === "string" && cover.alt.trim() ? { alt: cover.alt.trim() } : {}) };
+  }
+  return undefined;
+}
+
 /** Project the shared public article into the exact fields a site card renders. */
 export function toFeedItemSummary(row: ItemRow): FeedItemSummary {
   const item = toItemSummary(row);
   const x = showsPost(row) ? xView(row, true) : null;
+  const cover = feedCover(row);
   return {
     id: item.id, title: item.title, summary: item.summary ?? (x?.text || null), reason: item.reason,
     source: item.source, publishedAt: item.publishedAt, timelineAt: item.timelineAt,
     category: item.category, tags: item.tags, score: item.score, selected: item.selected, channel: item.channel,
+    ...(cover ? { cover } : {}),
     x: x ? {
       authorName: x.authorName, handle: x.handle, avatarUrl: x.avatarUrl,
       ...(x.avatarSrcSet ? { avatarSrcSet: x.avatarSrcSet } : {}), media: x.media, article: x.article,

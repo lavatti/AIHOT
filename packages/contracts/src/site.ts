@@ -8,6 +8,8 @@ export interface SourceRef {
   id?: string;
   /** The name readers see (publication/rules.ts publicSourceName), as is every source name here. */
   name: string;
+  /** Proxied source icon URL, when available. */
+  iconUrl?: string | null;
 }
 
 export interface MediaView {
@@ -88,6 +90,8 @@ export interface FeedItemSummary extends Pick<ItemSummary, "id" | "title" | "sum
   x: (Pick<XPostView, "authorName" | "handle" | "avatarUrl" | "avatarSrcSet" | "media" | "article"> & {
     quoted: Omit<NonNullable<XPostView["quoted"]>, "url"> | null;
   }) | null;
+  /** Compact proxied cover/lead image for feed cards. */
+  cover?: { src: string; alt?: string } | null;
   /**
    * A selected report whose fact is represented by another report (全部动态 and search): that report,
    * so the card can say "同一件事，精选收录的是《…》" instead of claiming a seat of its own.
