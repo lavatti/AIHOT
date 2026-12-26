@@ -131,7 +131,7 @@ export async function mergeFactInto(fromId: number, intoId: number, reason: stri
         const mergedPublicIds = await mergeStoryTx(tx, fromStory, intoStory, actor);
         if (mergedPublicIds) {
           storyMerged = true;
-          await audit(actor, "story.merge", `story:${fromStory}`, `报道已全部并入另一个事实，旧地址跳到报道所在事件（事实 ${fromId}）`, null, { into: intoStory }, { db: tx });
+          await audit(actor, "story.merge", `story:${fromStory}`, `All reports merged into another fact; old URL redirects to target story (fact ${fromId})`, null, { into: intoStory }, { db: tx });
           await emit("storyChanged", { publicIds: mergedPublicIds, reason: `story merged: ${fromStory}->${intoStory}` }, tx);
         }
       }

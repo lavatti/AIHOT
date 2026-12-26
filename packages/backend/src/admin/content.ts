@@ -58,7 +58,7 @@ interface DatedFields { publishedAt: string | null; publishedAtClaim: string | n
  * follows only where it was that date.
  */
 function historicalDate(article: PublicationDateMaterial, published: Date, date: Date, now: number): DatedFields {
-  if (date.getTime() >= now - RECENT_MS) throw new Error("历史日期校正的真实发布时间须早于七天窗口");
+  if (date.getTime() >= now - RECENT_MS) throw new Error("Historical date correction requires a publication time earlier than the 7-day window");
   const iso = date.toISOString();
   const timelineAt = article.timeline_at.getTime() === published.getTime() ? iso : article.timeline_at.toISOString();
   return { publishedAt: iso, publishedAtClaim: iso, timelineAt, backfill: article.backfill, backfillReason: article.backfill_reason };
@@ -70,9 +70,9 @@ function historicalDate(article: PublicationDateMaterial, published: Date, date:
  * history, so it leaves automatic events and heat.
  */
 function liveDate(article: PublicationDateMaterial, date: Date | null): { after: DatedFields; archive: boolean } {
-  if (isHistorical(article)) throw new Error(date ? "近期日期只校正刚收录的非历史内容" : "历史内容只校正有明确原文证据的日期");
+  if (isHistorical(article)) throw new Error(date ? "Recent date correction only applies to newly collected non-historical content" : "Historical content only corrects dates with explicit original evidence");
   const t = decideTimeline(date, article.discovered_at, explicitBackfill(article.backfill_reason));
-  if (date && !t.publishedAt) throw new Error("发布时间超过首次收录的一小时容差，不能据此校正");
+  if (date && !t.publishedAt) throw new Error("Publication time exceeds the 1-hour tolerance from first discovery and cannot be corrected here");
   const iso = t.publishedAt?.toISOString() ?? null;
   return {
     after: { publishedAt: iso, publishedAtClaim: iso, timelineAt: t.timelineAt.toISOString(), backfill: t.backfill, backfillReason: t.backfillReason },
@@ -86,10 +86,10 @@ function liveDate(article: PublicationDateMaterial, date: Date | null): { after:
  */
 export function publicationDateCorrectionPlan(article: PublicationDateMaterial, publishedAt: string | null, now = Date.now()) {
   const date = publishedAt === null ? null : new Date(publishedAt);
-  if (date && (!Number.isFinite(date.getTime()) || date.toISOString() !== publishedAt)) throw new Error("发布时间必须是完整、有效的 UTC ISO 日期");
-  if (date && date.getTime() > now) throw new Error("发布时间不能是未来日期");
+  if (date && (!Number.isFinite(date.getTime()) || date.toISOString() !== publishedAt)) throw new Error("Publication time must be a complete, valid UTC ISO date");
+  if (date && date.getTime() > now) throw new Error("Publication time cannot be in the future");
   const published = article.published_at;
-  if (!published) throw new Error("只校正有既有日期的内容");
+  if (!published) throw new Error("Only content with an existing publication date can be corrected");
   const before: DatedFields = { publishedAt: published.toISOString(), publishedAtClaim: article.published_at_claim?.toISOString() ?? null,
     timelineAt: article.timeline_at.toISOString(), backfill: article.backfill, backfillReason: article.backfill_reason };
   const { mode, after, archive } = date && published.getTime() < now - RECENT_MS
@@ -132,24 +132,24 @@ export async function correctPublicationDate(id: string, input: { version: numbe
     requestId: z.string().regex(/^[\w-]{8,80}$/), reason: z.string().trim().min(1) }).parse(input);
   return sql.begin(async tx => {
     const [article] = await material(tx, id, true);
-    if (!article) throw new Conflict("内容不存在");
+    if (!article) throw new Conflict("Content does not exist");
     const [prior] = await tx<{ after: { publishedAt: string | null; result: PublicationDateCorrectionResult } }[]>`
       SELECT after FROM audit_log WHERE subject=${`content:${id}`} AND action='content.correct-publication-date'
         AND actor=${actor} AND request_id=${input.requestId} ORDER BY id LIMIT 1`;
     if (prior) {
-      if (prior.after.publishedAt !== input.publishedAt) throw new Conflict("同一个请求不能批准不同的发布时间");
+      if (prior.after.publishedAt !== input.publishedAt) throw new Conflict("The same request cannot approve a different publication time");
       return prior.after.result;
     }
     const plan = publicationDateCorrectionPlan(article, input.publishedAt);
-    if (article.revision !== input.version || plan.hash !== input.hash) throw new Conflict("材料或日期已被修改，请重新核对日期校正预览");
+    if (article.revision !== input.version || plan.hash !== input.hash) throw new Conflict("Material or date has changed; please re-check the date correction preview");
     if (!plan.changed) return { articleId: id, revision: article.revision, status: "unchanged", publishedAt: input.publishedAt };
-    if (plan.mode === "live" && !(await processingSettled(tx, article))) throw new Conflict("内容仍在处理中，请处理结束后重新核对日期");
+    if (plan.mode === "live" && !(await processingSettled(tx, article))) throw new Conflict("Content is still processing; please re-check the date after processing finishes");
     let previousStoryIds: number[] = [];
     if (plan.archive) {
       // An editor's grouping is never discarded by date repair.
       const [manual] = await tx`SELECT 1 FROM grouping_overrides WHERE article_id=${id}
         UNION ALL SELECT 1 FROM fact_articles WHERE article_id=${id} AND manual LIMIT 1`;
-      if (manual) throw new Conflict("这条内容有人工归组，请先核对其归属");
+      if (manual) throw new Conflict("This content has manual grouping; please verify its story attribution first");
       previousStoryIds = await resetAutomatic(tx, id);
       for (const storyId of previousStoryIds) await enqueue(QUEUES.digest, { storyId }, { singletonKey: `story:${storyId}` }, tx);
     }
@@ -164,7 +164,7 @@ export async function correctPublicationDate(id: string, input: { version: numbe
         const old = previous.decision as Record<string, unknown>;
         const fresh = (next?.decision ?? {}) as Record<string, unknown>;
         const changed = Object.keys(old).filter(key => stableJson(old[key]) !== stableJson(fresh[key]));
-        throw new Conflict(`公开决定已变化，日期校正不能改变选稿、范围、内容或归组：${changed.join("、")}`);
+        throw new Conflict(`Public decision changed; date correction cannot alter selection, scope, content, or grouping: ${changed.join(", ")}`);
       }
     }
     await emit("articleChanged", { id, kind: "content", reduced: plan.archive,
@@ -234,12 +234,12 @@ async function inHotRanking(id: string, tx: Tx): Promise<boolean> {
   return !!p?.story_id && ranking.entries.some((e) => e.storyId === Number(p.story_id));
 }
 
-const STALE = "这条内容的人工设置已被修改，请刷新后再操作";
+const STALE = "Manual settings for this content have been modified; please refresh and try again";
 
 async function overrideRow(id: string, tx: Tx) {
   // Use the same first lock as publication and automatic processing, including the first correction.
   const [article] = await tx`SELECT id FROM articles WHERE id = ${id} FOR UPDATE`;
-  if (!article) throw Object.assign(new Error("内容不存在"), { statusCode: 400 });
+  if (!article) throw Object.assign(new Error("Content does not exist"), { statusCode: 400 });
   const [o] = await tx<{ fields: Record<string, unknown>; visibility: string | null; version: number }[]>`SELECT fields, visibility, version FROM editorial_overrides WHERE article_id = ${id}`;
   return o ?? { fields: {}, visibility: null, version: 0 };
 }
@@ -408,7 +408,7 @@ export async function preparePresentationRefresh(
   actor: string,
 ): Promise<PreparedPresentationRefresh | null> {
   const input = z.object({ preview: z.boolean().optional(), version: z.string().regex(/^[a-f0-9]{64}$/).optional() }).parse(options);
-  if (!input.preview && !input.version) throw new Conflict("请先预览正文展示变化");
+  if (!input.preview && !input.version) throw new Conflict("Please preview body presentation changes first");
   if (!input.preview) {
     const [prior] = await sql<{ after: { result: AdminPresentationRefresh } }[]>`SELECT after FROM audit_log
       WHERE subject=${`content:${id}`} AND action='content.rerun.presentation' AND actor=${actor} AND request_id=${requestId} ORDER BY id DESC LIMIT 1`;
@@ -430,9 +430,9 @@ export async function preparePresentationRefresh(
     if (page) got = { ...page, images: a.media.length ? a.media : page.images };
   }
   const before = presentationCounts(a.body_html), after = presentationCounts(got?.html ?? a.body_html);
-  let reason = !got ? "当前原文未能直接抽取，请使用正常正文抽取处理" :
+  let reason = !got ? "Could not extract original directly; please use normal body extraction" :
     contentHash({ title: a.title, bodyText: a.body_text, excerpt: a.excerpt }) !== contentHash({ title: a.title, bodyText: got.text, excerpt: a.excerpt })
-      ? "正文文字已经变化，需要正常抽取和评估，不能只刷新展示" : null;
+      ? "Body text changed; full extraction and evaluation required instead of presentation refresh" : null;
   let translation: AdminPresentationRefresh["translation"] = a.tr_origin === "source" ? "source" : a.tr_html ? "reused" : "absent";
   if (!reason && got && got.html !== a.body_html && a.tr_html && a.tr_origin === "model") {
     try { rebaseTranslation(a.body_html ?? "", got.html, a.tr_html); }
@@ -447,8 +447,8 @@ export async function preparePresentationRefresh(
     changed: !!got && (got.html !== a.body_html || stableJson(got.images) !== stableJson(a.media)), reason,
     images: { before: before.images, after: after.images }, links: { before: before.links, after: after.links }, translation };
   if (input.preview) return { kind: "immediate", result };
-  if (input.version !== version) throw new Conflict("正文或原网页在预览后变化，请重新预览");
-  if (reason || !got) throw new Conflict(reason ?? "正文未能抽取");
+  if (input.version !== version) throw new Conflict("Body or source page changed after preview; please preview again");
+  if (reason || !got) throw new Conflict(reason ?? "Could not extract body");
   return { kind: "ready", snapshot: a, got, result };
 }
 
@@ -468,11 +468,11 @@ export async function applyPresentationRefresh(
     const [prior] = await tx<{ after: { result: AdminPresentationRefresh } }[]>`SELECT after FROM audit_log
       WHERE subject=${`content:${id}`} AND action='content.rerun.presentation' AND actor=${actor} AND request_id=${requestId} ORDER BY id DESC LIMIT 1`;
     if (prior) return prior.after.result;
-    if (stableJson(current) !== stableJson(a)) throw new Conflict("材料在预览后变化，请重新预览");
+    if (stableJson(current) !== stableJson(a)) throw new Conflict("Material changed after preview; please preview again");
     const outcome = await updatePresentation(tx, id, { html: got.html, media: got.images });
     if (outcome === "revised") await queueProcessing(id, { step: "analyze", db: tx });
     const applied = { ...result, applied: true };
-    await audit(actor, "content.rerun.presentation", `content:${id}`, "仅刷新正文展示",
+    await audit(actor, "content.rerun.presentation", `content:${id}`, "Refresh body presentation only",
       { revision: a.revision, bodyHtml: a.body_html, media: a.media, translationHtml: a.tr_html },
       { result: applied, bodyHtml: got.html, media: got.images }, { requestId, db: tx });
     return applied;

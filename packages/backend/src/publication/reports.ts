@@ -1,6 +1,6 @@
 // Reports through the public read layer: website DTOs and the v1 shapes. Only real reports are
 // listed; a missing date is a 404, never another day. Withdrawn citations are marked, not shown.
-import type { PeriodKind, ReportCitation, ReportDetail, ReportIndexEntry, ReportKind, ReportNavigationEntry } from "@aihot/contracts/reports";
+import { REPORT_NAMES, REPORT_NAMES_EN, type PeriodKind, type ReportCitation, type ReportDetail, type ReportIndexEntry, type ReportKind, type ReportNavigationEntry } from "@aihot/contracts/reports";
 import { REPORTS, SITE, withSubject } from "@aihot/site";
 import { survivingStory } from "../events/identity.ts";
 import { sql } from "../db.ts";
@@ -269,7 +269,7 @@ function periodOverview(content: Record<string, any>, kind: "weekly" | "monthly"
   if (!shown.length) return { text: null, composed: null };
   const named = shown.slice(0, 3).map((e) => ({ title: String(e.title), itemId: e.itemId ? String(e.itemId) : null }));
   return {
-    text: `${kind === "weekly" ? "本周" : "本月"} ${shown.length} ${REPORTS.entry.measure}${REPORTS.entry.noun}，最受关注的是：${named.map((n) => n.title).join("；")}。`,
+    text: `${kind === "weekly" ? "This week" : "This month"}: ${shown.length} ${REPORTS.entry.noun}; top stories: ${named.map((n) => n.title).join("; ")}.`,
     composed: { count: shown.length, named },
   };
 }
@@ -277,7 +277,8 @@ function periodOverview(content: Record<string, any>, kind: "weekly" | "monthly"
 /** A weekly or monthly's own headline; the composer's "<site name> 周报 · 2026-W38" names the issue, not its news. */
 function periodicHeadline(content: Record<string, any>): string | null {
   const text = String(content.headline ?? content.title ?? "");
-  const issueName = text.startsWith(`${SITE.name} `) && /^[周月]报 · /.test(text.slice(SITE.name.length + 1));
+  const issueName = text.startsWith(`${SITE.name} `)
+    && new RegExp(`^(?:${REPORT_NAMES.weekly}|${REPORT_NAMES.monthly}|${REPORT_NAMES_EN.weekly}|${REPORT_NAMES_EN.monthly}) · `).test(text.slice(SITE.name.length + 1));
   return text && !issueName ? text : null;
 }
 
@@ -361,7 +362,7 @@ export async function reportFrontTexts(
       const period = periodOverview(c, r.kind, gonePeriodic);
       const headline = periodicHeadline(c);
       const leadTitle = (hasCitedLead ? named?.title : c.lead?.title ?? headline)?.trim() || null;
-      const defaultTitle = r.kind === "weekly" ? `${SITE.name} 周报 · ${r.key}` : `${SITE.name} 月报 · ${r.key}`;
+      const defaultTitle = r.kind === "weekly" ? `${SITE.name} ${REPORT_NAMES_EN.weekly} · ${r.key}` : `${SITE.name} ${REPORT_NAMES_EN.monthly} · ${r.key}`;
       const pageTitle = String((hasCitedLead && c.title === headline ? named?.title : c.title) ?? defaultTitle);
       if (pageTitle !== defaultTitle) atomic.push(pageTitle);
       if (period.composed) {
@@ -578,8 +579,8 @@ export async function loadReport(kind: ReportKind, key: string): Promise<ReportD
     ? (named ? { title: named.title, leadParagraph: (kind === "daily" ? named.leadParagraph : overview) ?? "" } : null)
     : kind === "daily" ? c.lead ?? null
       : c.lead ? { ...c.lead, leadParagraph: overview ?? "" } : (headline ? { title: headline, leadParagraph: overview ?? "" } : null);
-  const title = kind === "daily" ? `${withSubject("日报")} · ${key}`
-    : String((hasCitedLead && c.title === headline ? named?.title : c.title) ?? (kind === "weekly" ? `${SITE.name} 周报 · ${key}` : `${SITE.name} 月报 · ${key}`));
+  const title = kind === "daily" ? `${withSubject(REPORT_NAMES_EN.daily)} · ${key}`
+    : String((hasCitedLead && c.title === headline ? named?.title : c.title) ?? (kind === "weekly" ? `${SITE.name} ${REPORT_NAMES_EN.weekly} · ${key}` : `${SITE.name} ${REPORT_NAMES_EN.monthly} · ${key}`));
   const detail: ReportDetail = {
     kind,
     key,

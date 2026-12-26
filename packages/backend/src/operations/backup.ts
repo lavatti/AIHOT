@@ -9,7 +9,7 @@ import { createReadStream } from "node:fs";
 import { mkdir, open, readdir, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { beijingDate, beijingWeekday } from "@aihot/contracts/time";
+import { beijingDate, weekdayEn } from "@aihot/contracts/time";
 import { config } from "../config.ts";
 import { sql } from "../db.ts";
 import { FEEDBACK_SCREENSHOTS_DIR, screenshotsForwarded } from "./feedback.ts";
@@ -240,7 +240,7 @@ export async function runBackup(now = new Date()) {
   }
   const out: Array<{ key: string; bytes: number; sha256: string }> = [];
   const today = beijingDate(now);
-  const prefix = today.endsWith("-01") ? "monthly" : beijingWeekday(today) === "星期日" ? "weekly" : "daily";
+  const prefix = today.endsWith("-01") ? "monthly" : weekdayEn(today) === "Sunday" ? "weekly" : "daily";
   for (const file of kept.length && !filesError ? [dump, files] : [dump]) {
     const size = (await stat(file)).size;
     const sha = await fileSha256(file);

@@ -102,7 +102,7 @@ export async function followXRenames(opts: { now?: number; pauseMs?: number } = 
       } else {
         await tx`UPDATE sources SET config = jsonb_set(config, '{query}', to_jsonb(${query}::text)), name = ${name}, updated_at = now() WHERE id = ${s.id}`;
       }
-      await audit("system", "source.update", `source:${s.id}`, `X 账号 @${from} 已改名 @${to}（已存帖子作者的现名）`,
+      await audit("system", "source.update", `source:${s.id}`, `X account @${from} renamed to @${to} (current handle of stored post author)`,
         { name: s.name, config: { query: s.query } }, { name, config: { query } }, { db: tx });
       await requestRepublish(tx, s.id, "system");
     });

@@ -15,7 +15,7 @@ export const ADMIN_MCP_INSTRUCTIONS = [
 ].join("\n");
 
 export function getErrorHint(code: string | undefined, status: number, message?: string): string | undefined {
-  if (message && (message.toLowerCase().includes("unsupported config key") || message.includes("不支持的配置项") || message.toLowerCase().includes("unsupportedconfig"))) {
+  if (message && (message.toLowerCase().includes("unsupported config key") || message.toLowerCase().includes("unsupportedconfig"))) {
     return "Config key mismatch: for kind='rss', use { feedUrl: 'https://...' } (NOT 'url'). For 'web_list' or 'json_list', use { url: 'https://...' }.";
   }
   if (status === 428 || code === "approval_required") {

@@ -124,14 +124,14 @@ async function contentCollection(now: number, open: AlertState): Promise<Finding
   return [{
     key: "content.collect",
     level: "now",
-    title: "网站停止收录新文章",
-    impact: last?.at ? `读者看不到新文章：最后一篇收录于 ${beijingStamp(last.at)}` : "读者看不到新文章：一天内没有收录任何文章",
-    heals: ALERTS.usualFlow ? `没有，${ALERTS.usualFlow}` : "没有",
-    action: "把这条发给 AI 排查处理",
+    title: "Site stopped collecting new articles",
+    impact: last?.at ? `Readers see no new articles: last collected at ${beijingStamp(last.at)}` : "Readers see no new articles: none collected in the past 24h",
+    heals: ALERTS.usualFlow ? `No, ${ALERTS.usualFlow}` : "No",
+    action: "Send this to AI to investigate",
     agentFirst: true,
     detail: quietFor <= QUIET_FETCHING_MINUTES * 60_000
-      ? `editorial articles.discovered_at 超过 ${QUIET_MINUTES} 分钟没有新值，期间没有一次成功的 editorial fetch_runs（热度信号单独评估）；查 worker、sources.schedule、出网代理与采集失败`
-      : `editorial articles.discovered_at 超过 ${QUIET_FETCHING_MINUTES} 分钟没有新值（采集仍成功也算）；查采集结果为何一直是 new_count=0：解析、去重与入库`,
+      ? `editorial articles.discovered_at has no new rows for > ${QUIET_MINUTES}m with no successful editorial fetch_runs (hot signals evaluated separately); check worker, sources.schedule, egress proxy, and fetch failures`
+      : `editorial articles.discovered_at has no new rows for > ${QUIET_FETCHING_MINUTES}m (fetches still succeeding); check why new_count=0: parsing, dedupe, and ingestion`,
     since: last?.at ?? undefined,
   }];
 }
@@ -179,15 +179,15 @@ async function sourcesFailing(now: number, open: AlertState): Promise<FindingWit
   const errors = await sql<{ error: string; n: number; first: Date }[]>`
     SELECT left(coalesce(error, ''), 120) AS error, count(*)::int AS n, min(started_at) AS first FROM (${latest}) l
     WHERE status = 'failed' GROUP BY 1 ORDER BY 2 DESC`;
-  const detail = `失败信源占 ${Math.round((r.failing / r.fetched) * 100)}%（门槛 ${FAILING_SHARE * 100}% 且至少 ${FAILING_SOURCES} 个），其中服务商回了错误的 ${answered.length} 个；常见错误：${errors.slice(0, 3).map((e) => `${e.error || "（无）"} ×${e.n}`).join("；")}`;
+  const detail = `Failing sources: ${Math.round((r.failing / r.fetched) * 100)}% (threshold ${FAILING_SHARE * 100}% and >= ${FAILING_SOURCES}), provider errors: ${answered.length}; top errors: ${errors.slice(0, 3).map((e) => `${e.error || "(none)"} ×${e.n}`).join("; ")}`;
   const since = new Date(Math.min(...errors.map((e) => e.first.getTime())));
   if (many(otherFailures) || !providerOutage) return [{
     key: "content.fetch",
     level: "now",
-    title: "大量信源抓取失败，这些信源的新文章进不来",
-    impact: `最近抓取过的 ${r.fetched} 个信源里，${r.failing} 个最近一次抓取失败，读者暂时看不到它们的新文章`,
-    heals: "服务器连外网的线路恢复后会按排程重新抓取，这段时间的新文章会晚到；线路不恢复就一直进不来",
-    action: "转给 AI 检查出网代理和抓取错误",
+    title: "Many sources failing to fetch; new articles from these sources cannot enter",
+    impact: `Out of ${r.fetched} recently fetched sources, ${r.failing} failed on their latest fetch; readers cannot see their new articles`,
+    heals: "Scheduled fetches will resume once outbound network connectivity recovers, though articles from this window will arrive late; if connectivity stays down, nothing new enters",
+    action: "Escalate to AI to check outbound proxy and fetch errors",
     detail,
     since,
   }];
@@ -195,16 +195,16 @@ async function sourcesFailing(now: number, open: AlertState): Promise<FindingWit
   const providerErrors = errors.filter((e) => providerError.test(e.error));
   const services = [...new Set(providerErrors.map((e) => e.error.match(providerError)?.[1]).filter((s): s is string => !!s))];
   const providerSince = new Date(Math.min(...providerErrors.map((e) => e.first.getTime())));
-  const names = services.map(providerName).join("、");
-  const stops = services.map((s) => provider(s)?.stops).filter(Boolean).join("，");
+  const names = services.map(providerName).join(", ");
+  const stops = services.map((s) => provider(s)?.stops).filter(Boolean).join("; ");
   return [{
     key: "content.fetch",
     level: "today",
     owner: "only",
-    title: `${names} 出故障，${stops || "经它抓取的信源进不来"}`,
-    impact: `最近抓取过的 ${r.fetched} 个信源里，${r.failing} 个最近一次抓取失败，其中 ${answered.length} 个是 ${names} 那边出错，受影响信源的新内容暂时进不来`,
-    heals: `会，${names} 恢复后按排程重新抓取，这段时间的新内容会晚到`,
-    action: "不用处理，是对方的故障；恢复后会再发一条通知",
+    title: `${names} outage: ${stops || "sources fetched via it are blocked"}`,
+    impact: `Out of ${r.fetched} recently fetched sources, ${r.failing} failed on their latest fetch (${answered.length} due to ${names} errors); new content from affected sources is temporarily blocked`,
+    heals: `Yes, scheduled fetches will resume once ${names} recovers, though articles from this window will arrive late`,
+    action: "No action needed — upstream provider outage; another notice will follow on recovery",
     detail,
     since: providerSince,
     settles: PROVIDER_OUTAGE_SETTLES_MS,
@@ -226,12 +226,12 @@ async function selectedGrouping(now: number, open: AlertState): Promise<Finding[
   return [{
     key: "content.grouping",
     level: "now",
-    title: "有精选新闻卡在去重确认，暂未发布",
-    impact: `${waiting.length} 条已达到精选条件的新闻仍未完成去重确认，还没进入精选，读者可能晚看到这些更新`,
-    heals: manual ? `${manual} 条需要人工处理后才能恢复${manual < waiting.length ? "；其余仍在自动恢复" : ""}`
-      : receipt ? "仍在等待自动恢复；付费结果未知的请求会在 30 分钟后自动放行一次" : "还会自动重试，但等待已经超过正常范围",
-    action: manual ? "转给 AI 处理；核对计费，或在已有恢复授权内如实记录计费未知后放行" : "转给 AI 检查等待原因，避免继续积压",
-    detail: waiting.slice(0, 8).map((item) => `${item.articleId}${item.receiptId ? ` 回执 #${item.receiptId}` : ""}${item.error ? `：${item.error.slice(0, 120)}` : ""}`).join("；"),
+    title: "Selected news stuck in deduplication check; not yet published",
+    impact: `${waiting.length} article(s) meeting selection criteria have not finished deduplication and are not yet in curated picks; readers may see these updates late`,
+    heals: manual ? `${manual} item(s) require manual intervention to recover${manual < waiting.length ? "; others are recovering automatically" : ""}`
+      : receipt ? "Waiting for automatic recovery; paid requests with unknown outcomes auto-release once after 30 minutes" : "Still retrying automatically, but wait time has exceeded normal bounds",
+    action: manual ? "Escalate to AI; verify billing or release with billing marked unknown under existing recovery authorization" : "Escalate to AI to check why items are waiting and prevent backlog",
+    detail: waiting.slice(0, 8).map((item) => `${item.articleId}${item.receiptId ? ` receipt #${item.receiptId}` : ""}${item.error ? `: ${item.error.slice(0, 120)}` : ""}`).join("; "),
     since: waiting[0]!.since,
   }];
 }
@@ -259,20 +259,20 @@ async function contentProcessing(now: number, open: AlertState): Promise<Finding
   // does not keep an incident from closing.
   if (p!.waiting < 10 && p!.failed < 20 && !(incident && p!.waiting + p!.failed > p!.unreadable)) return [];
   const errors = await sql<{ error: string; n: number }[]>`
-    SELECT left(coalesce(processing_error, '（无）'), 120) AS error, count(*)::int AS n FROM articles
+    SELECT left(coalesce(processing_error, '(none)'), 120) AS error, count(*)::int AS n FROM articles
     WHERE (${unfinished}) AND processing_error IS NOT NULL
     GROUP BY 1 ORDER BY 2 DESC LIMIT 3`;
   return [{
     key: "content.process",
     level: "now",
-    title: "新内容卡住了，进不了网站",
-    impact: [p!.waiting > 0 && `${p!.waiting} 篇积压文章仍在等待处理`, p!.failed > 0 && `${p!.failed} 篇处理失败的文章仍未补齐`]
+    title: "New content is stuck and not reaching the site",
+    impact: [p!.waiting > 0 && `${p!.waiting} backlogged article(s) still waiting to process`, p!.failed > 0 && `${p!.failed} failed article(s) not yet recovered`]
       .filter(Boolean)
-      .join("；") + "，精选和热点会缺内容",
-    heals: p!.failed > 0 ? "已失败的文章需要恢复处理；服务恢复不代表积压已经补齐" : "排队中的文章会继续处理，仍需核实是否完成",
-    action: "转给 AI 处理",
+      .join("; ") + "; curated picks and trending stories will miss content",
+    heals: p!.failed > 0 ? "Failed articles need recovery; service recovery alone does not clear the backlog" : "Queued articles will keep processing, but completion should be verified",
+    action: "Escalate to AI",
     // Article age is useful detail; incident duration starts at first detection.
-    detail: [p!.oldest && `最老的一篇 ${beijingStamp(p!.oldest)} 收进`, errors.map((e) => `${e.error}（${e.n}）`).join("；") || "没有记录错误"].filter(Boolean).join("；"),
+    detail: [p!.oldest && `oldest collected ${beijingStamp(p!.oldest)}`, errors.map((e) => `${e.error} (${e.n})`).join("; ") || "no recorded error"].filter(Boolean).join("; "),
   }];
 }
 
@@ -290,10 +290,10 @@ async function refusedDeliveries(now: number, open: AlertState): Promise<Finding
   return [{
     key: "deliveries.failed",
     level: "today",
-    title: `${refused!.target ?? "内容群"}有推送没发出去`,
-    impact: `${refused!.n} 条通知尚未确认送达${refused!.target ?? "内容群"}`,
-    heals: "不会自动重发",
-    action: "转给 AI 处理；如果推送机器人被移出了群，需要你把它加回去",
+    title: `Failed deliveries to ${refused!.target ?? "content group"}`,
+    impact: `${refused!.n} notification(s) failed to deliver to ${refused!.target ?? "content group"}`,
+    heals: "Will not retry automatically",
+    action: "Escalate to AI; if the push bot was removed from the group, add it back",
     detail: refused!.response ?? "",
   }];
 }
@@ -309,21 +309,21 @@ async function backupAge(now: number): Promise<Finding[]> {
   const lastOk = Math.max(runs?.last_ok?.getTime() ?? 0, last?.uploaded ? Date.parse(last.at) : 0);
   const since = lastOk || runs?.first_attempt?.getTime() || now;
   const age = now - since;
-  const state = last?.filesError ? `数据库已上传，附件打包失败：${last.filesError}` : last?.uploaded === false ? "未上传" : "";
+  const state = last?.filesError ? `DB uploaded, attachment archive failed: ${last.filesError}` : last?.uploaded === false ? "not uploaded" : "";
   if (age > 50 * 3600_000) {
     return [{
       key: "backup.failed",
       level: "today",
-      title: "数据库备份连续两天没成功",
-      impact: lastOk ? `万一服务器出事，最近 ${duration(age)} 的数据可能无法完整恢复` : "还没有成功的完整备份，服务器出事时可能无法恢复数据",
-      heals: "不会",
-      action: "转给 AI 处理",
-      detail: `${lastOk ? "最近一次成功" : "首次备份尝试"} ${beijingStamp(since)}${state ? `；${state}` : ""}；看 ops.backup 的运行记录`,
+      title: "Database backup has failed for two consecutive days",
+      impact: lastOk ? `If the server fails, the last ${duration(age)} of data may not be fully recoverable` : "No successful full backup yet; data may not be recoverable if the server fails",
+      heals: "No",
+      action: "Escalate to AI",
+      detail: `${lastOk ? "Last success" : "First backup attempt"} ${beijingStamp(since)}${state ? `; ${state}` : ""}; check ops.backup run logs`,
       since: new Date(since),
     }];
   }
   if (!last || !last.uploaded || age > 30 * 3600_000) {
-    return [{ key: "backup.stale", level: "later", title: "数据库备份超过一天没成功", detail: last ? `最近一次 ${beijingStamp(last.at)}${state ? `（${state}）` : ""}；看 ops.backup` : "还没有成功的备份记录" }];
+    return [{ key: "backup.stale", level: "later", title: "Database backup has not succeeded in over 24 hours", detail: last ? `Last attempt ${beijingStamp(last.at)}${state ? ` (${state})` : ""}; check ops.backup` : "No successful backup recorded yet" }];
   }
   return [];
 }
@@ -343,8 +343,8 @@ async function baiduPushFailing(now: number): Promise<FollowUp[]> {
   return [{
     key: "seo.baidu-push",
     level: "later",
-    title: "百度主动推送一天没成功",
-    detail: `从 ${beijingStamp(r.since)} 起 seo.baidu-push 一直失败，最近一次：${(r.error ?? "").slice(0, 200)}；401 是令牌失效（百度搜索资源平台 · 普通收录 · API提交 重新取，写进生产 backend.env 的 BAIDU_PUSH_TOKEN），400 site error 是站点掉了验证（首页的 baidu-site-verification 标签）`,
+    title: "Baidu active push has failed for 24 hours",
+    detail: `seo.baidu-push has failed continuously since ${beijingStamp(r.since)}; latest: ${(r.error ?? "").slice(0, 200)}; 401 = invalid token (refresh BAIDU_PUSH_TOKEN in production backend.env), 400 site error = lost site verification (baidu-site-verification tag on home page)`,
     since: r.since,
   }];
 }
@@ -362,8 +362,8 @@ async function moduleAlerts(now: number): Promise<Finding[]> {
 async function sourceFollowUps(now: number): Promise<FollowUp[]> {
   if (!collectionEnabled()) return [];
   return (await sourceHealth(now)).flatMap(group => SOURCE_PROBLEMS.flatMap(p => group[p.problem].map((s): FollowUp => ({
-    key: `sources.${p.problem}.${s.id}`, level: "later", title: `${group.name}信源「${s.name}」${p.title}`,
-    detail: `${s.id}：${p.describe(s)}；${p.action}`, observedAt: p.observedAt(s) ?? undefined,
+    key: `sources.${p.problem}.${s.id}`, level: "later", title: `${group.name} source "${s.name}": ${p.title}`,
+    detail: `${s.id}: ${p.describe(s)}; ${p.action}`, observedAt: p.observedAt(s) ?? undefined,
   }))));
 }
 
@@ -409,15 +409,15 @@ async function missedHotStories(now: number): Promise<FollowUp[]> {
     WHERE ed_sources <= 1
     ORDER BY parts DESC, story_id ASC`;
   if (rows.length === 0) return [];
-  const shown = rows.slice(0, 5).map((r) => `s=${r.story_id}「${r.title.slice(0, 40)}」（${r.parts} 家参与，编辑信源 ${r.ed_sources} 家）`).join("；");
-  const extra = rows.length > 5 ? `；另 ${rows.length - 5} 条（${rows.slice(5).map((r) => `s=${r.story_id}`).join("、")}）` : "";
+  const shown = rows.slice(0, 5).map((r) => `s=${r.story_id} "${r.title.slice(0, 40)}" (${r.parts} participants, ${r.ed_sources} editorial sources)`).join("; ");
+  const extra = rows.length > 5 ? `; +${rows.length - 5} more (${rows.slice(5).map((r) => `s=${r.story_id}`).join(", ")})` : "";
   return [{
     key: "hot.blind-spot",
     level: "later",
     agentOnly: true,
     agentType: "alert.hot-coverage",
-    title: `${rows.length} 条高热事件缺少精选和足够编辑信源覆盖`,
-    detail: `${shown}${extra}；排查是否缺少官方信源、信源未挂归属主体，或原文抓取受阻`,
+    title: `${rows.length} trending story(ies) lack curated picks and sufficient editorial source coverage`,
+    detail: `${shown}${extra}; check for missing official sources, unlinked entity attribution, or blocked body extraction`,
   }];
 }
 
@@ -427,13 +427,13 @@ async function unknownOutcomes(): Promise<FollowUp[]> {
 
   const [r] = await sql<{ receipts: number; services: string | null; deliveries: number; targets: string | null }[]>`
     SELECT (SELECT count(*)::int FROM receipts WHERE ${awaitingRelease()}) AS receipts,
-           (SELECT string_agg(DISTINCT service || '/' || purpose, '、') FROM receipts WHERE ${awaitingRelease()}) AS services,
+           (SELECT string_agg(DISTINCT service || '/' || purpose, ', ') FROM receipts WHERE ${awaitingRelease()}) AS services,
            (SELECT count(*)::int FROM deliveries WHERE status = 'unknown') AS deliveries,
-           (SELECT string_agg(DISTINCT t.note, '、') FROM deliveries d JOIN notify_targets t ON t.key = d.target_key WHERE d.status = 'unknown') AS targets`;
+           (SELECT string_agg(DISTINCT t.note, ', ') FROM deliveries d JOIN notify_targets t ON t.key = d.target_key WHERE d.status = 'unknown') AS targets`;
   if (r!.receipts > 0) {
-    out.push({ key: "receipts.unknown", level: "later", title: `${r!.receipts} 个付费请求的结果尚未确认`, detail: `${r!.services}；仍挡住内容发布的请求需核对计费或按已有授权放行` });
+    out.push({ key: "receipts.unknown", level: "later", title: `${r!.receipts} paid request(s) have unconfirmed outcomes`, detail: `${r!.services}; requests still blocking publication need billing verification or authorized release` });
   }
-  if (r!.deliveries > 0) out.push({ key: "deliveries.unknown", level: "later", title: `${r!.deliveries} 条内容群推送不确定是否送达`, detail: `核对${r!.targets ?? "内容群"}里有没有发出，再标记或补发` });
+  if (r!.deliveries > 0) out.push({ key: "deliveries.unknown", level: "later", title: `${r!.deliveries} content group delivery(ies) have unknown status`, detail: `Check whether ${r!.targets ?? "content group"} received them, then mark or resend` });
   return out;
 }
 
@@ -443,7 +443,7 @@ async function waitingQueues(now: number): Promise<FollowUp[]> {
     SELECT name, count(*)::int AS n, min(start_after) AS oldest FROM pgboss.job
     WHERE state IN ('created', 'retry') AND start_after <= now() AND name NOT LIKE 'cron.%' GROUP BY 1`;
   return queues.filter((q) => now - q.oldest.getTime() > 2 * 3600_000).map((q): FollowUp => (
-    { key: `queue.${q.name}`, level: "later", title: `后台任务排队超过 2 小时：${q.name}`, detail: `${q.n} 个等待，最早的等了 ${duration(now - q.oldest.getTime())}` }));
+    { key: `queue.${q.name}`, level: "later", title: `Background job queued > 2 hours: ${q.name}`, detail: `${q.n} waiting, oldest waiting ${duration(now - q.oldest.getTime())}` }));
 }
 
 /** The site's modules' follow-ups. */
@@ -455,26 +455,26 @@ async function moduleFollowUps(now: number): Promise<FollowUp[]> {
 /** Current routing describes possible impact; recent failed calls do not prove every step has stopped. */
 async function modelStops(service: string, models?: ReadonlySet<string>): Promise<string> {
   const steps = await stepsOnService(service, models);
-  return steps.length ? `${steps.join("、")}可能受影响` : "当前没有处理步骤使用这家模型服务";
+  return steps.length ? `${steps.join(", ")} may be affected` : "No active pipeline steps currently use this model service";
 }
 /** `stops` is for the services that are not models; a model service's follows from the steps that use it. */
 const PROVIDERS: Record<string, { name: string; where: string; stops?: string }> = {
-  llm: { name: "默认模型服务", where: "模型服务商的控制台" },
-  zhipu: { name: "智谱", where: "智谱开放平台" },
-  dashscope: { name: "阿里云百炼", where: "阿里云百炼控制台" },
-  deepseek: { name: "DeepSeek", where: "DeepSeek 开放平台" },
-  mimo: { name: "小米 MiMo", where: "小米 MiMo 开放平台" },
-  socialdata: { name: "SocialData", stops: "X（推特）上的新内容收不到", where: "SocialData 后台" },
-  jina: { name: "Jina", stops: "部分文章取不到正文", where: "Jina 后台" },
-  dajiala: { name: "极致了（Dajiala）", stops: "公众号新文章收不到", where: "极致了后台" },
+  llm: { name: "Default LLM service", where: "the LLM provider console" },
+  zhipu: { name: "Zhipu", where: "Zhipu Open Platform" },
+  dashscope: { name: "Alibaba Cloud DashScope", where: "Alibaba Cloud DashScope Console" },
+  deepseek: { name: "DeepSeek", where: "DeepSeek Open Platform" },
+  mimo: { name: "Xiaomi MiMo", where: "Xiaomi MiMo Open Platform" },
+  socialdata: { name: "SocialData", stops: "new content from X (Twitter) cannot be collected", where: "SocialData dashboard" },
+  jina: { name: "Jina", stops: "full text for some articles cannot be fetched", where: "Jina dashboard" },
+  dajiala: { name: "Dajiala", stops: "new WeChat Official Account articles cannot be collected", where: "Dajiala dashboard" },
 };
 const provider = (service: string) => serverModules().find((module) => module.providers?.[service])?.providers?.[service] ?? PROVIDERS[service];
 export const providerName = (service: string) => provider(service)?.name ?? service;
 export const providerStops = async (service: string, models?: ReadonlySet<string>): Promise<string> => {
   const p = provider(service);
-  return p ? (p.stops ?? modelStops(service, models)) : "相关功能停了";
+  return p ? (p.stops ?? modelStops(service, models)) : "related features stopped";
 };
-export const providerConsole = (service: string) => provider(service)?.where ?? `${service} 后台`;
+export const providerConsole = (service: string) => provider(service)?.where ?? `${service} dashboard`;
 
 const REFUSED_PREFIX = "provider.refused.";
 
@@ -504,11 +504,11 @@ async function providerFindings(now: number, open: AlertState): Promise<Finding[
       key,
       level: unused ? "later" : "today",
       ...(unused ? {} : { owner: true as const }),
-      title: unused ? `${providerName(service)} 的旧模型限制尚未验证` : `${providerName(service)} 拒绝调用，需要核对账号或额度`,
-      impact: unused ? "当前处理步骤未使用这些受限模型；旧限制仍未验证" : await providerStops(service, scope),
-      heals: "需先恢复访问，再确认失败任务已接续",
-      action: `去${providerConsole(service)}看余额、套餐和消费上限；充值或恢复后让 AI 核实调用并补跑刚才失败的任务（后台看着都正常的话，也把这条发给 AI 查原因）`,
-      detail: `${p.model !== null ? `模型 ${p.model}；` : ""}最近一次成功后被拒 ${p.n} 次，尚未取得后续成功调用：${p.last}`,
+      title: unused ? `Legacy model restriction on ${providerName(service)} still unverified` : `${providerName(service)} refused calls; check account or quota`,
+      impact: unused ? "Current pipeline steps do not use these restricted models; legacy restriction still unverified" : await providerStops(service, scope),
+      heals: "Access must be restored first, then failed jobs confirmed resumed",
+      action: `Check balance, plan, and spending cap in ${providerConsole(service)}; after topping up or restoring access, ask AI to verify calls and rerun failed jobs (if everything looks normal in the console, send this to AI to investigate)`,
+      detail: `${p.model !== null ? `model ${p.model}; ` : ""}refused ${p.n} times since last success with no subsequent successful call: ${p.last}`,
     });
   }
   const capped = await sql<{ service: string; per_day: number; used: number }[]>`
@@ -519,11 +519,11 @@ async function providerFindings(now: number, open: AlertState): Promise<Finding[
     out.push({
       key: `budget.day.${c.service}`,
       level: "later",
-      title: `${providerName(c.service)} 过去 24 小时的调用额度用完了`,
-      impact: `${await providerStops(c.service)}，直到额度随时间腾出来`,
-      heals: "会，额度按 24 小时滚动恢复",
-      action: "这次不用处理；如果经常出现，再决定要不要调高额度",
-      detail: `24 小时内 ${c.used} 次，上限 ${c.per_day}（budgets 表）`,
+      title: `${providerName(c.service)} 24-hour call quota exhausted`,
+      impact: `${await providerStops(c.service)} until quota frees up over time`,
+      heals: "Yes, quota recovers on a rolling 24-hour window",
+      action: "No action needed this time; raise the cap if this happens frequently",
+      detail: `${c.used} calls in 24h, cap ${c.per_day} (budgets table)`,
     });
   }
   return out;
@@ -620,10 +620,10 @@ async function dailyReportFindings(now: number, open: AlertState): Promise<Findi
   const published = new Set((await sql<{ key: string }[]>`SELECT key FROM reports WHERE kind = 'daily' AND key IN ${sql(overdue)}`).map(r => r.key));
   return overdue.filter(date => !published.has(date)).map(date => ({
     key: `${DAILY_PREFIX}${date}`, level: "now",
-    title: `${date} 的日报还没生成`, impact: `读者看不到 ${date} 的日报`,
-    heals: "尚未补齐；需查看运行记录确认是否需要人工补做",
-    action: "把这条发给 AI 排查补跑",
-    detail: `reports daily ${date} 不存在；看 reports.compose 的运行记录`,
+    title: `Daily report for ${date} has not been generated yet`, impact: `Readers cannot see the daily report for ${date}`,
+    heals: "Not yet generated; check run logs to confirm whether manual catch-up is needed",
+    action: "Send this to AI to investigate and rerun",
+    detail: `reports daily ${date} missing; check reports.compose run logs`,
   }));
 }
 
@@ -644,7 +644,7 @@ async function settleDailies(open: AlertState, found: Set<string>, now: number):
       missing.add(key);
       continue;
     }
-    await sendAlert(`${date} 的日报没能补出，停止提醒`, [`读者看不到 ${date} 的日报；缺期从 ${beijingStamp(new Date(open[key]!.since))} 起，已超出七天的检查范围`]);
+    await sendAlert(`Daily report for ${date} could not be generated; stopping reminders`, [`Readers cannot see the daily report for ${date}; missing since ${beijingStamp(new Date(open[key]!.since))}, now past the 7-day scan window`]);
     sent.push(`${key}:expired`);
     delete open[key];
   }
@@ -722,9 +722,9 @@ export async function checkAlerts(now = Date.now()) {
     }
     // A problem the agent has had and not closed: the owner learns it is the agent's, and for how long.
     const shown = handing && !f.owner && open?.handedAt
-      ? { ...f, heals: `AI 接手 ${duration(now - Date.parse(open.handedAt))} 还没解决`, action: "问问 AI 卡在哪了；需要你动手的它会说明" }
+      ? { ...f, heals: `AI has been handling for ${duration(now - Date.parse(open.handedAt))} without resolution`, action: "Ask AI where it is stuck; it will let you know if your input is needed" }
       : woken
-        ? { ...f, action: "已自动通知 AI 排查处理，修不好或要你拍板时会再找你；恢复后会再发一条通知" }
+        ? { ...f, action: "AI has been automatically notified to investigate and will reach out if it cannot fix it or needs your decision; a recovery notice will follow" }
         : f;
     const msg = formatAlert(shown, since, now, !!open?.sentAt);
     const entry = { ...open, title: f.title, since: since.toISOString() };
@@ -769,7 +769,7 @@ export async function checkAlerts(now = Date.now()) {
     const [dropped] = key === "deliveries.failed" ? await sql`SELECT count(*)::int AS n FROM deliveries d
       WHERE d.status IN ('failed','skipped') AND d.updated_at>${new Date(Date.parse(open.since)-86400_000)}
         AND EXISTS(SELECT 1 FROM audit_log a WHERE a.action='delivery.drop' AND a.subject='delivery:' || d.id AND a.created_at>=d.updated_at)` : [];
-    if (dropped?.n) await sendAlert(`已结束跟进：${open.title}`, [`${dropped.n} 条旧通知已决定不再补发，未确认送达`]);
+    if (dropped?.n) await sendAlert(`Follow-up closed: ${open.title}`, [`${dropped.n} older notification(s) marked as dropped without resending; delivery unconfirmed`]);
     else await sendAlert(msg.title, msg.lines);
     sent.push(`${key}:${dropped?.n ? "closed" : "recovered"}`);
     delete state[key];
@@ -864,7 +864,7 @@ export async function sendDigest(now = Date.now()) {
   // an agent, or when the list did not get through, the owner gets it as before.
   const taken = found.some(f => !dismissed[f.key]) && await wakeDigest(beijingDate(now), lines.length || found.length);
   const toldOwner = lines.length > 0 && !taken;
-  if (toldOwner) await sendAlert(`📋 系统日报 · ${beijingDay(now)}`, ["以下事项需要跟进，具体影响见各条说明；可把整条转给 AI 处理。", ...lines]);
+  if (toldOwner) await sendAlert(`📋 System Daily Digest · ${beijingDay(now)}`, ["The following items need follow-up (see details below; you can forward any item to AI to handle):", ...lines]);
   await flushAgentEvents();
   return { items: lines.length, toldOwner };
 }

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 
@@ -93,5 +93,103 @@ describe("systemic CJK leak prevention across exports, posters, and module UI", 
     assert.ok(hero.includes("idx.latest?.delta_7d"), "IntelligenceHero must read idx.latest?.delta_7d");
     assert.equal(hero.includes("name_en"), false, "IntelligenceHero must not reference name_en");
     assert.equal(hero.includes("latest_score"), false, "IntelligenceHero must not reference latest_score");
+  });
+
+  it("contains zero non-comment Chinese literals across backend/api outside the documented dual-lang/regex allowlist", () => {
+    const ALLOWED_DUAL_LANG_OR_REGEX_FILES = new Set([
+      // Dual-language (zh/en) public API & publication surfaces
+      "apps/api/src/routes/agent.ts",
+      "apps/api/src/routes/mcp.ts",
+      "apps/api/src/routes/og.ts",
+      "packages/backend/src/media/poster.ts",
+      "packages/backend/src/publication/agent.ts",
+      "packages/backend/src/publication/detail.ts",
+      "packages/backend/src/publication/english.ts",
+      "packages/backend/src/publication/feeds.ts",
+      "packages/backend/src/publication/llms.ts",
+      "packages/backend/src/publication/og.ts",
+      // Intentional CJK detection / boilerplate / date / billing-error regexes
+      "packages/backend/src/content/sanitize.ts",
+      "packages/backend/src/events/selection-value.ts",
+      "packages/backend/src/events/signature.ts",
+      "packages/backend/src/lib/text.ts",
+      "packages/backend/src/providers/receipts.ts",
+      "packages/backend/src/sources/dates.ts",
+      "packages/backend/src/sources/rss.ts",
+      "packages/backend/src/sources/web-list.ts",
+      // Chinese-base editorial prompts, report composition, and X-post ingestion markers
+      "packages/backend/src/content/posts.ts",
+      "packages/backend/src/editorial/analyze.ts",
+      "packages/backend/src/editorial/english.ts",
+      "packages/backend/src/editorial/input.ts",
+      "packages/backend/src/editorial/wording.ts",
+      "packages/backend/src/editorial/writing.ts",
+      "packages/backend/src/events/digest.ts",
+      "packages/backend/src/events/relate.ts",
+      "packages/backend/src/reports/compose.ts",
+      "packages/backend/src/reports/correct.ts",
+      "packages/backend/src/reports/edition.ts",
+      "packages/backend/src/sources/x.ts",
+    ]);
+
+    function walkTs(dir: string): string[] {
+      const out: string[] = [];
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) out.push(...walkTs(full));
+        else if (entry.name.endsWith(".ts")) out.push(full);
+      }
+      return out;
+    }
+
+    function nonCommentCjkLines(src: string): number[] {
+      const lines = src.split("\n");
+      const hits: number[] = [];
+      let inBlockComment = false;
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i]!;
+        let stripped = "";
+        let j = 0;
+        while (j < line.length) {
+          if (inBlockComment) {
+            if (line[j] === "*" && line[j + 1] === "/") {
+              inBlockComment = false;
+              j += 2;
+              continue;
+            }
+            j++;
+          } else {
+            if (line[j] === "/" && line[j + 1] === "*") {
+              inBlockComment = true;
+              j += 2;
+              continue;
+            }
+            if (line[j] === "/" && line[j + 1] === "/") break;
+            stripped += line[j++];
+          }
+        }
+        if (/[\u4e00-\u9fff]/.test(stripped)) hits.push(i + 1);
+      }
+      return hits;
+    }
+
+    const roots = [path.join(ROOT, "packages/backend/src"), path.join(ROOT, "apps/api/src")];
+    const files = roots.flatMap(walkTs).sort();
+    const violations: string[] = [];
+    for (const file of files) {
+      const rel = path.relative(ROOT, file).replace(/\\/g, "/");
+      if (ALLOWED_DUAL_LANG_OR_REGEX_FILES.has(rel)) continue;
+      const hits = nonCommentCjkLines(readFileSync(file, "utf8"));
+      if (hits.length) violations.push(`${rel} (lines ${hits.join(", ")})`);
+    }
+    assert.deepEqual(
+      violations,
+      [],
+      `Unexpected non-comment Chinese literals outside ALLOWED_DUAL_LANG_OR_REGEX_FILES:\n${violations.join("\n")}`,
+    );
+
+    const receiptsSrc = readFileSync(path.join(ROOT, "packages/backend/src/providers/receipts.ts"), "utf8");
+    const autoReleaseLine = receiptsSrc.split("\n").find((l) => l.includes("AUTO_RELEASE_NOTE =")) ?? "";
+    assert.equal(/[\u4e00-\u9fff]/.test(autoReleaseLine), false, "AUTO_RELEASE_NOTE must be English");
   });
 });

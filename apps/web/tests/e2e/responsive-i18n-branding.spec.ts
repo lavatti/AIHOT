@@ -2,9 +2,13 @@ import { test, expect } from "@playwright/test";
 import { FIXTURE_AT, feedItem, fakeApi, startWebServer, type WebServer } from "../web-server.ts";
 
 let web: WebServer;
+let customAppearance: { mode: "default" | "custom"; light: { bg: string; surface: string; sidebar: string; accent: string } } | undefined;
 
 test.beforeAll(async () => {
   const api = fakeApi((url, res, req) => {
+    if (url.pathname === "/api/site/meta" && customAppearance) {
+      return { changelogVersion: "fixture", appearance: customAppearance };
+    }
     if (url.pathname === "/api/site/timeline" || url.pathname === "/api/site/en/timeline") {
       return {
         cards: [
@@ -411,5 +415,46 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
       }
       expect(check.text, `Leftover '(in Chinese)' on ${publicPath} (${uiLocale})`).not.toMatch(/in Chinese/i);
     }
+  }
+});
+
+test("custom light palette overrides CSS variables after stylesheet links in Light mode", async ({ page }) => {
+  customAppearance = {
+    mode: "custom",
+    light: { bg: "#f4f1ea", surface: "#ffffff", sidebar: "#e8dfd5", accent: "#9a3412" },
+  };
+  try {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(web.origin, { waitUntil: "networkidle" });
+    await page.evaluate(() => localStorage.setItem("aihot-theme", "light"));
+    await page.reload({ waitUntil: "networkidle" });
+
+    const result = await page.evaluate(() => {
+      const headChildren = Array.from(document.head.children);
+      const lastStylesheetIdx = headChildren.reduce((max, el, idx) => (
+        el.tagName === "LINK" && el.getAttribute("rel") === "stylesheet" ? idx : max
+      ), -1);
+      const customStyleIdx = headChildren.findIndex((el) => el.id === "site-custom-theme");
+      const styles = getComputedStyle(document.documentElement);
+      return {
+        theme: document.documentElement.getAttribute("data-theme"),
+        lastStylesheetIdx,
+        customStyleIdx,
+        bg: styles.getPropertyValue("--bg").trim().toLowerCase(),
+        surface: styles.getPropertyValue("--surface").trim().toLowerCase(),
+        sidebar: styles.getPropertyValue("--sidebar").trim().toLowerCase(),
+        accent: styles.getPropertyValue("--accent").trim().toLowerCase(),
+      };
+    });
+
+    expect(result.theme).toBe("light");
+    expect(result.lastStylesheetIdx).toBeGreaterThan(-1);
+    expect(result.customStyleIdx).toBeGreaterThan(result.lastStylesheetIdx);
+    expect(result.bg).toBe("#f4f1ea");
+    expect(result.surface).toBe("#ffffff");
+    expect(result.sidebar).toBe("#e8dfd5");
+    expect(result.accent).toBe("#9a3412");
+  } finally {
+    customAppearance = undefined;
   }
 });

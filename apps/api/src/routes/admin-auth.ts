@@ -72,7 +72,7 @@ function handlerError(req: FastifyRequest, reply: FastifyReply, error: unknown) 
   if (error instanceof ValidationError) return sendProblem(req, reply, { status: 422, code: error.code, detail: error.message });
   if (error instanceof ApprovalRequiredError) return sendProblem(req, reply, { status: 428, code: error.code, detail: error.message });
   if (error instanceof ZodError) {
-    return sendProblem(req, reply, { status: 400, code: "invalid_request", detail: error.issues.map((issue) => `${issue.path.join(".") || "请求"}: ${issue.message}`).join("; ").slice(0, 300) });
+    return sendProblem(req, reply, { status: 400, code: "invalid_request", detail: error.issues.map((issue) => `${issue.path.join(".") || "request"}: ${issue.message}`).join("; ").slice(0, 300) });
   }
   if ((error as { statusCode?: number }).statusCode === 400 || error instanceof SyntaxError) {
     return sendProblem(req, reply, { status: 400, code: "invalid_request", detail: String((error as Error).message).slice(0, 300) });

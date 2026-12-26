@@ -20,6 +20,7 @@ import { EnglishHint } from "./components/shell/EnglishHint";
 import { useVisibleUiOptions } from "./components/shell/LanguageSwitch";
 import { buttonClass } from "./components/ui/Controls";
 import { rememberPage, APPEARANCE_BOOT_SCRIPT, THEME_COLOR, useAppearanceSync } from "./lib/local-state";
+import { buildCustomThemeCss, CUSTOM_THEME_STYLE_ID } from "./lib/appearance";
 import { apiGet, documentRead } from "./lib/api.server";
 import { DEFAULT_LIGHT_PALETTE, type SiteMeta } from "@aihot/contracts/site";
 import { UI_LOCALES } from "@aihot/contracts/ui-locale";
@@ -83,9 +84,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [activeAllowedLocales, uiLocale]);
   // The interface language is a separate attribute from the content's: fonts read it (app.css), <html lang> does not.
   useEffect(() => { document.documentElement.setAttribute("data-ui-locale", uiLocale); }, [uiLocale]);
-  const customThemeCss = appearance?.mode === "custom"
-    ? `:root:not([data-theme="dark"]){--bg:${appearance.light.bg};--bg-sunk:color-mix(in oklab,${appearance.light.bg} 94%,#000);--bg-muted:color-mix(in oklab,${appearance.light.bg} 89%,#000);--surface:${appearance.light.surface};--surface-2:${appearance.light.sidebar};--raised:${appearance.light.surface};--sidebar:${appearance.light.sidebar};--daybar:color-mix(in oklab,${appearance.light.bg} 95%,#000);--accent:${appearance.light.accent};--accent-ink:color-mix(in oklab,${appearance.light.accent} 85%,#000);--accent-soft:color-mix(in oklab,${appearance.light.accent} 10%,transparent);--accent-softer:color-mix(in oklab,${appearance.light.accent} 6%,transparent);}`
-    : null;
+  const customThemeCss = buildCustomThemeCss(appearance);
   return (
     <html
       lang={locale === "en" ? "en" : SITE.locale}
@@ -101,10 +100,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: streamsLoaderScript(streamsPonyfillUrl) }} />
         <script dangerouslySetInnerHTML={{ __html: TEXT_ENCODER_STREAM_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: APPEARANCE_BOOT_SCRIPT }} />
-        {customThemeCss && <style id="site-custom-theme" dangerouslySetInnerHTML={{ __html: customThemeCss }} />}
         {webModules().map((m) => m.root?.bootScript && <script key={m.name} dangerouslySetInnerHTML={{ __html: m.root.bootScript }} />)}
         <Meta />
         <Links />
+        {customThemeCss && <style id={CUSTOM_THEME_STYLE_ID} dangerouslySetInnerHTML={{ __html: customThemeCss }} />}
         <link rel="alternate" type="application/rss+xml" title={SITE.locale === "en" ? `${SITE.name} — Top Picks` : t(`${SITE.name} — 精选`, `${SITE.name} — Top Picks`)} href={feedPath("/feed.xml", locale)} />
       </head>
       <body>

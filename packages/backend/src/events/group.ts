@@ -218,7 +218,7 @@ async function redirectEmptiedStories(articleId: string, storyId: number): Promi
       AND NOT EXISTS (SELECT 1 FROM facts f JOIN fact_articles fa ON fa.fact_id = f.id WHERE f.story_id = st.id AND fa.role IN ('primary', 'report'))`;
   const redirected: number[] = [];
   for (const { id } of emptied) {
-    if (await mergeStoryInto(Number(id), storyId, `报道已全部移走，旧地址跳到报道所在事件（最后一篇 ${articleId}）`, "grouping")) {
+    if (await mergeStoryInto(Number(id), storyId, `All reports moved away; old URL redirects to target story (last article ${articleId})`, "grouping")) {
       redirected.push(Number(id));
     }
   }
@@ -371,7 +371,7 @@ async function decide(
   if (manual) {
     await sql.begin(async (tx) => {
       await lockCurrentRevision(tx, articleId, a.revision);
-      await markGrouped(articleId, a.revision, { addsValue: true, reason: "人工确认的归属" }, tx);
+      await markGrouped(articleId, a.revision, { addsValue: true, reason: "Manually confirmed grouping" }, tx);
       await finalizePublicationTx(tx, articleId);
     });
     signalWaitingRing.remove(a.id);
@@ -441,7 +441,7 @@ async function decide(
   if (unsupported) {
     await sql.begin(async (tx) => {
       await lockCurrentRevision(tx, articleId, a.revision);
-      await markGrouped(articleId, a.revision, { addsValue: false, reason: "材料不足以确认当前消息" }, tx);
+      await markGrouped(articleId, a.revision, { addsValue: false, reason: "Insufficient material to confirm current news" }, tx);
       await finalizePublicationTx(tx, articleId);
     });
     return { verdict: "standalone" };
@@ -449,7 +449,7 @@ async function decide(
   if (!an || an.relevance !== "pass") {
     await sql.begin(async (tx) => {
       await lockCurrentRevision(tx, articleId, a.revision);
-      await markGrouped(articleId, a.revision, { addsValue: false, reason: "未通过内容分析" }, tx);
+      await markGrouped(articleId, a.revision, { addsValue: false, reason: "Did not pass content analysis" }, tx);
       await finalizePublicationTx(tx, articleId);
     });
     return { verdict: "standalone" };
@@ -494,7 +494,7 @@ async function decide(
     const committed = await sql.begin(async (tx) => {
       await lockCurrentRevision(tx, articleId, a.revision);
       const lateManual = await manualDecision(tx, articleId);
-      await markGrouped(articleId, a.revision, lateManual ? { addsValue: true, reason: "人工确认的归属" } : selection, tx);
+      await markGrouped(articleId, a.revision, lateManual ? { addsValue: true, reason: "Manually confirmed grouping" } : selection, tx);
       if (!lateManual) {
         await recordDecision(tx, articleId, kept.factId, kept.storyId, "kept", [], receipts[0] ?? null);
       }
@@ -566,7 +566,7 @@ async function decide(
       await lockCurrentRevision(tx, articleId, a.revision);
       const lateManual = await manualDecision(tx, articleId);
       if (lateManual) {
-        await markGrouped(articleId, a.revision, { addsValue: true, reason: "人工确认的归属" }, tx);
+        await markGrouped(articleId, a.revision, { addsValue: true, reason: "Manually confirmed grouping" }, tx);
         for (const rid of receipts) await completeReceipt(tx, rid);
         await finalizePublicationTx(tx, articleId);
         return { lateManual, retired: undefined };
@@ -815,7 +815,7 @@ async function decide(
     await lockCurrentRevision(tx, articleId, a.revision);
     const lateManual = await manualDecision(tx, articleId);
     if (lateManual) {
-      await markGrouped(articleId, a.revision, { addsValue: true, reason: "人工确认的归属" }, tx);
+      await markGrouped(articleId, a.revision, { addsValue: true, reason: "Manually confirmed grouping" }, tx);
       for (const id of receipts) await completeReceipt(tx, id);
       await finalizePublicationTx(tx, articleId);
       return { manual: lateManual, factId: null, storyId: null, retired: undefined, followUp: undefined };

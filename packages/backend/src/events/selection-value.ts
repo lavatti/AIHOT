@@ -33,8 +33,8 @@ import {
   type SelectionValue,
 } from "./relate.ts";
 
-export const NO_SELECTED_COVERAGE: SelectionValue = { addsValue: true, reason: "没有已公开精选的相关报道" };
-export const HISTORICAL_ARCHIVE_REASON = "历史资料按原文时间归档";
+export const NO_SELECTED_COVERAGE: SelectionValue = { addsValue: true, reason: "No related public selected coverage yet" };
+export const HISTORICAL_ARCHIVE_REASON = "Historical material archived by original publication time";
 
 /** Generic cues that a report may be revisiting or summarizing an earlier release (triggers Stage 2 body excerpt). */
 const REVISIT_CUE_RE =
@@ -95,7 +95,7 @@ export async function readerOf(articleId: string): Promise<Reader | null> {
 }
 
 /** Why a report stays out of 精选: the title is what the reader has already seen. */
-export const alreadyOnCard = (title: string) => `读者已在精选看过同一条新闻：${title}`;
+export const alreadyOnCard = (title: string) => `Readers have already seen this story in curated picks: ${title}`;
 
 /** Whether a fact already has an ordinary selected card (other than `excludeArticleId`) that sibling reports fold under. */
 export async function factHasCard(factId: number, excludeArticleId?: string): Promise<boolean> {
@@ -243,7 +243,7 @@ export async function evaluateSelectionValue(
   // Ordinary reports joining a fact already shown in 精选 (by another report) stay eligible to replace its representative.
   if (!independent && ownFactId !== null && (await factHasCard(ownFactId, reader.articleId))) {
     return {
-      selection: { addsValue: true, reason: "同一新闻的代表报道候选" },
+      selection: { addsValue: true, reason: "Representative report candidate for the same news" },
       receiptId: null,
       hadCollision: false,
     };

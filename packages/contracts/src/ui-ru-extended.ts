@@ -61,4 +61,7 @@ export const RU_UI_EXTENDED: Readonly<Record<string, string>> = {
   "Article not found": "Статья не найдена",
   "Daily archive": "Архив дайджестов",
   "Past issues": "Прошлые выпуски",
+  "Dark mode is active: custom palette tokens apply to the Light theme.": "Активна тёмная тема: пользовательская палитра применяется к светлой теме.",
+  "Switch to Light to preview": "Переключить на светлую для предпросмотра",
+  "Reset to Default": "Сбросить по умолчанию",
 };

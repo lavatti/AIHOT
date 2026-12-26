@@ -463,7 +463,7 @@ async function runGroupSignal(articleId: string, opts: SignalOptions): Promise<G
 
     const manual = await manualDecision(sql, articleId);
     if (manual) {
-      await markGrouped(articleId, a.revision, { addsValue: true, reason: "人工确认的归属" });
+      await markGrouped(articleId, a.revision, { addsValue: true, reason: "Manually confirmed grouping" });
       signalWaitingRing.remove(a.id);
       return { verdict: "manual", factId: manual.factId };
     }
@@ -494,7 +494,7 @@ async function runGroupSignal(articleId: string, opts: SignalOptions): Promise<G
           await recordDecision(tx, a.id, target?.factId ?? null, target?.storyId ?? null, verdict, candidates, receiptId);
           await markGrouped(a.id, a.revision, undefined, tx);
         } else {
-          await markGrouped(a.id, a.revision, { addsValue: true, reason: "人工确认的归属" }, tx);
+          await markGrouped(a.id, a.revision, { addsValue: true, reason: "Manually confirmed grouping" }, tx);
         }
         if (receiptId !== null && receiptId > 0) await completeReceipt(tx, receiptId);
         return lateManual

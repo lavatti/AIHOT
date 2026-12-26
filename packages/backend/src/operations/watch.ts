@@ -15,10 +15,10 @@ const WORKER_STALE_MS = 30 * 60_000;
 const WORKER_DOWN: Finding = {
   key: "worker",
   level: "now",
-  title: "后台处理服务停了，网站不会出现新内容",
-  impact: "新内容的采集、处理、推送和日报全部暂停，网站停在旧内容上",
-  heals: "系统自动重启没有成功",
-  action: "把这条发给 AI 排查重启",
+  title: "Background worker stopped; no new content will appear on the site",
+  impact: "Collection, processing, pushes, and daily reports are all paused; the site is stuck on old content",
+  heals: "Automatic system restart did not succeed",
+  action: "Send this to AI to investigate and restart",
 };
 
 /**
@@ -59,7 +59,7 @@ export async function checkWorkerHeartbeat(): Promise<void> {
         // hub needs the state transition itself retried after credentials become available.
         wakePending = !woken && !agentConfigured();
         if (prior.state !== "down") {
-          const msg = formatAlert(woken ? { ...WORKER_DOWN, action: "已自动通知 AI 排查重启；如果半小时还没收到“已恢复”再问 AI" } : WORKER_DOWN, since, now);
+          const msg = formatAlert(woken ? { ...WORKER_DOWN, action: "AI has been automatically notified to investigate and restart; ask AI again if no recovery notice arrives within 30 minutes" } : WORKER_DOWN, since, now);
           await sendAlert(msg.title, msg.lines);
         }
       } else if (prior.state === "down") {

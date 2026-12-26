@@ -62,19 +62,19 @@ export interface QuietSource extends SourceHealthRow {
   quiet_days: number | null;
 }
 
-export const SOURCE_USE_NAMES: Record<string, string> = { editorial: "编辑内容", hot_signal: "热度信号", isolated: "模块专用" };
+export const SOURCE_USE_NAMES: Record<string, string> = { editorial: "Editorial", hot_signal: "Trending signal", isolated: "Module-only" };
 
 /** A fixable source problem. */
 export type SourceProblem = "failing" | "unstable" | "undated" | "revisions" | "details";
 /** Each fixable problem as it is listed, per source: `action` is for the daily follow-up. */
 export const SOURCE_PROBLEMS: { problem: SourceProblem; title: string; describe: (s: SourceHealthRow) => string; observedAt: (s: SourceHealthRow) => Date | null; action: string }[] = [
-  { problem: "failing", observedAt: s => s.last_failed_at, title: "连续抓取失败", describe: s => `连续失败 ${s.fail_count} 次${s.last_error ? `，${s.last_error}` : ""}`, action: "转给 AI 检查抓取错误" },
-  { problem: "unstable", observedAt: s => s.last_unusable_at, title: "反复读不出条目", describe: s => `近 7 天 ${s.unusable}/${s.runs} 次抓到了页面却没解析出条目`, action: "即使最近成功也需检查，避免继续漏收" },
-  { problem: "undated", observedAt: s => s.last_undated_at, title: "文章缺发布时间", describe: s => `近 7 天缺发布时间 ${s.undated} 篇`,
-    action: "缺时间可能让新闻按历史文章处理" },
-  { problem: "revisions", observedAt: s => s.last_repeated_at, title: "文章反复修订", describe: s => `近 7 天反复修订 ${s.repeated} 篇`,
-    action: "需核对正文是否混入变化内容" },
-  { problem: "details", observedAt: s => s.last_detail_failure_at, title: "详情补全失败", describe: s => `近 7 天失败 ${s.detail_failures}/${s.detail_attempts} 页`, action: "查看抓取记录中的详情地址与错误" },
+  { problem: "failing", observedAt: s => s.last_failed_at, title: "Consecutive fetch failures", describe: s => `Failed ${s.fail_count} times in a row${s.last_error ? `: ${s.last_error}` : ""}`, action: "Escalate to AI to inspect fetch errors" },
+  { problem: "unstable", observedAt: s => s.last_unusable_at, title: "Repeatedly failing to parse items", describe: s => `${s.unusable}/${s.runs} runs in the last 7 days fetched a page but parsed no items`, action: "Inspect even if recent runs succeeded to avoid missed items" },
+  { problem: "undated", observedAt: s => s.last_undated_at, title: "Articles missing publication time", describe: s => `${s.undated} articles missing publication time in the last 7 days`,
+    action: "Missing timestamps may cause news to be treated as historical" },
+  { problem: "revisions", observedAt: s => s.last_repeated_at, title: "Articles repeatedly revised", describe: s => `${s.repeated} articles revised repeatedly in the last 7 days`,
+    action: "Check whether dynamic page content is leaking into the body" },
+  { problem: "details", observedAt: s => s.last_detail_failure_at, title: "Detail enrichment failures", describe: s => `Failed ${s.detail_failures}/${s.detail_attempts} pages in the last 7 days`, action: "Check detail URLs and errors in fetch logs" },
 ];
 
 /** A run error that is the network or the origin's answer, not our reading of the page (fetch_runs.error, 10-01..11-01). */

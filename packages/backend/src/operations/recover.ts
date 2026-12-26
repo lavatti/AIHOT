@@ -36,9 +36,9 @@ export async function releaseReceipt(id: number, input: { billed: boolean | null
   const released = await withTx(db, async (tx) => {
     const [row] = await tx<{ status: string }[]>`SELECT status FROM receipts WHERE id = ${id}`;
     if (!row) return null;
-    if (row.status !== "unknown") throw new Conflict("只有结果未知的回执需要人工核对");
-    const error = input.billed === null ? `人工放行：计费未知，按授权恢复。${input.note}`
-      : `人工核对：${input.billed ? "供应商已计费但结果未取回" : "供应商未计费"}。${input.note}`;
+    if (row.status !== "unknown") throw new Conflict("Only receipts with an unknown outcome require manual review");
+    const error = input.billed === null ? `Manual release: billing unknown, recovered under authorization. ${input.note}`
+      : `Manual review: ${input.billed ? "provider billed but response not retrieved" : "provider did not bill"}. ${input.note}`;
     const receipt = await releaseUnknownReceipt(tx, id, error, { autoReleased: false });
     if (!receipt) return null;
     const requeued = await resumeAfterRelease(receipt, tx);
@@ -63,7 +63,7 @@ export async function autoReleaseUnknownReceipts(now = Date.now()) {
   let released = 0;
   let requeued = 0;
   for (const r of rows) {
-    const done = await release(r.id, AUTO_RELEASE_NOTE, "ops.recover", "结果未知，自动放行一次", null, true);
+    const done = await release(r.id, AUTO_RELEASE_NOTE, "ops.recover", "Outcome unknown, auto-released once", null, true);
     if (done) released += 1;
     if (done?.requeued) requeued += 1;
   }
