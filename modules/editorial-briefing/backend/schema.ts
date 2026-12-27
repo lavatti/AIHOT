@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { sanitizeEnPunctuation } from "@aihot/backend/lib/text";
 
-export const BRIEF_PROMPT_VERSION = "v2";
+export const BRIEF_PROMPT_VERSION = "v3";
 
 export const AffectedGroupSchema = z.enum([
   "Job Seekers",
@@ -208,23 +208,32 @@ export function buildDeterministicBrief(input: BriefSourceInput): EditorialBrief
  * Verifies every 3+ digit or percentage number in generated takeaways/sections
  * appears inside the source material so fabricated statistics are rejected.
  */
+export function findUngroundedNumbers(generated: string, sourceText: string): string[] {
+  const normalize = (s: string) =>
+    s
+      .replace(/(\d),(\d)/g, "$1$2")
+      .replace(/\b(\d+(?:\.\d+)?)\s*percent\b/gi, "$1%");
+  const normGen = normalize(generated);
+  const normSrc = normalize(sourceText);
+  const nums = normGen.match(/\b\d+(?:\.\d+)?%|\b\d{3,}\b/g) ?? [];
+  return [...new Set(nums.filter((n) => !normSrc.includes(n)))];
+}
+
 export function hasOnlyGroundedNumbers(generated: string, sourceText: string): boolean {
-  const nums = generated.match(/\b\d+(?:\.\d+)?%|\b\d{3,}\b/g) ?? [];
-  const hay = sourceText.replace(/,/g, "");
-  return nums.every((n) => hay.includes(n.replace(/,/g, "")));
+  return findUngroundedNumbers(generated, sourceText).length === 0;
 }
 
 export const LlmBriefPayloadSchema = z.object({
-  executiveBrief: z.string().min(20).max(600),
-  keyTakeaways: z.array(z.string().min(8).max(320)).min(2).max(5),
+  executiveBrief: z.string().min(20).max(700),
+  keyTakeaways: z.array(z.string().min(8).max(360)).min(2).max(5),
   deepDiveSections: z.array(z.object({
     heading: z.string().min(4).max(160),
     body: z.string().min(20).max(2000),
-  })).min(1).max(4),
-  impactAnalysis: z.string().min(20).max(900),
-  actionChecklist: z.array(z.string().min(8).max(280)).min(2).max(5),
-  linkedinPostEn: z.string().min(20).max(1400),
-  linkedinPostRu: z.string().min(20).max(1400).optional(),
+  })).min(0).max(4),
+  impactAnalysis: z.string().min(20).max(950),
+  actionChecklist: z.array(z.string().min(8).max(320)).min(2).max(5),
+  linkedinPostEn: z.string().min(20).max(1450),
+  linkedinPostRu: z.string().min(20).max(1450).optional(),
 });
 
 export type LlmBriefPayload = z.infer<typeof LlmBriefPayloadSchema>;
@@ -237,24 +246,29 @@ export function mergeGroundedLlmBrief(
   baseline: EditorialBrief,
   candidate: LlmBriefPayload,
   sourceText: string,
-): { brief: EditorialBrief; status: "ready" | "fallback"; mode: "llm_grounded" | "llm_fallback" } {
+): { brief: EditorialBrief; status: "ready" | "fallback"; mode: "llm_grounded" | "llm_fallback"; reason?: string } {
   const cleaned: EditorialBrief = {
     ...baseline,
-    executiveBrief: sanitizeEnPunctuation(candidate.executiveBrief.trim()),
-    keyTakeaways: candidate.keyTakeaways.map((s) => sanitizeEnPunctuation(s.trim())),
-    deepDiveSections: candidate.deepDiveSections.map((sec) => ({
-      heading: sanitizeEnPunctuation(sec.heading.trim()),
-      body: sanitizeEnPunctuation(sec.body.trim()),
+    executiveBrief: sanitizeEnPunctuation(candidate.executiveBrief.trim()).slice(0, 600),
+    keyTakeaways: candidate.keyTakeaways.slice(0, 5).map((s) => sanitizeEnPunctuation(s.trim()).slice(0, 320)),
+    deepDiveSections: candidate.deepDiveSections.slice(0, 4).map((sec) => ({
+      heading: sanitizeEnPunctuation(sec.heading.trim()).slice(0, 160),
+      body: sanitizeEnPunctuation(sec.body.trim()).slice(0, 2000),
     })),
-    impactAnalysis: sanitizeEnPunctuation(candidate.impactAnalysis.trim()),
-    actionChecklist: candidate.actionChecklist.map((s) => sanitizeEnPunctuation(s.trim())),
-    linkedinPostEn: sanitizeEnPunctuation(candidate.linkedinPostEn.trim()),
-    linkedinPostRu: candidate.linkedinPostRu ? sanitizeEnPunctuation(candidate.linkedinPostRu.trim()) : baseline.linkedinPostRu,
+    impactAnalysis: sanitizeEnPunctuation(candidate.impactAnalysis.trim()).slice(0, 900),
+    actionChecklist: candidate.actionChecklist.slice(0, 5).map((s) => sanitizeEnPunctuation(s.trim()).slice(0, 280)),
+    linkedinPostEn: sanitizeEnPunctuation(candidate.linkedinPostEn.trim()).slice(0, 1400),
+    linkedinPostRu: candidate.linkedinPostRu ? sanitizeEnPunctuation(candidate.linkedinPostRu.trim()).slice(0, 1400) : baseline.linkedinPostRu,
   };
 
   const parsed = EditorialBriefSchema.safeParse(cleaned);
   if (!parsed.success) {
-    return { brief: baseline, status: "fallback", mode: "llm_fallback" };
+    return {
+      brief: baseline,
+      status: "fallback",
+      mode: "llm_fallback",
+      reason: `schema:${parsed.error.issues.map((i) => i.path.join(".")).join(",")}`,
+    };
   }
 
   const combinedGenerated = [
@@ -265,8 +279,14 @@ export function mergeGroundedLlmBrief(
     ...parsed.data.actionChecklist,
   ].join("\n");
 
-  if (!hasOnlyGroundedNumbers(combinedGenerated, sourceText)) {
-    return { brief: baseline, status: "fallback", mode: "llm_fallback" };
+  const ungrounded = findUngroundedNumbers(combinedGenerated, sourceText);
+  if (ungrounded.length > 0) {
+    return {
+      brief: baseline,
+      status: "fallback",
+      mode: "llm_fallback",
+      reason: `ungrounded_numbers:${ungrounded.slice(0, 6).join(",")}`,
+    };
   }
 
   return { brief: parsed.data, status: "ready", mode: "llm_grounded" };

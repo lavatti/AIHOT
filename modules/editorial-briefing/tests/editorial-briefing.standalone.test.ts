@@ -51,6 +51,7 @@ test("editorial-briefing: infers affected groups and validates grounded numbers"
   assert.ok(groups.includes("Policymakers"));
 
   assert.equal(hasOnlyGroundedNumbers("Hiring rose 4.2% to 1200 roles.", "Report shows hiring rose 4.2% to 1,200 roles."), true);
+  assert.equal(hasOnlyGroundedNumbers("Hiring rose 1,400 roles (20%).", "Report shows 1,400 roles and 20 percent growth."), true);
   assert.equal(hasOnlyGroundedNumbers("Hiring rose 99.9%.", "Report shows hiring rose 4.2%."), false);
 });
 

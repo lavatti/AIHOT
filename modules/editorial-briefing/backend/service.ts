@@ -35,6 +35,7 @@ async function synthesizeEditorialBrief(
       purpose: "editorial_brief.synthesize",
       subject: `article:${input.articleId}`,
       promptVersion: BRIEF_PROMPT_VERSION,
+      maxTokens: 3200,
       schema: LlmBriefPayloadSchema,
       system: EDITORIAL_BRIEF_SYSTEM_PROMPT,
       user: [
@@ -46,8 +47,15 @@ async function synthesizeEditorialBrief(
       ].join("\n"),
     });
     const merged = mergeGroundedLlmBrief(baseline, out.data, sourceText);
+    if (merged.status === "fallback" && merged.reason) {
+      console.warn("[editorial-briefing] fallback", { articleId: input.articleId, reason: merged.reason });
+    }
     return { brief: merged.brief, model: merged.mode, status: merged.status };
-  } catch {
+  } catch (err) {
+    console.warn("[editorial-briefing] llm error", {
+      articleId: input.articleId,
+      error: err instanceof Error ? err.message : String(err),
+    });
     return { brief: baseline, model: "llm_fallback", status: "fallback" };
   }
 }
