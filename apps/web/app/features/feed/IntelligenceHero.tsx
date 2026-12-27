@@ -128,7 +128,7 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
         {/* Left column: headline, sources subtitle, CTAs */}
         <div className="min-w-0 space-y-4">
           <div className="space-y-2.5">
-            <h2 className="whitespace-pre-line text-balance text-ui-heading-lg font-bold leading-[1.12] tracking-[-0.025em] text-ink sm:text-ui-title-5">
+            <h2 className="hero-gradient-title whitespace-pre-line text-balance text-ui-heading-lg font-bold leading-[1.12] tracking-[-0.025em] sm:text-ui-title-5">
               {heading}
             </h2>
             <p className="max-w-[52ch] text-ui-body-sm leading-[1.55] text-ink-3">
