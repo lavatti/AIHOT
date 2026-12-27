@@ -146,12 +146,30 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
         <Stat label={t("不稳定", "Degraded")} value={num(totals.degraded)} tone={totals.degraded ? "warn" : undefined} />
       </div>
       <Card pad={false}>
-        <div className="flex flex-col gap-3 border-b border-line p-3 lg:flex-row lg:items-center lg:justify-between">
-          <Form method="get" className="flex w-full max-w-md gap-2" preventScrollReset>
-            {["kind", "health", "mode", "use"].map((k) => sp.get(k) && <input key={k} type="hidden" name={k} value={sp.get(k)!} />)}
-            <Input name="q" defaultValue={sp.get("q") ?? ""} placeholder={t("名称、ID 或地址", "Name, ID, or URL")} aria-label={t("搜索信源", "Search sources")} />
-          </Form>
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-3 border-b border-line p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <Form method="get" className="flex w-full min-w-[220px] flex-1 gap-2 sm:max-w-md" preventScrollReset>
+              {["kind", "health", "mode", "use"].map((k) => sp.get(k) && <input key={k} type="hidden" name={k} value={sp.get(k)!} />)}
+              <Input name="q" defaultValue={sp.get("q") ?? ""} placeholder={t("名称、ID 或地址", "Name, ID, or URL")} aria-label={t("搜索信源", "Search sources")} />
+            </Form>
+            <div className="flex flex-wrap items-center gap-2">
+              <Select aria-label={t("类型", "Kind")} className="!w-auto" value={sp.get("kind") ?? ""} onChange={(e) => pick("kind", e.target.value)}>
+                <option value="">{t("全部类型", "All kinds")}</option>
+                {Object.entries(KIND_LABEL).map(([k, v]) => (
+                  <option key={k} value={k}>{v}</option>
+                ))}
+              </Select>
+              {Object.keys(useLabels).length > 0 && (
+                <Select aria-label={t("用途", "Use")} className="!w-auto" value={sp.get("use") ?? ""} onChange={(e) => pick("use", e.target.value)}>
+                  <option value="">{t("全部用途", "All uses")}</option>
+                  {Object.entries(useLabels).map(([k, v]) => (
+                    <option key={k} value={k}>{v}</option>
+                  ))}
+                </Select>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 border-t border-line-soft pt-2.5">
             <FilterChips param="health" options={[
               { value: "", label: t("全部", "All") },
               { value: "ok", label: t("正常", "Healthy") },
@@ -160,20 +178,6 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
               { value: "degraded", label: t("不稳定", "Degraded") },
               { value: "paused", label: t("暂停", "Paused") },
             ]} />
-            <Select aria-label={t("类型", "Kind")} className="!w-auto" value={sp.get("kind") ?? ""} onChange={(e) => pick("kind", e.target.value)}>
-              <option value="">{t("全部类型", "All kinds")}</option>
-              {Object.entries(KIND_LABEL).map(([k, v]) => (
-                <option key={k} value={k}>{v}</option>
-              ))}
-            </Select>
-            {Object.keys(useLabels).length > 0 && (
-              <Select aria-label={t("用途", "Use")} className="!w-auto" value={sp.get("use") ?? ""} onChange={(e) => pick("use", e.target.value)}>
-                <option value="">{t("全部用途", "All uses")}</option>
-                {Object.entries(useLabels).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
-                ))}
-              </Select>
-            )}
           </div>
         </div>
         <DataTable
