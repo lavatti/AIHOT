@@ -104,10 +104,10 @@ async function queryRankingParticipants(ranking: HotRanking) {
   };
 }
 
-/** Home "current hot" strip: 3–5 entries from the same ranking, hidden when there are fewer than 3. */
+/** Home "current hot" strip: up to 5 entries from the same ranking, hidden only when empty. */
 export async function loadHotStrip(): Promise<HotStripEntry[] | null> {
   const ranking = await latestHotRanking();
-  if (!ranking || ranking.entries.length < 3) return null;
+  if (!ranking || ranking.entries.length === 0) return null;
   const participants = await rankingParticipants(ranking);
   return ranking.entries.slice(0, 5).map((e) => ({
     rank: e.rank,

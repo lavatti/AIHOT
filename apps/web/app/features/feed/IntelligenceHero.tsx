@@ -37,7 +37,7 @@ const COUNTRY_CHIPS = [
 const TOPIC_CHIPS = [
   { key: "hiring", en: "Hiring", ru: "Найм", zh: zh("招聘"), to: "/industries" },
   { key: "layoffs", en: "Layoffs", ru: "Сокращения", zh: zh("裁员"), to: "/indices/layoff-pressure" },
-  { key: "policy", en: "Policy", ru: "Регулирование", zh: zh("政策"), to: "/all?category=policy" },
+  { key: "policy", en: "Policy", ru: "Регулирование", zh: zh("政策"), to: "/all?category=industry" },
   { key: "ai-skills", en: "AI Skills", ru: "AI и навыки", zh: zh("AI 技能"), to: "/indices/ai-skills-shift" },
 ] as const;
 
