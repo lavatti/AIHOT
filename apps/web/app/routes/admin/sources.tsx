@@ -10,6 +10,7 @@ import { adminLabels } from "../../features/admin/labels";
 import { AdminPage, Badge, Button, ButtonLink, Card, DataTable, Dot, FilterChips, healthTone, Input, Pager, Select, Stat, Time } from "../../features/admin/ui";
 import { Link, useNavigate } from "../../lib/link";
 import { useT } from "../../lib/i18n";
+import { useUiLocale } from "../../lib/ui-locale";
 
 
 
@@ -27,6 +28,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
   const revalidator = useRevalidator();
   const { run, pending } = useAdminAction();
   const t = useT();
+  const isRu = useUiLocale() === "ru";
   const [showImport, setShowImport] = useState(false);
   const [importFormat, setImportFormat] = useState<"csv" | "opml" | "json">("csv");
   const [importContent, setImportContent] = useState("");
@@ -72,11 +74,12 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
               </span>
             </div>
             <textarea
+              aria-label={t("批量导入信源 (CSV / OPML / JSON)", "Bulk Source Import (CSV / OPML / JSON)")}
               value={importContent}
               onChange={(e) => setImportContent(e.target.value)}
               rows={5}
               placeholder={importFormat === "csv" ? "name,url,country_code,industry_slug,tier,participation_mode\nCAPMAS Egypt,https://www.capmas.gov.eg/rss.xml,EG,finance,T2,editorial" : ""}
-              className="w-full rounded-control border border-line bg-surface p-2.5 font-mono text-ui-caption text-ink outline-none focus:border-accent"
+              className="w-full rounded-control border border-line bg-surface p-2.5 font-mono text-ui-caption text-ink focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
             />
             <div className="flex flex-wrap items-center gap-2">
               <Button
@@ -171,12 +174,12 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-line-soft pt-2.5">
             <FilterChips param="health" options={[
-              { value: "", label: t("全部", "All") },
-              { value: "ok", label: t("正常", "Healthy") },
-              { value: "unknown", label: t("未检查", "Unchecked") },
-              { value: "failing", label: t("失败", "Failing") },
-              { value: "degraded", label: t("不稳定", "Degraded") },
-              { value: "paused", label: t("暂停", "Paused") },
+              { value: "", label: isRu ? "Все" : t("全部", "All") },
+              { value: "ok", label: isRu ? "Норма" : t("正常", "Healthy") },
+              { value: "unknown", label: isRu ? "Не проверено" : t("未检查", "Unchecked") },
+              { value: "failing", label: isRu ? "Не работает" : t("失败", "Failing") },
+              { value: "degraded", label: isRu ? "Сбои" : t("不稳定", "Degraded") },
+              { value: "paused", label: isRu ? "Пауза" : t("暂停", "Paused") },
             ]} />
           </div>
         </div>

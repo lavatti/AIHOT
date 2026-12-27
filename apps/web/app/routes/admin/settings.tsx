@@ -90,7 +90,14 @@ function BudgetRow({ b }: { b: AdminSettings["budgets"][number] }) {
       <td className="px-3 py-2 font-mono text-ui-caption-lg">{b.service}</td>
       {(["perMinute", "perHour", "perDay"] as const).map((k) => (
         <td key={k} className="px-3 py-2">
-          <Input type="number" min={0} className="!w-24 !py-1 text-right" value={v[k]} onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })} />
+          <Input
+            type="number"
+            min={0}
+            aria-label={`${b.service} ${k === "perMinute" ? "per minute" : k === "perHour" ? "per hour" : "per day"}`}
+            className="!w-24 !py-1 text-right tabular-nums"
+            value={v[k]}
+            onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })}
+          />
         </td>
       ))}
       <td className="num px-3 py-2 text-right text-ink-3">{num(b.used_hour)} / {num(b.used_day)}</td>

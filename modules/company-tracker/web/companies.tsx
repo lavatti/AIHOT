@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useLoaderData, useSearchParams } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
 import { pageMeta } from "@aihot/web/lib/seo";
@@ -59,8 +58,17 @@ export default function CompaniesPage() {
   const uiLocale = useUiLocale();
   const t = useT();
   const [sp, setSp] = useSearchParams();
-  const [tab, setTab] = useState<"companies" | "skills">("companies");
-  const [signalFilter, setSignalFilter] = useState<"all" | "hiring" | "layoffs" | "rto">("all");
+  const tab: "companies" | "skills" = sp.get("tab") === "skills" ? "skills" : "companies";
+  const rawSignal = sp.get("signal");
+  const signalFilter: "all" | "hiring" | "layoffs" | "rto" =
+    rawSignal === "hiring" || rawSignal === "layoffs" || rawSignal === "rto" ? rawSignal : "all";
+
+  const setParam = (key: string, value: string, defaultVal: string) => {
+    const next = new URLSearchParams(sp);
+    if (value === defaultVal) next.delete(key);
+    else next.set(key, value);
+    setSp(next, { preventScrollReset: true, replace: true });
+  };
 
   const isRu = uiLocale === "ru";
 
@@ -109,17 +117,14 @@ export default function CompaniesPage() {
           <p className="mt-1.5 max-w-2xl text-ui-body-sm text-ink-3">{copy.subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-control border border-line bg-bg-sunk p-0.5 text-ui-caption">
+          <div className="inline-flex rounded-control border border-line bg-bg-sunk p-0.5 text-ui-caption" role="group" aria-label="Time window">
             {([7, 30, 90] as const).map((days) => (
               <button
                 key={days}
                 type="button"
-                onClick={() => {
-                  const next = new URLSearchParams(sp);
-                  next.set("days", String(days));
-                  setSp(next, { preventScrollReset: true });
-                }}
-                className={`rounded-control px-2.5 py-1 transition-colors ${
+                aria-pressed={data.windowDays === days}
+                onClick={() => setParam("days", String(days), "30")}
+                className={`rounded-control px-2.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
                   data.windowDays === days ? "bg-surface font-semibold text-ink shadow-sm" : "text-ink-3 hover:text-ink"
                 }`}
               >
@@ -133,34 +138,38 @@ export default function CompaniesPage() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
         <div className="inline-flex rounded-control border border-line bg-bg-sunk p-0.5 text-ui-label" role="tablist">
           <button
+            id="tab-companies"
             type="button"
             role="tab"
             aria-selected={tab === "companies"}
-            onClick={() => setTab("companies")}
-            className={`rounded-control px-3 py-1.5 transition-colors ${
+            aria-controls="panel-companies"
+            onClick={() => setParam("tab", "companies", "companies")}
+            className={`rounded-control px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
               tab === "companies" ? "bg-surface font-semibold text-ink shadow-sm" : "text-ink-3 hover:text-ink"
             }`}
           >
-            {copy.companiesTab} ({data.companies.length})
+            {copy.companiesTab} (<span className="tabular-nums">{data.companies.length}</span>)
           </button>
           <button
+            id="tab-skills"
             type="button"
             role="tab"
             aria-selected={tab === "skills"}
-            onClick={() => setTab("skills")}
-            className={`rounded-control px-3 py-1.5 transition-colors ${
+            aria-controls="panel-skills"
+            onClick={() => setParam("tab", "skills", "companies")}
+            className={`rounded-control px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
               tab === "skills" ? "bg-surface font-semibold text-ink shadow-sm" : "text-ink-3 hover:text-ink"
             }`}
           >
-            {copy.skillsTab} ({data.skills.length})
+            {copy.skillsTab} (<span className="tabular-nums">{data.skills.length}</span>)
           </button>
         </div>
-        <span className="text-ui-caption text-ink-4">{copy.scanned}</span>
+        <span className="text-ui-caption text-ink-4 tabular-nums">{copy.scanned}</span>
       </div>
 
       {tab === "companies" ? (
-        <section>
-          <div className="mb-4 flex flex-wrap gap-1.5 text-ui-caption">
+        <section id="panel-companies" role="tabpanel" aria-labelledby="tab-companies">
+          <div className="mb-4 flex flex-wrap gap-1.5 text-ui-caption" role="group" aria-label="Signal filter">
             {([
               { id: "all", label: isRu ? "Все" : t("全部", "All") },
               { id: "hiring", label: isRu ? "Найм" : t("招聘", "Hiring") },
@@ -170,8 +179,9 @@ export default function CompaniesPage() {
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setSignalFilter(f.id)}
-                className={`rounded-full border px-3 py-1 transition-colors ${
+                aria-pressed={signalFilter === f.id}
+                onClick={() => setParam("signal", f.id, "all")}
+                className={`rounded-full border px-3 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
                   signalFilter === f.id
                     ? "border-accent bg-accent-softer font-semibold text-accent"
                     : "border-line bg-surface text-ink-3 hover:text-ink"
@@ -237,7 +247,7 @@ export default function CompaniesPage() {
           )}
         </section>
       ) : (
-        <section>
+        <section id="panel-skills" role="tabpanel" aria-labelledby="tab-skills">
           {data.skills.length === 0 ? (
             <div className="rounded-card border border-line bg-surface p-8 text-center text-ui-body-sm text-ink-3">
               {copy.emptySkills}

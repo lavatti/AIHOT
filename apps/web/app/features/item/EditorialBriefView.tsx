@@ -42,15 +42,20 @@ export function EditorialBriefView({
 }) {
   const t = useT();
   const [brief, setBrief] = useState<ClientEditorialBrief | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const controller = new AbortController();
+    setLoading(true);
     fetch(`/api/editorial-briefs/${encodeURIComponent(articleId)}`, { signal: controller.signal })
       .then((res) => (res.ok ? (res.json() as Promise<BriefApiPayload>) : null))
       .then((data) => {
         if (data?.brief && Array.isArray(data.brief.keyTakeaways)) setBrief(data.brief);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
     return () => controller.abort();
   }, [articleId]);
 
@@ -69,7 +74,14 @@ export function EditorialBriefView({
         : t("低影响", "Low Impact");
 
   return (
-    <div className={`space-y-5 ${className}`} data-testid="editorial-brief-view">
+    <div className={`space-y-5 ${className}`} data-testid="editorial-brief-view" aria-busy={loading}>
+      {loading && !brief && (
+        <div className="space-y-3 rounded-card border border-line bg-surface p-4 sm:p-5" aria-hidden="true">
+          <div className="h-4 w-36 animate-pulse rounded bg-bg-sunk" />
+          <div className="h-3.5 w-full animate-pulse rounded bg-bg-sunk" />
+          <div className="h-3.5 w-5/6 animate-pulse rounded bg-bg-sunk" />
+        </div>
+      )}
       {brief && (
         <>
           <div className="flex flex-wrap items-center gap-1.5 text-ui-caption">
@@ -105,7 +117,7 @@ export function EditorialBriefView({
             <ol className="mt-3 space-y-2.5 text-ui-body-sm leading-relaxed text-ink-2">
               {brief.keyTakeaways.map((fact, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="mono mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent-softer text-ui-caption font-semibold text-accent">
+                  <span className="mono tabular-nums mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent-softer text-ui-caption font-semibold text-accent">
                     {idx + 1}
                   </span>
                   <span>{fact}</span>
@@ -141,7 +153,7 @@ export function EditorialBriefView({
             <ul className="mt-3 space-y-2 text-ui-body-sm leading-relaxed text-ink-2">
               {brief.actionChecklist.map((step, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <IconCheck size={15} className="mt-1 shrink-0 text-accent" />
+                  <IconCheck size={15} aria-hidden="true" className="mt-1 shrink-0 text-accent" />
                   <span>{step}</span>
                 </li>
               ))}

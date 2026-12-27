@@ -128,7 +128,7 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
         {/* Left column: headline, sources subtitle, CTAs */}
         <div className="min-w-0 space-y-4">
           <div className="space-y-2.5">
-            <h2 className="whitespace-pre-line text-ui-heading-lg font-bold leading-[1.12] tracking-[-0.025em] text-ink sm:text-ui-title-5">
+            <h2 className="whitespace-pre-line text-balance text-ui-heading-lg font-bold leading-[1.12] tracking-[-0.025em] text-ink sm:text-ui-title-5">
               {heading}
             </h2>
             <p className="max-w-[52ch] text-ui-body-sm leading-[1.55] text-ink-3">
@@ -139,7 +139,7 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               to="/reports"
-              className="group inline-flex items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-ui-label font-semibold text-accent-contrast transition-opacity hover:opacity-90"
+              className="group inline-flex items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-ui-label font-semibold text-accent-contrast transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               <span>{pick("Explore Reports", "Смотреть отчёты", zh("浏览报告"))}</span>
               <IconArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
@@ -147,7 +147,7 @@ export function IntelligenceHero({ indices, latestReport }: Props) {
 
             <Link
               to={weeklyTo}
-              className="inline-flex items-center gap-1.5 rounded-control border border-line bg-bg/70 px-3.5 py-2 text-ui-label font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-1.5 rounded-control border border-line bg-bg/70 px-3.5 py-2 text-ui-label font-medium text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
             >
               {pick("Weekly Briefing", "Еженедельная сводка", zh("每周简报"))}
             </Link>
