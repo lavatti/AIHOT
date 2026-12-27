@@ -30,7 +30,7 @@ COPY modules/promo-slots/package.json modules/promo-slots/
 RUN npm ci --no-audit --no-fund ${NPM_REGISTRY:+--registry=$NPM_REGISTRY}
 COPY . .
 ARG AIHOT_COMMIT_SHA=unknown
-ARG AIHOT_UPDATE_REPO=lavatti/AIHOT
+ARG AIHOT_UPDATE_REPO=lavatti/LabourLens
 ARG AIHOT_UPDATE_BRANCH=test-server
 # Prefer AIHOT_COMMIT_SHA, then .git/HEAD, then GitHub API; private repos returning 404/401 skip gracefully without failing the build.
 RUN node -e '(async()=>{const fs=require("fs");let sha=process.env.AIHOT_COMMIT_SHA;if(!sha||sha==="unknown"){try{const h=fs.readFileSync(".git/HEAD","utf8").trim();if(h.startsWith("ref: ")){const r=h.slice(5).trim();if(fs.existsSync(".git/"+r))sha=fs.readFileSync(".git/"+r,"utf8").trim();else if(fs.existsSync(".git/packed-refs")){const l=fs.readFileSync(".git/packed-refs","utf8").split("\n").find(x=>x.endsWith(" "+r));if(l)sha=l.split(" ")[0];}}else sha=h;}catch{}}if((!sha||sha==="unknown")&&process.env.AIHOT_UPDATE_REPO&&process.env.AIHOT_UPDATE_BRANCH){try{const r=await fetch("https://api.github.com/repos/"+process.env.AIHOT_UPDATE_REPO+"/commits/"+encodeURIComponent(process.env.AIHOT_UPDATE_BRANCH),{headers:{Accept:"application/vnd.github.sha","User-Agent":"aihot-docker-build"},signal:AbortSignal.timeout(3000)});if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{7,40}$/i.test(t))sha=t;}else{await r.body?.cancel().catch(()=>{});}}catch{}}if(sha&&sha!=="unknown")fs.writeFileSync(".aihot-commit",sha+"\n");})()' \
