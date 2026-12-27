@@ -1,11 +1,14 @@
 import { z } from "zod";
 import type { ServerModule } from "@aihot/backend/modules";
 import { sessionPrincipal } from "@aihot/backend/admin/auth";
-import { isSafePromoUrl, listAllPromoSlots, listPublicPromoSlots, updatePromoSlot } from "./backend/promos.ts";
+import { isSafePromoUrl, isValidBgHex, listAllPromoSlots, listPublicPromoSlots, PROMO_THEME_IDS, updatePromoSlot } from "./backend/promos.ts";
 
 const UpdatePromoSchema = z.object({
   enabled: z.boolean(),
   badge: z.string().min(1).max(24),
+  highlight: z.string().max(12).default(""),
+  theme: z.enum(PROMO_THEME_IDS).default("indigo"),
+  bg_hex: z.string().max(7).default("").refine(isValidBgHex, "Background color must be #RRGGBB or empty"),
   title: z.string().max(60),
   subtitle: z.string().max(90),
   url: z.string().max(500).refine(isSafePromoUrl, "Only https://, http://, or relative /path URLs are allowed"),

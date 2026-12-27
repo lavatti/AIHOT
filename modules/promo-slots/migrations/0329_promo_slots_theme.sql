@@ -1,0 +1,1 @@
+ALTER TABLE promo_slots ADD COLUMN IF NOT EXISTS theme TEXT NOT NULL DEFAULT 'indigo';

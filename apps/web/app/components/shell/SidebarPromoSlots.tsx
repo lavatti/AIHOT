@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import { IconArrowUpRight } from "../icons";
 import { useUiLocale } from "../../lib/ui-locale";
+import { isHexColor, isLightBackground, resolvePromoTheme, type PromoThemeId } from "./promo-themes";
 
 export interface PublicPromoSlot {
   slot_number: 1 | 2 | 3 | 4 | 5;
   badge: string;
+  highlight?: string;
+  theme?: PromoThemeId;
+  bg_hex?: string;
   title: string;
   subtitle: string;
   url: string;
@@ -13,12 +17,9 @@ export interface PublicPromoSlot {
 const ROTATE_INTERVAL_MS = 10_000;
 
 /**
- * Renders one prominent, Carbon/IAB-proportioned (156px wide × 200px+ min height)
+ * Renders one expressive, Carbon/IAB-proportioned (156px wide × 200px+ min height)
  * promotional card directly above the Sidebar More button.
- * - 0 active slots: hidden.
- * - 1 active slot: shown permanently (no dots, no timer).
- * - 2–5 active slots: cycles smoothly every 10s, pausing on hover/focus and respecting reduced motion.
- * Managed via /admin/promos.
+ * Supports per-slot color themes (or custom #RRGGBB with auto WCAG contrast) and an optional highlight callout (-30%, LIVE, NEW).
  */
 export function SidebarPromoSlots() {
   const uiLocale = useUiLocale();
@@ -57,6 +58,39 @@ export function SidebarPromoSlots() {
 
   const active = slots[index % slots.length] ?? slots[0]!;
   const isExternal = /^https?:\/\//i.test(active.url);
+  const theme = resolvePromoTheme(active.theme);
+  const customHex = isHexColor(active.bg_hex) ? active.bg_hex.trim() : null;
+  const customLight = customHex ? isLightBackground(customHex) : false;
+
+  const cardClasses = customHex
+    ? customLight
+      ? "border-black/15 text-neutral-950"
+      : "border-white/20 text-white"
+    : theme.cardClass;
+  const badgeClasses = customHex
+    ? customLight
+      ? "bg-neutral-950/15 text-neutral-950"
+      : "bg-white/20 text-white"
+    : theme.badgeClass;
+  const titleClasses = customHex ? (customLight ? "text-neutral-950" : "text-white") : theme.titleClass;
+  const subtitleClasses = customHex ? (customLight ? "text-neutral-900/85" : "text-white/90") : theme.subtitleClass;
+  const highlightClasses = customHex ? (customLight ? "text-neutral-950" : "text-amber-200") : theme.highlightClass;
+  const ctaClasses = customHex
+    ? customLight
+      ? "bg-neutral-950 text-white group-hover:bg-neutral-800"
+      : "bg-white text-neutral-950 group-hover:bg-white/90"
+    : theme.ctaClass;
+  const dotActiveClasses = customHex ? (customLight ? "w-4 bg-neutral-950" : "w-4 bg-white") : theme.dotActiveClass;
+  const dotIdleClasses = customHex
+    ? customLight
+      ? "w-1.5 bg-neutral-950/35 hover:bg-neutral-950/60"
+      : "w-1.5 bg-white/40 hover:bg-white/70"
+    : theme.dotIdleClass;
+  const iconClasses = customHex
+    ? customLight
+      ? "text-neutral-900/75 group-hover:text-neutral-950"
+      : "text-white/80 group-hover:text-white"
+    : theme.iconClass;
 
   return (
     <section
@@ -71,34 +105,42 @@ export function SidebarPromoSlots() {
         }
       }}
     >
-      <div className="flex min-h-[200px] flex-col rounded-card border border-line border-t-2 border-t-accent bg-surface p-3 shadow-xs transition-colors hover:border-accent/60">
+      <div
+        style={customHex ? { backgroundColor: customHex } : undefined}
+        className={`flex min-h-[200px] flex-col rounded-card border p-3 shadow-sm transition-all ${cardClasses}`}
+      >
         <a
           key={active.slot_number}
           href={active.url}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer sponsored" : "sponsored"}
-          className="group flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          className="group flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-block min-w-0 max-w-full truncate rounded-full bg-accent-soft px-2 py-0.5 text-ui-caption-sm font-semibold uppercase tracking-wide text-accent">
+            <span className={`inline-block min-w-0 max-w-full truncate rounded-full px-2 py-0.5 text-ui-caption-sm font-semibold uppercase tracking-wide ${badgeClasses}`}>
               {active.badge}
             </span>
             <IconArrowUpRight
               size={15}
               aria-hidden="true"
-              className="shrink-0 text-ink-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+              className={`shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${iconClasses}`}
             />
           </div>
-          <div className="mt-2.5 line-clamp-3 text-ui-body font-bold leading-[1.3] text-ink transition-colors group-hover:text-accent">
+          {active.highlight && (
+            <div className={`mt-2 text-ui-heading-sm font-black leading-none tracking-tight tabular-nums ${highlightClasses}`}>
+              {active.highlight}
+            </div>
+          )}
+          <div className={`${active.highlight ? "mt-1.5" : "mt-2.5"} line-clamp-3 text-ui-body font-bold leading-[1.28] ${titleClasses}`}>
             {active.title}
           </div>
           {active.subtitle && (
-            <div className="mt-1.5 line-clamp-4 text-ui-label leading-[1.4] text-ink-3">
+            <div className={`mt-1.5 line-clamp-4 text-ui-label leading-[1.38] ${subtitleClasses}`}>
               {active.subtitle}
             </div>
           )}
           <div className="mt-auto pt-3">
-            <span className="inline-flex w-full items-center justify-center gap-1 rounded-control bg-accent-soft px-2.5 py-1.5 text-ui-caption font-semibold text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+            <span className={`inline-flex w-full items-center justify-center gap-1 rounded-control px-2.5 py-1.5 text-ui-caption font-semibold transition-colors ${ctaClasses}`}>
               {uiLocale === "ru" ? "Подробнее" : "Learn more"}
               <IconArrowUpRight size={13} aria-hidden="true" />
             </span>
@@ -123,8 +165,8 @@ export function SidebarPromoSlots() {
                       : `Show offer ${i + 1}: ${slot.title}`
                   }
                   aria-current={current ? "true" : undefined}
-                  className={`h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
-                    current ? "w-4 bg-accent" : "w-1.5 bg-line-strong hover:bg-ink-4"
+                  className={`h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                    current ? dotActiveClasses : dotIdleClasses
                   }`}
                 />
               );
