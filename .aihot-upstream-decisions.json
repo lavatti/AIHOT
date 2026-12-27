@@ -1,5 +1,5 @@
 {
-  "upstreamBase": "7c87fefbe9b576dad74efbbccf8a69a7207bfd01",
+  "upstreamBase": "8e6990c06d9b1d40f23c371855910889bfce90c7",
   "updatedAt": "2026-12-27",
   "adopted": [
     { "sha": "58bc37f", "summary": "Firefox 100-101 ReadableStream/TransformStream streaming compat (stream-compat.ts)" },
@@ -47,7 +47,8 @@
     { "sha": "7cf9a7c", "reason": "Mixes core editorial/ changes with industry/selection.ts; requires LabourLens selection adaptation" },
     { "sha": "798fe36", "reason": "Large 73-file engine refactor touching api/app.ts, main.ts, hot.tsx, seo.ts, and architecture.test.ts; defer until after staging sign-off" },
     { "sha": "b42969b", "reason": "relocated.ts image recovery depends on upstream originalImageSource signature in images.ts" },
-    { "sha": "af221c7", "reason": "Follow-up fix to deferred b42969b relocated.ts" }
+    { "sha": "af221c7", "reason": "Follow-up fix to deferred b42969b relocated.ts" },
+    { "sha": "8e6990c", "reason": "Touches heavily customized Filters.tsx, all.tsx, local-state.ts, seo.ts, and adds industry/pool-fields.ts; defer until after PM-23 cutover" }
   ],
   "skipped": [
     { "sha": "721fba8", "reason": "Upstream removed /admin UI and ADMIN_PASSWORD; LabourLens retains Admin MSP" },

@@ -9,5 +9,6 @@ import researchReports from "../../modules/research-reports/module.ts";
 import industryIntelligence from "../../modules/industry-intelligence/module.ts";
 import editorialBriefing from "../../modules/editorial-briefing/module.ts";
 import companyTracker from "../../modules/company-tracker/module.ts";
+import personalIntelligence from "../../modules/personal-intelligence/module.ts";
 
-export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi, researchReports, industryIntelligence, editorialBriefing, companyTracker];
+export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi, researchReports, industryIntelligence, editorialBriefing, companyTracker, personalIntelligence];
