@@ -1,11 +1,56 @@
+import { modelCallsEnabled } from "@aihot/backend/config";
 import { sql } from "@aihot/backend/db";
+import { chatJson } from "@aihot/backend/providers/llm";
 import {
   BRIEF_PROMPT_VERSION,
   buildDeterministicBrief,
   EditorialBriefSchema,
+  LlmBriefPayloadSchema,
+  mergeGroundedLlmBrief,
   type BriefSourceInput,
   type EditorialBrief,
 } from "./schema.ts";
+
+const EDITORIAL_BRIEF_SYSTEM_PROMPT = [
+  "You are a senior labour-market editor writing an original structured briefing for LinkedIn professionals (in the style of seo.beer).",
+  "Use ONLY facts, figures, percentages, and quotes present in the provided source text.",
+  "NEVER invent statistics, timelines, percentages, or citations.",
+  "Write crisp English prose with ASCII punctuation only (no CJK punctuation).",
+  "Fill: executiveBrief (2-3 sentences), keyTakeaways (3-5 crisp facts), deepDiveSections (2-3 titled analysis blocks), impactAnalysis, actionChecklist (3-4 practical steps), linkedinPostEn, and linkedinPostRu.",
+].join(" ");
+
+async function synthesizeEditorialBrief(
+  input: BriefSourceInput,
+): Promise<{ brief: EditorialBrief; model: string; status: "ready" | "fallback" }> {
+  const baseline = buildDeterministicBrief(input);
+  const sourceText = [input.title, input.summary ?? "", input.reason ?? "", (input.bodyText ?? "").slice(0, 6000)].join("\n\n");
+
+  if (!modelCallsEnabled() || sourceText.trim().length < 80) {
+    return { brief: baseline, model: "deterministic", status: "ready" };
+  }
+
+  try {
+    const out = await chatJson({
+      model: "default",
+      purpose: "editorial_brief.synthesize",
+      subject: `article:${input.articleId}`,
+      promptVersion: BRIEF_PROMPT_VERSION,
+      schema: LlmBriefPayloadSchema,
+      system: EDITORIAL_BRIEF_SYSTEM_PROMPT,
+      user: [
+        `Source: ${input.sourceName}`,
+        `Score: ${input.score ?? "n/a"} | Selected: ${input.selected}`,
+        `Category: ${input.category ?? "general"} | Tags: ${input.tags.join(", ") || "none"}`,
+        "",
+        `Material:\n${sourceText}`,
+      ].join("\n"),
+    });
+    const merged = mergeGroundedLlmBrief(baseline, out.data, sourceText);
+    return { brief: merged.brief, model: merged.mode, status: merged.status };
+  } catch {
+    return { brief: baseline, model: "llm_fallback", status: "fallback" };
+  }
+}
 
 export interface EditorialBriefRecord {
   article_id: string;
@@ -108,8 +153,8 @@ export async function generateMissingBriefs(limit = 25): Promise<{ generated: nu
       tags: Array.isArray(r.tags) ? r.tags : [],
       selected: r.selected,
     };
-    const brief = buildDeterministicBrief(input);
-    await upsertEditorialBrief(r.article_id, brief, { model: "deterministic", status: "ready" });
+    const synthesized = await synthesizeEditorialBrief(input);
+    await upsertEditorialBrief(r.article_id, synthesized.brief, { model: synthesized.model, status: synthesized.status });
     generated += 1;
   }
   return { generated, checked: rows.length };
@@ -154,7 +199,7 @@ export async function ensureEditorialBrief(articleId: string): Promise<Editorial
   `;
   if (!r) return null;
 
-  const brief = buildDeterministicBrief({
+  const synthesized = await synthesizeEditorialBrief({
     articleId: r.article_id,
     title: r.title,
     summary: r.summary,
@@ -166,5 +211,5 @@ export async function ensureEditorialBrief(articleId: string): Promise<Editorial
     tags: Array.isArray(r.tags) ? r.tags : [],
     selected: r.selected,
   });
-  return upsertEditorialBrief(r.article_id, brief, { model: "deterministic", status: "ready" });
+  return upsertEditorialBrief(r.article_id, synthesized.brief, { model: synthesized.model, status: synthesized.status });
 }

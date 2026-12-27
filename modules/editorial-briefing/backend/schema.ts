@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { sanitizeEnPunctuation } from "@aihot/backend/lib/text";
 
-export const BRIEF_PROMPT_VERSION = "v1";
+export const BRIEF_PROMPT_VERSION = "v2";
 
 export const AffectedGroupSchema = z.enum([
   "Job Seekers",
@@ -212,4 +212,62 @@ export function hasOnlyGroundedNumbers(generated: string, sourceText: string): b
   const nums = generated.match(/\b\d+(?:\.\d+)?%|\b\d{3,}\b/g) ?? [];
   const hay = sourceText.replace(/,/g, "");
   return nums.every((n) => hay.includes(n.replace(/,/g, "")));
+}
+
+export const LlmBriefPayloadSchema = z.object({
+  executiveBrief: z.string().min(20).max(600),
+  keyTakeaways: z.array(z.string().min(8).max(320)).min(2).max(5),
+  deepDiveSections: z.array(z.object({
+    heading: z.string().min(4).max(160),
+    body: z.string().min(20).max(2000),
+  })).min(1).max(4),
+  impactAnalysis: z.string().min(20).max(900),
+  actionChecklist: z.array(z.string().min(8).max(280)).min(2).max(5),
+  linkedinPostEn: z.string().min(20).max(1400),
+  linkedinPostRu: z.string().min(20).max(1400).optional(),
+});
+
+export type LlmBriefPayload = z.infer<typeof LlmBriefPayloadSchema>;
+
+/**
+ * Sanitizes CJK punctuation and validates that an LLM-enriched editorial brief
+ * contains zero ungrounded statistics before accepting it over the deterministic baseline.
+ */
+export function mergeGroundedLlmBrief(
+  baseline: EditorialBrief,
+  candidate: LlmBriefPayload,
+  sourceText: string,
+): { brief: EditorialBrief; status: "ready" | "fallback"; mode: "llm_grounded" | "llm_fallback" } {
+  const cleaned: EditorialBrief = {
+    ...baseline,
+    executiveBrief: sanitizeEnPunctuation(candidate.executiveBrief.trim()),
+    keyTakeaways: candidate.keyTakeaways.map((s) => sanitizeEnPunctuation(s.trim())),
+    deepDiveSections: candidate.deepDiveSections.map((sec) => ({
+      heading: sanitizeEnPunctuation(sec.heading.trim()),
+      body: sanitizeEnPunctuation(sec.body.trim()),
+    })),
+    impactAnalysis: sanitizeEnPunctuation(candidate.impactAnalysis.trim()),
+    actionChecklist: candidate.actionChecklist.map((s) => sanitizeEnPunctuation(s.trim())),
+    linkedinPostEn: sanitizeEnPunctuation(candidate.linkedinPostEn.trim()),
+    linkedinPostRu: candidate.linkedinPostRu ? sanitizeEnPunctuation(candidate.linkedinPostRu.trim()) : baseline.linkedinPostRu,
+  };
+
+  const parsed = EditorialBriefSchema.safeParse(cleaned);
+  if (!parsed.success) {
+    return { brief: baseline, status: "fallback", mode: "llm_fallback" };
+  }
+
+  const combinedGenerated = [
+    parsed.data.executiveBrief,
+    ...parsed.data.keyTakeaways,
+    ...parsed.data.deepDiveSections.map((s) => `${s.heading} ${s.body}`),
+    parsed.data.impactAnalysis,
+    ...parsed.data.actionChecklist,
+  ].join("\n");
+
+  if (!hasOnlyGroundedNumbers(combinedGenerated, sourceText)) {
+    return { brief: baseline, status: "fallback", mode: "llm_fallback" };
+  }
+
+  return { brief: parsed.data, status: "ready", mode: "llm_grounded" };
 }

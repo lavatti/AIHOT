@@ -46,13 +46,13 @@ export const TRACKED_SKILLS: readonly { id: string; label: string; labelRu: stri
 
 export function classifyCompanySignal(text: string): CompanySignalKind {
   const s = text.toLowerCase();
-  if (/\b(layoffs?|laid off|job cuts?|cut(?:ting|s)?\s+\d+|redundanc\w*|dismiss\w*|workforce reduction|downsiz\w*|restructur\w*)\b/.test(s)) {
+  if (/\b(layoffs?|laid off|job cuts?|cut(?:ting|s)?\s+(?:\d+|jobs?|roles?|staff|workers?|employees?|headcount)|redundanc\w*|dismiss\w*|workforce reduction|downsiz\w*|restructur\w*|eliminat(?:e|ed|es|ing)\s+(?:\d+|jobs?|roles?|positions?)|freeze(?:s|d)?\s+hiring|hiring freeze|furlough\w*|severance|attrition|shrink(?:s|ing)?\s+(?:staff|team|workforce|headcount))\b/.test(s)) {
     return "layoffs";
   }
-  if (/\b(return[- ]to[- ]office|\brto\b|in[- ]office mandate|back to the office|office attendance)\b/.test(s)) {
+  if (/\b(return[- ]to[- ]office|\brto\b|in[- ]office\s+(?:mandate|policy|days?|requirement)|back to the office|office attendance|on[- ]site\s+(?:mandate|requirement)|five days a week|three days a week|hybrid mandate)\b/.test(s)) {
     return "rto";
   }
-  if (/\b(hir(?:e|es|ing)|recruiting|new roles?|open positions?|job openings?|expanding team|headcount growth|talent push)\b/.test(s)) {
+  if (/\b(hir(?:e|es|ing)|recruit\w*|new roles?|open positions?|job openings?|expanding (?:team|staff|workforce)|headcount growth|talent push|adding\s+\d+|boost(?:s|ing)?\s+(?:hiring|staff|headcount)|job postings?|vacanc(?:y|ies)|create(?:s|d)?\s+\d+\s+jobs?|staffing up|talent pipeline|onboarding|career fairs?|apprenticeships?)\b/.test(s)) {
     return "hiring";
   }
   return "neutral";

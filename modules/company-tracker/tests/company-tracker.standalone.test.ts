@@ -4,8 +4,11 @@ import { aggregateLeaderboards, classifyCompanySignal } from "../backend/tracker
 
 test("company-tracker: classifies hiring, layoffs, rto, and neutral accurately", () => {
   assert.equal(classifyCompanySignal("Amazon announces layoffs impacting 2,000 roles"), "layoffs");
+  assert.equal(classifyCompanySignal("Oracle implements hiring freeze and cuts staff across cloud"), "layoffs");
   assert.equal(classifyCompanySignal("Google enforces return-to-office mandate three days a week"), "rto");
+  assert.equal(classifyCompanySignal("JPMorgan tightens hybrid mandate and on-site requirement"), "rto");
   assert.equal(classifyCompanySignal("Microsoft expanding team with 500 new roles in AI"), "hiring");
+  assert.equal(classifyCompanySignal("Deloitte announces 300 job postings and apprenticeships"), "hiring");
   assert.equal(classifyCompanySignal("Quarterly earnings beat expectations"), "neutral");
 });
 
