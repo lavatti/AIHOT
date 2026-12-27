@@ -86,7 +86,7 @@ export default function ServiceTokensPage({ loaderData }: Route.ComponentProps) 
       subtitle={t("为 AI Agent 签发受限令牌（仅显示一次明文），支持即时吊销。L0/L3 权限不可授予代理。", "Issue scoped tokens for AI agents (plaintext shown once) with immediate revocation. L0/L3 scopes cannot be granted to agents.")}
     >
       {issuedSecret && (
-        <Card title={t("新令牌明文（仅显示一次）", "New Token Secret (Shown Once)")} className="mb-6 ring-accent/40 bg-accent-soft/30">
+        <Card title={t("新令牌明文（仅显示一次）", "New Token Secret (Shown Once)")} className="mb-6 ring-accent/40 bg-accent-soft">
           <p className="mb-2 text-ui-label text-ink-2">
             {t("请立即复制保存，关闭后无法再次查看（如需恢复必须重新签发）：", "Important: Copy and save this secret now. Once dismissed, it cannot be retrieved again and you will need to issue a new token:")}
           </p>
