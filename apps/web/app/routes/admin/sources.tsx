@@ -30,7 +30,15 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
   const [showImport, setShowImport] = useState(false);
   const [importFormat, setImportFormat] = useState<"csv" | "opml" | "json">("csv");
   const [importContent, setImportContent] = useState("");
-  const [importResult, setImportResult] = useState<{ dryRun: boolean; total: number; created: number; ready: number; skippedDuplicate: number; invalid: number } | null>(null);
+  const [importResult, setImportResult] = useState<{
+    dryRun: boolean;
+    total: number;
+    created: number;
+    ready: number;
+    skippedDuplicate: number;
+    invalid: number;
+    rows?: Array<{ line: number; name: string; url: string; status: string; reason?: string }>;
+  } | null>(null);
   const { HEALTH_LABEL, KIND_LABEL, MODE_LABEL, SELECTION_CLASS_NAME } = adminLabels(t);
   const pick = (param: string, value: string) => {
     const next = new URLSearchParams(sp);
@@ -114,6 +122,20 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
                 </span>
               )}
             </div>
+            {importResult?.rows && importResult.rows.some((r) => r.status === "invalid" || r.status === "skipped_duplicate") && (
+              <div className="max-h-48 overflow-auto rounded-control border border-line bg-bg p-2.5 text-ui-caption">
+                {importResult.rows
+                  .filter((r) => r.status === "invalid" || r.status === "skipped_duplicate")
+                  .slice(0, 25)
+                  .map((r, idx) => (
+                    <div key={`${r.line}-${idx}`} className="flex flex-wrap gap-x-2 border-b border-line-soft py-1 last:border-0">
+                      <span className="font-mono text-ink-4">L{r.line}</span>
+                      <span className="font-medium text-ink">{r.name}</span>
+                      <span className={r.status === "invalid" ? "text-hot" : "text-ink-3"}>{r.reason ?? r.status}</span>
+                    </div>
+                  ))}
+              </div>
+            )}
           </div>
         </Card>
       )}

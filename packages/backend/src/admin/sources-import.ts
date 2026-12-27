@@ -90,7 +90,7 @@ export function normalizeImportUrl(raw: string, allowPaidListing = false): { url
   return { url: parsed.toString() };
 }
 
-function splitCsvLine(line: string): string[] {
+function splitCsvLine(line: string, delimiter = ","): string[] {
   const out: string[] = [];
   let cur = "";
   let inQuotes = false;
@@ -103,7 +103,7 @@ function splitCsvLine(line: string): string[] {
       } else {
         inQuotes = !inQuotes;
       }
-    } else if (ch === "," && !inQuotes) {
+    } else if (ch === delimiter && !inQuotes) {
       out.push(cur.trim());
       cur = "";
     } else {
@@ -112,6 +112,15 @@ function splitCsvLine(line: string): string[] {
   }
   out.push(cur.trim());
   return out;
+}
+
+function detectDelimiter(headerLine: string): string {
+  const tabs = (headerLine.match(/\t/g) ?? []).length;
+  const semis = (headerLine.match(/;/g) ?? []).length;
+  const commas = (headerLine.match(/,/g) ?? []).length;
+  if (tabs >= semis && tabs >= commas && tabs > 0) return "\t";
+  if (semis > commas && semis > 0) return ";";
+  return ",";
 }
 
 function xmlAttr(tag: string, name: string): string {
@@ -232,12 +241,14 @@ export function parseSourceImport(
     return { candidates, invalid };
   }
 
-  // CSV
-  const lines = content.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  // CSV / TSV / semicolon-separated (with UTF-8 BOM stripping)
+  const cleanContent = content.replace(/^\uFEFF/, "");
+  const lines = cleanContent.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   if (!lines.length) return { candidates, invalid };
-  const headers = splitCsvLine(lines[0]!).map((h) => h.toLowerCase().replace(/\s+/g, "_"));
+  const delimiter = detectDelimiter(lines[0]!);
+  const headers = splitCsvLine(lines[0]!, delimiter).map((h) => h.replace(/^\uFEFF/, "").trim().toLowerCase().replace(/\s+/g, "_"));
   for (let i = 1; i < lines.length; i++) {
-    const cols = splitCsvLine(lines[i]!);
+    const cols = splitCsvLine(lines[i]!, delimiter);
     const rec: Record<string, unknown> = {};
     headers.forEach((h, idx) => {
       rec[h] = cols[idx] ?? "";

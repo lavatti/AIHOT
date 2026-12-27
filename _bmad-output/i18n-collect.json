@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T05:11:09.366Z",
+  "generatedAt": "2026-12-27T05:21:24.932Z",
   "summary": {
     "uniquePairs": 1210,
     "ruCovered": 1210,
@@ -399,7 +399,7 @@
         "apps/web/app/features/item/ItemChrome.tsx:109",
         "apps/web/app/routes/admin/feedback.tsx:140",
         "apps/web/app/routes/admin/selectbench-run.tsx:77",
-        "apps/web/app/routes/admin/sources.tsx:133",
+        "apps/web/app/routes/admin/sources.tsx:155",
         "apps/web/app/routes/all.tsx:27",
         "apps/web/app/routes/all.tsx:76",
         "apps/web/app/routes/changelog.tsx:202",
@@ -760,7 +760,7 @@
         "apps/web/app/routes/admin/content.tsx:51",
         "apps/web/app/routes/admin/feedback.tsx:169",
         "apps/web/app/routes/admin/runs.tsx:186",
-        "apps/web/app/routes/admin/sources.tsx:157",
+        "apps/web/app/routes/admin/sources.tsx:179",
         "apps/web/app/routes/item.tsx:355"
       ]
     },
@@ -1004,8 +1004,8 @@
       ],
       "sites": [
         "apps/web/app/features/admin/labels.ts:22",
-        "apps/web/app/routes/admin/sources.tsx:124",
-        "apps/web/app/routes/admin/sources.tsx:133"
+        "apps/web/app/routes/admin/sources.tsx:146",
+        "apps/web/app/routes/admin/sources.tsx:155"
       ]
     },
     {
@@ -1017,8 +1017,8 @@
       ],
       "sites": [
         "apps/web/app/features/admin/labels.ts:23",
-        "apps/web/app/routes/admin/sources.tsx:123",
-        "apps/web/app/routes/admin/sources.tsx:133"
+        "apps/web/app/routes/admin/sources.tsx:145",
+        "apps/web/app/routes/admin/sources.tsx:155"
       ]
     },
     {
@@ -1033,8 +1033,8 @@
         "apps/web/app/routes/admin/data-api.tsx:193",
         "apps/web/app/routes/admin/source.tsx:142",
         "apps/web/app/routes/admin/source.tsx:352",
-        "apps/web/app/routes/admin/sources.tsx:133",
-        "apps/web/app/routes/admin/sources.tsx:188"
+        "apps/web/app/routes/admin/sources.tsx:155",
+        "apps/web/app/routes/admin/sources.tsx:210"
       ]
     },
     {
@@ -3610,7 +3610,7 @@
       ],
       "sites": [
         "apps/web/app/features/report/ReportPaper.tsx:104",
-        "apps/web/app/routes/admin/sources.tsx:178",
+        "apps/web/app/routes/admin/sources.tsx:200",
         "apps/web/app/routes/story.tsx:208",
         "apps/web/app/routes/story.tsx:474"
       ]
@@ -4519,7 +4519,7 @@
         "apps/web/app/routes/admin/index.tsx:89",
         "apps/web/app/routes/admin/runs.tsx:246",
         "apps/web/app/routes/admin/source-new.tsx:56",
-        "apps/web/app/routes/admin/sources.tsx:168"
+        "apps/web/app/routes/admin/sources.tsx:190"
       ]
     },
     {
@@ -7675,7 +7675,7 @@
       "sites": [
         "apps/web/app/routes/admin/index.tsx:62",
         "apps/web/app/routes/admin/layout.tsx:49",
-        "apps/web/app/routes/admin/sources.tsx:44"
+        "apps/web/app/routes/admin/sources.tsx:52"
       ]
     },
     {
@@ -9098,7 +9098,7 @@
       "sites": [
         "apps/web/app/routes/admin/runs.tsx:187",
         "apps/web/app/routes/admin/source.tsx:138",
-        "apps/web/app/routes/admin/sources.tsx:184"
+        "apps/web/app/routes/admin/sources.tsx:206"
       ]
     },
     {
@@ -9111,7 +9111,7 @@
       "sites": [
         "apps/web/app/routes/admin/runs.tsx:188",
         "apps/web/app/routes/admin/source.tsx:280",
-        "apps/web/app/routes/admin/sources.tsx:193"
+        "apps/web/app/routes/admin/sources.tsx:215"
       ]
     },
     {
@@ -10671,7 +10671,7 @@
       ],
       "sites": [
         "apps/web/app/routes/admin/source-new.tsx:46",
-        "apps/web/app/routes/admin/sources.tsx:49"
+        "apps/web/app/routes/admin/sources.tsx:57"
       ]
     },
     {
@@ -10740,7 +10740,7 @@
       "sites": [
         "apps/web/app/routes/admin/source-new.tsx:71",
         "apps/web/app/routes/admin/source.tsx:188",
-        "apps/web/app/routes/admin/sources.tsx:171"
+        "apps/web/app/routes/admin/sources.tsx:193"
       ]
     },
     {
@@ -11453,7 +11453,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:45"
+        "apps/web/app/routes/admin/sources.tsx:53"
       ]
     },
     {
@@ -11464,7 +11464,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:48"
+        "apps/web/app/routes/admin/sources.tsx:56"
       ]
     },
     {
@@ -11475,7 +11475,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:54"
+        "apps/web/app/routes/admin/sources.tsx:62"
       ]
     },
     {
@@ -11486,7 +11486,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:63"
+        "apps/web/app/routes/admin/sources.tsx:71"
       ]
     },
     {
@@ -11497,7 +11497,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:87"
+        "apps/web/app/routes/admin/sources.tsx:95"
       ]
     },
     {
@@ -11508,7 +11508,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:100"
+        "apps/web/app/routes/admin/sources.tsx:108"
       ]
     },
     {
@@ -11519,7 +11519,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:107"
+        "apps/web/app/routes/admin/sources.tsx:115"
       ]
     },
     {
@@ -11530,7 +11530,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:121"
+        "apps/web/app/routes/admin/sources.tsx:143"
       ]
     },
     {
@@ -11541,7 +11541,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:122"
+        "apps/web/app/routes/admin/sources.tsx:144"
       ]
     },
     {
@@ -11552,7 +11552,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:130"
+        "apps/web/app/routes/admin/sources.tsx:152"
       ]
     },
     {
@@ -11563,7 +11563,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:130"
+        "apps/web/app/routes/admin/sources.tsx:152"
       ]
     },
     {
@@ -11574,7 +11574,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:134"
+        "apps/web/app/routes/admin/sources.tsx:156"
       ]
     },
     {
@@ -11585,7 +11585,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:135"
+        "apps/web/app/routes/admin/sources.tsx:157"
       ]
     },
     {
@@ -11596,7 +11596,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:141"
+        "apps/web/app/routes/admin/sources.tsx:163"
       ]
     },
     {
@@ -11607,7 +11607,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:142"
+        "apps/web/app/routes/admin/sources.tsx:164"
       ]
     },
     {
@@ -11618,7 +11618,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:194"
+        "apps/web/app/routes/admin/sources.tsx:216"
       ]
     },
     {
@@ -11629,7 +11629,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:194"
+        "apps/web/app/routes/admin/sources.tsx:216"
       ]
     },
     {
@@ -11640,7 +11640,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:195"
+        "apps/web/app/routes/admin/sources.tsx:217"
       ]
     },
     {
@@ -11651,7 +11651,7 @@
         "admin"
       ],
       "sites": [
-        "apps/web/app/routes/admin/sources.tsx:196"
+        "apps/web/app/routes/admin/sources.tsx:218"
       ]
     },
     {

@@ -49,6 +49,20 @@ test("sources-import: parses JSON array and rejects bad syntax cleanly", () => {
   assert.equal(bad.invalid.length, 1);
 });
 
+test("sources-import: handles UTF-8 BOM, semicolon CSV, and tab-separated TSV", () => {
+  const bomSemicolon = "\uFEFFname;url;country_code;industry_slug\nEnterprise Egypt;https://enterprise.press/feed/;EG;finance";
+  const r1 = parseSourceImport("csv", bomSemicolon);
+  assert.equal(r1.invalid.length, 0);
+  assert.equal(r1.candidates.length, 1);
+  assert.equal(r1.candidates[0]!.country_code, "EG");
+
+  const tsv = "name\turl\tcountry_code\tindustry_slug\nDW Business\thttps://rss.dw.com/xml/rss-en-bus\tDE\tmanufacturing";
+  const r2 = parseSourceImport("csv", tsv);
+  assert.equal(r2.invalid.length, 0);
+  assert.equal(r2.candidates.length, 1);
+  assert.equal(r2.candidates[0]!.country_code, "DE");
+});
+
 test("sources-import: slugifySourceId produces valid URL-safe ids", () => {
   assert.match(slugifySourceId("Egypt Today & Business"), /^rss-egypt-today-business$/);
   assert.match(slugifySourceId("AI", "https://www.hiringlab.org/feed/"), /^rss-/);
