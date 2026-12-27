@@ -24,6 +24,7 @@ import { scrollBehavior } from "../lib/motion";
 import { foldTo } from "../lib/disclosure";
 import type { Screen } from "../components/shell/screens";
 import {apiIn, L, localeOf, useLocale, useT, type Phrase, metaT } from "../lib/i18n";
+import { useUiLocale } from "../lib/ui-locale";
 
 export const handle: Screen = { tab: navUp("/hot").tab, name: L("热点", "Trending") };
 export { pageHeaders as headers } from "../lib/api.server";
@@ -80,29 +81,43 @@ const num = formatCount;
 function Voices({ e }: { e: HotEntryView }) {
   const t = useT();
   const locale = useLocale();
+  const uiLocale = useUiLocale();
   const names = e.sourceNames.slice(0, 2);
   const others = e.sourceCount - names.length;
   return (
     <span className="min-w-0 text-ui-caption-lg leading-snug text-ink-4">
       {/* Lines break between the phrases, never inside one. */}
       <span className="whitespace-nowrap">
-        {t(
-          <>
-            {names.length > 0 && <span className="text-ink-3">{names.join("、")}</span>}
-            {e.sourceCount > names.length ? ` 等 ${e.sourceCount} 个来源` : names.length ? " 报道" : `${e.sourceCount} 个来源`}
-          </>,
+        {uiLocale === "ru" ? (
           names.length === 0 ? (
-            <>{e.sourceCount} {e.sourceCount === 1 ? "source" : "sources"}</>
+            <>{e.sourceCount} {e.sourceCount === 1 ? "источник" : "источн."}</>
           ) : others > 0 ? (
-            <><span className="text-ink-3">{names.join(", ")}</span> and {others} more</>
+            <><span className="text-ink-3">{names.join(", ")}</span> и ещё {others}</>
           ) : (
-            <>Covered by <span className="text-ink-3">{names.join(" and ")}</span></>
-          ),
+            <>Источники: <span className="text-ink-3">{names.join(" и ")}</span></>
+          )
+        ) : (
+          t(
+            <>
+              {names.length > 0 && <span className="text-ink-3">{names.join("、")}</span>}
+              {e.sourceCount > names.length ? ` 等 ${e.sourceCount} 个来源` : names.length ? " 报道" : `${e.sourceCount} 个来源`}
+            </>,
+            names.length === 0 ? (
+              <>{e.sourceCount} {e.sourceCount === 1 ? "source" : "sources"}</>
+            ) : others > 0 ? (
+              <><span className="text-ink-3">{names.join(", ")}</span> and {others} more</>
+            ) : (
+              <>Covered by <span className="text-ink-3">{names.join(" and ")}</span></>
+            ),
+          )
         )}
       </span>
       <span className="mx-1.5 text-line-strong">·</span>
       <span className="whitespace-nowrap">
-        <span className="num">{num(e.participantCount, locale)}</span>{t(" 位参与者", e.participantCount === 1 ? " participant" : " participants")}
+        <span className="num">{num(e.participantCount, locale)}</span>
+        {uiLocale === "ru"
+          ? " уч."
+          : t(" 位参与者", e.participantCount === 1 ? " participant" : " participants")}
       </span>
     </span>
   );
@@ -294,10 +309,13 @@ function showMethod() {
 
 export default function HotPage() {
   const t = useT();
+  const uiLocale = useUiLocale();
   const { hot } = useLoaderData<typeof loader>();
   const [lead, ...rest] = hot.entries;
   const runners = rest.slice(0, 2);
   const others = rest.slice(2);
+  const totalCount = hot.entries.length || 10;
+  const ruStoryWord = totalCount % 10 === 1 && totalCount % 100 !== 11 ? "тема" : totalCount % 10 >= 2 && totalCount % 10 <= 4 && (totalCount % 100 < 10 || totalCount % 100 >= 20) ? "темы" : "тем";
   return (
     <div className="pb-10">
       <PhoneBar
@@ -314,23 +332,37 @@ export default function HotPage() {
             <span className="live-dot" aria-hidden="true" />
             {t("实时热度", "Live")}
           </div>
-          <h1 data-page-title="" className="text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mt-1.5 lg:text-ui-title-2 lg:leading-[1.3]">{t(withSubject("热点榜"), `Trending in ${SITE.subject}`)}</h1>
+          <h1 data-page-title="" className="text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mt-1.5 lg:text-ui-title-2 lg:leading-[1.3]">
+            {uiLocale === "ru" ? "Тренды рынка труда" : t(withSubject("热点榜"), `Trending in ${SITE.subject}`)}
+          </h1>
           <p className="mt-1 text-ui-caption-lg leading-relaxed text-ink-4 lg:mt-1.5 lg:text-ui-label-lg lg:text-ink-3">
-            {t(
-              <>过去 {hot.windowHours}{` 小时，${withSubject("圈")}讨论最多的 `}{hot.entries.length || 10} 件事</>,
-              <>The {hot.entries.length || 10} most-discussed {SITE.subject} {(hot.entries.length || 10) === 1 ? "story" : "stories"} of the last {hot.windowHours} hours</>,
+            {uiLocale === "ru" ? (
+              <>Самые обсуждаемые события за {hot.windowHours} ч ({totalCount} {ruStoryWord})</>
+            ) : (
+              t(
+                <>过去 {hot.windowHours}{` 小时，${withSubject("圈")}讨论最多的 `}{totalCount} 件事</>,
+                <>The {totalCount} most-discussed {SITE.subject} {totalCount === 1 ? "story" : "stories"} of the last {hot.windowHours} hours</>,
+              )
             )}
             {hot.computedAt && (
               <span className="lg:hidden">
                 {" · "}
-                {t(<><span className="num">{monthDayTime(hot.computedAt)}</span> 更新</>, <>Updated <span className="num">{monthDayTime(hot.computedAt, "en")}</span> GMT+8</>)}
+                {uiLocale === "ru" ? (
+                  <>Обновлено <span className="num">{monthDayTime(hot.computedAt, "en")}</span> GMT+8</>
+                ) : (
+                  t(<><span className="num">{monthDayTime(hot.computedAt)}</span> 更新</>, <>Updated <span className="num">{monthDayTime(hot.computedAt, "en")}</span> GMT+8</>)
+                )}
               </span>
             )}
           </p>
         </div>
         {hot.computedAt && (
           <p className="hidden text-ui-caption text-ink-4 lg:block">
-            {t(<><span className="num">{monthDayTime(hot.computedAt)}</span> 更新 · 按讨论热度排序</>, <>Updated <span className="num">{monthDayTime(hot.computedAt, "en")}</span> GMT+8 · Ranked by heat</>)}
+            {uiLocale === "ru" ? (
+              <>Обновлено <span className="num">{monthDayTime(hot.computedAt, "en")}</span> GMT+8 · По индексу активности</>
+            ) : (
+              t(<><span className="num">{monthDayTime(hot.computedAt)}</span> 更新 · 按讨论热度排序</>, <>Updated <span className="num">{monthDayTime(hot.computedAt, "en")}</span> GMT+8 · Ranked by heat</>)
+            )}
           </p>
         )}
       </header>
@@ -342,7 +374,7 @@ export default function HotPage() {
       ) : (
         <>
           <section aria-label={t("热度前三", "Top 3 by heat")} className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-4">
-            <div className="grid grid-cols-1 lg:col-span-7 lg:row-span-2 xl:col-span-8">
+            <div className={`grid grid-cols-1 ${runners.length > 0 ? "lg:col-span-7 lg:row-span-2 xl:col-span-8" : "lg:col-span-12"}`}>
               <Lead e={lead} />
             </div>
             {runners.map((e) => (
@@ -370,7 +402,7 @@ export default function HotPage() {
         </>
       )}
 
-      <WorkforceTrendCloud className="mb-6" />
+      <WorkforceTrendCloud className="mt-6 mb-6" />
 
       <details id="hot-method" className="disclosure group/method mt-8 scroll-mt-[calc(var(--bar-h)+16px)] text-ui-caption text-ink-4">
         <summary className="flex items-center gap-1.5 py-1 transition-colors hover:text-ink-2">
