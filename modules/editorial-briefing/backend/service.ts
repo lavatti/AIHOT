@@ -16,7 +16,9 @@ const EDITORIAL_BRIEF_SYSTEM_PROMPT = [
   "Use ONLY facts, figures, percentages, and quotes present in the provided source text.",
   "NEVER invent statistics, timelines, percentages, or citations.",
   "Write crisp English prose with ASCII punctuation only (no CJK punctuation).",
-  "Fill: executiveBrief (2-3 sentences), keyTakeaways (3-5 crisp facts), deepDiveSections (2-3 titled analysis blocks), impactAnalysis, actionChecklist (3-4 practical steps), linkedinPostEn, and linkedinPostRu.",
+  "Return a single JSON object with EXACT keys:",
+  '{"executiveBrief":"2-3 sentences","keyTakeaways":["fact 1","fact 2","fact 3"],"deepDiveSections":[{"heading":"...","body":"..."}],"impactAnalysis":"...","actionChecklist":["step 1","step 2"],"linkedinPostEn":"...","linkedinPostRu":"..."}.',
+  "Use an empty array [] for deepDiveSections if the source material is short. Never return null for required string fields.",
 ].join(" ");
 
 async function synthesizeEditorialBrief(

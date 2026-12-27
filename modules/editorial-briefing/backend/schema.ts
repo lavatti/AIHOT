@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { sanitizeEnPunctuation } from "@aihot/backend/lib/text";
 
-export const BRIEF_PROMPT_VERSION = "v3";
+export const BRIEF_PROMPT_VERSION = "v4";
 
 export const AffectedGroupSchema = z.enum([
   "Job Seekers",
@@ -224,16 +224,16 @@ export function hasOnlyGroundedNumbers(generated: string, sourceText: string): b
 }
 
 export const LlmBriefPayloadSchema = z.object({
-  executiveBrief: z.string().min(20).max(700),
-  keyTakeaways: z.array(z.string().min(8).max(360)).min(2).max(5),
+  executiveBrief: z.string().min(1),
+  keyTakeaways: z.array(z.string().min(1)).min(2).max(8),
   deepDiveSections: z.array(z.object({
-    heading: z.string().min(4).max(160),
-    body: z.string().min(20).max(2000),
-  })).min(0).max(4),
-  impactAnalysis: z.string().min(20).max(950),
-  actionChecklist: z.array(z.string().min(8).max(320)).min(2).max(5),
-  linkedinPostEn: z.string().min(20).max(1450),
-  linkedinPostRu: z.string().min(20).max(1450).optional(),
+    heading: z.string().min(1),
+    body: z.string().min(1),
+  })).max(6).optional().default([]),
+  impactAnalysis: z.string().min(1),
+  actionChecklist: z.array(z.string().min(1)).min(2).max(8),
+  linkedinPostEn: z.string().min(1),
+  linkedinPostRu: z.string().nullable().optional(),
 });
 
 export type LlmBriefPayload = z.infer<typeof LlmBriefPayloadSchema>;
@@ -247,18 +247,37 @@ export function mergeGroundedLlmBrief(
   candidate: LlmBriefPayload,
   sourceText: string,
 ): { brief: EditorialBrief; status: "ready" | "fallback"; mode: "llm_grounded" | "llm_fallback"; reason?: string } {
-  const cleaned: EditorialBrief = {
-    ...baseline,
-    executiveBrief: sanitizeEnPunctuation(candidate.executiveBrief.trim()).slice(0, 600),
-    keyTakeaways: candidate.keyTakeaways.slice(0, 5).map((s) => sanitizeEnPunctuation(s.trim()).slice(0, 320)),
-    deepDiveSections: candidate.deepDiveSections.slice(0, 4).map((sec) => ({
+  const exec = sanitizeEnPunctuation(candidate.executiveBrief.trim()).slice(0, 600);
+  const takeaways = candidate.keyTakeaways
+    .map((s) => sanitizeEnPunctuation(s.trim()).slice(0, 320))
+    .filter((s) => s.length >= 8)
+    .slice(0, 5);
+  const sections = (candidate.deepDiveSections ?? [])
+    .map((sec) => ({
       heading: sanitizeEnPunctuation(sec.heading.trim()).slice(0, 160),
       body: sanitizeEnPunctuation(sec.body.trim()).slice(0, 2000),
-    })),
-    impactAnalysis: sanitizeEnPunctuation(candidate.impactAnalysis.trim()).slice(0, 900),
-    actionChecklist: candidate.actionChecklist.slice(0, 5).map((s) => sanitizeEnPunctuation(s.trim()).slice(0, 280)),
-    linkedinPostEn: sanitizeEnPunctuation(candidate.linkedinPostEn.trim()).slice(0, 1400),
-    linkedinPostRu: candidate.linkedinPostRu ? sanitizeEnPunctuation(candidate.linkedinPostRu.trim()).slice(0, 1400) : baseline.linkedinPostRu,
+    }))
+    .filter((sec) => sec.heading.length >= 4 && sec.body.length >= 20)
+    .slice(0, 4);
+  const impact = sanitizeEnPunctuation(candidate.impactAnalysis.trim()).slice(0, 900);
+  const checklist = candidate.actionChecklist
+    .map((s) => sanitizeEnPunctuation(s.trim()).slice(0, 280))
+    .filter((s) => s.length >= 8)
+    .slice(0, 5);
+  const postEn = sanitizeEnPunctuation(candidate.linkedinPostEn.trim()).slice(0, 1400);
+  const rawRu = typeof candidate.linkedinPostRu === "string"
+    ? sanitizeEnPunctuation(candidate.linkedinPostRu.trim()).slice(0, 1400)
+    : "";
+
+  const cleaned: EditorialBrief = {
+    ...baseline,
+    executiveBrief: exec.length >= 20 ? exec : baseline.executiveBrief,
+    keyTakeaways: takeaways.length >= 2 ? takeaways : baseline.keyTakeaways,
+    deepDiveSections: sections,
+    impactAnalysis: impact.length >= 20 ? impact : baseline.impactAnalysis,
+    actionChecklist: checklist.length >= 2 ? checklist : baseline.actionChecklist,
+    linkedinPostEn: postEn.length >= 20 ? postEn : baseline.linkedinPostEn,
+    linkedinPostRu: rawRu.length >= 20 ? rawRu : baseline.linkedinPostRu,
   };
 
   const parsed = EditorialBriefSchema.safeParse(cleaned);
