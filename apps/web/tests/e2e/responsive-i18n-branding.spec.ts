@@ -364,7 +364,7 @@ test("Russian UI locale applies uniformly to desktop categories, mobile FilterSh
   await page.keyboard.press("Escape");
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  for (const adminPath of ["/admin", "/admin/iam/tokens", "/admin/approvals", "/admin/audit", "/admin/config", "/admin/sources", "/admin/settings", "/admin/models", "/admin/data-api", "/admin/research-reports"]) {
+  for (const adminPath of ["/admin", "/admin/iam/tokens", "/admin/audit", "/admin/config", "/admin/sources", "/admin/settings", "/admin/models", "/admin/data-api", "/admin/research-reports"]) {
     await page.goto(`${web.origin}${adminPath}`, { waitUntil: "networkidle" });
     if (adminPath === "/admin/sources") {
       await expect(page.getByTestId("build-commit")).toBeVisible();

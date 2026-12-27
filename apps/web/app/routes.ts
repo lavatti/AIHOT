@@ -57,7 +57,6 @@ export default [
     route("admin/selectbench", "routes/admin/selectbench.tsx"),
     route("admin/selectbench/:runId", "routes/admin/selectbench-run.tsx"),
     route("admin/settings", "routes/admin/settings.tsx"),
-    route("admin/approvals", "routes/admin/approvals.tsx"),
     route("admin/iam/tokens", "routes/admin/tokens.tsx"),
     route("admin/data-api", "routes/admin/data-api.tsx"),
     route("admin/research-reports", "routes/admin/research-reports.tsx"),

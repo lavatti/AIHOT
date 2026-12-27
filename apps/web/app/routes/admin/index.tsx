@@ -26,9 +26,6 @@ export default function AdminOverviewPage({ loaderData }: Route.ComponentProps) 
       subtitle={t("平台运行状态、审批队列、服务令牌与近期审计。", "Platform health, approvals queue, service tokens, and recent audit activity.")}
       actions={
         <div className="flex flex-wrap gap-2">
-          <ButtonLink to="/admin/approvals" tone={d.approvals.pending > 0 ? "primary" : "secondary"}>
-            {t("审批队列", "Approvals Queue")} ({d.approvals.pending})
-          </ButtonLink>
           <ButtonLink to="/admin/iam/tokens">{t("服务令牌", "Service Tokens")}</ButtonLink>
           <a
             href="https://labourlens.pages.dev/operators/admin-msp"
