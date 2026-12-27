@@ -1,11 +1,13 @@
 import { SITE } from "@aihot/site";
-import { Form, useSearchParams } from "react-router";
+import { useState } from "react";
+import { Form, useRevalidator, useSearchParams } from "react-router";
 import type { Route } from "./+types/sources";
 import type { AdminSources } from "@aihot/contracts/admin";
 import { adminGet } from "../../lib/admin.server";
+import { useAdminAction } from "../../features/admin/action";
 import { num } from "../../features/admin/format";
 import { adminLabels } from "../../features/admin/labels";
-import { AdminPage, Badge, ButtonLink, Card, DataTable, Dot, FilterChips, healthTone, Input, Pager, Select, Stat, Time } from "../../features/admin/ui";
+import { AdminPage, Badge, Button, ButtonLink, Card, DataTable, Dot, FilterChips, healthTone, Input, Pager, Select, Stat, Time } from "../../features/admin/ui";
 import { Link, useNavigate } from "../../lib/link";
 import { useT } from "../../lib/i18n";
 
@@ -22,7 +24,13 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
   const { rows, totals, page, useLabels } = loaderData;
   const [sp] = useSearchParams();
   const navigate = useNavigate();
+  const revalidator = useRevalidator();
+  const { run, pending } = useAdminAction();
   const t = useT();
+  const [showImport, setShowImport] = useState(false);
+  const [importFormat, setImportFormat] = useState<"csv" | "opml" | "json">("csv");
+  const [importContent, setImportContent] = useState("");
+  const [importResult, setImportResult] = useState<{ dryRun: boolean; total: number; created: number; ready: number; skippedDuplicate: number; invalid: number } | null>(null);
   const { HEALTH_LABEL, KIND_LABEL, MODE_LABEL, SELECTION_CLASS_NAME } = adminLabels(t);
   const pick = (param: string, value: string) => {
     const next = new URLSearchParams(sp);
@@ -35,8 +43,80 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
     <AdminPage
       title={t("信源", "Sources")}
       subtitle={t("列表按健康度排序：失败的在最前。点进详情可以预览抓取、手动采集、调整频率与参与方式。", "Sorted by health (failing first). Open a source to preview fetches, collect manually, or adjust intervals.")}
-      actions={<ButtonLink to="/admin/sources/new" tone="primary">{t("新建信源", "New Source")}</ButtonLink>}
+      actions={
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" onClick={() => setShowImport((v) => !v)}>{t("批量导入", "Bulk Import")}</Button>
+          <ButtonLink to="/admin/sources/new" tone="primary">{t("新建信源", "New Source")}</ButtonLink>
+        </div>
+      }
     >
+      {showImport && (
+        <Card title={t("批量导入信源 (CSV / OPML / JSON)", "Bulk Source Import (CSV / OPML / JSON)")} className="mb-5">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <Select aria-label="Import format" className="!w-auto" value={importFormat} onChange={(e) => setImportFormat(e.target.value as "csv" | "opml" | "json")}>
+                <option value="csv">CSV</option>
+                <option value="opml">OPML</option>
+                <option value="json">JSON</option>
+              </Select>
+              <span className="text-ui-caption text-ink-3">
+                {t("CSV 字段示例：name,url,country_code,industry_slug,tier,participation_mode", "CSV columns: name,url,country_code,industry_slug,tier,participation_mode")}
+              </span>
+            </div>
+            <textarea
+              value={importContent}
+              onChange={(e) => setImportContent(e.target.value)}
+              rows={5}
+              placeholder={importFormat === "csv" ? "name,url,country_code,industry_slug,tier,participation_mode\nCAPMAS Egypt,https://www.capmas.gov.eg/rss.xml,EG,finance,T2,editorial" : ""}
+              className="w-full rounded-control border border-line bg-surface p-2.5 font-mono text-ui-caption text-ink outline-none focus:border-accent"
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                disabled={!importContent.trim()}
+                busy={pending === "import-dry"}
+                onClick={async () => {
+                  const res = await run<typeof importResult>("POST", "/api/admin/sources/import", {
+                    format: importFormat,
+                    content: importContent,
+                    dryRun: true,
+                  }, { label: "import-dry" });
+                  if (res) setImportResult(res);
+                }}
+              >
+                {t("预览检查", "Dry Run Preview")}
+              </Button>
+              <Button
+                size="sm"
+                tone="primary"
+                disabled={!importContent.trim()}
+                busy={pending === "import-run"}
+                onClick={async () => {
+                  const res = await run<typeof importResult>("POST", "/api/admin/sources/import", {
+                    format: importFormat,
+                    content: importContent,
+                    dryRun: false,
+                    reason: `Bulk import (${importFormat})`,
+                  }, { label: "import-run", success: t("批量导入完成", "Bulk import completed") });
+                  if (res) {
+                    setImportResult(res);
+                    revalidator.revalidate();
+                  }
+                }}
+              >
+                {t("确认导入", "Import Sources")}
+              </Button>
+              {importResult && (
+                <span className="text-ui-caption text-ink-2">
+                  {importResult.dryRun
+                    ? `Preview: ${importResult.ready} ready · ${importResult.skippedDuplicate} duplicates · ${importResult.invalid} invalid`
+                    : `Created: ${importResult.created} · ${importResult.skippedDuplicate} duplicates · ${importResult.invalid} invalid`}
+                </span>
+              )}
+            </div>
+          </div>
+        </Card>
+      )}
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label={t("全部", "Total")} value={num(totals.total)} />
         <Stat label={t("启用", "Enabled")} value={num(totals.enabled)} />

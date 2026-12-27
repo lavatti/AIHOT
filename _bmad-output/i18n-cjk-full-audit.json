@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-27T04:13:35.850Z",
+  "generatedAt": "2026-12-27T04:20:10.531Z",
   "totalFilesScanned": 217,
   "filesWithCjkCount": 108,
-  "totalCjkLines": 1708,
+  "totalCjkLines": 1714,
   "byCategory": {
-    "t-call": 1594,
+    "t-call": 1600,
     "site-config": 2,
     "industry-pack": 0,
     "admin-hardcoded": 7,
@@ -7508,139 +7508,175 @@
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 36,
+      "line": 44,
       "category": "t-call",
       "snippet": "title={t(\"信源\", \"Sources\")}"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 37,
+      "line": 45,
       "category": "t-call",
       "snippet": "subtitle={t(\"列表按健康度排序：失败的在最前。点进详情可以预览抓取、手动采集、调整频率与参与方式。\", \"Sorted by health (failing first). Open a source to preview fetches, collect manua"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 38,
+      "line": 48,
       "category": "t-call",
-      "snippet": "actions={<ButtonLink to=\"/admin/sources/new\" tone=\"primary\">{t(\"新建信源\", \"New Source\")}</ButtonLink>}"
+      "snippet": "<Button size=\"sm\" onClick={() => setShowImport((v) => !v)}>{t(\"批量导入\", \"Bulk Import\")}</Button>"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 41,
+      "line": 49,
       "category": "t-call",
-      "snippet": "<Stat label={t(\"全部\", \"Total\")} value={num(totals.total)} />"
-    },
-    {
-      "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 42,
-      "category": "t-call",
-      "snippet": "<Stat label={t(\"启用\", \"Enabled\")} value={num(totals.enabled)} />"
-    },
-    {
-      "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 43,
-      "category": "t-call",
-      "snippet": "<Stat label={t(\"失败\", \"Failing\")} value={num(totals.failing)} tone={totals.failing ? \"bad\" : \"ok\"} />"
-    },
-    {
-      "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 44,
-      "category": "t-call",
-      "snippet": "<Stat label={t(\"不稳定\", \"Degraded\")} value={num(totals.degraded)} tone={totals.degraded ? \"warn\" : undefined} />"
-    },
-    {
-      "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 50,
-      "category": "t-call",
-      "snippet": "<Input name=\"q\" defaultValue={sp.get(\"q\") ?? \"\"} placeholder={t(\"名称、ID 或地址\", \"Name, ID, or URL\")} aria-label={t(\"搜索信源\", \"Search sources\")} /"
-    },
-    {
-      "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 53,
-      "category": "t-call",
-      "snippet": "<FilterChips param=\"health\" options={[{ value: \"\", label: t(\"全部\", \"All\") }, { value: \"failing\", label: t(\"失败\", \"Failing\") }, { value: \"degra"
+      "snippet": "<ButtonLink to=\"/admin/sources/new\" tone=\"primary\">{t(\"新建信源\", \"New Source\")}</ButtonLink>"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
       "line": 54,
       "category": "t-call",
+      "snippet": "<Card title={t(\"批量导入信源 (CSV / OPML / JSON)\", \"Bulk Source Import (CSV / OPML / JSON)\")} className=\"mb-5\">"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 63,
+      "category": "t-call",
+      "snippet": "{t(\"CSV 字段示例：name,url,country_code,industry_slug,tier,participation_mode\", \"CSV columns: name,url,country_code,industry_slug,tier,participat"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 87,
+      "category": "t-call",
+      "snippet": "{t(\"预览检查\", \"Dry Run Preview\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 100,
+      "category": "t-call",
+      "snippet": "}, { label: \"import-run\", success: t(\"批量导入完成\", \"Bulk import completed\") });"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 107,
+      "category": "t-call",
+      "snippet": "{t(\"确认导入\", \"Import Sources\")}"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 121,
+      "category": "t-call",
+      "snippet": "<Stat label={t(\"全部\", \"Total\")} value={num(totals.total)} />"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 122,
+      "category": "t-call",
+      "snippet": "<Stat label={t(\"启用\", \"Enabled\")} value={num(totals.enabled)} />"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 123,
+      "category": "t-call",
+      "snippet": "<Stat label={t(\"失败\", \"Failing\")} value={num(totals.failing)} tone={totals.failing ? \"bad\" : \"ok\"} />"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 124,
+      "category": "t-call",
+      "snippet": "<Stat label={t(\"不稳定\", \"Degraded\")} value={num(totals.degraded)} tone={totals.degraded ? \"warn\" : undefined} />"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 130,
+      "category": "t-call",
+      "snippet": "<Input name=\"q\" defaultValue={sp.get(\"q\") ?? \"\"} placeholder={t(\"名称、ID 或地址\", \"Name, ID, or URL\")} aria-label={t(\"搜索信源\", \"Search sources\")} /"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 133,
+      "category": "t-call",
+      "snippet": "<FilterChips param=\"health\" options={[{ value: \"\", label: t(\"全部\", \"All\") }, { value: \"failing\", label: t(\"失败\", \"Failing\") }, { value: \"degra"
+    },
+    {
+      "file": "apps/web/app/routes/admin/sources.tsx",
+      "line": 134,
+      "category": "t-call",
       "snippet": "<Select aria-label={t(\"类型\", \"Kind\")} className=\"!w-auto\" value={sp.get(\"kind\") ?? \"\"} onChange={(e) => pick(\"kind\", e.target.value)}>"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 55,
+      "line": 135,
       "category": "t-call",
       "snippet": "<option value=\"\">{t(\"全部类型\", \"All kinds\")}</option>"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 61,
+      "line": 141,
       "category": "t-call",
       "snippet": "<Select aria-label={t(\"用途\", \"Use\")} className=\"!w-auto\" value={sp.get(\"use\") ?? \"\"} onChange={(e) => pick(\"use\", e.target.value)}>"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 62,
+      "line": 142,
       "category": "t-call",
       "snippet": "<option value=\"\">{t(\"全部用途\", \"All uses\")}</option>"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 77,
+      "line": 157,
       "category": "t-call",
       "snippet": "label: t(\"信源\", \"Source\"),"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 88,
+      "line": 168,
       "category": "t-call",
       "snippet": "{ key: \"kind\", label: t(\"类型\", \"Type\"), render: (r) => <Badge>{KIND_LABEL[r.kind] ?? r.kind}</Badge> },"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 91,
+      "line": 171,
       "category": "t-call",
       "snippet": "label: t(\"参与\", \"Participation\"),"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 98,
+      "line": 178,
       "category": "t-call",
       "snippet": "{r.first_party && <Badge tone=\"ok\">{t(\"一手\", \"Official\")}</Badge>}"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 104,
+      "line": 184,
       "category": "t-call",
       "snippet": "label: t(\"健康\", \"Health\"),"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 108,
+      "line": 188,
       "category": "t-call",
       "snippet": "{r.enabled ? HEALTH_LABEL[r.health] ?? r.health : t(\"已暂停\", \"Paused\")}"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 113,
+      "line": 193,
       "category": "t-call",
       "snippet": "{ key: \"ok\", label: t(\"上次成功\", \"Last OK\"), render: (r) => <Time at={r.last_ok_at} /> },"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 114,
+      "line": 194,
       "category": "t-call",
       "snippet": "{ key: \"interval\", label: t(\"频率\", \"Interval\"), align: \"right\", render: (r) => `${r.interval_minutes} ${t(\"分\", \"m\")}` },"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 115,
+      "line": 195,
       "category": "t-call",
       "snippet": "{ key: \"items\", label: t(\"7 天条目\", \"7d Items\"), align: \"right\", render: (r) => num(r.items_7d) },"
     },
     {
       "file": "apps/web/app/routes/admin/sources.tsx",
-      "line": 116,
+      "line": 196,
       "category": "t-call",
       "snippet": "{ key: \"sel\", label: t(\"30 天精选\", \"30d Picks\"), align: \"right\", render: (r) => num(r.selected_30d) },"
     },

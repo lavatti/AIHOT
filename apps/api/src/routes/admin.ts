@@ -10,6 +10,7 @@ import { AdminService } from "@aihot/backend/admin/service";
 import { importSelectBenchRun, listSelectBenchRuns, selectBenchRun } from "@aihot/backend/admin/selectbench";
 import { banFeedbackEmail, banSource, feedbackScreenshot, unbanSource } from "@aihot/backend/admin/feedback";
 import { replaceContactQr } from "@aihot/backend/admin/settings";
+import { importSourcesBatch } from "@aihot/backend/admin/sources-import";
 import { clampedInt, sendProblem } from "../http/respond.ts";
 import { adminHandler } from "./admin-auth.ts";
 
@@ -38,6 +39,18 @@ export function registerAdmin(app: FastifyInstance) {
   }));
   app.post("/api/admin/sources", adminHandler(async (req, _reply, admin) => AdminService.createSource(humanPrincipal(admin), body(req))));
   app.post("/api/admin/sources/preview", adminHandler(async (req, _reply, admin) => AdminService.previewSource(humanPrincipal(admin), body(req) as never)));
+  app.post("/api/admin/sources/import", adminHandler(async (req, _reply, admin) => {
+    const b = body<{ format?: "csv" | "opml" | "json"; content?: string; dryRun?: boolean; allowPaidListing?: boolean; defaultLongTail?: boolean; reason?: string }>(req);
+    const format = b.format === "opml" || b.format === "json" ? b.format : "csv";
+    return importSourcesBatch({
+      format,
+      content: String(b.content ?? ""),
+      dryRun: b.dryRun !== false,
+      allowPaidListing: b.allowPaidListing === true,
+      defaultLongTail: b.defaultLongTail,
+      reason: b.reason ? String(b.reason) : undefined,
+    }, actorOf(admin));
+  }));
   app.get("/api/admin/sources/:id", adminHandler(async (req, reply, admin) => orNotFound(req, reply, await AdminService.sourceDetail(humanPrincipal(admin), param(req, "id")))));
   app.patch("/api/admin/sources/:id", adminHandler(async (req, reply, admin) => {
     const b = body<AdminSourceUpdate>(req);

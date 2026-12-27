@@ -91,4 +91,10 @@ export const RU_UI_EXTENDED: Readonly<Record<string, string>> = {
   "facts": "фактов",
   "Impact Analysis": "Анализ влияния",
   "Action Checklist": "План действий",
+  "Bulk Import": "Массовый импорт",
+  "Bulk Source Import (CSV / OPML / JSON)": "Массовый импорт источников (CSV / OPML / JSON)",
+  "CSV columns: name,url,country_code,industry_slug,tier,participation_mode": "Колонки CSV: name,url,country_code,industry_slug,tier,participation_mode",
+  "Dry Run Preview": "Проверить (Dry Run)",
+  "Import Sources": "Импортировать источники",
+  "Bulk import completed": "Массовый импорт завершён",
 };
