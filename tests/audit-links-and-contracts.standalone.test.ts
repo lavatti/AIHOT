@@ -70,9 +70,11 @@ test("audit: hot lead card expands full width when no runners exist and cloud ha
   assert.match(src, /<WorkforceTrendCloud\s+className="mt-6 mb-6"\s*\/>/, "WorkforceTrendCloud must have mt-6 spacing");
 });
 
-test("audit: sidebar promo card supports up to 5 rotating slots and omits 'Ad' label", () => {
+test("audit: sidebar promo card supports up to 5 rotating slots, readable 200px+ height, 10s interval, and omits 'Ad' label", () => {
   const src = fs.readFileSync(path.join(ROOT, "apps/web/app/components/shell/SidebarPromoSlots.tsx"), "utf8");
   assert.doesNotMatch(src, />\s*Ad\s*</, "SidebarPromoSlots must not show an 'Ad' label");
+  assert.doesNotMatch(src, /text-ui-micro-/, "SidebarPromoSlots must not use tiny micro fonts (<11px)");
+  assert.match(src, /min-h-\[200px\]/, "SidebarPromoSlots must maintain prominent 200px+ height");
+  assert.match(src, /ROTATE_INTERVAL_MS\s*=\s*10_000/, "SidebarPromoSlots must rotate every 10 seconds");
   assert.match(src, /slice\(0,\s*5\)/, "SidebarPromoSlots must allow up to 5 slots");
-  assert.match(src, /ROTATE_INTERVAL_MS/, "SidebarPromoSlots must rotate when multiple slots are active");
 });

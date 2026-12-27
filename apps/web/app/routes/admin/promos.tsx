@@ -130,19 +130,24 @@ function PromoCard({ initial }: { initial: PromoSlot }) {
         </div>
 
         <div className="rounded-control border border-dashed border-line bg-bg p-3">
-          <div className="mb-2 text-ui-caption text-ink-4">{isRu ? "Превью в сайдбаре" : "Sidebar preview"}</div>
-          <div className="rounded-card border border-line border-t-2 border-t-accent bg-surface px-3 py-3">
+          <div className="mb-2 text-ui-caption text-ink-4">{isRu ? "Превью (156 × 200+ px)" : "Preview (156 × 200+ px)"}</div>
+          <div className="flex min-h-[200px] flex-col rounded-card border border-line border-t-2 border-t-accent bg-surface p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex rounded-full bg-accent-soft px-2 py-0.5 text-ui-micro-6 font-semibold uppercase tracking-wide text-accent">
+              <span className="inline-block min-w-0 max-w-full truncate rounded-full bg-accent-soft px-2 py-0.5 text-ui-caption-sm font-semibold uppercase tracking-wide text-accent">
                 {draft.badge || "Featured"}
               </span>
               <span className="text-ui-caption text-ink-4" aria-hidden="true">↗</span>
             </div>
-            <div className="mt-2 line-clamp-2 text-ui-body-sm font-semibold leading-snug text-ink">
+            <div className="mt-2.5 line-clamp-3 text-ui-body font-bold leading-[1.3] text-ink">
               {draft.title || (isRu ? "Название акции, курса или клуба" : "Offer, course, or club title")}
             </div>
-            <div className="mt-1 line-clamp-2 text-ui-caption leading-snug text-ink-3">
+            <div className="mt-1.5 line-clamp-4 text-ui-label leading-[1.4] text-ink-3">
               {draft.subtitle || (isRu ? "Короткий оффер или скидка" : "Short value line or discount")}
+            </div>
+            <div className="mt-auto pt-3">
+              <span className="inline-flex w-full items-center justify-center rounded-control bg-accent-soft px-2.5 py-1.5 text-ui-caption font-semibold text-accent">
+                {isRu ? "Подробнее ↗" : "Learn more ↗"}
+              </span>
             </div>
           </div>
         </div>
@@ -158,8 +163,8 @@ export default function AdminPromosPage({ loaderData }: Route.ComponentProps) {
       title={isRu ? "Промо-слоты (до 5, карусель в сайдбаре)" : "Promo Slots (Up to 5, Rotating Card)"}
       subtitle={
         isRu
-          ? "Над кнопкой More отображается одно заметное окно: 1 активный слот показывается постоянно, 2–5 слотов меняются по кругу каждые 6 секунд (пауза при наведении и фокусе). Внешние ссылки получают rel=\"noopener noreferrer sponsored\", внутренние — rel=\"sponsored\"."
-          : "One prominent card renders above the Sidebar More button: 1 active slot stays fixed, 2–5 slots rotate every 6 seconds (pause on hover/focus). External links emit rel=\"noopener noreferrer sponsored\", internal links emit rel=\"sponsored\"."
+          ? "Над кнопкой More отображается одно заметное окно 156×200+ px (формат Carbon/IAB): 1 активный слот показывается постоянно, 2–5 слотов меняются по кругу каждые 10 секунд (пауза при наведении и фокусе). Внешние ссылки получают rel=\"noopener noreferrer sponsored\", внутренние — rel=\"sponsored\"."
+          : "One prominent 156×200+ px card (Carbon/IAB style) renders above the Sidebar More button: 1 active slot stays fixed, 2–5 slots rotate every 10 seconds (pause on hover/focus). External links emit rel=\"noopener noreferrer sponsored\", internal links emit rel=\"sponsored\"."
       }
     >
       <div className="space-y-4">

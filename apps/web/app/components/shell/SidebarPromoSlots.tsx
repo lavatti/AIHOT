@@ -10,13 +10,14 @@ export interface PublicPromoSlot {
   url: string;
 }
 
-const ROTATE_INTERVAL_MS = 6000;
+const ROTATE_INTERVAL_MS = 10_000;
 
 /**
- * Renders one prominent, full-width promotional card directly above the Sidebar More button.
+ * Renders one prominent, Carbon/IAB-proportioned (156px wide × 200px+ min height)
+ * promotional card directly above the Sidebar More button.
  * - 0 active slots: hidden.
  * - 1 active slot: shown permanently (no dots, no timer).
- * - 2–5 active slots: cycles smoothly every 6s, pausing on hover/focus and respecting reduced motion.
+ * - 2–5 active slots: cycles smoothly every 10s, pausing on hover/focus and respecting reduced motion.
  * Managed via /admin/promos.
  */
 export function SidebarPromoSlots() {
@@ -59,7 +60,7 @@ export function SidebarPromoSlots() {
 
   return (
     <section
-      className="px-1 pb-1.5"
+      className="w-full pb-1"
       aria-label={uiLocale === "ru" ? "Предложения и акции" : "Featured offers"}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -70,32 +71,38 @@ export function SidebarPromoSlots() {
         }
       }}
     >
-      <div className="rounded-card border border-line border-t-2 border-t-accent bg-surface px-3 py-3 shadow-xs transition-colors hover:border-accent/60">
+      <div className="flex min-h-[200px] flex-col rounded-card border border-line border-t-2 border-t-accent bg-surface p-3 shadow-xs transition-colors hover:border-accent/60">
         <a
           key={active.slot_number}
           href={active.url}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer sponsored" : "sponsored"}
-          className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          className="group flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-block min-w-0 max-w-full truncate rounded-full bg-accent-soft px-2 py-0.5 text-ui-micro-6 font-semibold uppercase tracking-wide text-accent">
+            <span className="inline-block min-w-0 max-w-full truncate rounded-full bg-accent-soft px-2 py-0.5 text-ui-caption-sm font-semibold uppercase tracking-wide text-accent">
               {active.badge}
             </span>
             <IconArrowUpRight
-              size={14}
+              size={15}
               aria-hidden="true"
               className="shrink-0 text-ink-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
             />
           </div>
-          <div className="mt-2 line-clamp-2 text-ui-body-sm font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
+          <div className="mt-2.5 line-clamp-3 text-ui-body font-bold leading-[1.3] text-ink transition-colors group-hover:text-accent">
             {active.title}
           </div>
           {active.subtitle && (
-            <div className="mt-1 line-clamp-2 text-ui-caption leading-snug text-ink-3">
+            <div className="mt-1.5 line-clamp-4 text-ui-label leading-[1.4] text-ink-3">
               {active.subtitle}
             </div>
           )}
+          <div className="mt-auto pt-3">
+            <span className="inline-flex w-full items-center justify-center gap-1 rounded-control bg-accent-soft px-2.5 py-1.5 text-ui-caption font-semibold text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+              {uiLocale === "ru" ? "Подробнее" : "Learn more"}
+              <IconArrowUpRight size={13} aria-hidden="true" />
+            </span>
+          </div>
         </a>
         {slots.length > 1 && (
           <div

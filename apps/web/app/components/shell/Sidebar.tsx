@@ -176,10 +176,10 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
             );
           })}
         </nav>
-        <div className="mt-2 space-y-2.5 px-1 pt-1">
+        <div className="mt-2 space-y-2.5 pt-1">
           <SidebarPromoSlots />
           {/* GitHub keeps its mark on the left; More links directly to /more. */}
-          <div className="mx-1 flex items-center gap-2">
+          <div className="mx-1 flex items-center gap-2 px-1">
             {SITE.github && (
               <a
                 href={SITE.github}
