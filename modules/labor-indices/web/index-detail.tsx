@@ -1,8 +1,10 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { LinkedInShareKit } from "@aihot/web/components/ui/LinkedInShareKit";
 import { loadOr404 } from "@aihot/web/lib/api.server";
 import { L, metaT, useT } from "@aihot/web/lib/i18n";
 import { Link } from "@aihot/web/lib/link";
-import { pageMeta } from "@aihot/web/lib/seo";
+import { pageMeta, siteUrl } from "@aihot/web/lib/seo";
+import { SITE } from "@aihot/site";
 
 interface IndexDetailResponse {
   definition: { slug: string; name: string; description: string; methodology: string };
@@ -56,6 +58,13 @@ export default function LaborIndexDetailPage() {
         <p className="mt-3 text-ui-caption text-ink-3">
           <strong>{t("计算方法", "Methodology")}:</strong> {definition.methodology}
         </p>
+        <LinkedInShareKit
+          className="mt-4"
+          title={`${definition.name}${latest ? ` (${latest.value.toFixed(1)}/100)` : ""}`}
+          summary={latest ? `${definition.description} Latest: ${latest.value.toFixed(1)}/100 (${latest.delta_7d >= 0 ? "+" : ""}${latest.delta_7d.toFixed(1)} vs 7d, n=${latest.sample_size}).` : definition.description}
+          sourceName={SITE.name}
+          canonicalUrl={`${siteUrl()}/indices/${definition.slug}`}
+        />
       </header>
 
       <section className="rounded-card border border-line bg-surface-1 p-5">

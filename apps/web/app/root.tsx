@@ -18,6 +18,7 @@ import { SearchOverlay } from "./features/search/SearchOverlay";
 import { BackToTop, NavigationProgress, refreshAsked } from "./components/shell/Chrome";
 import { EnglishHint } from "./components/shell/EnglishHint";
 import { TopHeader } from "./components/shell/TopHeader";
+import { VersionNotice } from "./components/shell/VersionNotice";
 import { buttonClass } from "./components/ui/Controls";
 import { rememberPage, APPEARANCE_BOOT_SCRIPT, THEME_COLOR, useAppearanceSync } from "./lib/local-state";
 import { buildCustomThemeCss, CUSTOM_THEME_STYLE_ID } from "./lib/appearance";
@@ -187,6 +188,7 @@ export default function App() {
       <SiteShell changelogVersion={meta.changelogVersion}>
         <Outlet />
       </SiteShell>
+      <VersionNotice />
       {webModules().map((m) => m.root?.Bottom && <m.root.Bottom key={m.name} />)}
     </>
   );

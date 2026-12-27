@@ -11,4 +11,6 @@ test("country-intelligence: detects US, GB, EU, MENA (EG, AE, SA), and falls bac
   assert.ok(detectCountriesFromText("Riyadh launches new workforce initiative in Saudi Arabia").some((m) => m.code === "SA"));
   const fallback = detectCountriesFromText("Remote work trends in modern software teams");
   assert.deepEqual(fallback.map((m) => m.code), ["GLOBAL"]);
+  const fromSource = detectCountriesFromText("Quarterly hiring outlook accelerates", "", [], ["country:SG", "industry:finance"]);
+  assert.deepEqual(fromSource.map((m) => m.code), ["SG"]);
 });

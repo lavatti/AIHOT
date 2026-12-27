@@ -16,4 +16,7 @@ test("industry-intelligence: detects tech, finance, healthcare, and returns empt
 
   const none = detectIndustriesFromText("Holiday recipe ideas for weekend dinners");
   assert.deepEqual(none, []);
+
+  const fromSource = detectIndustriesFromText("Quarterly hiring report released", "", [], ["country:SG", "industry:finance"]);
+  assert.deepEqual(fromSource.map((m) => m.slug), ["finance"]);
 });

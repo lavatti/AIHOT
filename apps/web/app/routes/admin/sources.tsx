@@ -152,7 +152,14 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
             <Input name="q" defaultValue={sp.get("q") ?? ""} placeholder={t("名称、ID 或地址", "Name, ID, or URL")} aria-label={t("搜索信源", "Search sources")} />
           </Form>
           <div className="flex flex-wrap items-center gap-3">
-            <FilterChips param="health" options={[{ value: "", label: t("全部", "All") }, { value: "failing", label: t("失败", "Failing") }, { value: "degraded", label: t("不稳定", "Degraded") }, { value: "paused", label: t("暂停", "Paused") }]} />
+            <FilterChips param="health" options={[
+              { value: "", label: t("全部", "All") },
+              { value: "ok", label: t("正常", "Healthy") },
+              { value: "unknown", label: t("未检查", "Unchecked") },
+              { value: "failing", label: t("失败", "Failing") },
+              { value: "degraded", label: t("不稳定", "Degraded") },
+              { value: "paused", label: t("暂停", "Paused") },
+            ]} />
             <Select aria-label={t("类型", "Kind")} className="!w-auto" value={sp.get("kind") ?? ""} onChange={(e) => pick("kind", e.target.value)}>
               <option value="">{t("全部类型", "All kinds")}</option>
               {Object.entries(KIND_LABEL).map(([k, v]) => (

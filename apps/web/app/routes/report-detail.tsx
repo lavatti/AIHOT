@@ -5,11 +5,12 @@ import { WAITING_ENGLISH_SECONDS } from "@aihot/contracts/english";
 import { SITE, subjectAfter, withSubject } from "@aihot/site";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
-import { breadcrumbLd, pageMeta, reportDescription, reportLd, reportTitle, titled, titleCacheSeconds } from "../lib/seo";
+import { breadcrumbLd, pageMeta, reportDescription, reportLd, reportTitle, siteUrl, titled, titleCacheSeconds } from "../lib/seo";
 import { beijingDate } from "@aihot/contracts/time";
 import { ReportLayout } from "../features/report/ReportLayout";
 import { ReportPaper, reportOutline } from "../features/report/ReportPaper";
 import { KIND_PATH, archiveGroups, feedLink, kindFromPath } from "../features/report/format";
+import { LinkedInShareKit } from "../components/ui/LinkedInShareKit";
 import type { Screen } from "../components/shell/screens";
 import { apiIn, L, localeOf, useUiLocale, metaT } from "../lib/i18n";
 
@@ -66,11 +67,19 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 }
 
 export default function ReportDetailPage() {
-  const { report, index, today } = useLoaderData<typeof loader>();
+  const { report, title, index, today } = useLoaderData<typeof loader>();
   const locale = useUiLocale();
+  const description = reportDescription(report, locale === "zh" ? "zh" : "en") ?? `${SITE.name} ${report.kind} briefing for ${report.key}.`;
   return (
     <ReportLayout kind={report.kind} groups={archiveGroups(report.kind, index, locale)} current={report.key} today={today} outline={reportOutline(report, locale)}>
       <ReportPaper report={report} index={index} />
+      <LinkedInShareKit
+        className="mt-6"
+        title={title}
+        summary={description}
+        sourceName={SITE.name}
+        canonicalUrl={`${siteUrl()}/${report.kind}/${report.key}`}
+      />
     </ReportLayout>
   );
 }

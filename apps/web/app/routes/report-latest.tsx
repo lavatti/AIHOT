@@ -5,12 +5,13 @@ import { REPORTS, SEO_TITLES, SITE, subjectAfter, withSubject } from "@aihot/sit
 import { ENGLISH, WAITING_ENGLISH_SECONDS } from "@aihot/contracts/english";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
-import { breadcrumbLd, pageMeta, reportDescription, reportHubLd, titled } from "../lib/seo";
+import { breadcrumbLd, pageMeta, reportDescription, reportHubLd, siteUrl, titled } from "../lib/seo";
 import { beijingDate } from "@aihot/contracts/time";
 import { EmptyState } from "../components/ui/Page";
 import { ReportLayout } from "../features/report/ReportLayout";
 import { ReportPaper, reportOutline } from "../features/report/ReportPaper";
 import { KIND_PATH, archiveGroups, feedLink, kindFromPath } from "../features/report/format";
+import { LinkedInShareKit } from "../components/ui/LinkedInShareKit";
 import type { Screen } from "../components/shell/screens";
 import { apiIn, L, localeOf, useT, useUiLocale, metaT } from "../lib/i18n";
 
@@ -70,7 +71,18 @@ export default function ReportLatestPage() {
     // Another kind is another paper: a fresh layout, so an opened month, the titles it fetched and the outline
     // sheet do not follow the reader across — the daily and weekly archives group their issues by the same YYYY-MM.
     <ReportLayout key={kind} kind={kind} groups={archiveGroups(kind, index, locale)} current={report?.key ?? null} today={today} outline={report ? reportOutline(report, locale) : []}>
-      {report ? <ReportPaper report={report} index={index} /> : <EmptyState title={t(subjectAfter("还没有发布", REPORT_NAMES[kind]), `No ${withSubject(REPORT_NAMES_EN[kind])} issues yet`)}>{t("第一期发布后会出现在这里。", "The first issue will appear here once it's out.")}</EmptyState>}
+      {report ? (
+        <>
+          <ReportPaper report={report} index={index} />
+          <LinkedInShareKit
+            className="mt-6"
+            title={`${withSubject(REPORT_NAMES_EN[kind])} · ${reportDateLabelEn(kind, report.key)}`}
+            summary={reportDescription(report, locale === "zh" ? "zh" : "en") ?? `${SITE.name} ${kind} briefing for ${report.key}.`}
+            sourceName={SITE.name}
+            canonicalUrl={`${siteUrl()}/${kind}/${report.key}`}
+          />
+        </>
+      ) : <EmptyState title={t(subjectAfter("还没有发布", REPORT_NAMES[kind]), `No ${withSubject(REPORT_NAMES_EN[kind])} issues yet`)}>{t("第一期发布后会出现在这里。", "The first issue will appear here once it's out.")}</EmptyState>}
     </ReportLayout>
   );
 }

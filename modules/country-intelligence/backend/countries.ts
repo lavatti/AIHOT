@@ -40,12 +40,29 @@ const COUNTRY_PATTERNS: ReadonlyArray<{ code: string; pattern: RegExp; confidenc
   { code: "SA", pattern: /\b(saudi arabia|saudi|riyadh|jeddah|neom|sar)\b/i, confidence: 0.9 },
 ];
 
-export function detectCountriesFromText(title: string, summary = "", tags: readonly string[] = []): Array<{ code: string; confidence: number }> {
+const KNOWN_COUNTRY_CODES = new Set(COUNTRY_SEED.map((c) => c.code));
+
+export function detectCountriesFromText(
+  title: string,
+  summary = "",
+  tags: readonly string[] = [],
+  sourceTags: readonly string[] = [],
+): Array<{ code: string; confidence: number }> {
   const hay = `${title}\n${summary}\n${tags.join(" ")}`;
   const matches: Array<{ code: string; confidence: number }> = [];
+  const seen = new Set<string>();
   for (const rule of COUNTRY_PATTERNS) {
     if (rule.pattern.test(hay)) {
       matches.push({ code: rule.code, confidence: rule.confidence });
+      seen.add(rule.code);
+    }
+  }
+  for (const st of sourceTags) {
+    if (!st.startsWith("country:")) continue;
+    const code = st.slice("country:".length).trim().toUpperCase();
+    if (code && code !== "GLOBAL" && KNOWN_COUNTRY_CODES.has(code) && !seen.has(code)) {
+      matches.push({ code, confidence: 0.75 });
+      seen.add(code);
     }
   }
   if (matches.length === 0) {
@@ -70,9 +87,10 @@ export async function ensureCountriesSeeded(): Promise<void> {
 
 export async function syncCountryArticleTags(limit = 200): Promise<number> {
   await ensureCountriesSeeded();
-  const rows = await sql<Array<{ article_id: string; title: string; summary: string | null; tags: string[] }>>`
-    SELECT p.article_id, p.title, p.summary, p.tags
+  const rows = await sql<Array<{ article_id: string; title: string; summary: string | null; tags: string[]; source_tags: string[] | null }>>`
+    SELECT p.article_id, p.title, p.summary, p.tags, s.tags AS source_tags
     FROM publications p
+    LEFT JOIN sources s ON s.id = p.source_id
     LEFT JOIN country_article_tags cat ON cat.article_id = p.article_id
     WHERE p.visibility = 'public'
       AND cat.article_id IS NULL
@@ -81,7 +99,7 @@ export async function syncCountryArticleTags(limit = 200): Promise<number> {
   `;
   let tagged = 0;
   for (const row of rows) {
-    const detected = detectCountriesFromText(row.title, row.summary ?? "", row.tags ?? []);
+    const detected = detectCountriesFromText(row.title, row.summary ?? "", row.tags ?? [], row.source_tags ?? []);
     for (const d of detected) {
       await sql`
         INSERT INTO country_article_tags (article_id, country_code, confidence)

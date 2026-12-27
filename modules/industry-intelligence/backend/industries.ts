@@ -69,22 +69,35 @@ const PATTERNS: ReadonlyArray<{ slug: string; re: RegExp }> = [
   { slug: "consulting", re: /\b(consulting|deloitte|mckinsey|pwc|kpmg|accenture|\bey\b|law firm|legal|accounting|advisory)\b/i },
 ];
 
+const KNOWN_INDUSTRY_SLUGS = new Set(INDUSTRY_SEED.map((i) => i.slug));
+
 /**
  * Pure deterministic industry detector. Returns matching sectors sorted by confidence.
- * Returns an empty array when no sector matches to keep signal counts high-precision.
+ * Falls back to explicit `industry:<slug>` tags from the source when text does not match.
  */
 export function detectIndustriesFromText(
   title: string,
   summary = "",
   tags: readonly string[] = [],
+  sourceTags: readonly string[] = [],
 ): Array<{ slug: string; confidence: number }> {
   const haystack = `${title} ${summary} ${tags.join(" ")}`;
   const matches: Array<{ slug: string; confidence: number }> = [];
+  const seen = new Set<string>();
   for (const p of PATTERNS) {
     const titleHit = p.re.test(title);
     const bodyHit = titleHit || p.re.test(haystack);
     if (bodyHit) {
       matches.push({ slug: p.slug, confidence: titleHit ? 0.9 : 0.75 });
+      seen.add(p.slug);
+    }
+  }
+  for (const st of sourceTags) {
+    if (!st.startsWith("industry:")) continue;
+    const slug = st.slice("industry:".length).trim().toLowerCase();
+    if (slug && KNOWN_INDUSTRY_SLUGS.has(slug) && !seen.has(slug)) {
+      matches.push({ slug, confidence: 0.7 });
+      seen.add(slug);
     }
   }
   return matches.sort((a, b) => b.confidence - a.confidence || a.slug.localeCompare(b.slug));
@@ -105,9 +118,10 @@ export async function ensureIndustriesSeeded(): Promise<void> {
 
 export async function syncIndustryArticleTags(limit = 200): Promise<{ tagged: number }> {
   await ensureIndustriesSeeded();
-  const rows = await sql<Array<{ article_id: string; title: string; summary: string | null; tags: string[] | null }>>`
-    SELECT p.article_id, COALESCE(NULLIF(p.original_title, ''), p.title) AS title, p.summary, p.tags
+  const rows = await sql<Array<{ article_id: string; title: string; summary: string | null; tags: string[] | null; source_tags: string[] | null }>>`
+    SELECT p.article_id, COALESCE(NULLIF(p.original_title, ''), p.title) AS title, p.summary, p.tags, s.tags AS source_tags
     FROM publications p
+    LEFT JOIN sources s ON s.id = p.source_id
     LEFT JOIN industry_article_tags iat ON iat.article_id = p.article_id
     WHERE NOT p.suppress_original
       AND p.visibility = 'public'
@@ -118,7 +132,7 @@ export async function syncIndustryArticleTags(limit = 200): Promise<{ tagged: nu
 
   let tagged = 0;
   for (const row of rows) {
-    const matches = detectIndustriesFromText(row.title, row.summary ?? "", row.tags ?? []);
+    const matches = detectIndustriesFromText(row.title, row.summary ?? "", row.tags ?? [], row.source_tags ?? []);
     for (const m of matches) {
       await sql`
         INSERT INTO industry_article_tags (article_id, industry_slug, confidence)

@@ -54,4 +54,8 @@ export const RU_SITE: Readonly<Record<string, string>> = {
   "req/mo": "запр./мес",
   "Documentation": "Документация",
   "Roadmap": "Дорожная карта",
+  "New version available": "Доступна новая версия сайта",
+  "Reload": "Обновить",
+  "Later": "Позже",
+  "You have unsaved input on this page. Reload now?": "На странице есть несохранённый ввод. Обновить сейчас?",
 };
