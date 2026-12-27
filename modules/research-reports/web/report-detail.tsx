@@ -1,3 +1,4 @@
+import { extractRelatedDossiers } from "@aihot/contracts/dossiers";
 import { useState } from "react";
 import { useLoaderData, useLocation, type LoaderFunctionArgs } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
@@ -211,6 +212,21 @@ export default function ResearchReportDetailPage() {
           </div>
         </section>
       ))}
+
+      <section className="mb-6 rounded-card border border-line bg-surface-1 p-6">
+        <h2 className="text-lg font-semibold text-ink-1">{t("相关档案", "Related Dossiers")}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {extractRelatedDossiers({
+            title: report.title_en,
+            summary: report.summary_en,
+            tags: citations.map((c) => c.title),
+          }).map((d) => (
+            <Link key={d.to} viewTransition to={d.to} className="chip">
+              {uiLocale === "ru" ? d.labelRu : d.label}
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="mb-6 rounded-card border border-line bg-surface-1 p-6">
         <h2 className="text-lg font-semibold text-ink-1">{t("方法论与局限性", "Methodology & Limitations")}</h2>

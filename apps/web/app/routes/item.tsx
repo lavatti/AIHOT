@@ -1,3 +1,4 @@
+import { extractRelatedDossiers } from "@aihot/contracts/dossiers";
 import { TopicLinks } from "../components/ui/TopicLinks";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Await, useLoaderData, type ClientLoaderFunctionArgs } from "react-router";
@@ -565,6 +566,20 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
 
           {isX && item.x!.media.length > 0 && <MediaGallery media={item.x!.media} postUrl={item.links.original} />}
           {isX && item.x!.quoted?.html && <QuotedPost quoted={item.x!.quoted} original={lang === "original"} />}
+
+          <section aria-label={t("相关档案", "Related Dossiers")} className="mt-6 flex flex-wrap items-center gap-1.5 touch:gap-y-4.5">
+            <span className="mr-1 text-ui-caption font-medium text-ink-4">{t("相关档案", "Related Dossiers")}:</span>
+            {extractRelatedDossiers({
+              title: item.title,
+              summary: item.summary,
+              tags: item.tags,
+              category: item.category,
+            }).map((d) => (
+              <Link key={d.to} viewTransition to={d.to} className="chip">
+                {uiLocale === "ru" ? d.labelRu : d.label}
+              </Link>
+            ))}
+          </section>
 
           <p className="mt-8 text-ui-label text-ink-4">
             {t("来源：", "Source: ")}

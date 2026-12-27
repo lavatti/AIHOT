@@ -294,8 +294,9 @@ test("bilingual llms.txt and /en/llms.txt cover evergreen routes cleanly and sta
   };
   // OSS-pure: no module routes registered
   const ossZh = llmsTxt({ ...baseOpts, registered: [] });
-  assert.ok(ossZh.includes("/stories"), "ZH llms.txt must list /stories");
-  assert.ok(ossZh.includes("/daily/archive"), "ZH llms.txt must list /daily/archive");
+  assert.ok(ossZh.includes("/stories"), "llms.txt must list /stories");
+  assert.ok(ossZh.includes("/daily/archive"), "llms.txt must list /daily/archive");
+  assert.ok(ossZh.includes("https://labourlens.pages.dev/llms.txt"), "EN llms.txt must link to docs llms.txt");
   assert.ok(!ossZh.includes("/leaderboard/open-weights"), "OSS llms.txt omits unregistered module routes");
   assert.ok(!ossZh.includes("/free-tokens/api"), "OSS llms.txt omits unregistered module routes");
 

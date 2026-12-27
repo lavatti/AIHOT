@@ -1,6 +1,6 @@
 import type { ServerModule } from "@aihot/backend/modules";
 import { z } from "zod";
-import { getCountryDossier, listCountriesSummary, syncCountryArticleTags } from "./backend/countries.ts";
+import { COUNTRY_SEED, getCountryDossier, listCountriesSummary, syncCountryArticleTags } from "./backend/countries.ts";
 
 export const countryIntelligenceServer: ServerModule = {
   name: "country-intelligence",
@@ -27,6 +27,20 @@ export const countryIntelligenceServer: ServerModule = {
       run: () => syncCountryArticleTags(200),
     },
   ],
+
+  sitemap: {
+    async entries() {
+      return [
+        { loc: "/countries", changefreq: "daily", priority: 0.7, english: true },
+        ...COUNTRY_SEED.map((c) => ({
+          loc: `/countries/${c.code.toLowerCase()}`,
+          changefreq: "daily" as const,
+          priority: 0.6,
+          english: true,
+        })),
+      ];
+    },
+  },
 
   agent: {
     abilities: [

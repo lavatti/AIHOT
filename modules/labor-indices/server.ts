@@ -1,7 +1,7 @@
 import type { ServerModule } from "@aihot/backend/modules";
 import { ogEtag, renderOg, type OgCard } from "@aihot/backend/media/og";
 import { z } from "zod";
-import { getLaborIndexDetail, listLaborIndices, recomputeLaborIndices } from "./backend/compute.ts";
+import { getLaborIndexDetail, INDEX_DEFINITIONS, listLaborIndices, recomputeLaborIndices } from "./backend/compute.ts";
 import { getMacroAnchors } from "./backend/macro-anchors.ts";
 
 const OG_CACHE_CONTROL = "public, max-age=300, s-maxage=3600, must-revalidate";
@@ -81,6 +81,20 @@ export const laborIndicesServer: ServerModule = {
       run: () => recomputeLaborIndices(),
     },
   ],
+
+  sitemap: {
+    async entries() {
+      return [
+        { loc: "/indices", changefreq: "hourly", priority: 0.7, english: true },
+        ...INDEX_DEFINITIONS.map((d) => ({
+          loc: `/indices/${d.slug}`,
+          changefreq: "hourly" as const,
+          priority: 0.6,
+          english: true,
+        })),
+      ];
+    },
+  },
 
   agent: {
     abilities: [
