@@ -12,6 +12,7 @@ import { articleCover } from "../content/cover.ts";
 import { JINA_PREFIX, jinaRead } from "../providers/jina.ts";
 import { articleUtcOffset, readPublicationDate, readRelativeDate, type PublicationDate } from "./dates.ts";
 import { FetchError, type Candidate, type SourceRow } from "./types.ts";
+import { parseSitemapXml, sitemapEntriesToCandidates } from "./sitemap.ts";
 
 
 /** A date rule names one element; unrelated tooltips must not hide its visible publication date. */
@@ -360,6 +361,13 @@ export async function readWebList(source: SourceRow, opts: { force?: boolean } =
   const mode = source.config.adapter === "mimo_home" ? "mimo_home" : source.config.parseMode ?? (viaJina ? "markdown" : "html");
   let out: Candidate[];
   if (mode === "mimo_home") out = await fromMimoHome(text, base, source);
+  else if (mode === "sitemap") {
+    const parsed = parseSitemapXml(text, base, { utcOffset: source.config.publishedAtUtcOffset });
+    if (parsed.kind === "sitemapindex") {
+      throw new FetchError("sitemapindex is not supported directly; point url to a child sitemap");
+    }
+    out = sitemapEntriesToCandidates(parsed.entries.filter((e) => allowed(e.url, source)));
+  }
   else if (mode === "markdown") out = fromMarkdown(text, base, source);
   else if (mode === "docusaurus_changelog") out = fromDocusaurusChangelog(text, base, source);
   else if (mode === "markdown_changelog") out = fromMarkdownChangelog(text, base, source);

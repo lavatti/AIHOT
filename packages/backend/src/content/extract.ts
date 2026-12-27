@@ -12,6 +12,7 @@ import { getArticle } from "../providers/socialdata.ts";
 import type { SourceRow } from "../sources/types.ts";
 import { onlyXArticleLink, xArticleText } from "../sources/x.ts";
 import { contentHash, fillPublicationTime, reviseMaterial, updatePresentation, type MediaItem } from "./materials.ts";
+import { extractCsvText, extractPdfText } from "./documents.ts";
 import { markdownBody } from "./markdown.ts";
 import { articleCover } from "./cover.ts";
 import {
@@ -101,6 +102,24 @@ export async function extractFromUrl(url: string, subject: string, rules: PageRu
       if (text.length < MIN_BODY_CHARS) return null;
       assertPageContent("", text);
       return { html: `<pre>${escapeXml(text)}</pre>`, text, images: [], via: "text" };
+    }
+    if (res.status === 200 && /^(?:text\/csv|text\/tab-separated-values|application\/csv)\b/i.test(type)) {
+      try {
+        const doc = extractCsvText(res.body);
+        if (!doc || doc.text.length < MIN_BODY_CHARS) return null;
+        return { html: `<pre>${escapeXml(doc.text)}</pre>`, text: doc.text, images: [], via: "csv" };
+      } catch {
+        return null;
+      }
+    }
+    if (res.status === 200 && /^application\/pdf\b/i.test(type)) {
+      try {
+        const doc = extractPdfText(res.body);
+        if (!doc || doc.text.length < MIN_BODY_CHARS) return null;
+        return { html: `<pre>${escapeXml(doc.text)}</pre>`, text: doc.text, images: [], via: "pdf-lite" };
+      } catch {
+        return null;
+      }
     }
     if (res.status === 200 && /html/.test(type)) {
       const got = readable(res.text(), res.url, rules);

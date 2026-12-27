@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://example.org/newsroom/2026/pay-transparency-eu?utm_source=feed</loc>
+    <lastmod>2026-12-20T10:30:00Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <news:news>
+      <news:publication>
+        <news:name>Example Labour Press</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T10:00:00Z</news:publication_date>
+      <news:title>EU Pay Transparency Directive Readiness Report</news:title>
+      <news:keywords>compensation, policy, EU</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://example.org/newsroom/2026/pay-transparency-eu</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://example.org/careers/roles/123</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8080/internal-admin</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>javascript:alert(1)</loc>
+  </url>
+  <url>
+    <loc>http://169.254.169.254/latest/meta-data/</loc>
+  </url>
+</urlset>

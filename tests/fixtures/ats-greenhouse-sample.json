@@ -1,0 +1,28 @@
+{
+  "jobs": [
+    {
+      "id": 4401920,
+      "title": "Staff Backend Engineer (Distributed Systems)",
+      "absolute_url": "https://boards.greenhouse.io/acme/jobs/4401920",
+      "location": { "name": "Remote - EMEA" },
+      "departments": [{ "name": "Engineering" }],
+      "updated_at": "2026-12-20T10:15:00-05:00"
+    },
+    {
+      "id": 4401920,
+      "title": "Staff Backend Engineer (Duplicate)",
+      "absolute_url": "https://boards.greenhouse.io/acme/jobs/4401920",
+      "location": { "name": "Remote - EMEA" },
+      "departments": [{ "name": "Engineering" }],
+      "updated_at": "2026-12-20T10:15:00-05:00"
+    },
+    {
+      "id": 4401921,
+      "title": "HR Business Partner",
+      "absolute_url": "https://boards.greenhouse.io/acme/jobs/4401921",
+      "location": { "name": "Berlin, Germany" },
+      "departments": [{ "name": "People" }],
+      "first_published": "2026-12-18T08:00:00Z"
+    }
+  ]
+}

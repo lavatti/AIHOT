@@ -7,6 +7,97 @@ import { fetchConditionalListing, fetchListing, type ListingRead, type ListingVa
 import { collapseWhitespace, stripTags } from "../lib/text.ts";
 import { readPublicationDate, type PublicationDate } from "./dates.ts";
 import { FetchError, type Candidate, type SourceRow } from "./types.ts";
+import { atsPostingsToCandidates, buildAtsFeedUrl, parseAtsJson, type AtsProvider } from "./ats.ts";
+
+const ENV_REF_RE = /^env:(SOURCE_HEADER_[A-Z0-9_]{1,48})$/;
+const HEADER_NAME_RE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
+const FORBIDDEN_HEADERS = new Set([
+  "host", "content-length", "transfer-encoding", "connection",
+  "keep-alive", "proxy-connection", "te", "trailer", "upgrade",
+]);
+const MAX_PAGINATION_PAGES = 5;
+
+export interface JsonPaginationConfig {
+  mode: "page" | "cursor" | "next_url";
+  param?: string;
+  nextPath?: string;
+  maxPages?: number;
+}
+
+/** Validates a header name/value pair and rejects arbitrary non-prefixed `env:` references. */
+export function isValidSourceHeaderEntry(name: string, value: unknown): boolean {
+  if (typeof value !== "string") return false;
+  if (!HEADER_NAME_RE.test(name) || FORBIDDEN_HEADERS.has(name.toLowerCase())) return false;
+  if (/[\r\n\0]/.test(value)) return false;
+  const trimmed = value.trim();
+  if (trimmed.startsWith("env:") && !ENV_REF_RE.test(trimmed)) return false;
+  return true;
+}
+
+/** Resolves `env:SOURCE_HEADER_*` references in source headers without storing plaintext secrets in sources.config. */
+export function resolveJsonHeaders(raw: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof v !== "string") continue;
+    if (!HEADER_NAME_RE.test(k) || FORBIDDEN_HEADERS.has(k.toLowerCase())) {
+      throw new FetchError(`disallowed header name: "${k}"`);
+    }
+    if (/[\r\n\0]/.test(v)) {
+      throw new FetchError(`invalid header value for "${k}"`);
+    }
+    const trimmed = v.trim();
+    if (trimmed.startsWith("env:")) {
+      const match = ENV_REF_RE.exec(trimmed);
+      if (!match) {
+        throw new FetchError(`header "${k}" env reference must use SOURCE_HEADER_ prefix`);
+      }
+      const resolved = process.env[match[1]!];
+      if (!resolved) {
+        throw new FetchError(`configured secret header "${k}" is unavailable`);
+      }
+      if (/[\r\n\0]/.test(resolved)) {
+        throw new FetchError(`configured secret header "${k}" contains invalid characters`);
+      }
+      out[k] = resolved;
+      continue;
+    }
+    out[k] = v;
+  }
+  return out;
+}
+
+function nextPageUrl(baseUrl: string, currentUrl: string, data: unknown, pageIndex: number, pg: JsonPaginationConfig): string | null {
+  if (pg.mode === "page") {
+    const u = new URL(baseUrl);
+    u.searchParams.set(pg.param || "page", String(pageIndex + 1));
+    return u.href;
+  }
+  if (pg.mode === "cursor") {
+    if (!pg.nextPath) return null;
+    const rawNext = getPath(data, pg.nextPath);
+    if (rawNext === null || rawNext === undefined || rawNext === "") return null;
+    const u = new URL(baseUrl);
+    u.searchParams.set(pg.param || "cursor", String(rawNext));
+    return u.href;
+  }
+  if (pg.mode === "next_url") {
+    if (!pg.nextPath) return null;
+    const rawNext = getPath(data, pg.nextPath);
+    if (typeof rawNext !== "string" || !rawNext.trim()) return null;
+    try {
+      const baseOrigin = new URL(baseUrl).origin;
+      const resolved = new URL(rawNext.trim(), currentUrl);
+      if (resolved.protocol !== "https:" && resolved.protocol !== "http:") return null;
+      if (resolved.username || resolved.password) return null;
+      if (resolved.origin !== baseOrigin) return null;
+      return resolved.href;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
 
 export function getPath(obj: unknown, path: string): unknown {
   if (!path) return obj;
@@ -185,81 +276,136 @@ function notAnArray(data: unknown, items: unknown, path: string | undefined): st
 
 export async function readJsonList(source: SourceRow, opts: { force?: boolean } = {}): Promise<ListingRead> {
   const c = source.config;
-  const url = String(c.url ?? "");
-  const headers: Record<string, string> = { accept: "application/json, text/html;q=0.9", ...languageHeaders(c.acceptLanguage), ...(c.headers ?? {}) };
-  if (/^https:\/\/api\.github\.com\//.test(url)) {
+  if (c.mode === "greenhouse" || c.mode === "lever" || c.mode === "ashby") {
+    const provider = c.mode as AtsProvider;
+    const board = String(c.board ?? "").trim();
+    const atsUrl = buildAtsFeedUrl(provider, board);
+    const headers: Record<string, string> = { accept: "application/json", ...languageHeaders(c.acceptLanguage), ...resolveJsonHeaders(c.headers) };
+    const cond = await fetchConditionalListing(atsUrl, source, headers, {
+      force: opts.force,
+      cursorKey: "listing",
+      redirectPolicy: "same-origin",
+      method: "GET",
+      timeoutMs: 25_000,
+    });
+    if (cond.notModified) return { candidates: [], validator: cond.validator, notModified: true };
+    const text = requireOk(cond.res).text();
+    let parsed: ReturnType<typeof parseAtsJson>;
+    try {
+      parsed = parseAtsJson(text, { provider, board });
+    } catch (err) {
+      throw new FetchError(err instanceof SyntaxError ? "response is not JSON" : err instanceof Error ? err.message : "invalid ATS payload");
+    }
+    return { candidates: atsPostingsToCandidates(parsed.postings), validator: cond.validator, notModified: false };
+  }
+
+  const baseUrl = String(c.url ?? "");
+  const headers: Record<string, string> = { accept: "application/json, text/html;q=0.9", ...languageHeaders(c.acceptLanguage), ...resolveJsonHeaders(c.headers) };
+  if (/^https:\/\/api\.github\.com\//.test(baseUrl)) {
     const token = credential("collectors", "GITHUB_TOKEN");
     if (token) headers.authorization = `Bearer ${token}`;
   }
   const embedded = c.mode === "html_json_key" || c.mode === "html_window_var";
   const method = String(c.method ?? "GET").toUpperCase();
-  let text: string;
-  let validator: ListingValidator | null = null;
-  // A page that blocks our addresses can be read through Jina's rendered HTML, which keeps its scripts.
-  if (embedded && url.startsWith(JINA_PREFIX)) {
-    text = (await jinaRead(url.slice(JINA_PREFIX.length), { purpose: "source_listing", subject: `source:${source.id}`, format: "html", removeSelector: "style,svg", perRead: true })).markdown;
-  } else if (!url.startsWith(JINA_PREFIX) && method === "GET" && !c.bodyJson) {
-    const cond = await fetchConditionalListing(url, source, headers, {
-      force: opts.force,
-      cursorKey: "listing",
-      redirectPolicy: "same-origin",
-      method,
-      timeoutMs: 25_000,
-    });
-    validator = cond.validator;
-    if (cond.notModified) return { candidates: [], validator, notModified: true };
-    text = requireOk(cond.res).text();
-  } else {
-    text = requireOk(await fetchListing(url, {
-      redirectPolicy: "same-origin",
-      method: c.method ?? "GET",
-      headers: c.bodyJson ? { ...headers, "content-type": "application/json" } : headers,
-      body: c.bodyJson ? JSON.stringify(c.bodyJson) : undefined,
-      timeoutMs: 25_000,
-    })).text();
-  }
-  let data: unknown;
-  if (embedded) data = embeddedJson(text, source);
-  else {
-    try {
-      data = JSON.parse(text);
-    } catch {
-      throw new FetchError("response is not JSON");
-    }
-  }
-  const paths = Array.isArray(c.itemsPath) ? c.itemsPath : [c.itemsPath || c.jsonKey || undefined];
-  const items = paths.flatMap((path) => {
-    let list = path ? getPath(data, path) : data;
-    if (c.itemsObjectValues && list && typeof list === "object" && !Array.isArray(list)) list = Object.values(list);
-    if (!Array.isArray(list)) throw new FetchError(notAnArray(data, list, path));
-    return list;
-  });
+  const pagination = (!embedded && method === "GET" && !c.bodyJson && c.pagination && typeof c.pagination === "object")
+    ? (c.pagination as JsonPaginationConfig)
+    : null;
+  const maxPages = pagination ? Math.max(1, Math.min(MAX_PAGINATION_PAGES, Math.floor(Number(pagination.maxPages) || 1))) : 1;
 
-  const out: Candidate[] = [];
-  for (const item of items) {
-    if (c.requireBoolean && getPath(item, c.requireBoolean.path) !== c.requireBoolean.equals) continue;
-    if (c.minNumeric && !(Number(getPath(item, c.minNumeric.path)) >= Number(c.minNumeric.min))) continue;
-    const title = firstString(item, c.titlePaths);
-    const linkedUrl = c.urlTemplate && renderTemplate(c.urlTemplate, item);
-    const url = linkedUrl || (c.urlTemplateFallback && renderTemplate(c.urlTemplateFallback, item));
-    if (!title || !url) continue;
-    const externalId = c.externalIdPath ? getPath(item, c.externalIdPath) : null;
-    const summary = firstString(item, c.summaryPaths);
-    const summaryIsBody = !c.detail?.bodyUrlSuffix && c.summaryIsBody === true && !!summary;
-    const date = toDate(getPath(item, c.publishedAtPath), c.publishedAtUnit, c.publishedAtUtcOffset);
-    out.push({
-      url,
-      title: collapseWhitespace(stripTags(title)),
-      author: firstString(item, c.authorPaths),
-      ...date,
-      ...(!linkedUrl && c.publishedAtForFallbackUrl === true && date.publishedAt ? { listingDatesOriginal: true } : {}),
-      excerpt: summary ? collapseWhitespace(stripTags(summary)).slice(0, 2000) : null,
-      bodyText: summaryIsBody ? stripTags(summary!) : null,
-      bodyStatus: summaryIsBody ? "ok" : "pending",
-      raw: { externalId: externalId ?? null },
+  const paths = Array.isArray(c.itemsPath) ? c.itemsPath : [c.itemsPath || c.jsonKey || undefined];
+  const mapData = (data: unknown): { items: unknown[]; mapped: Candidate[] } => {
+    const items = paths.flatMap((path) => {
+      let list = path ? getPath(data, path) : data;
+      if (c.itemsObjectValues && list && typeof list === "object" && !Array.isArray(list)) list = Object.values(list);
+      if (!Array.isArray(list)) throw new FetchError(notAnArray(data, list, path));
+      return list;
     });
+    const mapped: Candidate[] = [];
+    for (const item of items) {
+      if (c.requireBoolean && getPath(item, c.requireBoolean.path) !== c.requireBoolean.equals) continue;
+      if (c.minNumeric && !(Number(getPath(item, c.minNumeric.path)) >= Number(c.minNumeric.min))) continue;
+      const title = firstString(item, c.titlePaths);
+      const linkedUrl = c.urlTemplate && renderTemplate(c.urlTemplate, item);
+      const itemUrl = linkedUrl || (c.urlTemplateFallback && renderTemplate(c.urlTemplateFallback, item));
+      if (!title || !itemUrl) continue;
+      const externalId = c.externalIdPath ? getPath(item, c.externalIdPath) : null;
+      const summary = firstString(item, c.summaryPaths);
+      const summaryIsBody = !c.detail?.bodyUrlSuffix && c.summaryIsBody === true && !!summary;
+      const date = toDate(getPath(item, c.publishedAtPath), c.publishedAtUnit, c.publishedAtUtcOffset);
+      mapped.push({
+        url: itemUrl,
+        title: collapseWhitespace(stripTags(title)),
+        author: firstString(item, c.authorPaths),
+        ...date,
+        ...(!linkedUrl && c.publishedAtForFallbackUrl === true && date.publishedAt ? { listingDatesOriginal: true } : {}),
+        excerpt: summary ? collapseWhitespace(stripTags(summary)).slice(0, 2000) : null,
+        bodyText: summaryIsBody ? stripTags(summary!) : null,
+        bodyStatus: summaryIsBody ? "ok" : "pending",
+        raw: { externalId: externalId ?? null },
+      });
+    }
+    return { items, mapped };
+  };
+
+  let validator: ListingValidator | null = null;
+  const out: Candidate[] = [];
+  const seenUrls = new Set<string>();
+  const seenPageUrls = new Set<string>();
+  let totalItems = 0;
+  let currentUrl = baseUrl;
+
+  for (let page = 1; page <= maxPages; page++) {
+    if (seenPageUrls.has(currentUrl)) break;
+    seenPageUrls.add(currentUrl);
+    let text: string;
+    // A page that blocks our addresses can be read through Jina's rendered HTML, which keeps its scripts.
+    if (embedded && currentUrl.startsWith(JINA_PREFIX)) {
+      text = (await jinaRead(currentUrl.slice(JINA_PREFIX.length), { purpose: "source_listing", subject: `source:${source.id}`, format: "html", removeSelector: "style,svg", perRead: true })).markdown;
+    } else if (!currentUrl.startsWith(JINA_PREFIX) && method === "GET" && !c.bodyJson && page === 1) {
+      const cond = await fetchConditionalListing(currentUrl, source, headers, {
+        force: opts.force,
+        cursorKey: "listing",
+        redirectPolicy: "same-origin",
+        method,
+        timeoutMs: 25_000,
+      });
+      validator = cond.validator;
+      if (cond.notModified) return { candidates: [], validator, notModified: true };
+      text = requireOk(cond.res).text();
+    } else {
+      text = requireOk(await fetchListing(currentUrl, {
+        redirectPolicy: "same-origin",
+        method: c.method ?? "GET",
+        headers: c.bodyJson ? { ...headers, "content-type": "application/json" } : headers,
+        body: c.bodyJson ? JSON.stringify(c.bodyJson) : undefined,
+        timeoutMs: 25_000,
+      })).text();
+    }
+    let data: unknown;
+    if (embedded) data = embeddedJson(text, source);
+    else {
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new FetchError("response is not JSON");
+      }
+    }
+    const { items, mapped } = mapData(data);
+    totalItems += items.length;
+    let addedOnPage = 0;
+    for (const cand of mapped) {
+      if (seenUrls.has(cand.url)) continue;
+      seenUrls.add(cand.url);
+      out.push(cand);
+      addedOnPage += 1;
+    }
+    if (!pagination || page >= maxPages || items.length === 0 || addedOnPage === 0) break;
+    const next = nextPageUrl(baseUrl, currentUrl, data, page, pagination);
+    if (!next || seenPageUrls.has(next)) break;
+    currentUrl = next;
   }
-  if (items.length > 0 && out.length === 0 && !c.requireBoolean && !c.minNumeric) throw new FetchError("no items mapped (check title/url paths)");
+
+  if (totalItems > 0 && out.length === 0 && !c.requireBoolean && !c.minNumeric) throw new FetchError("no items mapped (check title/url paths)");
   return { candidates: out, validator, notModified: false };
 }
 

@@ -1,0 +1,54 @@
+{
+  "structure": {
+    "dimensions": {
+      "series": [
+        {
+          "id": "GEO",
+          "name": "Geopolitical entity",
+          "keyPosition": 0,
+          "values": [
+            { "id": "EU27_2020", "name": "European Union 27" },
+            { "id": "DE", "name": "Germany" }
+          ]
+        },
+        {
+          "id": "UNIT",
+          "name": "Unit",
+          "keyPosition": 1,
+          "values": [
+            { "id": "PC", "name": "Percentage" }
+          ]
+        }
+      ],
+      "observation": [
+        {
+          "id": "TIME_PERIOD",
+          "name": "Time",
+          "keyPosition": 0,
+          "values": [
+            { "id": "2026-Q2", "name": "2026 Q2" },
+            { "id": "2026-Q3", "name": "2026 Q3" }
+          ]
+        }
+      ]
+    }
+  },
+  "dataSets": [
+    {
+      "series": {
+        "0:0": {
+          "observations": {
+            "0": [2.4],
+            "1": [2.5]
+          }
+        },
+        "1:0": {
+          "observations": {
+            "0": [3.8],
+            "1": [null]
+          }
+        }
+      }
+    }
+  ]
+}

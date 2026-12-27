@@ -1,6 +1,7 @@
 // External collection reports (POST /api/ingest/items). Same identity rules and timeline
 // rule as every other entrance: old or future-dated items and explicit backfill never count as
 // today's news and are never pushed. Unknown sources are created isolated, awaiting an operator.
+import { collectionEnabled } from "../config.ts";
 import { sql } from "../db.ts";
 import { upsertMaterial } from "../content/materials.ts";
 import { queueProcessing } from "../jobs/content.ts";
@@ -22,10 +23,15 @@ interface ItemIn {
   url?: unknown;
   publishedAt?: unknown;
   author?: unknown;
+  excerpt?: unknown;
+  summary?: unknown;
+  bodyText?: unknown;
+  language?: unknown;
   raw?: { _aihot?: { backfill?: boolean; baseline?: boolean } } & Record<string, unknown>;
 }
 
 export async function ingestItems(body: { sourceId?: unknown; sourceName?: unknown; items?: unknown }): Promise<{ ok: true; created: number }> {
+  if (!collectionEnabled()) throw new IngestError(503, "collection disabled");
   const sourceId = typeof body.sourceId === "string" ? body.sourceId.trim() : "";
   const items = Array.isArray(body.items) ? (body.items as ItemIn[]) : [];
   if (!sourceId || !items.length) throw new IngestError(400, "sourceId and items[] required");
@@ -50,21 +56,41 @@ export async function ingestItems(body: { sourceId?: unknown; sourceName?: unkno
     if (!url || seen.has(url)) continue;
     seen.add(url);
     const publication = readPublicationDate(typeof it.publishedAt === "string" ? it.publishedAt : null, "+00:00");
+    const excerpt = typeof it.excerpt === "string" && it.excerpt.trim()
+      ? it.excerpt.trim().slice(0, 2000)
+      : typeof it.summary === "string" && it.summary.trim()
+        ? it.summary.trim().slice(0, 2000)
+        : null;
+    const bodyText = typeof it.bodyText === "string" && it.bodyText.trim()
+      ? it.bodyText.trim().slice(0, 100_000)
+      : null;
+    const language = typeof it.language === "string" && /^[a-z]{2,3}(?:-[a-z]{4})?(?:-(?:[a-z]{2}|\d{3}))?$/i.test(it.language.trim())
+      ? it.language.trim()
+      : null;
     const flags = it.raw?._aihot ?? {};
-    const res = await upsertMaterial({
-      sourceId: source!.id,
-      // Normalize only for deduplication. Ownership needs the reported origin (including www and
-      // scheme), and upsertMaterial already applies the common normalized identity rule.
-      url: rawUrl,
-      title,
-      author: typeof it.author === "string" ? it.author.slice(0, 200) : null,
-      ...publication,
-      raw: it.raw ?? null,
-      via: "ingest",
-      backfill: flags.backfill ? "reported-backfill" : flags.baseline ? "reported-baseline" : null,
-    });
-    if (res.created) created += 1;
-    if (res.processingNeeded) await queueProcessing(res.articleId);
+    try {
+      const res = await upsertMaterial({
+        sourceId: source!.id,
+        // Normalize only for deduplication. Ownership needs the reported origin (including www and
+        // scheme), and upsertMaterial already applies the common normalized identity rule.
+        url: rawUrl,
+        title,
+        author: typeof it.author === "string" ? it.author.slice(0, 200) : null,
+        language,
+        excerpt,
+        bodyText,
+        bodyStatus: bodyText && bodyText.length >= 40 ? "ok" : undefined,
+        ...publication,
+        raw: it.raw ?? null,
+        via: "ingest",
+        backfill: flags.backfill ? "reported-backfill" : flags.baseline ? "reported-baseline" : null,
+      });
+      if (res.created) created += 1;
+      if (res.processingNeeded) await queueProcessing(res.articleId);
+    } catch {
+      // Isolate per-item errors so one malformed item does not abort the entire batch.
+      continue;
+    }
   }
   await sql`UPDATE sources SET last_fetch_at = now(), last_ok_at = now() WHERE id = ${source!.id}`;
   await sql`INSERT INTO ingest_events (client, kind, status, summary) VALUES ('ingest-items', 'items', 'ok', ${sql.json({ sourceId: source!.id, received: items.length, created })})`;

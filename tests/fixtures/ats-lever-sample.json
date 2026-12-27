@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lev-9981",
+    "text": "Senior Product Analyst",
+    "hostedUrl": "https://jobs.lever.co/globex/lev-9981",
+    "workplaceType": "hybrid",
+    "createdAt": 1797600000000,
+    "categories": {
+      "location": "London, UK",
+      "department": "Analytics",
+      "commitment": "Full-time"
+    }
+  },
+  {
+    "id": "lev-9982",
+    "text": "People Operations Lead",
+    "hostedUrl": "https://jobs.lever.co/globex/lev-9982",
+    "workplaceType": "remote",
+    "createdAt": 1797686400000,
+    "categories": {
+      "location": "Europe",
+      "team": "People",
+      "commitment": "Full-time"
+    }
+  }
+]

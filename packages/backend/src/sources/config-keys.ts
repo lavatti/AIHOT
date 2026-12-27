@@ -3,6 +3,8 @@
 // articles, dates never found).
 import { isValidPublisherPrefix } from "../content/provenance.ts";
 import { serverModules } from "../modules.ts";
+import { isValidBoardSlug } from "./ats.ts";
+import { isValidSourceHeaderEntry } from "./json-list.ts";
 import type { SourceRow } from "./types.ts";
 
 // Rules applied in collect.ts to every kind read through collectSource.
@@ -16,9 +18,9 @@ const KEYS: Record<SourceRow["kind"], string[]> = {
     "itemSelector", "linkSelector", "titleSelector", "publishedAtSelector", "publishedAtRegex", "publishedAtUtcOffset",
   ],
   json_list: [
-    ...COLLECTED, "url", "mode", "method", "headers", "bodyJson", "jsonKey", "windowVar", "itemsPath", "itemsObjectValues",
+    ...COLLECTED, "url", "mode", "board", "method", "headers", "bodyJson", "jsonKey", "windowVar", "itemsPath", "itemsObjectValues",
     "titlePaths", "summaryPaths", "summaryIsBody", "authorPaths", "publishedAtPath", "publishedAtUnit", "publishedAtUtcOffset", "externalIdPath",
-    "urlTemplate", "urlTemplateFallback", "publishedAtForFallbackUrl", "requireBoolean", "minNumeric",
+    "urlTemplate", "urlTemplateFallback", "publishedAtForFallbackUrl", "requireBoolean", "minNumeric", "pagination",
   ],
   // X accounts are mostly read in shards, which apply only these.
   x_search: [...PUBLISHER, "_aihot", "ingestNoiseFilter", "itemUrlPrefixRewrite", "query", "searchType", "xUserId"],
@@ -33,6 +35,7 @@ const NESTED: Record<string, string[]> = {
   itemUrlPrefixRewrite: ["from", "to"],
   requireBoolean: ["path", "equals"],
   minNumeric: ["path", "min"],
+  pagination: ["mode", "param", "nextPath", "maxPages"],
   detail: [
     "maxFetches", "publishedAtSelector", "publishedAtRegex", "publishedAtUtcOffset", "publishedAtAuthoritative", "upgradeDatePrecision",
     "titleSelector", "titleRegex", "titleAuthoritative", "summarySelector", "preserve", "bodyUrlSuffix",
@@ -50,7 +53,8 @@ const preserveRules = (value: unknown) => Array.isArray(value) && value.every((r
 const VALUES: Record<string, string[]> = {
   publisherRole: ["organization", "person"],
   adapter: ["mimo_home"],
-  parseMode: ["html", "markdown", "docusaurus_changelog", "markdown_changelog", "intercom_changelog"],
+  parseMode: ["html", "markdown", "docusaurus_changelog", "markdown_changelog", "intercom_changelog", "sitemap"],
+  mode: ["json", "html_json_key", "html_window_var", "greenhouse", "lever", "ashby"],
 };
 
 // An Accept-Language value: language ranges with optional weights, e.g. "en-US,en;q=0.9".
@@ -89,10 +93,38 @@ export function unsupportedConfig(kind: SourceRow["kind"], config: Record<string
     else if (key === "acceptLanguage" && (typeof value !== "string" || !ACCEPT_LANGUAGE.test(value))) out.push(key);
     else if (key === "publisherUrlPrefixes" && (!Array.isArray(value) || !value.every(isValidPublisherPrefix))) out.push(key);
     else if (VALUES[key] && !VALUES[key]!.includes(String(value))) out.push(`${key}=${String(value)}`);
+    else if (key === "headers") {
+      if (!value || typeof value !== "object" || Array.isArray(value)) out.push("headers");
+      else {
+        for (const [hk, hv] of Object.entries(value as Record<string, unknown>)) {
+          if (!isValidSourceHeaderEntry(hk, hv)) out.push(`headers.${hk}`);
+        }
+      }
+    }
+    else if (key === "board") {
+      const mode = String(config.mode ?? "");
+      if (!["greenhouse", "lever", "ashby"].includes(mode)) out.push("board");
+      else if (typeof value !== "string" || !isValidBoardSlug(value.trim())) out.push("board");
+    }
+    else if (key === "pagination") {
+      if (!value || typeof value !== "object" || Array.isArray(value)) out.push("pagination");
+      else {
+        const pg = value as Record<string, unknown>;
+        for (const sub of Object.keys(pg)) if (!NESTED.pagination!.includes(sub)) out.push(`pagination.${sub}`);
+        const mode = pg.mode;
+        if (mode !== "page" && mode !== "cursor" && mode !== "next_url") out.push("pagination.mode");
+        if ((mode === "cursor" || mode === "next_url") && (typeof pg.nextPath !== "string" || !pg.nextPath.trim())) out.push("pagination.nextPath");
+        if (pg.param !== undefined && (typeof pg.param !== "string" || !pg.param.trim())) out.push("pagination.param");
+        if (pg.maxPages !== undefined && (typeof pg.maxPages !== "number" || !Number.isInteger(pg.maxPages) || pg.maxPages < 1 || pg.maxPages > 5)) out.push("pagination.maxPages");
+      }
+    }
     else if (NESTED[key] && value && typeof value === "object") {
       for (const sub of Object.keys(value)) if (!NESTED[key]!.includes(sub)) out.push(`${key}.${sub}`);
       if (key === "detail" && "preserve" in value && !preserveRules((value as { preserve: unknown }).preserve)) out.push("detail.preserve");
     }
+  }
+  if (kind === "json_list" && ["greenhouse", "lever", "ashby"].includes(String(config?.mode ?? "")) && !("board" in (config ?? {}))) {
+    out.push("board");
   }
   return out;
 }
