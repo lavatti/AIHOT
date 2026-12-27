@@ -2,7 +2,7 @@ import { audit } from "@aihot/backend/audit";
 import { sql } from "@aihot/backend/db";
 
 export interface PromoSlotRow {
-  slot_number: 1 | 2 | 3;
+  slot_number: 1 | 2 | 3 | 4 | 5;
   enabled: boolean;
   badge: string;
   title: string;
@@ -39,7 +39,9 @@ export async function ensurePromoSlotsSeeded(): Promise<void> {
     VALUES
       (1, false, 'Course', '', '', '', 'all'),
       (2, false, 'Club', '', '', '', 'all'),
-      (3, false, 'Tool', '', '', '', 'all')
+      (3, false, 'Offer', '', '', '', 'all'),
+      (4, false, 'Tool', '', '', '', 'all'),
+      (5, false, 'Event', '', '', '', 'all')
     ON CONFLICT (slot_number) DO NOTHING
   `;
 }
@@ -59,7 +61,7 @@ export async function listPublicPromoSlots(locale?: string): Promise<PromoSlotRo
 }
 
 export async function updatePromoSlot(
-  slotNumber: 1 | 2 | 3,
+  slotNumber: 1 | 2 | 3 | 4 | 5,
   input: { enabled: boolean; badge: string; title: string; subtitle: string; url: string; locale: "all" | "en" | "ru" | "zh" },
   actor: string,
   requestId?: string,

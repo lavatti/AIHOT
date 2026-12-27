@@ -39,14 +39,14 @@ export const promoSlotsServer: ServerModule = {
         return reply.code(403).send({ error: "Invalid CSRF token" });
       }
       const slotNum = Number(req.params.slot);
-      if (slotNum !== 1 && slotNum !== 2 && slotNum !== 3) {
-        return reply.code(400).send({ error: "Slot must be 1, 2, or 3" });
+      if (!Number.isInteger(slotNum) || slotNum < 1 || slotNum > 5) {
+        return reply.code(400).send({ error: "Slot must be between 1 and 5" });
       }
       const parsed = UpdatePromoSchema.safeParse(req.body ?? {});
       if (!parsed.success) {
         return reply.code(400).send({ error: "Invalid promo payload", issues: parsed.error.issues });
       }
-      const saved = await updatePromoSlot(slotNum, parsed.data, session.name, req.id);
+      const saved = await updatePromoSlot(slotNum as 1 | 2 | 3 | 4 | 5, parsed.data, session.name, req.id);
       return { slot: saved };
     });
   },

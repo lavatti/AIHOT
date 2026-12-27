@@ -1,0 +1,1 @@
+ALTER TABLE promo_slots VALIDATE CONSTRAINT promo_slots_slot_number_check;

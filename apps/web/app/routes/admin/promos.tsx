@@ -1,5 +1,5 @@
 import { SITE } from "@aihot/site";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRevalidator } from "react-router";
 import type { Route } from "./+types/promos";
 import { adminGet } from "../../lib/admin.server";
@@ -8,7 +8,7 @@ import { AdminPage, Button, Card, Input, Select } from "../../features/admin/ui"
 import { useUiLocale } from "../../lib/ui-locale";
 
 interface PromoSlot {
-  slot_number: 1 | 2 | 3;
+  slot_number: 1 | 2 | 3 | 4 | 5;
   enabled: boolean;
   badge: string;
   title: string;
@@ -29,6 +29,9 @@ function PromoCard({ initial }: { initial: PromoSlot }) {
   const revalidator = useRevalidator();
   const { run, pending } = useAdminAction();
   const [draft, setDraft] = useState(initial);
+  useEffect(() => {
+    setDraft(initial);
+  }, [initial]);
 
   const label = isRu ? `Слот ${initial.slot_number}` : `Slot ${initial.slot_number}`;
 
@@ -128,18 +131,18 @@ function PromoCard({ initial }: { initial: PromoSlot }) {
 
         <div className="rounded-control border border-dashed border-line bg-bg p-3">
           <div className="mb-2 text-ui-caption text-ink-4">{isRu ? "Превью в сайдбаре" : "Sidebar preview"}</div>
-          <div className="rounded-control border border-line bg-surface px-2.5 py-2">
-            <div className="flex items-center justify-between gap-1">
-              <span className="text-ui-micro-6 font-semibold uppercase tracking-wide text-accent">
+          <div className="rounded-card border border-line border-t-2 border-t-accent bg-surface px-3 py-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex rounded-full bg-accent-soft px-2 py-0.5 text-ui-micro-6 font-semibold uppercase tracking-wide text-accent">
                 {draft.badge || "Featured"}
               </span>
-              <span className="text-ui-micro-6 text-ink-4">Ad</span>
+              <span className="text-ui-caption text-ink-4" aria-hidden="true">↗</span>
             </div>
-            <div className="mt-0.5 truncate text-ui-caption font-medium text-ink">
-              {draft.title || (isRu ? "Название курса / клуба" : "Course or club title")}
+            <div className="mt-2 line-clamp-2 text-ui-body-sm font-semibold leading-snug text-ink">
+              {draft.title || (isRu ? "Название акции, курса или клуба" : "Offer, course, or club title")}
             </div>
-            <div className="truncate text-ui-micro-6 text-ink-3">
-              {draft.subtitle || (isRu ? "Короткий оффер" : "Short value line")}
+            <div className="mt-1 line-clamp-2 text-ui-caption leading-snug text-ink-3">
+              {draft.subtitle || (isRu ? "Короткий оффер или скидка" : "Short value line or discount")}
             </div>
           </div>
         </div>
@@ -152,11 +155,11 @@ export default function AdminPromosPage({ loaderData }: Route.ComponentProps) {
   const isRu = useUiLocale() === "ru";
   return (
     <AdminPage
-      title={isRu ? "Рекламные слоты (3 окна)" : "Promo Slots (3 Sidebar Cards)"}
+      title={isRu ? "Промо-слоты (до 5, карусель в сайдбаре)" : "Promo Slots (Up to 5, Rotating Card)"}
       subtitle={
         isRu
-          ? "Управляйте 3 компактными карточками над кнопкой More в сайдбаре (курсы, клуб, инструменты). Все ссылки автоматически получают rel=\"noopener noreferrer sponsored\"."
-          : "Manage the 3 compact promo cards displayed above the Sidebar More button (courses, club, tools). All links automatically emit rel=\"noopener noreferrer sponsored\"."
+          ? "Над кнопкой More отображается одно заметное окно: 1 активный слот показывается постоянно, 2–5 слотов меняются по кругу каждые 6 секунд (пауза при наведении и фокусе). Внешние ссылки получают rel=\"noopener noreferrer sponsored\", внутренние — rel=\"sponsored\"."
+          : "One prominent card renders above the Sidebar More button: 1 active slot stays fixed, 2–5 slots rotate every 6 seconds (pause on hover/focus). External links emit rel=\"noopener noreferrer sponsored\", internal links emit rel=\"sponsored\"."
       }
     >
       <div className="space-y-4">
