@@ -64,6 +64,41 @@ export const SITE = {
   defaultUrl: "https://labourlens.artanovskaya.com",
   /** Documentation portal base URL (configurable via SITE_DOCS_URL env var). */
   docsUrl: (process.env.SITE_DOCS_URL || "https://labourlens.pages.dev").replace(/\/+$/, ""),
+  /** Public community, author, support, and documentation links (shown on /about and /admin/settings). */
+  communityLinks: [
+    {
+      id: "linkedin",
+      labelEn: "LinkedIn",
+      labelRu: "LinkedIn",
+      descEn: "Follow the founder & project updates",
+      descRu: "Профиль автора и обновления проекта",
+      url: "https://www.linkedin.com/in/artanovskaya/",
+    },
+    {
+      id: "community",
+      labelEn: "Community",
+      labelRu: "Сообщество",
+      descEn: "Discussions with the team managing LabourLens",
+      descRu: "Сообщество, которое управляет проектом",
+      url: "https://community.artanovskaya.com",
+    },
+    {
+      id: "support",
+      labelEn: "Support",
+      labelRu: "Поддержка",
+      descEn: "Direct help desk and feedback portal",
+      descRu: "Персональная поддержка и обращения",
+      url: "https://support.artanovskaya.com/",
+    },
+    {
+      id: "docs",
+      labelEn: "Documentation",
+      labelRu: "Документация",
+      descEn: "Guides, methodology, API, and design standards",
+      descRu: "Гайды, методология, API и дизайн-система",
+      url: (process.env.SITE_DOCS_URL || "https://labourlens.pages.dev").replace(/\/+$/, ""),
+    },
+  ] as const,
   /** 标准图标（favicon.ico、icon.png、icon-192.png、apple-icon.png、logo.svg）以外也放在网站根目录的图标，site/brand/ 里的文件名（选填）；manifest.webmanifest 或外站引用了它们时用。 */
   rootIcons: ["favicon-16x16.png", "favicon-32x32.png", "og-card-default.png"] as string[],
   /**

@@ -17,6 +17,7 @@ import type { Screen } from "../components/shell/screens";
 import { Link } from "../lib/link";
 import { useSwapped } from "../lib/motion";
 import { apiIn, L, localeOf, useLocale, useT, type Text, type Translate, metaT } from "../lib/i18n";
+import { useUiLocale } from "../lib/ui-locale";
 import { failedBeforeHydration } from "../lib/hydration";
 
 export const handle: Screen = { tab: "me", name: L("关于", "About") };
@@ -241,6 +242,7 @@ function Latest({ item, className = "" }: { item: SiteStats["latest"][number] | 
 export default function AboutPage() {
   const t = useT();
   const locale = useLocale();
+  const uiLocale = useUiLocale();
   const { contact, stats } = useLoaderData<typeof loader>();
   const [focus, setFocus] = useState<number | null>(null);
   const [at, setAt] = useState(0);
@@ -326,6 +328,46 @@ export default function AboutPage() {
       </section>
 
       {ABOUT.maker && (locale === "zh" || EN?.maker) && <Maker maker={ABOUT.maker} contact={contact} />}
+
+      {SITE.communityLinks.length > 0 && (
+        <section
+          aria-label={uiLocale === "ru" ? "Сообщество и ссылки" : "Community & Links"}
+          className="mt-16 xl:mt-20"
+        >
+          <h2 className="text-ui-heading-sm font-semibold text-ink">
+            {uiLocale === "ru" ? "Сообщество и ссылки" : "Community & Links"}
+          </h2>
+          <p className="mt-1.5 text-ui-body-sm text-ink-3">
+            {uiLocale === "ru"
+              ? "Официальные каналы команды, поддержка и документация проекта."
+              : "Official channels, community discussions, support, and documentation."}
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {SITE.communityLinks.map((item) => (
+              <a
+                key={item.id}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card group flex items-center justify-between gap-4 border-l-4 border-l-accent bg-surface px-4 py-3.5 transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              >
+                <div className="min-w-0">
+                  <div className="text-ui-body-sm font-semibold text-ink transition-colors group-hover:text-accent">
+                    {uiLocale === "ru" ? item.labelRu : item.labelEn}
+                  </div>
+                  <div className="mt-0.5 text-ui-caption text-ink-3">
+                    {uiLocale === "ru" ? item.descRu : item.descEn}
+                  </div>
+                  <div className="mt-1 truncate font-mono text-ui-caption-sm text-ink-4">
+                    {item.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  </div>
+                </div>
+                <IconArrowRight size={16} aria-hidden="true" className="shrink-0 text-ink-4 transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <p className="mt-16 well rounded-card px-5 py-4 text-ui-label leading-[1.85] text-ink-3">
         {t(

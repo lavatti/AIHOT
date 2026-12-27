@@ -1,4 +1,4 @@
-import { ADMIN, SITE } from "@aihot/site";
+import { ABOUT, ADMIN, SITE } from "@aihot/site";
 import { useRef, useState } from "react";
 import { useRevalidator } from "react-router";
 import type { Route } from "./+types/settings";
@@ -527,6 +527,9 @@ function InterfaceAndThemeCard({
 
 export default function SettingsAdmin({ loaderData: s }: Route.ComponentProps) {
   const t = useT();
+  const isRu = useUiLocale() === "ru";
+  const showQrCard = ABOUT.maker !== null;
+  const showTargetsCard = s.targets.length > 0;
   const { NOTIFY_TARGET_LABEL } = adminLabels(t);
   const targetLabel = (target: AdminSettings["targets"][number]) => NOTIFY_TARGET_LABEL[target.key] ?? target.note ?? target.key;
   return (
@@ -536,26 +539,58 @@ export default function SettingsAdmin({ loaderData: s }: Route.ComponentProps) {
         initialAdminLocales={s.uiLocales?.admin ?? ["en", "ru", "zh"]}
         initialAppearance={s.appearance ?? { mode: "default", light: { ...DEFAULT_LIGHT_PALETTE }, dark: { ...DEFAULT_DARK_PALETTE } }}
       />
-      <div className="grid gap-5 xl:grid-cols-3">
-        <Card title={t("关于页二维码", "About page QR codes")} className="xl:col-span-1">
-          <div className="space-y-5">
-            <QrSlot slot="wechatQr" label={t("微信公众号二维码", "WeChat Official Account QR")} src={s.contact.wechatQr} />
-            <QrSlot slot="feishuQr" label={t("飞书群二维码", "Feishu group QR")} src={s.contact.feishuQr} />
-          </div>
-        </Card>
-        <Card title={t("通知目的地", "Notification destinations")} className="xl:col-span-2" pad={false}>
-          <DataTable
-            minWidth={false}
-            rows={s.targets}
-            rowKey={(target) => target.key}
-            columns={[
-              { key: "k", label: t("目的地", "Destination"), render: (target) => <div><div className="font-medium text-ink">{targetLabel(target)}</div><div className="break-all font-mono text-ui-caption-md text-ink-4">{target.key} · {target.config_ref}</div></div> },
-              { key: "e", label: t("状态", "Status"), render: (target) => (target.enabled ? <Badge tone="ok">{t("启用于 {time}", "Enabled at {time}", { time: bj(target.enabled_at) })}</Badge> : <Badge>{t("停用", "Disabled")}</Badge>) },
-              { key: "d", label: t("7 天投递", "7d Deliveries"), align: "right", render: (target) => num(target.deliveries_7d) },
-              { key: "a", label: "", align: "right", render: (target) => <TargetToggle target={target} label={targetLabel(target)} /> },
-            ]}
-          />
-        </Card>
+      <div className={`grid gap-5 ${showQrCard && showTargetsCard ? "xl:grid-cols-3" : ""}`}>
+        {showQrCard && (
+          <Card title={t("关于页二维码", "About page QR codes")} className={showTargetsCard ? "xl:col-span-1" : ""}>
+            <div className="space-y-5">
+              <QrSlot slot="wechatQr" label={t("微信公众号二维码", "WeChat Official Account QR")} src={s.contact.wechatQr} />
+              <QrSlot slot="feishuQr" label={t("飞书群二维码", "Feishu group QR")} src={s.contact.feishuQr} />
+            </div>
+          </Card>
+        )}
+        {showTargetsCard && (
+          <Card title={t("通知目的地", "Notification destinations")} className={showQrCard ? "xl:col-span-2" : ""} pad={false}>
+            <DataTable
+              minWidth={false}
+              rows={s.targets}
+              rowKey={(target) => target.key}
+              columns={[
+                { key: "k", label: t("目的地", "Destination"), render: (target) => <div><div className="font-medium text-ink">{targetLabel(target)}</div><div className="break-all font-mono text-ui-caption-md text-ink-4">{target.key} · {target.config_ref}</div></div> },
+                { key: "e", label: t("状态", "Status"), render: (target) => (target.enabled ? <Badge tone="ok">{t("启用于 {time}", "Enabled at {time}", { time: bj(target.enabled_at) })}</Badge> : <Badge>{t("停用", "Disabled")}</Badge>) },
+                { key: "d", label: t("7 天投递", "7d Deliveries"), align: "right", render: (target) => num(target.deliveries_7d) },
+                { key: "a", label: "", align: "right", render: (target) => <TargetToggle target={target} label={targetLabel(target)} /> },
+              ]}
+            />
+          </Card>
+        )}
+        {!showQrCard && !showTargetsCard && (
+          <Card title={isRu ? "Сообщество, поддержка и документация" : "Community, Support & Documentation"}>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {SITE.communityLinks.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start justify-between gap-3 rounded-control border border-line bg-bg px-3.5 py-2.5 transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <div className="min-w-0">
+                    <div className="text-ui-body-sm font-semibold text-ink">
+                      {isRu ? item.labelRu : item.labelEn}
+                    </div>
+                    <div className="mt-0.5 text-ui-caption text-ink-3">
+                      {isRu ? item.descRu : item.descEn}
+                    </div>
+                    <div className="mt-1 truncate font-mono text-ui-caption-sm text-ink-4">
+                      {item.url}
+                    </div>
+                  </div>
+                  <Badge tone="ok">{isRu ? "Активно" : "Active"}</Badge>
+                </a>
+              ))}
+            </div>
+          </Card>
+        )}
       </div>
       <Card className="mt-5" title={t("付费请求上限", "Paid request limits")} right={<span>{t("已用：近 1 小时 / 近 24 小时", "Used: last 1h / last 24h")}</span>} pad={false}>
         <div className="overflow-x-auto">
