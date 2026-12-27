@@ -119,13 +119,13 @@ export async function collectEvidenceWindow(periodStart: string, periodEnd: stri
 }
 
 const LlmNarrativeSchema = z.object({
-  title_en: z.string().min(8).max(160),
-  summary_en: z.string().min(16).max(400),
+  title_en: z.string().min(1),
+  summary_en: z.string().min(1),
   key_takeaways_en: z.array(z.object({
-    text: z.string().min(10).max(400),
+    text: z.string().min(1),
     citation_keys: z.array(z.string()).min(1),
-  })).min(2).max(5),
-  linkedin_post_en: z.string().min(40).max(1300),
+  })).min(2).max(8),
+  linkedin_post_en: z.string().min(1),
 });
 
 async function synthesizeWithOptionalLlm(pack: EvidencePack): Promise<SynthesizedReportPayload> {
@@ -140,29 +140,47 @@ async function synthesizeWithOptionalLlm(pack: EvidencePack): Promise<Synthesize
       model: "default",
       purpose: "research_report.synthesize",
       subject: `period:${pack.periodStart}_${pack.periodEnd}`,
-      promptVersion: "v1",
+      promptVersion: "v2",
+      maxTokens: 3200,
       schema: LlmNarrativeSchema,
-      system: "You are a labour-market research analyst. Summarize ONLY the provided evidence citations [C#]. Never invent numbers or citations. Every key takeaway must include valid [C#] tokens in text and citation_keys.",
+      system: [
+        "You are a labour-market research analyst. Summarize ONLY the provided evidence citations [C#]. Never invent numbers or citations.",
+        "Every key takeaway must include valid [C#] tokens in text and matching entries in citation_keys.",
+        'Return a single JSON object with EXACT keys: {"title_en":"...","summary_en":"...","key_takeaways_en":[{"text":"... [C1]","citation_keys":["C1"]}],"linkedin_post_en":"..."}.',
+      ].join(" "),
       user: `Period: ${pack.periodStart} to ${pack.periodEnd}\n\nEvidence:\n${evidenceLines}`,
     });
 
+    const titleEn = out.data.title_en.trim().slice(0, 160);
+    const summaryEn = out.data.summary_en.trim().slice(0, 400);
+    const takeawaysEn = out.data.key_takeaways_en.slice(0, 5).map((k) => ({
+      text: k.text.trim().slice(0, 400),
+      citation_keys: k.citation_keys,
+    }));
+    const linkedinEn = out.data.linkedin_post_en.trim().slice(0, 1300);
+
     const candidateBodyEn: ResearchReportBody = {
       ...baseline.body_en,
-      key_takeaways: out.data.key_takeaways_en,
+      key_takeaways: takeawaysEn,
     };
     const check = validateGroundedCitations(candidateBodyEn, validKeys);
     if (!check.valid) {
+      console.warn("[research-reports] citation fallback", { period: pack.periodStart, unknownKeys: check.unknownKeys, uncitedTakeaways: check.uncitedTakeaways });
       return { ...baseline, generation_mode: "llm_fallback" };
     }
     return {
       ...baseline,
-      title_en: out.data.title_en,
-      summary_en: out.data.summary_en,
+      title_en: titleEn.length >= 8 ? titleEn : baseline.title_en,
+      summary_en: summaryEn.length >= 16 ? summaryEn : baseline.summary_en,
       body_en: candidateBodyEn,
-      linkedin_post_en: out.data.linkedin_post_en,
+      linkedin_post_en: linkedinEn.length >= 40 ? linkedinEn : baseline.linkedin_post_en,
       generation_mode: "llm_grounded",
     };
-  } catch {
+  } catch (err) {
+    console.warn("[research-reports] llm error", {
+      period: pack.periodStart,
+      error: err instanceof Error ? err.message : String(err),
+    });
     return { ...baseline, generation_mode: "llm_fallback" };
   }
 }

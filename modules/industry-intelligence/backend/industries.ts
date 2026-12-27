@@ -151,13 +151,21 @@ export interface IndustrySummaryRow {
   sector_group: string;
   description: string;
   article_count: number;
+  signals_7d: number;
+  hiring_count: number;
+  layoff_count: number;
+  rto_count: number;
 }
 
 export async function listIndustriesSummary(): Promise<{ industries: IndustrySummaryRow[] }> {
   await ensureIndustriesSeeded();
   const industries = await sql<IndustrySummaryRow[]>`
     SELECT i.slug, i.name, i.sector_group, i.description,
-      COUNT(DISTINCT p.article_id)::int AS article_count
+      COUNT(DISTINCT p.article_id)::int AS article_count,
+      COUNT(DISTINCT p.article_id) FILTER (WHERE p.timeline_at >= now() - interval '7 days')::int AS signals_7d,
+      COUNT(DISTINCT p.article_id) FILTER (WHERE (p.title || ' ' || COALESCE(p.summary, '')) ~* '\m(hir(e|es|ing)|recruit\w*|job openings?|new roles?|vacanc(y|ies))\M')::int AS hiring_count,
+      COUNT(DISTINCT p.article_id) FILTER (WHERE (p.title || ' ' || COALESCE(p.summary, '')) ~* '\m(layoffs?|laid off|job cuts?|redundanc\w*|dismiss\w*|downsiz\w*|hiring freeze)\M')::int AS layoff_count,
+      COUNT(DISTINCT p.article_id) FILTER (WHERE (p.title || ' ' || COALESCE(p.summary, '')) ~* '\m(return[- ]to[- ]office|rto|in[- ]office mandate|hybrid mandate)\M')::int AS rto_count
     FROM industries i
     LEFT JOIN industry_article_tags t ON t.industry_slug = i.slug
     LEFT JOIN publications p ON p.article_id = t.article_id

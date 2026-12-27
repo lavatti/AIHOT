@@ -29,6 +29,36 @@ export const TRACKED_COMPANIES: readonly TrackedEntityDef[] = [
   { id: "deloitte", name: "Deloitte", pattern: /\bdeloitte\b/i },
   { id: "accenture", name: "Accenture", pattern: /\baccenture\b/i },
   { id: "walmart", name: "Walmart", pattern: /\bwalmart\b/i },
+  { id: "cisco", name: "Cisco", pattern: /\bcisco\b/i },
+  { id: "adobe", name: "Adobe", pattern: /\badobe\b/i },
+  { id: "sap", name: "SAP", pattern: /\bsap\b/i },
+  { id: "dell", name: "Dell", pattern: /\bdell\b/i },
+  { id: "hp", name: "HP", pattern: /\b(hp inc|hewlett[- ]packard)\b/i },
+  { id: "tesla", name: "Tesla", pattern: /\btesla\b/i },
+  { id: "boeing", name: "Boeing", pattern: /\bboeing\b/i },
+  { id: "airbus", name: "Airbus", pattern: /\bairbus\b/i },
+  { id: "citigroup", name: "Citigroup", pattern: /\b(citigroup|citibank)\b/i },
+  { id: "morgan-stanley", name: "Morgan Stanley", pattern: /\bmorgan stanley\b/i },
+  { id: "ubs", name: "UBS", pattern: /\bubs\b/i },
+  { id: "hsbc", name: "HSBC", pattern: /\bhsbc\b/i },
+  { id: "barclays", name: "Barclays", pattern: /\bbarclays\b/i },
+  { id: "pwc", name: "PwC", pattern: /\bpwc\b/i },
+  { id: "kpmg", name: "KPMG", pattern: /\bkpmg\b/i },
+  { id: "ey", name: "EY", pattern: /\b(ernst & young|\bey\b)\b/i },
+  { id: "mckinsey", name: "McKinsey", pattern: /\bmckinsey\b/i },
+  { id: "bcg", name: "BCG", pattern: /\b(boston consulting|\bbcg\b)\b/i },
+  { id: "bain", name: "Bain & Company", pattern: /\bbain & company\b/i },
+  { id: "pfizer", name: "Pfizer", pattern: /\bpfizer\b/i },
+  { id: "jnj", name: "Johnson & Johnson", pattern: /\bjohnson & johnson\b/i },
+  { id: "unitedhealth", name: "UnitedHealth", pattern: /\bunitedhealth\b/i },
+  { id: "siemens", name: "Siemens", pattern: /\bsiemens\b/i },
+  { id: "bosch", name: "Bosch", pattern: /\bbosch\b/i },
+  { id: "shell", name: "Shell", pattern: /\bshell\b/i },
+  { id: "bp", name: "BP", pattern: /\bbp\b/i },
+  { id: "target", name: "Target", pattern: /\btarget corp/i },
+  { id: "starbucks", name: "Starbucks", pattern: /\bstarbucks\b/i },
+  { id: "nike", name: "Nike", pattern: /\bnike\b/i },
+  { id: "uber", name: "Uber", pattern: /\buber\b/i },
 ];
 
 export const TRACKED_SKILLS: readonly { id: string; label: string; labelRu: string; query: string; pattern: RegExp }[] = [
@@ -179,7 +209,7 @@ export async function getCompanyTrackerData(days = 30) {
     WHERE p.visibility = 'public'
       AND p.timeline_at >= now() - make_interval(days => ${windowDays})
     ORDER BY p.timeline_at DESC
-    LIMIT 600
+    LIMIT 1500
   `;
   const { companies, skills } = aggregateLeaderboards(rows);
   return {

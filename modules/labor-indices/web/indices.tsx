@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
 import { L, metaT, useT } from "@aihot/web/lib/i18n";
+import { useUiLocale } from "@aihot/web/lib/ui-locale";
 import { Link } from "@aihot/web/lib/link";
 import { pageMeta } from "@aihot/web/lib/seo";
 
@@ -10,6 +11,7 @@ interface LaborIndexPoint {
   value: number;
   delta_7d: number;
   sample_size: number;
+  breakdown?: { totalArticles?: number; matchedArticles?: number };
 }
 
 interface IndicesResponse {
@@ -40,6 +42,7 @@ export function meta({ location }: { location: { pathname: string } }) {
 
 export default function LaborIndicesPage() {
   const t = useT();
+  const isRu = useUiLocale() === "ru";
   const { indices } = useLoaderData<typeof loader>();
 
   return (
@@ -56,6 +59,10 @@ export default function LaborIndicesPage() {
         {indices.map((idx) => {
           const val = idx.latest?.value ?? 0;
           const delta = idx.latest?.delta_7d ?? 0;
+          const matched = idx.latest?.breakdown?.matchedArticles;
+          const total = idx.latest?.breakdown?.totalArticles ?? idx.latest?.sample_size;
+          const level = val >= 8 ? (isRu ? "Повышенный" : "Elevated") : val >= 2.5 ? (isRu ? "Умеренный" : "Moderate") : (isRu ? "Низкий" : "Low");
+          const levelCls = val >= 8 ? "border-accent/40 bg-accent-softer text-accent" : val >= 2.5 ? "border-ok/35 bg-ok/10 text-ok" : "border-line bg-surface-2 text-ink-3";
           return (
             <Link
               key={idx.slug}
@@ -63,19 +70,32 @@ export default function LaborIndicesPage() {
               className="group rounded-card border border-line bg-surface-1 p-5 transition hover:border-accent/50 hover:bg-surface-2"
             >
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-base font-semibold text-ink-1 group-hover:text-accent">{idx.name}</h2>
-                <span className="font-mono text-xl font-bold text-ink-1">
+                <div>
+                  <h2 className="text-base font-semibold text-ink-1 group-hover:text-accent">{idx.name}</h2>
+                  {idx.latest ? (
+                    <span className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-ui-caption font-medium ${levelCls}`}>
+                      {level}
+                    </span>
+                  ) : null}
+                </div>
+                <span className="font-mono tabular-nums text-xl font-bold text-ink-1">
                   {idx.latest ? val.toFixed(1) : "—"}
                 </span>
               </div>
               <p className="mt-2 text-ui-caption text-ink-2">{idx.description}</p>
-              <div className="mt-4 flex items-center justify-between text-ui-caption text-ink-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-ui-caption text-ink-3 tabular-nums">
                 <span>
                   {idx.latest
                     ? `${t("7日变化", "7d change")}: ${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`
                     : t("等待首次计算", "Awaiting first snapshot")}
                 </span>
-                {idx.latest ? <span>n={idx.latest.sample_size}</span> : null}
+                {idx.latest ? (
+                  <span>
+                    {typeof matched === "number" && total
+                      ? `${matched} / ${total} (${((matched / Math.max(1, total)) * 100).toFixed(1)}%)`
+                      : `n=${idx.latest.sample_size}`}
+                  </span>
+                ) : null}
               </div>
             </Link>
           );
