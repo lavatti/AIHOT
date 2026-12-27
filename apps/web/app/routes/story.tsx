@@ -222,13 +222,19 @@ export default function StoryPage() {
         label: t("AI 综述", "AI summary"),
         text: story.digest,
         note: story.digestUpdatedAt
-          ? t(`AI 根据报道生成 · ${relativeTime(story.digestUpdatedAt)}更新`, `Written by AI from the coverage · updated ${relativeTime(story.digestUpdatedAt, undefined, "en")}`)
+          ? uiLocale === "ru"
+            ? `Сводка ИИ по материалам · обновлено ${relativeTime(story.digestUpdatedAt, undefined, "en")}`
+            : t(`AI 根据报道生成 · ${relativeTime(story.digestUpdatedAt)}更新`, `Written by AI from the coverage · updated ${relativeTime(story.digestUpdatedAt, undefined, "en")}`)
           : t("AI 根据报道生成", "Written by AI from the coverage"),
       }
     : story.summary
       ? { label: t("事件摘要", "Story summary"), text: story.summary, note: null }
       : story.excerpt
-        ? { label: t("报道摘要", "Report excerpt"), text: story.excerpt.text, note: t(`摘自 ${story.excerpt.sourceName}`, `From ${story.excerpt.sourceName}`) }
+        ? {
+            label: t("报道摘要", "Report excerpt"),
+            text: story.excerpt.text,
+            note: uiLocale === "ru" ? `Источник: ${story.excerpt.sourceName}` : t(`摘自 ${story.excerpt.sourceName}`, `From ${story.excerpt.sourceName}`),
+          }
         : null;
   const officialCount = counts.official || story.officialReports.length;
   const [overviewRuns] = useMemo(() => linkMentions([overview?.text], story.mentions), [overview?.text, story.mentions]);
@@ -345,7 +351,7 @@ export default function StoryPage() {
           </Panel>
 
           {story.developments.length > 1 && (
-            <Panel title={t("事件进展", "Updates")} sub={t(`${story.developments.length} 个进展`, `${story.developments.length} updates`)} className="order-3" right={
+            <Panel title={t("事件进展", "Updates")} sub={uiLocale === "ru" ? `Обновлений: ${story.developments.length}` : t(`${story.developments.length} 个进展`, `${story.developments.length} updates`)} className="order-3" right={
               <Select value={order} onChange={(e) => setOrder(e.target.value as "desc" | "asc")} aria-label={t("事件进展排序", "Sort updates")}>
                 <option value="desc">{t("最新在前", "Newest first")}</option>
                 <option value="asc">{t("最早在前", "Oldest first")}</option>
@@ -471,7 +477,7 @@ export default function StoryPage() {
             </RailCard>
           )}
           {story.officialReports.length > 0 && (
-            <RailCard title={t("官方一手", "Official")} right={t(`${officialCount} 篇`, `${officialCount} ${officialCount === 1 ? "report" : "reports"}`)}>
+            <RailCard title={t("官方一手", "Official")} right={uiLocale === "ru" ? `Материалов: ${officialCount}` : t(`${officialCount} 篇`, `${officialCount} ${officialCount === 1 ? "report" : "reports"}`)}>
               <p className="text-ui-caption text-ink-4">{t("直接了解当事方的说法", "Straight from those involved")}</p>
               <ul className="mt-1 divide-y divide-line-soft">
                 {story.officialReports.slice(0, 5).map((r) => (

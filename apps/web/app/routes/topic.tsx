@@ -20,6 +20,7 @@ import type { Screen } from "../components/shell/screens";
 import type { TopicPagePart } from "../modules";
 import { loadParts } from "../site-modules";
 import {apiIn, localeOf, localizePath, pagePath, translator, useLocale, useT, type Locale, metaT } from "../lib/i18n";
+import { useUiLocale } from "../lib/ui-locale";
 
 // Topics are reached from the topics page, as long as the site shows it.
 const UP = navUp("/topics");
@@ -127,6 +128,7 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 
 export default function TopicRoute() {
   const t = useT();
+  const uiLocale = useUiLocale();
   // The number format follows the content's language (the topic's own reports), not the interface's.
   const locale = useLocale();
   const { data } = useLoaderData<typeof loader>();
@@ -143,7 +145,7 @@ export default function TopicRoute() {
   return (
     <div className="pb-6">
       <PhoneBar back={{ to: UP.to, label: UP.back }} title={name} />
-      <BackLink to={UP.to} label={t(`返回${t(UP.back)}`, `Back to ${t(UP.name)}`)} showPrevious={false} />
+      <BackLink to={UP.to} label={uiLocale === "ru" ? `Назад: ${t(UP.name)}` : t(`返回${t(UP.back)}`, `Back to ${t(UP.name)}`)} showPrevious={false} />
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 pb-5 pt-3 lg:pt-1">
         <div className="min-w-0 max-w-[760px]">
           <p className="text-ui-caption font-semibold tracking-[0.08em] text-accent">{t(topic.groupName, TOPIC_GROUP_EN[topic.group]?.name ?? topic.groupName)}</p>
@@ -197,7 +199,11 @@ export default function TopicRoute() {
         </div>
       ))}
 
-      <h2 className="sr-only">{page === 1 ? t(`${topic.name}的精选`, `Top picks on ${name}`) : t(`精选归档 · 第 ${page} 页`, `Top picks archive · Page ${page}`)}</h2>
+      <h2 className="sr-only">
+        {uiLocale === "ru"
+          ? (page === 1 ? `Избранное: ${name}` : `Архив избранного · Стр. ${page}`)
+          : (page === 1 ? t(`${topic.name}的精选`, `Top picks on ${name}`) : t(`精选归档 · 第 ${page} 页`, `Top picks archive · Page ${page}`))}
+      </h2>
       <div className={`transition-opacity ${paging ? "opacity-55 delay-150" : ""}`}>
       {items.length === 0 ? (
         <div className="lg:card">

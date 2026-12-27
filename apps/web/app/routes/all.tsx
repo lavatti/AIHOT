@@ -91,10 +91,17 @@ export default function AllPage() {
   // A new search from here keeps the list's filter and, for a search, the chosen order (as the phone search does).
   const keep = { channel, category, tab: f.q && params.get("tab") === "relevance" ? "relevance" : null };
   const searchTabHref = (tab: "time" | "relevance") => feedListPath("/all", params, { tab: tab === "relevance" ? tab : null });
-  const shownTag = f.tag ? displayTagUi(f.tag, useUiLocale(), RU_TAXONOMY) : null;
+  const uiLocale = useUiLocale();
+  const shownTag = f.tag ? displayTagUi(f.tag, uiLocale, RU_TAXONOMY) : null;
   const filtered = f.channel !== "all" || !!f.category || !!f.tag;
   const clearFilters = feedListPath("/all", params, { category: null, channel: null, tag: null });
-  const title = f.q ? t(`搜索“${f.q}”`, `Search: “${f.q}”`) : f.tag ? (shownTag ? `#${shownTag}` : t("标签筛选", "Tag filter")) : null;
+  const title = f.q
+    ? uiLocale === "ru"
+      ? `Поиск: «${f.q}»`
+      : t(`搜索“${f.q}”`, `Search: “${f.q}”`)
+    : f.tag
+      ? (shownTag ? `#${shownTag}` : t("标签筛选", "Tag filter"))
+      : null;
   const updated = beijingTime(data.freshness);
   const found = data.total >= 2000 ? t("2000+", "2,000+") : formatCount(data.total, locale);
   // Searches are remembered in this browser for the phone search (listed in the privacy notice).
