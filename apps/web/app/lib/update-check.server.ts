@@ -129,7 +129,7 @@ export async function checkAvailableUpdate(
   const repo = opts?.repo !== undefined
     ? parseGithubRepo(opts.repo)
     : parseGithubRepo(process.env.AIHOT_UPDATE_REPO) ?? parseGithubRepo(SITE.github);
-  const branch = opts?.branch ?? (process.env.AIHOT_UPDATE_BRANCH?.trim() || "test-server");
+  const branch = opts?.branch ?? (process.env.AIHOT_UPDATE_BRANCH?.trim() || "main");
   if (!repo || !branch) return null;
 
   const shortCurrent = currentSha.trim().slice(0, 7).toLowerCase();

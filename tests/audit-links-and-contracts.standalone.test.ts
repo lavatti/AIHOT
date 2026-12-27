@@ -78,3 +78,11 @@ test("audit: sidebar promo card supports up to 5 rotating slots, readable 200px+
   assert.match(src, /ROTATE_INTERVAL_MS\s*=\s*10_000/, "SidebarPromoSlots must rotate every 10 seconds");
   assert.match(src, /slice\(0,\s*5\)/, "SidebarPromoSlots must allow up to 5 slots");
 });
+
+test("audit: Dockerfile and update-check default branch matches lavatti/LabourLens main", () => {
+  const dockerfile = fs.readFileSync(path.join(ROOT, "Dockerfile"), "utf8");
+  const updateCheck = fs.readFileSync(path.join(ROOT, "apps/web/app/lib/update-check.server.ts"), "utf8");
+  assert.match(dockerfile, /ARG AIHOT_UPDATE_REPO=lavatti\/LabourLens/, "Dockerfile repo default must match lavatti/LabourLens");
+  assert.match(dockerfile, /ARG AIHOT_UPDATE_BRANCH=main/, "Dockerfile branch default must match main");
+  assert.match(updateCheck, /AIHOT_UPDATE_BRANCH\?\.trim\(\)\s*\|\|\s*"main"/, "update-check default branch must match main");
+});
