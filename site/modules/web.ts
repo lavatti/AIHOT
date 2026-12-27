@@ -5,5 +5,6 @@ import countryIntelligenceWeb from "../../modules/country-intelligence/web.tsx";
 import dataApiWeb from "../../modules/data-api/web.tsx";
 import researchReportsWeb from "../../modules/research-reports/web.tsx";
 import industryIntelligenceWeb from "../../modules/industry-intelligence/web.tsx";
+import companyTrackerWeb from "../../modules/company-tracker/web.tsx";
 
-export const WEB_MODULES: readonly WebModule[] = [laborIndicesWeb, countryIntelligenceWeb, dataApiWeb, researchReportsWeb, industryIntelligenceWeb];
+export const WEB_MODULES: readonly WebModule[] = [laborIndicesWeb, countryIntelligenceWeb, dataApiWeb, researchReportsWeb, industryIntelligenceWeb, companyTrackerWeb];
