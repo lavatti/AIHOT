@@ -97,7 +97,7 @@ export default function Home() {
       {unfiltered && companies && (
         <Link
           to="/companies"
-          className="group mb-4 flex items-center gap-3.5 rounded-card border border-accent/30 border-l-4 border-l-accent bg-accent-soft px-4 py-3 transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 lg:mb-5"
+          className="card group mb-4 flex items-center gap-3.5 border-l-4 border-l-accent bg-surface px-4 py-3 transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 lg:mb-5"
         >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-tile bg-accent-soft text-accent">
             <IconChart size={18} />
