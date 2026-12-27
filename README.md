@@ -7,15 +7,16 @@
 **LabourLens** is an evidence-backed labour-market intelligence platform delivering real-time hiring, layoff, compensation, workforce policy, and industry signals with deterministic scoring and cited research reports.
 
 - **Production / Staging Web:** [career.artanovskaya.com](https://career.artanovskaya.com/)
-- **Documentation Portal:** [labourlens.pages.dev](https://labourlens.pages.dev/) ([source](https://github.com/lavatti/AIHOT-labourlens-docs))
-- **Active Branch:** `test-server`
+- **Documentation Portal:** [labourlens.pages.dev](https://labourlens.pages.dev/) ([source](https://github.com/Artanovskaya/labourlens-docs))
 - **Upstream Engine Sync:** See [docs/upstream-and-release-workflow.md](docs/upstream-and-release-workflow.md) and `.aihot-upstream-decisions.json`
 
 ## Intelligence Modules (`modules/`)
 
 - `modules/labor-indices/` — Deterministic 0–100 rolling market indices (`/indices`)
-- `modules/country-intelligence/` — Country- and region-grouped labour signals (`/countries`)
+- `modules/country-intelligence/` — Country- and region-grouped labour signals (`/countries`, including `US`, `GB`, `EU`, `DE`, `FR`, `EG`, `AE`, `SA`, `IN`, `JP`, `SG`, `CA`, `AU`)
 - `modules/industry-intelligence/` — Industry-sector labour intelligence radar (`/industries`)
+- `modules/company-tracker/` — Deterministic Hiring, Layoffs, and RTO company leaderboard plus surging workforce skills (`/companies`, `/api/companies`)
+- `modules/editorial-briefing/` — Grounded `seo.beer`-style editorial briefings with optional `chatJson` LLM enrichment and strict numeric validation (`/items/:id`, `/api/editorial-briefs/:articleId`)
 - `modules/data-api/` — Authenticated B2B JSON Data API with RPM and monthly quotas (`/developers`, `/api/data/v1/*`, `/admin/data-api`)
 - `modules/research-reports/` — Grounded weekly research reports with `[C#]` citations, dynamic 1200×630 OG cards, and LinkedIn Share Kit (`/reports`, `/admin/research-reports`)
 

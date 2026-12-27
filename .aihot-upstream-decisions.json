@@ -1,6 +1,6 @@
 {
-  "upstreamBase": "ade467cff5cd9b5bf71c60c375e8174d3e85b742",
-  "updatedAt": "2026-12-26",
+  "upstreamBase": "7c87fefbe9b576dad74efbbccf8a69a7207bfd01",
+  "updatedAt": "2026-12-27",
   "adopted": [
     { "sha": "58bc37f", "summary": "Firefox 100-101 ReadableStream/TransformStream streaming compat (stream-compat.ts)" },
     { "sha": "9577f42", "summary": "Lockfile entry for web-streams-polyfill@4.5.1" },
