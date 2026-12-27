@@ -44,13 +44,18 @@
     { "sha": "704279f", "reason": "Depends on single-process web / apps/web/app/modules.ts & nav.ts topology" },
     { "sha": "8008265", "reason": "Depends on single-process web / apps/web/app/modules.ts & nav.ts topology" },
     { "sha": "95cbd9d", "reason": "Mixes core editorial/ figure mending with Chinese industry/prompts/mend-figures.md; requires LabourLens prompt adaptation" },
-    { "sha": "7cf9a7c", "reason": "Mixes core editorial/ changes with industry/selection.ts; requires LabourLens selection adaptation" }
+    { "sha": "7cf9a7c", "reason": "Mixes core editorial/ changes with industry/selection.ts; requires LabourLens selection adaptation" },
+    { "sha": "798fe36", "reason": "Large 73-file engine refactor touching api/app.ts, main.ts, hot.tsx, seo.ts, and architecture.test.ts; defer until after staging sign-off" },
+    { "sha": "b42969b", "reason": "relocated.ts image recovery depends on upstream originalImageSource signature in images.ts" },
+    { "sha": "af221c7", "reason": "Follow-up fix to deferred b42969b relocated.ts" }
   ],
   "skipped": [
     { "sha": "721fba8", "reason": "Upstream removed /admin UI and ADMIN_PASSWORD; LabourLens retains Admin MSP" },
     { "sha": "d5b3c40", "reason": "Upstream removed /admin UI and ADMIN_PASSWORD; LabourLens retains Admin MSP" },
     { "sha": "b62184c", "reason": "Upstream Chinese AIHOT editorial/taxonomy/site content must not overwrite LabourLens" },
     { "sha": "8dc3c73", "reason": "Upstream Chinese AIHOT industry/selection.ts rule must not overwrite LabourLens" },
-    { "sha": "aa94e1d", "reason": "Upstream Chinese AIHOT docs/selection.md editorial documentation" }
+    { "sha": "aa94e1d", "reason": "Upstream Chinese AIHOT docs/selection.md editorial documentation" },
+    { "sha": "a9c9b9c", "reason": "Upstream Chinese AGENTS.md note; LabourLens maintains its own English AGENTS.md" },
+    { "sha": "1896416", "reason": "Upstream Chinese industry/prompts/ update; LabourLens uses native English prompts" }
   ]
 }
