@@ -2,6 +2,8 @@
 // manual overrides and grouping, then record selected-set changes in the sync ledger.
 // Rebuilding only re-reads stored results; it never calls a model.
 import { addDays, beijingDate } from "@aihot/contracts/time";
+import { type CategoryKey } from "@aihot/contracts/taxonomy";
+import { CATEGORIES } from "@aihot/industry/taxonomy";
 import { one, sql, type Db, type Tx } from "../db.ts";
 import { notifyPublicCache } from "../lib/cache-notify.ts";
 import { sha256, stableJson } from "../lib/ids.ts";
@@ -21,6 +23,26 @@ import {
 } from "./rules.ts";
 import { showsPost } from "./items.ts";
 import { foldableSelectionCondition, latestCompositeCondition, ownFactEvidenceCondition } from "./scope.ts";
+
+/** Derive a category key from exact taxonomy labels when analysis leaves category null. */
+export function inferCategoryFromTags(tags: readonly string[]): CategoryKey | null {
+  if (!tags.length) return null;
+  for (const raw of tags) {
+    const norm = raw.trim().toLowerCase();
+    if (!norm || norm.startsWith("entity:")) continue;
+    for (const c of CATEGORIES) {
+      if (
+        norm === c.key.toLowerCase()
+        || norm === c.label.toLowerCase()
+        || norm === c.section.toLowerCase()
+        || ("feedLabel" in c && c.feedLabel && norm === c.feedLabel.toLowerCase())
+      ) {
+        return c.key;
+      }
+    }
+  }
+  return null;
+}
 
 interface ArticleRow {
   id: string;
@@ -316,11 +338,11 @@ async function writePublication(tx: Tx, articleId: string, options: PublishOptio
   const original = suppressOriginal ? null : originalPostCopy(article.x_post, article.url, article.x_article);
   const title = pickString(f.title, original?.title ?? zhTitle ?? (!suppressOriginal && (isChineseTitle || article.x_post) ? collapseWhitespace(article.title) : null));
   const summary = pickString(f.summary, original ? original.summary : analysis?.summary_zh ?? null);
-  const category = pickString(f.category, analysis?.category ?? null);
   const entityTags = (analysis?.subjects ?? []).map((s) => `entity:${s}`);
   const tags = Array.isArray(f.tags)
     ? [...new Set([...(f.tags as string[]), ...((f.tags as string[]).some((t) => t.startsWith("entity:")) ? [] : entityTags)])]
     : [...new Set([...(analysis?.tags ?? []), ...entityTags])];
+  const category = pickString(f.category, analysis?.category ?? inferCategoryFromTags(tags));
   const score = f.score === null || typeof f.score === "number" ? f.score : analysis?.score ?? null;
   const relevance = typeof f.relevance === "string" ? (f.relevance as string) : analysis?.relevance ?? null;
   const judgedSelected = typeof f.selected === "boolean" ? (f.selected as boolean) : analysis?.selected ?? null;
