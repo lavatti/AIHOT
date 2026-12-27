@@ -25,6 +25,8 @@ COPY modules/industry-intelligence/package.json modules/industry-intelligence/
 COPY modules/editorial-briefing/package.json modules/editorial-briefing/
 COPY modules/company-tracker/package.json modules/company-tracker/
 COPY modules/personal-intelligence/package.json modules/personal-intelligence/
+COPY modules/profession-intelligence/package.json modules/profession-intelligence/
+COPY modules/promo-slots/package.json modules/promo-slots/
 RUN npm ci --no-audit --no-fund ${NPM_REGISTRY:+--registry=$NPM_REGISTRY}
 COPY . .
 ARG AIHOT_COMMIT_SHA=unknown

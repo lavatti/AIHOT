@@ -8,5 +8,7 @@ import industryIntelligenceServer from "../../modules/industry-intelligence/serv
 import editorialBriefingServer from "../../modules/editorial-briefing/server.ts";
 import companyTrackerServer from "../../modules/company-tracker/server.ts";
 import personalIntelligenceServer from "../../modules/personal-intelligence/server.ts";
+import professionIntelligenceServer from "../../modules/profession-intelligence/server.ts";
+import promoSlotsServer from "../../modules/promo-slots/server.ts";
 
-export const SERVER_MODULES: readonly ServerModule[] = [laborIndicesServer, countryIntelligenceServer, dataApiServer, researchReportsServer, industryIntelligenceServer, editorialBriefingServer, companyTrackerServer, personalIntelligenceServer];
+export const SERVER_MODULES: readonly ServerModule[] = [laborIndicesServer, countryIntelligenceServer, dataApiServer, researchReportsServer, industryIntelligenceServer, editorialBriefingServer, companyTrackerServer, personalIntelligenceServer, professionIntelligenceServer, promoSlotsServer];

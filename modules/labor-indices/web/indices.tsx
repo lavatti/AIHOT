@@ -21,10 +21,23 @@ interface IndicesResponse {
     description: string;
     latest: LaborIndexPoint | null;
   }>;
+  anchors?: Array<{
+    id: string;
+    region: string;
+    label: string;
+    source: string;
+    sourceUrl: string;
+    value: string | null;
+    period: string | null;
+  }>;
 }
 
 export async function loader() {
-  return loadOr404<IndicesResponse>("/api/indices");
+  const [idxData, macroRes] = await Promise.all([
+    loadOr404<IndicesResponse>("/api/indices"),
+    loadOr404<{ anchors: IndicesResponse["anchors"] }>("/api/indices/macro-anchors").catch(() => ({ anchors: [] })),
+  ]);
+  return { ...idxData, anchors: macroRes.anchors ?? [] };
 }
 
 export function meta({ location }: { location: { pathname: string } }) {
@@ -37,13 +50,14 @@ export function meta({ location }: { location: { pathname: string } }) {
       "Deterministic 0-100 rolling indices computed from verified labour-market publications and fact signals.",
     )),
     path: "/indices",
+    image: "/og/indices.png",
   });
 }
 
 export default function LaborIndicesPage() {
   const t = useT();
   const isRu = useUiLocale() === "ru";
-  const { indices } = useLoaderData<typeof loader>();
+  const { indices, anchors = [] } = useLoaderData<typeof loader>();
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
@@ -101,6 +115,39 @@ export default function LaborIndicesPage() {
           );
         })}
       </div>
+
+      {anchors.length > 0 && (
+        <section className="mt-8 rounded-card border border-line bg-surface p-5">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-ui-body-sm font-semibold text-ink">
+              {isRu ? "Официальные макро-якоря (BLS / Eurostat)" : "Official Macro Anchors (BLS / Eurostat)"}
+            </h2>
+            <span className="text-ui-caption text-ink-4">
+              {isRu ? "Внешние открытые API (кэш 6ч)" : "Public statistical APIs (6h cache)"}
+            </span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {anchors.map((a) => (
+              <a
+                key={a.id}
+                href={a.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-control border border-line-soft bg-bg p-3 transition-colors hover:border-accent/50"
+              >
+                <div className="flex items-center justify-between text-ui-caption text-ink-3">
+                  <span>{a.source} · {a.region}</span>
+                  <span>{a.period ?? "—"}</span>
+                </div>
+                <div className="mt-1 font-mono tabular-nums text-lg font-semibold text-ink">
+                  {a.value ?? "N/A"}
+                </div>
+                <div className="mt-0.5 text-ui-caption text-ink-2">{a.label}</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

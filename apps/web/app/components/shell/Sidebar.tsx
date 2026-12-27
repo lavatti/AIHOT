@@ -9,6 +9,7 @@ import { getReadIds, setChangelogSeen, useChangelogSeen } from "../../lib/local-
 import { activeSidebarItem, rail, railIsActive, sidebar, type NavItem } from "./nav";
 import { useScreen } from "./screens";
 import { Filings } from "./Filings";
+import { SidebarPromoSlots } from "./SidebarPromoSlots";
 import { IconGithub } from "../icons";
 import { Link } from "../../lib/link";
 import { pagePath, useLocale, useT } from "../../lib/i18n";
@@ -176,6 +177,7 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
           })}
         </nav>
         <div className="mt-2 space-y-2.5 px-1 pt-1">
+          <SidebarPromoSlots />
           {/* GitHub keeps its mark on the left; More links directly to /more. */}
           <div className="mx-1 flex items-center gap-2">
             {SITE.github && (

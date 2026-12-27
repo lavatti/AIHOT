@@ -10,5 +10,7 @@ import industryIntelligence from "../../modules/industry-intelligence/module.ts"
 import editorialBriefing from "../../modules/editorial-briefing/module.ts";
 import companyTracker from "../../modules/company-tracker/module.ts";
 import personalIntelligence from "../../modules/personal-intelligence/module.ts";
+import professionIntelligence from "../../modules/profession-intelligence/module.ts";
+import promoSlots from "../../modules/promo-slots/module.ts";
 
-export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi, researchReports, industryIntelligence, editorialBriefing, companyTracker, personalIntelligence];
+export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi, researchReports, industryIntelligence, editorialBriefing, companyTracker, personalIntelligence, professionIntelligence, promoSlots];

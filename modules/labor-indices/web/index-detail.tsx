@@ -32,6 +32,7 @@ export function meta({ data, location }: { data?: IndexDetailResponse; location:
       "Deterministic 0-100 rolling indices computed from verified labour-market publications and fact signals.",
     )),
     path: `/indices/${slug}`,
+    image: slug ? `/og/indices/${slug}.png` : "/og/indices.png",
   });
 }
 
