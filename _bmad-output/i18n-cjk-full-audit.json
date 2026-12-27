@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-26T21:40:11.045Z",
-  "totalFilesScanned": 216,
-  "filesWithCjkCount": 107,
-  "totalCjkLines": 1697,
+  "generatedAt": "2026-12-27T04:13:35.850Z",
+  "totalFilesScanned": 217,
+  "filesWithCjkCount": 108,
+  "totalCjkLines": 1708,
   "byCategory": {
-    "t-call": 1583,
+    "t-call": 1594,
     "site-config": 2,
     "industry-pack": 0,
     "admin-hardcoded": 7,
@@ -2063,6 +2063,72 @@
       "line": 151,
       "category": "t-call",
       "snippet": "img.setAttribute(\"aria-label\", img.alt ? t(`查看大图：${img.alt}`, `View full size: ${img.alt}`) : t(\"查看大图\", \"View full size\"));"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 59,
+      "category": "t-call",
+      "snippet": "? t(\"已证实\", \"Confirmed\")"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 61,
+      "category": "t-call",
+      "snippet": "? t(\"权威报道\", \"Reported\")"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 62,
+      "category": "t-call",
+      "snippet": ": t(\"待证实\", \"Unconfirmed\");"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 66,
+      "category": "t-call",
+      "snippet": "? t(\"高影响\", \"High Impact\")"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 68,
+      "category": "t-call",
+      "snippet": "? t(\"中影响\", \"Medium Impact\")"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 69,
+      "category": "t-call",
+      "snippet": ": t(\"低影响\", \"Low Impact\");"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 90,
+      "category": "t-call",
+      "snippet": "{t(\"影响人群：\", \"Affected: \")}"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 99,
+      "category": "t-call",
+      "snippet": "{t(\"核心要点\", \"Key Takeaways\")}"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 102,
+      "category": "t-call",
+      "snippet": "{brief.keyTakeaways.length} {t(\"条事实\", \"facts\")}"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 132,
+      "category": "t-call",
+      "snippet": "{t(\"影响分析\", \"Impact Analysis\")}"
+    },
+    {
+      "file": "apps/web/app/features/item/EditorialBriefView.tsx",
+      "line": 139,
+      "category": "t-call",
+      "snippet": "{t(\"行动清单\", \"Action Checklist\")}"
     },
     {
       "file": "apps/web/app/features/item/ItemChrome.tsx",
@@ -8966,61 +9032,61 @@
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 522,
+      "line": 523,
       "category": "t-call",
       "snippet": "{t(\"同一件事，精选收录的是\", \"Same story in Top Picks: \")}"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 536,
+      "line": 537,
       "category": "t-call",
       "snippet": "{summaryOnly && <p className=\"mt-7 rounded-control bg-bg-sunk px-4 py-3 text-ui-label-lg leading-relaxed text-ink-3\">{t(\"本站只提供摘要与原文链接。\", \"On"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 546,
+      "line": 547,
       "category": "t-call",
       "snippet": "label={t(\"正文语言\", \"Full text language\")}"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 549,
+      "line": 550,
       "category": "t-call",
       "snippet": "{ key: \"zh\", label: t(\"中文\", \"Chinese\"), prefetchOnPress: true, replace: true, to: `/items/${item.id}` },"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 550,
+      "line": 551,
       "category": "t-call",
       "snippet": "{ key: \"original\", label: t(\"原文\", \"Original\"), prefetchOnPress: true, replace: true, to: `/items/${item.id}/original`, rel: \"nofollow\" },"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 556,
+      "line": 557,
       "category": "t-call",
       "snippet": "<p className=\"mb-5 rounded-control bg-bg-sunk px-3 py-2 text-ui-label text-ink-3\">{t(\"译文尚不完整，完整内容请切换到原文。\", \"The translation isn't complete y"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 569,
+      "line": 570,
       "category": "t-call",
       "snippet": "{t(\"来源：\", \"Source: \")}"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 580,
+      "line": 581,
       "category": "t-call",
       "snippet": "{t(<>收录于 {daily.name}</>, <>Featured in {daily.name}</>)}"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 592,
+      "line": 593,
       "category": "t-call",
       "snippet": "<h2 className=\"mb-2 text-ui-body-sm font-semibold text-ink\">{t(\"相关事件\", \"Related stories\")}</h2>"
     },
     {
       "file": "apps/web/app/routes/item.tsx",
-      "line": 610,
+      "line": 611,
       "category": "t-call",
       "snippet": "originalLabel={isX ? t(\"原推\", \"View on X\") : t(\"原文\", \"Original\")}"
     },

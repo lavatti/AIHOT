@@ -7,5 +7,6 @@ import countryIntelligence from "../../modules/country-intelligence/module.ts";
 import dataApi from "../../modules/data-api/module.ts";
 import researchReports from "../../modules/research-reports/module.ts";
 import industryIntelligence from "../../modules/industry-intelligence/module.ts";
+import editorialBriefing from "../../modules/editorial-briefing/module.ts";
 
-export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi, researchReports, industryIntelligence];
+export const MODULES: readonly ModuleDeclaration[] = [laborIndices, countryIntelligence, dataApi, researchReports, industryIntelligence, editorialBriefing];

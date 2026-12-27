@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T21:40:09.559Z",
+  "generatedAt": "2026-12-27T04:13:33.923Z",
   "summary": {
-    "uniquePairs": 1215,
-    "ruCovered": 1215,
+    "uniquePairs": 1224,
+    "ruCovered": 1224,
     "ruMissing": 0,
     "nonTranslatableKeys": 10,
     "ruCoveragePercent": 100,
@@ -2559,7 +2559,7 @@
       ],
       "sites": [
         "apps/web/app/features/feed/FeedItem.tsx:168",
-        "apps/web/app/routes/item.tsx:522"
+        "apps/web/app/routes/item.tsx:523"
       ]
     },
     {
@@ -3102,6 +3102,129 @@
       ]
     },
     {
+      "en": "Confirmed",
+      "zh": "已证实",
+      "ru": "Подтверждено",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:59"
+      ]
+    },
+    {
+      "en": "Reported",
+      "zh": "权威报道",
+      "ru": "По данным СМИ",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:61"
+      ]
+    },
+    {
+      "en": "Unconfirmed",
+      "zh": "待证实",
+      "ru": "Не подтверждено",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:62"
+      ]
+    },
+    {
+      "en": "High Impact",
+      "zh": "高影响",
+      "ru": "Высокое влияние",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:66",
+        "apps/web/app/routes/item.tsx:492"
+      ]
+    },
+    {
+      "en": "Medium Impact",
+      "zh": "中影响",
+      "ru": "Среднее влияние",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:68",
+        "apps/web/app/routes/item.tsx:494"
+      ]
+    },
+    {
+      "en": "Low Impact",
+      "zh": "低影响",
+      "ru": "Низкое влияние",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:69"
+      ]
+    },
+    {
+      "en": "Affected: ",
+      "zh": "影响人群：",
+      "ru": "Кого затрагивает: ",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:90"
+      ]
+    },
+    {
+      "en": "Key Takeaways",
+      "zh": "核心要点",
+      "ru": "Ключевые выводы",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:99"
+      ]
+    },
+    {
+      "en": "facts",
+      "zh": "条事实",
+      "ru": "фактов",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:102"
+      ]
+    },
+    {
+      "en": "Impact Analysis",
+      "zh": "影响分析",
+      "ru": "Анализ влияния",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:132"
+      ]
+    },
+    {
+      "en": "Action Checklist",
+      "zh": "行动清单",
+      "ru": "План действий",
+      "surfaces": [
+        "public"
+      ],
+      "sites": [
+        "apps/web/app/features/item/EditorialBriefView.tsx:139"
+      ]
+    },
+    {
       "en": "Link copied",
       "zh": "链接已复制",
       "ru": "Ссылка скопирована",
@@ -3150,8 +3273,8 @@
         "apps/web/app/features/item/ItemChrome.tsx:131",
         "apps/web/app/features/item/ItemChrome.tsx:149",
         "apps/web/app/features/item/QuotedPost.tsx:36",
-        "apps/web/app/routes/item.tsx:550",
-        "apps/web/app/routes/item.tsx:610"
+        "apps/web/app/routes/item.tsx:551",
+        "apps/web/app/routes/item.tsx:611"
       ]
     },
     {
@@ -3175,7 +3298,7 @@
       "sites": [
         "apps/web/app/features/item/ItemChrome.tsx:149",
         "apps/web/app/routes/item.tsx:266",
-        "apps/web/app/routes/item.tsx:610"
+        "apps/web/app/routes/item.tsx:611"
       ]
     },
     {
@@ -13037,28 +13160,6 @@
       ]
     },
     {
-      "en": "High Impact",
-      "zh": "高影响",
-      "ru": "Высокое влияние",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/routes/item.tsx:492"
-      ]
-    },
-    {
-      "en": "Medium Impact",
-      "zh": "中影响",
-      "ru": "Среднее влияние",
-      "surfaces": [
-        "public"
-      ],
-      "sites": [
-        "apps/web/app/routes/item.tsx:494"
-      ]
-    },
-    {
       "en": "Signal",
       "zh": "观察",
       "ru": "Сигнал",
@@ -13077,7 +13178,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:536"
+        "apps/web/app/routes/item.tsx:537"
       ]
     },
     {
@@ -13088,7 +13189,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:546"
+        "apps/web/app/routes/item.tsx:547"
       ]
     },
     {
@@ -13099,7 +13200,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:549"
+        "apps/web/app/routes/item.tsx:550"
       ]
     },
     {
@@ -13110,7 +13211,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:556"
+        "apps/web/app/routes/item.tsx:557"
       ]
     },
     {
@@ -13121,7 +13222,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:569"
+        "apps/web/app/routes/item.tsx:570"
       ]
     },
     {
@@ -13132,7 +13233,7 @@
         "public"
       ],
       "sites": [
-        "apps/web/app/routes/item.tsx:592",
+        "apps/web/app/routes/item.tsx:593",
         "apps/web/app/routes/story.tsx:426"
       ]
     },
@@ -14111,13 +14212,13 @@
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/item.tsx:524",
+      "at": "apps/web/app/routes/item.tsx:525",
       "zh": "<>《{item.sameEvent.title}》</>",
       "en": "<>“{item.sameEvent.title}”</>",
       "surface": "public"
     },
     {
-      "at": "apps/web/app/routes/item.tsx:580",
+      "at": "apps/web/app/routes/item.tsx:581",
       "zh": "<>收录于 {daily.name}</>",
       "en": "<>Featured in {daily.name}</>",
       "surface": "public"

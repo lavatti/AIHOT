@@ -23,7 +23,7 @@ import { ArticleLayout, RailSection, useContainedScroll } from "../components/ui
 import { Menu, MenuItem } from "../components/ui/Menu";
 import { StarButton } from "../features/feed/parts";
 import { TopicCover } from "../features/feed/TopicCover";
-import { LinkedInShareKit } from "../components/ui/LinkedInShareKit";
+import { EditorialBriefView } from "../features/item/EditorialBriefView";
 import { GroupButton, GroupSources } from "../features/feed/ReadingGroup";
 import { StoryFollowups } from "../features/item/StoryFollowups";
 import { MediaGallery } from "../features/item/MediaGallery";
@@ -501,7 +501,8 @@ function ItemView({ item, followups, arrived = false }: Loaded & { arrived?: boo
           )}
 
           {!isPost && (
-            <LinkedInShareKit
+            <EditorialBriefView
+              articleId={item.id}
               title={item.title}
               summary={item.summary}
               sourceName={item.source.name}

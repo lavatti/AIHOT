@@ -5,5 +5,6 @@ import countryIntelligenceServer from "../../modules/country-intelligence/server
 import dataApiServer from "../../modules/data-api/server.ts";
 import researchReportsServer from "../../modules/research-reports/server.ts";
 import industryIntelligenceServer from "../../modules/industry-intelligence/server.ts";
+import editorialBriefingServer from "../../modules/editorial-briefing/server.ts";
 
-export const SERVER_MODULES: readonly ServerModule[] = [laborIndicesServer, countryIntelligenceServer, dataApiServer, researchReportsServer, industryIntelligenceServer];
+export const SERVER_MODULES: readonly ServerModule[] = [laborIndicesServer, countryIntelligenceServer, dataApiServer, researchReportsServer, industryIntelligenceServer, editorialBriefingServer];

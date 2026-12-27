@@ -83,4 +83,12 @@ export const RU_UI_EXTENDED: Readonly<Record<string, string>> = {
   "Click any term to filter live news signals.": "Нажмите на тему, чтобы отфильтровать новости.",
   "Roles": "Роли",
   "Companies": "Компании",
+  "Confirmed": "Подтверждено",
+  "Reported": "По данным СМИ",
+  "Unconfirmed": "Не подтверждено",
+  "Low Impact": "Низкое влияние",
+  "Affected: ": "Кого затрагивает: ",
+  "facts": "фактов",
+  "Impact Analysis": "Анализ влияния",
+  "Action Checklist": "План действий",
 };
