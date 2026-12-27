@@ -28,7 +28,7 @@ export default function AdminOverviewPage({ loaderData }: Route.ComponentProps) 
         <div className="flex flex-wrap gap-2">
           <ButtonLink to="/admin/iam/tokens">{t("服务令牌", "Service Tokens")}</ButtonLink>
           <a
-            href="https://labourlens.pages.dev/operators/admin-msp"
+            href={`${SITE.docsUrl}/operators/admin-msp`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center rounded-control border border-line bg-surface px-3 py-1.5 text-ui-caption font-medium text-ink-2 hover:text-ink"

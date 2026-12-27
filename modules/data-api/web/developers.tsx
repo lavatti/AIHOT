@@ -1,3 +1,4 @@
+import { SITE } from "@aihot/site";
 import { useLoaderData } from "react-router";
 import { loadOr404 } from "@aihot/web/lib/api.server";
 import { L, metaT, useT } from "@aihot/web/lib/i18n";
@@ -48,7 +49,7 @@ export default function DevelopersPage() {
         </p>
         <p className="mt-3 text-ui-caption">
           <a
-            href="https://labourlens.pages.dev/developers/data-api"
+            href={`${SITE.docsUrl}/developers/data-api`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent hover:underline"

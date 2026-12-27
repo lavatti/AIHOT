@@ -62,6 +62,8 @@ export const SITE = {
   timezone: process.env.SITE_TIMEZONE || "UTC",
   /** 默认域名，只在没设置 SITE_URL 时使用。 */
   defaultUrl: "https://labourlens.artanovskaya.com",
+  /** Documentation portal base URL (configurable via SITE_DOCS_URL env var). */
+  docsUrl: (process.env.SITE_DOCS_URL || "https://labourlens.pages.dev").replace(/\/+$/, ""),
   /** 标准图标（favicon.ico、icon.png、icon-192.png、apple-icon.png、logo.svg）以外也放在网站根目录的图标，site/brand/ 里的文件名（选填）；manifest.webmanifest 或外站引用了它们时用。 */
   rootIcons: ["favicon-16x16.png", "favicon-32x32.png", "og-card-default.png"] as string[],
   /**

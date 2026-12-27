@@ -367,7 +367,7 @@ export default function AboutPage() {
             </a>,
           )}
           <a
-            href="https://labourlens.pages.dev/guide/overview"
+            href={`${SITE.docsUrl}/guide/overview`}
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors hover:text-accent"
@@ -375,7 +375,7 @@ export default function AboutPage() {
             {t("文档中心", "Documentation")}
           </a>
           <a
-            href="https://labourlens.pages.dev/guide/roadmap"
+            href={`${SITE.docsUrl}/guide/roadmap`}
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors hover:text-accent"

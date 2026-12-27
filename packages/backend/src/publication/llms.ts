@@ -289,7 +289,7 @@ function llmsTxtEnglishPrimary(opts: LlmsAvailability): string {
   if (SITE.llmsIntro) lines.push(SITE.llmsIntro, "");
   lines.push("## Machine Access (Agent Markdown, MCP, REST API & RSS)", "");
   lines.push(
-    `All endpoints are anonymous, read-only, and require no API key (interface version ${v}). See the [Agent Access Guide](${u("/agent")}) and [Community Documentation](https://labourlens.pages.dev/llms.txt).`
+    `All endpoints are anonymous, read-only, and require no API key (interface version ${v}). See the [Agent Access Guide](${u("/agent")}) and [Community Documentation](${SITE.docsUrl}/llms.txt).`
     + opts.modules.access.join(""),
   );
   lines.push("");
