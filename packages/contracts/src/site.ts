@@ -465,6 +465,13 @@ export const SITE_COLOR_PRESETS: readonly ColorPreset[] = [
     dark: { bg: "#0F172A", surface: "#172033", sidebar: "#11192C", accent: "#60A5FA" },
   },
   {
+    id: "labour-docs",
+    label: "LabourDocs",
+    labelRu: "LabourDocs",
+    light: { bg: "#FFFFFF", surface: "#F6F6F7", sidebar: "#F6F6F7", accent: "#1D4ED8" },
+    dark: { bg: "#1B1B1F", surface: "#202127", sidebar: "#161618", accent: "#60A5FA" },
+  },
+  {
     id: "warm-sand",
     label: "Warm Sand",
     labelRu: "Тёплый песок",
