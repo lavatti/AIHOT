@@ -63,7 +63,7 @@ export const SITE = {
   /** 默认域名，只在没设置 SITE_URL 时使用。 */
   defaultUrl: "https://labourlens.artanovskaya.com",
   /** Documentation portal base URL (configurable via SITE_DOCS_URL env var). */
-  docsUrl: (process.env.SITE_DOCS_URL || "https://labourlens.pages.dev").replace(/\/+$/, ""),
+  docsUrl: (process.env.SITE_DOCS_URL || "https://labourlens.artanovskaya.com").replace(/\/+$/, ""),
   /** Public community, author, support, and documentation links (shown on /about and /admin/settings). */
   communityLinks: [
     {
@@ -96,7 +96,7 @@ export const SITE = {
       labelRu: "Документация",
       descEn: "Guides, methodology, API, and design standards",
       descRu: "Гайды, методология, API и дизайн-система",
-      url: (process.env.SITE_DOCS_URL || "https://labourlens.pages.dev").replace(/\/+$/, ""),
+      url: (process.env.SITE_DOCS_URL || "https://labourlens.artanovskaya.com").replace(/\/+$/, ""),
     },
   ] as const,
   /** 标准图标（favicon.ico、icon.png、icon-192.png、apple-icon.png、logo.svg）以外也放在网站根目录的图标，site/brand/ 里的文件名（选填）；manifest.webmanifest 或外站引用了它们时用。 */

@@ -7,7 +7,7 @@
 **LabourLens** is an evidence-backed labour-market intelligence platform delivering real-time hiring, layoff, compensation, workforce policy, and industry signals with deterministic scoring and cited research reports.
 
 - **Production / Staging Web:** [career.artanovskaya.com](https://career.artanovskaya.com/)
-- **Documentation Portal:** [labourlens.pages.dev](https://labourlens.pages.dev/) ([source](https://github.com/Artanovskaya/labourlens-docs))
+- **Documentation Portal:** [labourlens.artanovskaya.com](https://labourlens.artanovskaya.com/) ([source](https://github.com/Artanovskaya/labourlens-docs))
 - **Upstream Engine Sync:** See [docs/upstream-and-release-workflow.md](docs/upstream-and-release-workflow.md) and `.aihot-upstream-decisions.json`
 
 ## Intelligence Modules (`modules/`)

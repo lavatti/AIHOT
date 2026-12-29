@@ -658,7 +658,7 @@ details.disclosure[data-closing="1"] > summary .while-closed {
 /* Article text keeps its own family whatever the interface language is (its language is the content's). */
 [data-font="browser"] .prose { font-family: inherit; }
 /* The back office keeps the site font in system mode and the browser's font in browser mode, as before. */
-/* LabourDocs hero title gradient matching https://labourlens.pages.dev/ */
+/* LabourDocs hero title gradient matching https://labourlens.artanovskaya.com/ */
 .hero-gradient-title {
   background-image: linear-gradient(120deg, #1e3a8a 20%, #0f766e 100%);
   -webkit-background-clip: text;

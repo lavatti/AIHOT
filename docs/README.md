@@ -2,7 +2,7 @@
 
 For full product, API, and deployment documentation, visit the **LabourLens Documentation Portal**:
 
-- **Live Portal:** [https://labourlens.pages.dev/](https://labourlens.pages.dev/)
+- **Live Portal:** [https://labourlens.artanovskaya.com/](https://labourlens.artanovskaya.com/)
 
 ## Repository Guides
 
